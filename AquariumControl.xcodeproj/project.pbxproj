@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F732A4885C1002D8688 /* AquariumControlApp.swift */; };
-		C6742F762A4885C1002D8688 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* ContentView.swift */; };
+		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -16,7 +16,7 @@
 /* Begin PBXFileReference section */
 		C6742F702A4885C1002D8688 /* AquariumControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquariumControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6742F732A4885C1002D8688 /* AquariumControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumControlApp.swift; sourceTree = "<group>"; };
-		C6742F752A4885C1002D8688 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C6742F752A4885C1002D8688 /* TopicMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicMenu.swift; sourceTree = "<group>"; };
 		C6742F772A4885C2002D8688 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C6742F792A4885C2002D8688 /* AquariumControl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquariumControl.entitlements; sourceTree = "<group>"; };
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -53,7 +53,7 @@
 			isa = PBXGroup;
 			children = (
 				C6742F732A4885C1002D8688 /* AquariumControlApp.swift */,
-				C6742F752A4885C1002D8688 /* ContentView.swift */,
+				C6742F752A4885C1002D8688 /* TopicMenu.swift */,
 				C6742F772A4885C2002D8688 /* Assets.xcassets */,
 				C6742F792A4885C2002D8688 /* AquariumControl.entitlements */,
 				C6742F7A2A4885C2002D8688 /* Preview Content */,
@@ -139,7 +139,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C6742F762A4885C1002D8688 /* ContentView.swift in Sources */,
+				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
