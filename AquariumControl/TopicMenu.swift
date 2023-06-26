@@ -9,6 +9,7 @@ import SwiftUI
 
 struct Topic : Identifiable, Hashable {
     let name: String
+    let image: String
     let id = UUID()
     let disabled: Bool
 }
@@ -19,19 +20,19 @@ class TopicNavigationModel : ObservableObject {
 
 class ActionTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-        Topic(name: "Overview", disabled: true),
-        Topic(name: "Display Data", disabled: true),
-        Topic(name: "Refill Control", disabled: true),
-        Topic(name: "Balling Control", disabled: true),
-        Topic(name: "Feed Control", disabled: true),
-        Topic(name: "Heating", disabled: true),
+        Topic(name: "Display Data", image: "chart.line.uptrend.xyaxis", disabled: true),
+        Topic(name: "Refill Control", image: "sink", disabled: true),
+        Topic(name: "Balling Control", image: "syringe", disabled: true),
+        Topic(name: "Feed Control", image: "popcorn", disabled: true),
+        Topic(name: "Heating", image: "thermometer.medium", disabled: true),
+        Topic(name: "Schedule", image: "timer", disabled: true)
     ]
 }
 
 class SetupTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-        Topic(name: "Select Controller", disabled: false),
-        Topic(name: "Info", disabled: false),
+        Topic(name: "Select Controller", image: "gamecontroller", disabled: false),
+        Topic(name: "Info", image: "info.bubble", disabled: false),
     ]
 }
 
@@ -60,20 +61,26 @@ struct TopicMenu: View {
             List(selection: $topicNavigationModel.selectedTopicId) {
                 Section("Actions") {
                     ForEach(actionTopics) { topic in
-                        Button("\(topic.name) \( topicNavigationModel.selectedTopicId?.id == topic.id ? "selected" : "" )") {
-                            topicNavigationModel.selectedTopicId = topic
+                        HStack {
+                            Image(systemName: topic.image).disabled(topic.disabled).foregroundColor(topic.disabled ? .gray : .black)
+                            Button("\(topic.name) \( topicNavigationModel.selectedTopicId?.id == topic.id ? "selected" : "" )") {
+                                topicNavigationModel.selectedTopicId = topic
+                            }
+                            .disabled(topic.disabled)
+                            .foregroundColor(topic.disabled ? .gray : .black)
                         }
-                        .disabled(topic.disabled)
-                        .foregroundColor(topic.disabled ? .gray : .black)
                     }
                 }
                 Section("Setup") {
                     ForEach(setupTopics) { topic in
-                        Button("\(topic.name) \( topicNavigationModel.selectedTopicId?.id == topic.id ? "selected" : "" )") {
-                            topicNavigationModel.selectedTopicId = topic
+                        HStack {
+                            Image(systemName: topic.image).disabled(topic.disabled).foregroundColor(topic.disabled ? .gray : .black)
+                            Button("\(topic.name) \( topicNavigationModel.selectedTopicId?.id == topic.id ? "selected" : "" )") {
+                                topicNavigationModel.selectedTopicId = topic
+                            }
+                            .disabled(topic.disabled)
+                            .foregroundColor(topic.disabled ? .gray : .black)
                         }
-                        .disabled(topic.disabled)
-                        .foregroundColor(topic.disabled ? .gray : .black)
                     }
                 }
             }
@@ -81,7 +88,7 @@ struct TopicMenu: View {
         }
         detail: {
             VStack {
-                TopicDetail(topic: topicNavigationModel.selectedTopicId ?? Topic(name: "Select", disabled: false))
+                TopicDetail(topic: topicNavigationModel.selectedTopicId ?? Topic(name: "Select", image: "", disabled: false))
             }
             .padding()
         }
