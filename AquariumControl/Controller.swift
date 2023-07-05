@@ -49,8 +49,19 @@ struct ControllerSelectionMenu: View {
     }
 }
 
-//struct ControllerSelection_Previews: PreviewProvider {
-//    static var previews: some View {
-//        ControllerSelection()
-//    }
-//}
+struct ControllerSelectionMenuContainer: View {
+    @StateObject var controllerSelectionDataPreview = ControllerSelectionData()
+    @StateObject var controllerSelectionNavigationModelPreview = ControllerSelectionNavigationModel()
+
+    var body: some View {
+        ControllerSelectionMenu(controllers: $controllerSelectionDataPreview.controllerSelections)
+            .environmentObject(controllerSelectionNavigationModelPreview)
+    }
+}
+
+struct ControllerSelection_Previews: PreviewProvider {
+
+    static var previews: some View {
+        ControllerSelectionMenuContainer()
+    }
+}

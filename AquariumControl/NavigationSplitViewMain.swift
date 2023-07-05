@@ -33,10 +33,9 @@ struct NavigationSplitViewMain: View {
     }
 }
 
-/*
- struct NavigationSplitViewMain_Previews: PreviewProvider {
- static var previews: some View {
- NavigationSplitViewMain()
- }
- }
- */
+struct NavigationSplitViewMain_Previews: PreviewProvider {
+    static var previews: some View {
+        NavigationSplitViewMain()
+    }
+}
+

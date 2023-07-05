@@ -16,10 +16,9 @@ struct TopicDetail: View {
     }
 }
 
-/*
- struct TopicDetail_Previews: PreviewProvider {
- static var previews: some View {
- TopicDetail()
- }
- }
- */
+struct TopicDetail_Previews: PreviewProvider {
+    static var previews: some View {
+        TopicDetail(topic: Topic(name : "Preview", image: ""))
+    }
+}
+

@@ -36,8 +36,8 @@ class SetupTopicData: ObservableObject {
 }
 
 struct TopicMenu: View {
-    @Binding var actionTopics : [Topic]
-    @Binding var setupTopics : [Topic]
+    @Binding var actionTopics: [Topic]
+    @Binding var setupTopics: [Topic]
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
     @EnvironmentObject var controllerSelectionNavigationModel: ControllerSelectionNavigationModel
         
@@ -71,13 +71,22 @@ struct TopicMenu: View {
     }
 }
 
-/*
- struct ContentView_Previews: PreviewProvider {
- @State var topicNavigationModelPreview = TopicNavigationModel()
- @State var topicDataPreview = TopicData()
- 
- static var previews: some View {
- TopicMenu(topics: topicDataPreview.topics).environmentObject(topicNavigationModelPreview)
- }
- }
- */
+struct TopicMenuContainer: View {
+    @StateObject var actionTopicDataPreview = ActionTopicData()
+    @StateObject var setupTopicDataPreview = SetupTopicData()
+    @StateObject var topicNavigationModelPreview = TopicNavigationModel()
+    @StateObject var controllerSelectionNavigationModelPreview = ControllerSelectionNavigationModel()
+
+    var body: some View {
+        TopicMenu(actionTopics: $actionTopicDataPreview.topics,
+                  setupTopics: $setupTopicDataPreview.topics)
+                    .environmentObject(topicNavigationModelPreview)
+                    .environmentObject(controllerSelectionNavigationModelPreview)
+    }
+}
+
+struct TopicMenu_Previews: PreviewProvider {
+    static var previews: some View {
+        TopicMenuContainer()
+    }
+}
