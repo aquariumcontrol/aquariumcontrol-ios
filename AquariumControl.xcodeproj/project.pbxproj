@@ -11,7 +11,9 @@
 		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
-		C6742F832A4B7483002D8688 /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* Controller.swift */; };
+		C6742F832A4B7483002D8688 /* ControllerSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ControllerSelection.swift */; };
+		C69D41A72A5742B7004870F2 /* ControllerSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ControllerSetup.swift */; };
+		C69D41A92A57450F004870F2 /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A82A57450F004870F2 /* Controller.swift */; };
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
 /* End PBXBuildFile section */
@@ -23,7 +25,9 @@
 		C6742F772A4885C2002D8688 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C6742F792A4885C2002D8688 /* AquariumControl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquariumControl.entitlements; sourceTree = "<group>"; };
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		C6742F822A4B7483002D8688 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
+		C6742F822A4B7483002D8688 /* ControllerSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerSelection.swift; sourceTree = "<group>"; };
+		C69D41A62A5742B7004870F2 /* ControllerSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerSetup.swift; sourceTree = "<group>"; };
+		C69D41A82A57450F004870F2 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -60,12 +64,14 @@
 			children = (
 				C6742F732A4885C1002D8688 /* AquariumControlApp.swift */,
 				C6742F752A4885C1002D8688 /* TopicMenu.swift */,
+				C69D41A62A5742B7004870F2 /* ControllerSetup.swift */,
 				C6742F772A4885C2002D8688 /* Assets.xcassets */,
 				C6742F792A4885C2002D8688 /* AquariumControl.entitlements */,
 				C6742F7A2A4885C2002D8688 /* Preview Content */,
-				C6742F822A4B7483002D8688 /* Controller.swift */,
+				C6742F822A4B7483002D8688 /* ControllerSelection.swift */,
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
+				C69D41A82A57450F004870F2 /* Controller.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -149,10 +155,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
-				C6742F832A4B7483002D8688 /* Controller.swift in Sources */,
+				C69D41A72A5742B7004870F2 /* ControllerSetup.swift in Sources */,
+				C6742F832A4B7483002D8688 /* ControllerSelection.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */,
+				C69D41A92A57450F004870F2 /* Controller.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
