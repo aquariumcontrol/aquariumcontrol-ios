@@ -13,15 +13,25 @@ class ControllerSelectionNavigationModel : ObservableObject {
 
 class ControllerSelectionData: ObservableObject {
     @Published var controllerSelections: [Controller] = [
-        Controller(name: "Internal"),
-        Controller(name: "External")
+        Controller(name: "Internal", hostName: "internal.server.com", userName: "user1", password: "xyz", isDefault: true),
+        Controller(name: "External", hostName: "external.server.com", userName: "user2", password: "xyz", isDefault: false)
     ]
+    
+    func addNewController (newController : Controller) {
+        if (newController.isDefault) {
+            for var controllerSelection in controllerSelections {
+                controllerSelection.isDefault = false
+            }
+        }
+        controllerSelections.append(newController)
+    }
 }
 
 struct ControllerSelectionMenu: View {
     @Binding var controllers: [Controller]
     @EnvironmentObject var controllerSelectionNavigationModel: ControllerSelectionNavigationModel
-
+    @EnvironmentObject var controllerSelectionData : ControllerSelectionData
+    
     var body: some View {
         NavigationView() {
             List(selection: $controllerSelectionNavigationModel.selectedControllerSelection) {
@@ -36,7 +46,7 @@ struct ControllerSelectionMenu: View {
                     }
                 }
                 Section("Setup") {
-                    NavigationLink(destination: ControllerSetup()) {
+                    NavigationLink(destination: ControllerSetup().environmentObject(controllerSelectionData)) {
                         Button("Setup new controller") {
                             controllerSelectionNavigationModel.selectedControllerSelection = nil
                             print("New controller selected")

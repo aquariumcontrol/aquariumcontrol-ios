@@ -8,12 +8,13 @@
 import SwiftUI
 
 struct ControllerSetup: View {
+    @EnvironmentObject var controllerSelectionData : ControllerSelectionData
     @Environment(\.dismiss) var dismiss
     @State private var profileName : String = ""
     @State private var serverAddress : String = ""
     @State private var userName : String = ""
     @State private var passWord : String = ""
-    @State private var showGreeting : Bool = true
+    @State private var isDefault : Bool = false
 
     var body: some View {
         VStack {
@@ -46,9 +47,11 @@ struct ControllerSetup: View {
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
-            Toggle("Make this profile the default profile", isOn: $showGreeting)
+            Toggle("Make this profile the default profile", isOn: $isDefault)
             Button("Create new controller profile") {
                 print("New controller profile created")
+                let newController = Controller(name: profileName, hostName: serverAddress, userName: userName, password: passWord, isDefault: isDefault)
+                controllerSelectionData.addNewController(newController: newController)
                 dismiss()
             }
             

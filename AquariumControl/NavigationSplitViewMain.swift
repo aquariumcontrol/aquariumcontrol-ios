@@ -22,6 +22,7 @@ struct NavigationSplitViewMain: View {
         {
             if (topicNavigationModel.selectedTopic?.name == "Select Controller") {
                 ControllerSelectionMenu(controllers: $controllerSelectionData.controllerSelections).environmentObject(controllerSelectionNavigationModel)
+                    .environmentObject(controllerSelectionData)
             }
             else {
                 VStack {
