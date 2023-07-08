@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ControllerSetup: View {
+    @Environment(\.dismiss) var dismiss
     @State private var profileName : String = ""
     @State private var serverAddress : String = ""
     @State private var userName : String = ""
@@ -46,6 +47,11 @@ struct ControllerSetup: View {
                     .border(.secondary)
             }
             Toggle("Make this profile the default profile", isOn: $showGreeting)
+            Button("Create new controller profile") {
+                print("New controller profile created")
+                dismiss()
+            }
+            
         }
         .padding()
     }

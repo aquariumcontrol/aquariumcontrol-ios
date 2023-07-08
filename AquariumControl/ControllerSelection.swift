@@ -23,21 +23,25 @@ struct ControllerSelectionMenu: View {
     @EnvironmentObject var controllerSelectionNavigationModel: ControllerSelectionNavigationModel
 
     var body: some View {
-        List(selection: $controllerSelectionNavigationModel.selectedControllerSelection) {
-            Section("Available Controller") {
-                ForEach(controllers) { ControllerSelection in
-                    HStack {
-                        Button("\(ControllerSelection.name)") {
-                            controllerSelectionNavigationModel.selectedControllerSelection = ControllerSelection
-                            print("Controller \(ControllerSelection.name) selected")
+        NavigationView() {
+            List(selection: $controllerSelectionNavigationModel.selectedControllerSelection) {
+                Section("Available Controller") {
+                    ForEach(controllers) { ControllerSelection in
+                        HStack {
+                            Button("\(ControllerSelection.name)") {
+                                controllerSelectionNavigationModel.selectedControllerSelection = ControllerSelection
+                                print("Controller \(ControllerSelection.name) selected")
+                            }
                         }
                     }
                 }
-            }
-            Section("Setup") {
-                Button("Setup new controller") {
-                    controllerSelectionNavigationModel.selectedControllerSelection = nil
-                    print("New controller selected")
+                Section("Setup") {
+                    NavigationLink(destination: ControllerSetup()) {
+                        Button("Setup new controller") {
+                            controllerSelectionNavigationModel.selectedControllerSelection = nil
+                            print("New controller selected")
+                        }
+                    }
                 }
             }
         }
