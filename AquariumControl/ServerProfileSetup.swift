@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct ControllerSetup: View {
-    @EnvironmentObject var controllerSelectionData : ControllerSelectionData
+struct ServerProfileSetup: View {
+    @EnvironmentObject var controllerSelectionData : ServerProfileSelectionData
     @Environment(\.dismiss) var dismiss
     @State private var profileName : String = ""
     @State private var serverAddress : String = ""
@@ -50,7 +50,7 @@ struct ControllerSetup: View {
             Toggle("Make this profile the default profile", isOn: $isDefault)
             Button("Create new controller profile") {
                 print("New controller profile created")
-                let newController = Controller(name: profileName, hostName: serverAddress, userName: userName, password: passWord, isDefault: isDefault)
+                let newController = ServerProfileDisplay(profileName: profileName, id : UUID(), serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
                 controllerSelectionData.addNewController(newController: newController)
                 dismiss()
             }
@@ -61,8 +61,8 @@ struct ControllerSetup: View {
 }
 
 
-struct ControllerSetup_Previews: PreviewProvider {
+struct ServerProfileSetup_Previews: PreviewProvider {
     static var previews: some View {
-        ControllerSetup()
+        ServerProfileSetup()
     }
 }

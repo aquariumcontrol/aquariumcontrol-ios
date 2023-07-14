@@ -7,29 +7,37 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */; };
 		C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F732A4885C1002D8688 /* AquariumControlApp.swift */; };
 		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
-		C6742F832A4B7483002D8688 /* ControllerSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ControllerSelection.swift */; };
-		C69D41A72A5742B7004870F2 /* ControllerSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ControllerSetup.swift */; };
-		C69D41A92A57450F004870F2 /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A82A57450F004870F2 /* Controller.swift */; };
+		C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */; };
+		C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */; };
+		C69D41A92A57450F004870F2 /* ServerProfileDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */; };
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
+		C6DA0C4F2A5F08C00064B1DF /* ServerProfileDataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */; };
+		C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */; };
+		C6DA0C532A61BE060064B1DF /* ServerProfileSelectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ServerProfileModel.xcdatamodel; sourceTree = "<group>"; };
 		C6742F702A4885C1002D8688 /* AquariumControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquariumControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6742F732A4885C1002D8688 /* AquariumControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumControlApp.swift; sourceTree = "<group>"; };
 		C6742F752A4885C1002D8688 /* TopicMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicMenu.swift; sourceTree = "<group>"; };
 		C6742F772A4885C2002D8688 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C6742F792A4885C2002D8688 /* AquariumControl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquariumControl.entitlements; sourceTree = "<group>"; };
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		C6742F822A4B7483002D8688 /* ControllerSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerSelection.swift; sourceTree = "<group>"; };
-		C69D41A62A5742B7004870F2 /* ControllerSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerSetup.swift; sourceTree = "<group>"; };
-		C69D41A82A57450F004870F2 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
+		C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionMenu.swift; sourceTree = "<group>"; };
+		C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSetup.swift; sourceTree = "<group>"; };
+		C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileDisplay.swift; sourceTree = "<group>"; };
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
+		C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileDataController.swift; sourceTree = "<group>"; };
+		C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionNavigationModel.swift; sourceTree = "<group>"; };
+		C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,14 +72,18 @@
 			children = (
 				C6742F732A4885C1002D8688 /* AquariumControlApp.swift */,
 				C6742F752A4885C1002D8688 /* TopicMenu.swift */,
-				C69D41A62A5742B7004870F2 /* ControllerSetup.swift */,
+				C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */,
+				C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */,
 				C6742F772A4885C2002D8688 /* Assets.xcassets */,
 				C6742F792A4885C2002D8688 /* AquariumControl.entitlements */,
 				C6742F7A2A4885C2002D8688 /* Preview Content */,
-				C6742F822A4B7483002D8688 /* ControllerSelection.swift */,
+				C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */,
+				C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */,
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
-				C69D41A82A57450F004870F2 /* Controller.swift */,
+				C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */,
+				C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */,
+				C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -154,13 +166,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
+				C6DA0C4F2A5F08C00064B1DF /* ServerProfileDataController.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
-				C69D41A72A5742B7004870F2 /* ControllerSetup.swift in Sources */,
-				C6742F832A4B7483002D8688 /* ControllerSelection.swift in Sources */,
+				C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */,
+				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
+				C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
+				C6DA0C532A61BE060064B1DF /* ServerProfileSelectionData.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */,
-				C69D41A92A57450F004870F2 /* Controller.swift in Sources */,
+				C69D41A92A57450F004870F2 /* ServerProfileDisplay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -370,6 +386,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */,
+			);
+			currentVersion = C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */;
+			path = ServerProfileModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = C6742F682A4885C1002D8688 /* Project object */;
 }
