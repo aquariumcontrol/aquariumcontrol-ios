@@ -10,6 +10,7 @@ import SwiftUI
 struct ServerProfileSetup: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.managedObjectContext) var managedObjectContext
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @State private var profileName: String = ""
     @State private var serverAddress: String = ""
     @State private var userName: String = ""
@@ -24,6 +25,9 @@ struct ServerProfileSetup: View {
         newServerProfile.userName = userName
         newServerProfile.passWord = passWord
         try? managedObjectContext.save()
+        if (isDefault) {
+            serverProfileData.setDefaultServerProfileUUID(defaultServerProfileUUID: newServerProfile.id)
+        }
     }
     
     var body: some View {

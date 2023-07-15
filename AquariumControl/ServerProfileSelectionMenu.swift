@@ -38,13 +38,16 @@ struct ServerProfileSelectionMenu: View {
                                     serverProfileData.serverProfileSelection = serverProfile
                                     print("Controller \(serverProfile.profileName!) selected")
                                 }
+                                if serverProfileData.isDefaultProfile(serverProfile: serverProfile) {
+                                    Image(systemName: "star").frame(maxWidth: .infinity, alignment: .trailing)
+                                }
                             }
                         }
                         .onDelete(perform: delete)
                     }
                     
                     Section("Setup") {
-                        NavigationLink(destination: ServerProfileSetup()) {
+                        NavigationLink(destination: ServerProfileSetup().environmentObject(serverProfileData)) {
                             Button("Setup new controller") {
                                 serverProfileData.serverProfileSelection = nil
                                 print("New controller selected")
