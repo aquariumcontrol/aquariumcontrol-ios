@@ -14,16 +14,22 @@ class ServerProfileData: ObservableObject {
 
     private let userDefaultsKey = "defaultServerProfileUUID"
     
-    var defaultServerProfileUUID : UUID?
-       
-    func setDefaultServerProfileUUID(defaultServerProfileUUID : UUID) {
-        self.defaultServerProfileUUID = defaultServerProfileUUID
-        UserDefaults.standard.set(defaultServerProfileUUID.uuidString, forKey: userDefaultsKey)
+    @Published var serverProfileSelection: ServerProfile?
+      
+    func setDefaultServerProfileUUID(defaultServerProfileUUID : UUID?) {
+        guard (defaultServerProfileUUID != nil) else {
+            return
+        }
+        UserDefaults.standard.set(defaultServerProfileUUID?.uuidString, forKey: userDefaultsKey)
+        print("Setting default profile UUID to \(defaultServerProfileUUID?.uuidString ?? "nil")")
     }
-    
+       
     init() {
         if let defaultServerProfileUUIDString = UserDefaults.standard.value(forKey: userDefaultsKey) as? String {
-            defaultServerProfileUUID = UUID(uuidString: defaultServerProfileUUIDString)
+            let defaultServerProfileUUID = UUID(uuidString: defaultServerProfileUUIDString)
+            if defaultServerProfileUUID != nil {
+                print("Default Server profile UUID is \(defaultServerProfileUUID?.uuidString ?? "not available")")
+            }
         }
 
         container.loadPersistentStores { description, error in

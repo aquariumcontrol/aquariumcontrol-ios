@@ -9,7 +9,8 @@ import SwiftUI
 import CoreData
 
 struct ServerProfileSelectionMenu: View {   
-    @EnvironmentObject var serverProfileSelectionModel: ServerProfileSelectionModel 
+    @Environment(\.managedObjectContext) private var managedObjectContext
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
 
     func longPressedAction() {
@@ -17,19 +18,24 @@ struct ServerProfileSelectionMenu: View {
     }
     
     func delete(at offsets: IndexSet) {
-        print ("On Delete called")
+        print ("On Delete called with indices ")
+        for offset in offsets {
+            print ("Index to be deleted: \(offset) ProfileName: \(serverProfiles[offset])")
+            managedObjectContext.delete(serverProfiles[offset])
+        }
+        try? managedObjectContext.save()
     }
 
     var body: some View {
         VStack {
-            Text("Selected profile: \(serverProfileSelectionModel.serverProfileSelection?.profileName ?? "None")")
+            Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
             NavigationStack() {
-                List(selection: $serverProfileSelectionModel.serverProfileSelection) {
+                List(selection: $serverProfileData.serverProfileSelection) {
                     Section("Available Controller") {
                         ForEach(serverProfiles) { serverProfile in
                             HStack {
                                 Button("\(serverProfile.profileName!)") {
-                                    serverProfileSelectionModel.serverProfileSelection = serverProfile
+                                    serverProfileData.serverProfileSelection = serverProfile
                                     print("Controller \(serverProfile.profileName!) selected")
                                 }
                             }
@@ -40,7 +46,7 @@ struct ServerProfileSelectionMenu: View {
                     Section("Setup") {
                         NavigationLink(destination: ServerProfileSetup()) {
                             Button("Setup new controller") {
-                                serverProfileSelectionModel.serverProfileSelection = nil
+                                serverProfileData.serverProfileSelection = nil
                                 print("New controller selected")
                             }
                         }
@@ -55,11 +61,10 @@ struct ServerProfileSelectionMenu: View {
 }
 
 struct ServerProfileSelectionMenuContainer: View {
-    @StateObject var controllerSelectionDataPreview = ServerProfileData()
-    @StateObject var controllerSelectionNavigationModelPreview = ServerProfileSelectionModel()
+    @StateObject var serverProfileDataPreview = ServerProfileData()
 
     var body: some View {
-        ServerProfileSelectionMenu().environmentObject(controllerSelectionNavigationModelPreview)
+        ServerProfileSelectionMenu().environmentObject(serverProfileDataPreview)
     }
 }
 

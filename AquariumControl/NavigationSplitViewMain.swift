@@ -11,19 +11,19 @@ struct NavigationSplitViewMain: View {
     @StateObject var topicNavigationModel = TopicNavigationModel()
     @StateObject var actionTopicData = ActionTopicData()
     @StateObject var setupTopicData = SetupTopicData()
-    @StateObject var serverProfileSelectionModel = ServerProfileSelectionModel()
-
+    @EnvironmentObject var serverProfileData: ServerProfileData
+    
     var body: some View {
         NavigationSplitView {
             VStack {
-                Text("Selected profile: \(serverProfileSelectionModel.serverProfileSelection?.profileName ?? "None")")
-                TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileSelectionModel)
+                Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileData)
             }
         }
         detail:
         {
             if (topicNavigationModel.selectedTopic?.name == "Select Controller") {
-                ServerProfileSelectionMenu().environmentObject(serverProfileSelectionModel)
+                ServerProfileSelectionMenu().environmentObject(serverProfileData)
             }
             else {
                 VStack {

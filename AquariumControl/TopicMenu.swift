@@ -39,10 +39,10 @@ struct TopicMenu: View {
     @Binding var actionTopics: [Topic]
     @Binding var setupTopics: [Topic]
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
-    @EnvironmentObject var serverProfileSelectionNavigationModel: ServerProfileSelectionModel
+    @EnvironmentObject var serverProfileData: ServerProfileData
         
     var body: some View {
-        let flgDisableMenuEntries = (serverProfileSelectionNavigationModel.serverProfileSelection == nil)
+        let flgDisableMenuEntries = (serverProfileData.serverProfileSelection == nil)
         List(selection: $topicNavigationModel.selectedTopic) {
             Section("Actions") {
                 ForEach(actionTopics) { topic in
@@ -75,13 +75,13 @@ struct TopicMenuContainer: View {
     @StateObject var actionTopicDataPreview = ActionTopicData()
     @StateObject var setupTopicDataPreview = SetupTopicData()
     @StateObject var topicNavigationModelPreview = TopicNavigationModel()
-    @StateObject var controllerSelectionNavigationModelPreview = ServerProfileSelectionModel()
+    @StateObject var serverProfileDataPreview = ServerProfileData()
 
     var body: some View {
         TopicMenu(actionTopics: $actionTopicDataPreview.topics,
                   setupTopics: $setupTopicDataPreview.topics)
                     .environmentObject(topicNavigationModelPreview)
-                    .environmentObject(controllerSelectionNavigationModelPreview)
+                    .environmentObject(serverProfileDataPreview)
     }
 }
 
