@@ -8,31 +8,46 @@
 import SwiftUI
 import CoreData
 
-struct ServerProfileSelectionMenu: View {
-    @EnvironmentObject var serverProfileSelectionNavigationModel: ServerProfileSelectionNavigationModel
-    @StateObject var serverProfileSelectionData = ServerProfileSelectionData()
-    @StateObject private var serverProfileDataController = ServerProfileDataController(name: "ServerProfile")
+struct ServerProfileSelectionMenu: View {   
+    @EnvironmentObject var serverProfileSelectionModel: ServerProfileSelectionModel 
+    @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
+
+    func longPressedAction() {
+        print("long pressed")
+    }
+    
+    func delete(at offsets: IndexSet) {
+        print ("On Delete called")
+    }
 
     var body: some View {
-        NavigationView() {
-            List(selection: $serverProfileSelectionNavigationModel.serverProfileSelection) {
-                Section("Available Controller") {
-                    ForEach(serverProfileSelectionData.serverProfiles) { ControllerSelection in
-                        HStack {
-                            Button("\(ControllerSelection.profileName)") {
-                                serverProfileSelectionNavigationModel.serverProfileSelection = ControllerSelection
-                                print("Controller \(ControllerSelection.profileName) selected")
+        VStack {
+            Text("Selected profile: \(serverProfileSelectionModel.serverProfileSelection?.profileName ?? "None")")
+            NavigationStack() {
+                List(selection: $serverProfileSelectionModel.serverProfileSelection) {
+                    Section("Available Controller") {
+                        ForEach(serverProfiles) { serverProfile in
+                            HStack {
+                                Button("\(serverProfile.profileName!)") {
+                                    serverProfileSelectionModel.serverProfileSelection = serverProfile
+                                    print("Controller \(serverProfile.profileName!) selected")
+                                }
+                            }
+                        }
+                        .onDelete(perform: delete)
+                    }
+                    
+                    Section("Setup") {
+                        NavigationLink(destination: ServerProfileSetup()) {
+                            Button("Setup new controller") {
+                                serverProfileSelectionModel.serverProfileSelection = nil
+                                print("New controller selected")
                             }
                         }
                     }
                 }
-                Section("Setup") {
-                    NavigationLink(destination: ServerProfileSetup().environmentObject(serverProfileSelectionData)) {
-                        Button("Setup new controller") {
-                            serverProfileSelectionNavigationModel.serverProfileSelection = nil
-                            print("New controller selected")
-                        }
-                    }
+                .toolbar {
+                    EditButton()
                 }
             }
         }
@@ -40,8 +55,8 @@ struct ServerProfileSelectionMenu: View {
 }
 
 struct ServerProfileSelectionMenuContainer: View {
-    @StateObject var controllerSelectionDataPreview = ServerProfileSelectionData()
-    @StateObject var controllerSelectionNavigationModelPreview = ServerProfileSelectionNavigationModel()
+    @StateObject var controllerSelectionDataPreview = ServerProfileData()
+    @StateObject var controllerSelectionNavigationModelPreview = ServerProfileSelectionModel()
 
     var body: some View {
         ServerProfileSelectionMenu().environmentObject(controllerSelectionNavigationModelPreview)

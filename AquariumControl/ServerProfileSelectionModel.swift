@@ -7,6 +7,6 @@
 
 import Foundation
 
-class ServerProfileSelectionNavigationModel : ObservableObject {
-    @Published var serverProfileSelection: ServerProfileDisplay?
+class ServerProfileSelectionModel : ObservableObject {
+    @Published var serverProfileSelection: ServerProfile?
 }

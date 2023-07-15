@@ -3,7 +3,8 @@
     <entity name="ServerProfile" representedClassName="ServerProfile" syncable="YES" codeGenerationType="class">
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="passWord" optional="YES" attributeType="String"/>
-        <attribute name="serverName" optional="YES" attributeType="String"/>
+        <attribute name="profileName" optional="YES" attributeType="String"/>
+        <attribute name="serverAddress" optional="YES" attributeType="String"/>
         <attribute name="userName" optional="YES" attributeType="String"/>
     </entity>
 </model>

@@ -8,14 +8,24 @@
 import SwiftUI
 
 struct ServerProfileSetup: View {
-    @EnvironmentObject var controllerSelectionData : ServerProfileSelectionData
     @Environment(\.dismiss) var dismiss
-    @State private var profileName : String = ""
-    @State private var serverAddress : String = ""
-    @State private var userName : String = ""
-    @State private var passWord : String = ""
-    @State private var isDefault : Bool = false
-
+    @Environment(\.managedObjectContext) var managedObjectContext
+    @State private var profileName: String = ""
+    @State private var serverAddress: String = ""
+    @State private var userName: String = ""
+    @State private var passWord: String = ""
+    @State private var isDefault: Bool = false
+    
+    func addNewServerProfile(profileName: String, serverAddress: String, userName: String, passWord: String, isDefault: Bool) {
+        let newServerProfile = ServerProfile(context: managedObjectContext)
+        newServerProfile.id = UUID()
+        newServerProfile.profileName = profileName
+        newServerProfile.serverAddress = serverAddress
+        newServerProfile.userName = userName
+        newServerProfile.passWord = passWord
+        try? managedObjectContext.save()
+    }
+    
     var body: some View {
         VStack {
             Text("Edit the server profile").font(.largeTitle)
@@ -49,9 +59,8 @@ struct ServerProfileSetup: View {
             }
             Toggle("Make this profile the default profile", isOn: $isDefault)
             Button("Create new controller profile") {
-                print("New controller profile created")
-                let newController = ServerProfileDisplay(profileName: profileName, id : UUID(), serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                controllerSelectionData.addNewController(newController: newController)
+                addNewServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
+                print("\(String(describing: self)): New server profile created")
                 dismiss()
             }
             

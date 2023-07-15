@@ -14,12 +14,10 @@
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
 		C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */; };
 		C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */; };
-		C69D41A92A57450F004870F2 /* ServerProfileDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */; };
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
-		C6DA0C4F2A5F08C00064B1DF /* ServerProfileDataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */; };
-		C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */; };
-		C6DA0C532A61BE060064B1DF /* ServerProfileSelectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */; };
+		C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionModel.swift */; };
+		C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,12 +30,10 @@
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionMenu.swift; sourceTree = "<group>"; };
 		C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSetup.swift; sourceTree = "<group>"; };
-		C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileDisplay.swift; sourceTree = "<group>"; };
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
-		C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileDataController.swift; sourceTree = "<group>"; };
-		C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionNavigationModel.swift; sourceTree = "<group>"; };
-		C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionData.swift; sourceTree = "<group>"; };
+		C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionModel.swift; sourceTree = "<group>"; };
+		C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -78,12 +74,10 @@
 				C6742F792A4885C2002D8688 /* AquariumControl.entitlements */,
 				C6742F7A2A4885C2002D8688 /* Preview Content */,
 				C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */,
-				C6DA0C522A61BE060064B1DF /* ServerProfileSelectionData.swift */,
+				C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */,
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
-				C69D41A82A57450F004870F2 /* ServerProfileDisplay.swift */,
-				C6DA0C4E2A5F08C00064B1DF /* ServerProfileDataController.swift */,
-				C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift */,
+				C6DA0C502A61BD9D0064B1DF /* ServerProfileSelectionModel.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -167,16 +161,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
-				C6DA0C4F2A5F08C00064B1DF /* ServerProfileDataController.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
 				C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
-				C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionNavigationModel.swift in Sources */,
+				C6DA0C512A61BD9D0064B1DF /* ServerProfileSelectionModel.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
-				C6DA0C532A61BE060064B1DF /* ServerProfileSelectionData.swift in Sources */,
+				C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */,
-				C69D41A92A57450F004870F2 /* ServerProfileDisplay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

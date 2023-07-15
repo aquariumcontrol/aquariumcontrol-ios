@@ -8,22 +8,22 @@
 import SwiftUI
 
 struct NavigationSplitViewMain: View {
-    @Environment(\.managedObjectContext) var managedObjectContext
     @StateObject var topicNavigationModel = TopicNavigationModel()
     @StateObject var actionTopicData = ActionTopicData()
     @StateObject var setupTopicData = SetupTopicData()
-    @StateObject var serverProfileSelectionNavigationModel = ServerProfileSelectionNavigationModel()
+    @StateObject var serverProfileSelectionModel = ServerProfileSelectionModel()
 
     var body: some View {
         NavigationSplitView {
-            TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileSelectionNavigationModel)
+            VStack {
+                Text("Selected profile: \(serverProfileSelectionModel.serverProfileSelection?.profileName ?? "None")")
+                TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileSelectionModel)
+            }
         }
         detail:
         {
             if (topicNavigationModel.selectedTopic?.name == "Select Controller") {
-                ServerProfileSelectionMenu().environmentObject(serverProfileSelectionNavigationModel)
-                    //.environmentObject(serverProfileSelectionData)
-                    //.environmentObject(serverProfileDataController.container.viewContext)
+                ServerProfileSelectionMenu().environmentObject(serverProfileSelectionModel)
             }
             else {
                 VStack {
