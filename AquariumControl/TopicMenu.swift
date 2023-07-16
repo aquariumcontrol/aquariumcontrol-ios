@@ -48,7 +48,7 @@ struct TopicMenu: View {
                 ForEach(actionTopics) { topic in
                     HStack {
                         Image(systemName: topic.image).disabled(flgDisableMenuEntries).foregroundColor(flgDisableMenuEntries ? .gray : .black)
-                        Button("\(topic.name) \( topicNavigationModel.selectedTopic?.id == topic.id ? "selected" : "" )") {
+                        Button("\(topic.name)") {
                             topicNavigationModel.selectedTopic = topic
                         }
                         .disabled(flgDisableMenuEntries)
@@ -60,7 +60,7 @@ struct TopicMenu: View {
                 ForEach(setupTopics) { topic in
                     HStack {
                         Image(systemName: topic.image)
-                        Button("\(topic.name) \( topicNavigationModel.selectedTopic?.id == topic.id ? "selected" : "" )") {
+                        Button("\(topic.name)") {
                             topicNavigationModel.selectedTopic = topic
                         }
                     }

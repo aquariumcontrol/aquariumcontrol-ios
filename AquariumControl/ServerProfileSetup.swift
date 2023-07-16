@@ -32,7 +32,7 @@ struct ServerProfileSetup: View {
     
     var body: some View {
         VStack {
-            Text("Edit the server profile").font(.largeTitle)
+            Text("Create a new server profile").font(.largeTitle)
             HStack {
                 Text("Profile name:").font(.caption)
                 TextField("Type profile name", text: $profileName)
@@ -49,14 +49,14 @@ struct ServerProfileSetup: View {
             }
             HStack {
                 Text("User name:").font(.caption)
-                TextField("Type user name", text: $serverAddress)
+                TextField("Type user name", text: $userName)
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("Password:").font(.caption)
-                SecureField("Type password", text: $serverAddress)
+                SecureField("Type password", text: $passWord)
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
@@ -72,7 +72,6 @@ struct ServerProfileSetup: View {
         .padding()
     }
 }
-
 
 struct ServerProfileSetup_Previews: PreviewProvider {
     static var previews: some View {

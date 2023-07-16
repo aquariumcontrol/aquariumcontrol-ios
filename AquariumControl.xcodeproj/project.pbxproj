@@ -17,6 +17,7 @@
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
 		C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */; };
+		C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
 		C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileData.swift; sourceTree = "<group>"; };
+		C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileEdit.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +77,7 @@
 				C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */,
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
+				C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -158,6 +161,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
+				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
 				C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,

@@ -12,20 +12,7 @@ struct ServerProfileSelectionMenu: View {
     @Environment(\.managedObjectContext) private var managedObjectContext
     @EnvironmentObject var serverProfileData: ServerProfileData
     @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
-
-    func longPressedAction() {
-        print("long pressed")
-    }
-    
-    func delete(at offsets: IndexSet) {
-        print ("On Delete called with indices ")
-        for offset in offsets {
-            print ("Index to be deleted: \(offset) ProfileName: \(serverProfiles[offset])")
-            managedObjectContext.delete(serverProfiles[offset])
-        }
-        try? managedObjectContext.save()
-    }
-
+        
     var body: some View {
         VStack {
             Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
@@ -33,17 +20,18 @@ struct ServerProfileSelectionMenu: View {
                 List(selection: $serverProfileData.serverProfileSelection) {
                     Section("Available Controller") {
                         ForEach(serverProfiles) { serverProfile in
-                            HStack {
-                                Button("\(serverProfile.profileName!)") {
-                                    serverProfileData.serverProfileSelection = serverProfile
-                                    print("Controller \(serverProfile.profileName!) selected")
-                                }
-                                if serverProfileData.isDefaultProfile(serverProfile: serverProfile) {
-                                    Image(systemName: "star").frame(maxWidth: .infinity, alignment: .trailing)
+                            NavigationLink(destination: ServerProfileEdit(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
+                                HStack {
+                                    Button("\(serverProfile.profileName!)") {
+                                        serverProfileData.serverProfileSelection = serverProfile
+                                        print("Controller \(serverProfile.profileName!) selected")
+                                    }
+                                    if serverProfileData.isDefaultProfile(serverProfile: serverProfile) {
+                                        Image(systemName: "star").frame(maxWidth: .infinity, alignment: .trailing)
+                                    }
                                 }
                             }
                         }
-                        .onDelete(perform: delete)
                     }
                     
                     Section("Setup") {
@@ -54,9 +42,6 @@ struct ServerProfileSelectionMenu: View {
                             }
                         }
                     }
-                }
-                .toolbar {
-                    EditButton()
                 }
             }
         }
