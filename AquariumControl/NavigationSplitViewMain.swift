@@ -17,6 +17,7 @@ struct NavigationSplitViewMain: View {
         NavigationSplitView {
             VStack {
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                Overview()
                 TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileData)
             }
         }

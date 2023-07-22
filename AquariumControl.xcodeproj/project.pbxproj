@@ -13,6 +13,8 @@
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
 		C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */; };
+		C69B36D32A6C3CA0002DAB9B /* OverviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B36D22A6C3CA0002DAB9B /* OverviewData.swift */; };
+		C69B36D52A6C4DA9002DAB9B /* Overview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B36D42A6C4DA9002DAB9B /* Overview.swift */; };
 		C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */; };
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
@@ -29,6 +31,8 @@
 		C6742F792A4885C2002D8688 /* AquariumControl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquariumControl.entitlements; sourceTree = "<group>"; };
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		C6742F822A4B7483002D8688 /* ServerProfileSelectionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionMenu.swift; sourceTree = "<group>"; };
+		C69B36D22A6C3CA0002DAB9B /* OverviewData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewData.swift; sourceTree = "<group>"; };
+		C69B36D42A6C4DA9002DAB9B /* Overview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overview.swift; sourceTree = "<group>"; };
 		C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSetup.swift; sourceTree = "<group>"; };
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
@@ -66,6 +70,7 @@
 		C6742F722A4885C1002D8688 /* AquariumControl */ = {
 			isa = PBXGroup;
 			children = (
+				C69B36D22A6C3CA0002DAB9B /* OverviewData.swift */,
 				C6742F732A4885C1002D8688 /* AquariumControlApp.swift */,
 				C6742F752A4885C1002D8688 /* TopicMenu.swift */,
 				C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */,
@@ -78,6 +83,7 @@
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
 				C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */,
+				C69B36D42A6C4DA9002DAB9B /* Overview.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -164,6 +170,8 @@
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
 				C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */,
+				C69B36D52A6C4DA9002DAB9B /* Overview.swift in Sources */,
+				C69B36D32A6C3CA0002DAB9B /* OverviewData.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
 				C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */,
