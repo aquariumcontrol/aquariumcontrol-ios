@@ -9,10 +9,10 @@ import SwiftUI
 
 @main
 struct AquariumControlApp: App {
-    
     @StateObject private var serverProfileData = ServerProfileData()
-
+    
     var body: some Scene {
+
         WindowGroup {
             NavigationSplitViewMain().environment(\.managedObjectContext, serverProfileData.container.viewContext).environmentObject(serverProfileData)
         }

@@ -17,7 +17,7 @@ struct NavigationSplitViewMain: View {
         NavigationSplitView {
             VStack {
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
-                Overview()
+                Overview(overviewGetData: OverviewGetData(serverProfile : serverProfileData.serverProfileSelection!))
                 TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileData)
             }
         }
@@ -36,9 +36,5 @@ struct NavigationSplitViewMain: View {
     }
 }
 
-struct NavigationSplitViewMain_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationSplitViewMain()
-    }
-}
+
 

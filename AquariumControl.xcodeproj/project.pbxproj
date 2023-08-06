@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */; };
+		C62ADEDA2A7FED5B00083B35 /* OverviewGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62ADED92A7FED5B00083B35 /* OverviewGetData.swift */; };
 		C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F732A4885C1002D8688 /* AquariumControlApp.swift */; };
 		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
@@ -24,6 +25,7 @@
 
 /* Begin PBXFileReference section */
 		C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ServerProfileModel.xcdatamodel; sourceTree = "<group>"; };
+		C62ADED92A7FED5B00083B35 /* OverviewGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewGetData.swift; sourceTree = "<group>"; };
 		C6742F702A4885C1002D8688 /* AquariumControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquariumControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6742F732A4885C1002D8688 /* AquariumControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumControlApp.swift; sourceTree = "<group>"; };
 		C6742F752A4885C1002D8688 /* TopicMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicMenu.swift; sourceTree = "<group>"; };
@@ -84,6 +86,7 @@
 				C6AD62872A54AE150047DA5B /* TopicDetail.swift */,
 				C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */,
 				C69B36D42A6C4DA9002DAB9B /* Overview.swift */,
+				C62ADED92A7FED5B00083B35 /* OverviewGetData.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -171,6 +174,7 @@
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,
 				C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */,
 				C69B36D52A6C4DA9002DAB9B /* Overview.swift in Sources */,
+				C62ADEDA2A7FED5B00083B35 /* OverviewGetData.swift in Sources */,
 				C69B36D32A6C3CA0002DAB9B /* OverviewData.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
