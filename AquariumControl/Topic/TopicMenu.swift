@@ -7,34 +7,6 @@
 
 import SwiftUI
 
-struct Topic : Identifiable, Hashable {
-    let name: String
-    let image: String
-    let id = UUID()
-}
-
-class TopicNavigationModel : ObservableObject {
-    @Published var selectedTopic: Topic?
-}
-
- class ActionTopicData: ObservableObject {
-     @Published var topics: [Topic] = [
-        Topic(name: "Display Data", image: "chart.line.uptrend.xyaxis"),
-        Topic(name: "Refill Control", image: "sink"),
-        Topic(name: "Balling Control", image: "syringe"),
-        Topic(name: "Feed Control", image: "popcorn"),
-        Topic(name: "Heating", image: "thermometer.medium"),
-        Topic(name: "Schedule", image: "timer")
-    ]
-}
-
-class SetupTopicData: ObservableObject {
-    @Published var topics: [Topic] = [
-        Topic(name: "Select Controller", image: "gamecontroller"),
-        Topic(name: "Info", image: "info.bubble"),
-    ]
-}
-
 struct TopicMenu: View {
     @Binding var actionTopics: [Topic]
     @Binding var setupTopics: [Topic]

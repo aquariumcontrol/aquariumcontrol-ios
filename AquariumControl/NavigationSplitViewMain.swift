@@ -26,6 +26,9 @@ struct NavigationSplitViewMain: View {
             if (topicNavigationModel.selectedTopic?.name == "Select Controller") {
                 ServerProfileSelectionMenu().environmentObject(serverProfileData)
             }
+            else if (topicNavigationModel.selectedTopic?.name == "Display Data") {
+                Display().environmentObject(serverProfileData)
+            }
             else {
                 VStack {
                     TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select", image: ""))
