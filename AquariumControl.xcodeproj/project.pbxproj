@@ -100,13 +100,13 @@
 			path = ServerProfile;
 			sourceTree = "<group>";
 		};
-		C62ADEEA2A84213A00083B35 /* DDisplay */ = {
+		C62ADEEA2A84213A00083B35 /* Display */ = {
 			isa = PBXGroup;
 			children = (
 				C62ADEE62A84063C00083B35 /* Display.swift */,
 				C62ADEE82A841AD600083B35 /* DisplayData.swift */,
 			);
-			path = DDisplay;
+			path = Display;
 			sourceTree = "<group>";
 		};
 		C6742F672A4885C1002D8688 = {
@@ -136,7 +136,7 @@
 				C6742F792A4885C2002D8688 /* AquariumControl.entitlements */,
 				C6742F7A2A4885C2002D8688 /* Preview Content */,
 				C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */,
-				C62ADEEA2A84213A00083B35 /* DDisplay */,
+				C62ADEEA2A84213A00083B35 /* Display */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";

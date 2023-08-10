@@ -1,0 +1,156 @@
+//
+//  DisplayData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 09.08.23.
+//
+
+import Foundation
+
+struct TemperatureDataPoint {
+    var date: Date
+    var temperature: Double
+}
+
+struct HumidityDataPoint {
+    var date: Date
+    var humidity: Double
+}
+
+struct pHDataPoint {
+    var date: Date
+    var pH: Double
+}
+
+struct ConductivityDataPoint {
+    var date: Date
+    var conductivity: Double
+}
+
+struct OnOffDataPoint {
+    var date: Date
+    var isOn: Int
+}
+
+class DisplayData {
+    private let booleanTrueVal: Int = 1
+    private let booleanFalseVal: Int = 0
+    private let dateFormatter = DateFormatter()
+    var humidityDataSeries: [HumidityDataPoint]
+    var ambientTemperatureDataSeries: [TemperatureDataPoint]
+    var temperatureDataSeries: [TemperatureDataPoint]
+    var temperatureFilteredDataSeries: [TemperatureDataPoint]
+    var surfaceVentilationDataSeries: [OnOffDataPoint]
+    var refillInProgressDataSeries: [OnOffDataPoint]
+    var pHDataSeries: [pHDataPoint]
+    var pHFilteredDataSeries: [pHDataPoint]
+    var conductivityDataSeries: [ConductivityDataPoint]
+    var conductivityFilteredDataSeries: [ConductivityDataPoint]
+    var conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint]
+    var mainTankLevelSwitchPositionDataSeries: [OnOffDataPoint]
+    var heaterDataSeries: [OnOffDataPoint]
+    
+    var temperatureYScale = [20.0, 30.0]
+    var pHYScale = [6.0, 8.0]
+    var conductivityYScale = [40000.0, 60000.0]
+    var humidityYScale = [20.0, 80.0]
+    
+    init () {
+        dateFormatter.dateFormat = "yyyy-MM-dd hh:mm"
+        
+        humidityDataSeries = [HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), humidity: 66),
+                              HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), humidity: 68),
+                              HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), humidity: 66),
+                              HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), humidity: 70)]
+        let humidityMax = humidityDataSeries.max { $0.humidity < $1.humidity }?.humidity
+        let humidityMin = humidityDataSeries.max { $0.humidity > $1.humidity }?.humidity
+
+        ambientTemperatureDataSeries = [TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 18.2),
+                                        TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 18.4),
+                                        TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 18.9),
+                                        TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 18.0)]
+        let ambientTemperatureMax = ambientTemperatureDataSeries.max { $0.temperature < $1.temperature }?.temperature
+        let ambientTemperatureMin = ambientTemperatureDataSeries.max { $0.temperature > $1.temperature }?.temperature
+        
+        temperatureDataSeries = [TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 24.2),
+                                 TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 22.4),
+                                 TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 22.9),
+                                 TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 26.0)]
+        let temperatureMax = temperatureDataSeries.max { $0.temperature < $1.temperature }?.temperature
+        let temperatureMin = temperatureDataSeries.max { $0.temperature > $1.temperature }?.temperature
+
+        temperatureFilteredDataSeries = [TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 22.3),
+                                         TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 22.5),
+                                         TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 22.6),
+                                         TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 22.3)]
+        let temperatureFilteredMax = temperatureFilteredDataSeries.max { $0.temperature < $1.temperature }?.temperature
+        let temperatureFilteredMin = temperatureFilteredDataSeries.max { $0.temperature > $1.temperature }?.temperature
+
+        surfaceVentilationDataSeries = [OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
+                                        OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanTrueVal),
+                                        OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanFalseVal),
+                                        OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanTrueVal)]
+        
+        refillInProgressDataSeries = [OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
+                                      OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
+                                      OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanTrueVal),
+                                      OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
+        
+        pHDataSeries = [pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), pH: 7.2),
+                        pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), pH: 7.4),
+                        pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), pH: 7.9),
+                        pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), pH: 7.0)]
+        let pHMax = pHDataSeries.max { $0.pH < $1.pH }?.pH
+        let pHMin = pHDataSeries.max { $0.pH > $1.pH }?.pH
+
+        pHFilteredDataSeries = [pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), pH: 7.2),
+                                pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), pH: 7.2),
+                                pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), pH: 7.2),
+                                pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), pH: 7.2)]
+        let pHFilteredMax = pHFilteredDataSeries.max { $0.pH < $1.pH }?.pH
+        let pHFilteredMin = pHFilteredDataSeries.max { $0.pH > $1.pH }?.pH
+
+        conductivityDataSeries = [ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50022.2),
+                                  ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50022.4),
+                                  ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50022.9),
+                                  ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50022.0)]
+        let conductivityMax = conductivityDataSeries.max { $0.conductivity < $1.conductivity }?.conductivity
+        let conductivityMin = conductivityDataSeries.max { $0.conductivity > $1.conductivity }?.conductivity
+
+        conductivityFilteredDataSeries = [ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50022.3),
+                                          ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50022.5),
+                                          ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50022.6),
+                                          ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50022.3)]
+        let conductivityFilteredMax = conductivityFilteredDataSeries.max { $0.conductivity < $1.conductivity }?.conductivity
+        let conductivityFilteredMin = conductivityFilteredDataSeries.max { $0.conductivity > $1.conductivity }?.conductivity
+
+        conductivityFilteredCompensatedDataSeries = [ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50020.3),
+                                                     ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50020.5),
+                                                     ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50020.6),
+                                                     ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50020.3)]
+        let conductivityFilteredCompensatedMax = conductivityFilteredCompensatedDataSeries.max { $0.conductivity < $1.conductivity }?.conductivity
+        let conductivityFilteredCompensatedMin = conductivityFilteredCompensatedDataSeries.max { $0.conductivity > $1.conductivity }?.conductivity
+
+        mainTankLevelSwitchPositionDataSeries = [OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
+                                                 OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
+                                                 OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanTrueVal),
+                                                 OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
+        
+        heaterDataSeries = [OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
+                            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
+                            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanFalseVal),
+                            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
+        
+        temperatureYScale[0] = min(temperatureMin ?? 20.0, ambientTemperatureMin ?? 20.0, temperatureFilteredMin ?? 20.0)
+        temperatureYScale[1] = max(temperatureMax ?? 30.0, ambientTemperatureMax ?? 30.0, temperatureFilteredMax ?? 30.0)
+
+        pHYScale[0] = min(pHMin ?? 6.0, pHFilteredMin ?? 6.0)
+        pHYScale[1] = max(pHMax ?? 8.0, pHFilteredMax ?? 8.0)
+
+        conductivityYScale[0] = min(conductivityMin ?? 40000.0, conductivityFilteredMin ?? 40000.0, conductivityFilteredCompensatedMin ?? 40000.0)
+        conductivityYScale[1] = max(conductivityMax ?? 60000.0, conductivityFilteredMax ?? 60000.0, conductivityFilteredCompensatedMax ?? 60000.0)
+
+        humidityYScale[0] = humidityMin ?? 20.0
+        humidityYScale[1] = humidityMax ?? 80.0
+    }
+}
