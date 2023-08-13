@@ -19,156 +19,175 @@ struct LineChart: View {
     let displayData = DisplayData()
     
         ScrollView(.vertical) {
-            Text("Temperature")
-            Chart {
-                ForEach(displayData.temperatureDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[°C]", item.temperature),
-                        series: .value("Temperature", "A")
-                    )
-                    .foregroundStyle(.red)
-                    .interpolationMethod(.cardinal)
+            VStack {
+                Text("Temperature").font(.headline).bold()
+                Chart {
+                    ForEach(displayData.temperatureDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[°C]", item.temperature),
+                            series: .value("Temperature", "A")
+                        )
+                        .foregroundStyle(.red)
+                        .interpolationMethod(.cardinal)
+                    }
+                    ForEach(displayData.temperatureFilteredDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[°C]", item.temperature),
+                            series: .value("Temperature Filtered", "B")
+                        )
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.cardinal)
+                    }
+                    ForEach(displayData.ambientTemperatureDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[°C]", item.temperature),
+                            series: .value("Temperature", "C")
+                        )
+                        .foregroundStyle(.green)
+                        .interpolationMethod(.cardinal)
+                    }
                 }
-                ForEach(displayData.temperatureFilteredDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[°C]", item.temperature),
-                        series: .value("Temperature Filtered", "B")
-                    )
-                    .foregroundStyle(by: .value("Test", "Test"))
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.cardinal)
-                }
-                ForEach(displayData.ambientTemperatureDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[°C]", item.temperature),
-                        series: .value("Temperature", "C")
-                    )
-                    .foregroundStyle(.green)
-                    .interpolationMethod(.cardinal)
-                }
+                .chartYAxisLabel("°C")
+                .chartForegroundStyleScale(["Temperature": Color.red, "Temperature filtered": Color.blue, "Ambient temperature": Color.green])
+                .chartLegend(.visible)
+                .chartYScale(domain: displayData.temperatureYScale)
+                .frame(height: 300)
+                .padding()
             }
-            .chartYAxisLabel("°C")
-            .chartLegend(position: .bottomLeading, alignment: .bottomLeading) {
-                HStack {
-                    BasicChartSymbolShape.circle
-                        .frame(width: 10, height: 10)
-                        .foregroundColor(.red)
-                    Text("Temperature").foregroundColor(.red)
-                }
-            }
-            .chartYScale(domain: displayData.temperatureYScale)
-            .frame(height: 300)
+            .border(.black)
             
-            Text("Actuators")
-            Chart {
-                ForEach(displayData.surfaceVentilationDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[ON/OFF]", item.isOn),
-                        series: .value("Surface Ventilation", "A")
-                    )
-                    .foregroundStyle(.yellow)
-                    .interpolationMethod(.stepCenter)
+            VStack {
+                Text("Actuators").font(.headline).bold()
+                Chart {
+                    ForEach(displayData.surfaceVentilationDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[ON/OFF]", item.isOn),
+                            series: .value("Surface ventilation", "A")
+                        )
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.stepCenter)
+                    }
+                    ForEach(displayData.heaterDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[ON/OFF]", item.isOn),
+                            series: .value("Heater", "B")
+                        )
+                        .foregroundStyle(.red)
+                        .interpolationMethod(.stepCenter)
+                    }
+                    ForEach(displayData.refillInProgressDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[ON/OFF]", item.isOn),
+                            series: .value("Refill in progress", "C")
+                        )
+                        .foregroundStyle(.green)
+                        .interpolationMethod(.stepCenter)
+                    }
                 }
-                ForEach(displayData.heaterDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[ON/OFF]", item.isOn),
-                        series: .value("Heater", "B")
-                    )
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.stepCenter)
-                }
-                ForEach(displayData.refillInProgressDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[ON/OFF]", item.isOn),
-                        series: .value("Refill in progress", "C")
-                    )
-                    .foregroundStyle(.red)
-                    .interpolationMethod(.stepCenter)
-                }
+                .chartYAxisLabel("ON")
+                .chartForegroundStyleScale(["Surface ventilation": Color.blue, "Heater": Color.red, "Refill in progress": Color.green])
+                .chartLegend(.visible)
+                .frame(height: 300)
+                .padding()
             }
-            .chartYAxisLabel("ON")
-            .frame(height: 300)
-
-            Text("pH")
-            Chart {
-                ForEach(displayData.pHDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[-]", item.pH),
-                        series: .value("pH", "A")
-                    )
-                    .foregroundStyle(.red)
-                    .interpolationMethod(.cardinal)
+            .border(.black)
+            
+            VStack {
+                Text("pH").font(.headline).bold()
+                Chart {
+                    ForEach(displayData.pHDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[-]", item.pH),
+                            series: .value("pH", "A")
+                        )
+                        .foregroundStyle(.red)
+                        .interpolationMethod(.cardinal)
+                    }
+                    ForEach(displayData.pHFilteredDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[-]", item.pH),
+                            series: .value("pH Filtered", "B")
+                        )
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.cardinal)
+                    }
                 }
-                ForEach(displayData.pHFilteredDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[-]", item.pH),
-                        series: .value("pH Filtered", "B")
-                    )
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.cardinal)
-                }
+                .chartYScale(domain: displayData.pHYScale)
+                .chartForegroundStyleScale(["pH": Color.red, "pH filtered": Color.blue])
+                .chartLegend(.visible)
+                .frame(height: 300)
+                .padding()
             }
-            .chartYScale(domain: displayData.pHYScale)
-            .chartYScale(domain: [6, 8])
-            .frame(height: 300)
-
-            Text("Conductivity")
-            Chart {
-                ForEach(displayData.conductivityDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[uS/cm]", item.conductivity),
-                        series: .value("Conductivity", "A")
-                    )
-                    .foregroundStyle(.red)
-                    .interpolationMethod(.cardinal)
+            .border(.black)
+            
+            VStack {
+                Text("Conductivity").font(.headline).bold()
+                Chart {
+                    ForEach(displayData.conductivityDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[uS/cm]", item.conductivity),
+                            series: .value("Conductivity", "A")
+                        )
+                        .foregroundStyle(.red)
+                        .interpolationMethod(.cardinal)
+                    }
+                    ForEach(displayData.conductivityFilteredDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[uS/cm]", item.conductivity),
+                            series: .value("Conductivity Filtered", "B")
+                        )
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.cardinal)
+                    }
+                    ForEach(displayData.conductivityFilteredCompensatedDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[uS/cm]", item.conductivity),
+                            series: .value("Conductivity Filtered Compensated", "C")
+                        )
+                        .foregroundStyle(.green)
+                        .interpolationMethod(.cardinal)
+                    }
                 }
-                ForEach(displayData.conductivityFilteredDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[uS/cm]", item.conductivity),
-                        series: .value("Conductivity Filtered", "B")
-                    )
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.cardinal)
+                .chartYScale(domain: displayData.conductivityYScale)
+                .chartYAxisLabel("uS/cm")
+                .chartForegroundStyleScale(["Conductivity": Color.red, "Conductivity filtered": Color.blue, "Conductivitiy filtered+compensated": Color.green])
+                .chartLegend(.visible)
+                .frame(height: 300)
+                .padding()
+            } .border(.black)
+            
+            VStack {
+                Text("Humidity").font(.headline).bold()
+                Chart {
+                    ForEach(displayData.humidityDataSeries, id: \.date) { item in
+                        LineMark(
+                            x: .value("Date", item.date),
+                            y: .value("[%]", item.humidity),
+                            series: .value("Humidity", "A")
+                        )
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.cardinal)
+                    }
                 }
-                ForEach(displayData.conductivityFilteredCompensatedDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[uS/cm]", item.conductivity),
-                        series: .value("Conductivity Filtered Compensated", "C")
-                    )
-                    .foregroundStyle(.green)
-                    .interpolationMethod(.cardinal)
-                }
+                .chartYAxisLabel("%")
+                .chartForegroundStyleScale(["Humidity": Color.blue])
+                .chartLegend(.visible)
+                .frame(height: 300)
+                .chartYScale(domain: displayData.humidityYScale)
+                .padding()
             }
-            .chartYScale(domain: displayData.conductivityYScale)
-            .chartYAxisLabel("uS/cm")
-            .frame(height: 300)
-
-            Text("Humidity")
-            Chart {
-                ForEach(displayData.humidityDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("[%]", item.humidity),
-                        series: .value("Humidity", "A")
-                    )
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.cardinal)
-                }
-            }
-            .chartYAxisLabel("%")
-            .frame(height: 300)
-            .chartYScale(domain: displayData.humidityYScale)
+            .border(.black)
         }
     }
 }
