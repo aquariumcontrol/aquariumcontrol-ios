@@ -108,13 +108,13 @@ class DisplayData {
     var conductivityYScale = [40000.0, 60000.0]
     var humidityYScale = [20.0, 80.0]
     
-    init () {
+    init (displayGetData: DisplayGetData) {
         dateFormatter.dateFormat = "yyyy-MM-dd hh:mm"
         
         humidityDataSeries = [HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), humidity: 66),
                               HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), humidity: 68),
                               HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), humidity: 66),
-                              HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), humidity: 70)]
+                              HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), humidity: 70)]        
         let humidityMax = humidityDataSeries.max { $0.humidity < $1.humidity }?.humidity
         let humidityMin = humidityDataSeries.max { $0.humidity > $1.humidity }?.humidity
 

@@ -240,38 +240,36 @@ struct MainTankLevelView: View {
 }
 
 struct ChartView: View {
-    var body: some View {
+    @ObservedObject var displayGetData : DisplayGetData
 
-    let displayData = DisplayData()
+    var body: some View {
+        
+        let displayData = DisplayData(displayGetData: displayGetData)
     
         ScrollView(.vertical) {
             TemperatureView(displayData: displayData)
-
             ActuatorView(displayData: displayData)
-            
             pHView(displayData: displayData)
-            
             ConductivityView(displayData: displayData)
-            
             HumidityView(displayData: displayData)
-
             MainTankLevelView(displayData: displayData)
         }
     }
 }
 
 struct Display: View {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @ObservedObject var displayGetData: DisplayGetData
+    @ObservedObject var serverProfileData: ServerProfileData
 
     var body: some View {
         Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
         
-        ChartView()
+        ChartView(displayGetData: displayGetData)
     }
 }
 
 struct Display_Previews: PreviewProvider {
     static var previews: some View {
-        Display()
+        Display(displayGetData: DisplayGetData(serverProfile: ServerProfile()), serverProfileData: ServerProfileData())
     }
 }

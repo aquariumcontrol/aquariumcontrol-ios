@@ -18,7 +18,7 @@ import Foundation
                 URLSession.shared.dataTask(with: url!) { data, response, error in
                     if let data = data {
                         if let jsonString = String(data: data, encoding: .utf8) {
-                            print("OverviewGetData: jsonString=\(jsonString)")
+                            //print("OverviewGetData: jsonString=\(jsonString)")
                             let jsonData = jsonString.data(using: .utf8)!
                             self.tableData = try! JSONDecoder().decode(OverviewData.self, from: jsonData)
                         }

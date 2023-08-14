@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Overview: View {
-    @ObservedObject var overviewGetData : OverviewGetData
+    @ObservedObject var overviewGetData: OverviewGetData
     
     var body: some View {
         Text("Timestamp: \(overviewGetData.tableData.timestamp)").font(.system(size: 12))

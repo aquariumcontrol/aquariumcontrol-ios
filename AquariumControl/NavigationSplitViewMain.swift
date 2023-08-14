@@ -27,7 +27,7 @@ struct NavigationSplitViewMain: View {
                 ServerProfileSelectionMenu().environmentObject(serverProfileData)
             }
             else if (topicNavigationModel.selectedTopic?.name == "Display Data") {
-                Display().environmentObject(serverProfileData)
+                Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!), serverProfileData: serverProfileData)
             }
             else {
                 VStack {
