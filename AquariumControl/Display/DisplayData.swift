@@ -36,20 +36,73 @@ class DisplayData {
     private let booleanTrueVal: Int = 1
     private let booleanFalseVal: Int = 0
     private let dateFormatter = DateFormatter()
+
     var humidityDataSeries: [HumidityDataPoint]
+    let humidityDataSeriesName = "Humidity"
+    let humidityDataSeriesXUnit = "Date"
+    let humidityDataSeriesYUnit = "%"
+
     var ambientTemperatureDataSeries: [TemperatureDataPoint]
+    let ambientTemperatureDataSeriesName = "Ambient temperature"
+    let ambientTemperatureDataSeriesXUnit = "Date"
+    let ambientTemperatureDataSeriesYUnit = "°C"
+
     var temperatureDataSeries: [TemperatureDataPoint]
+    let temperatureDataSeriesName = "Temperature"
+    let temperatureDataSeriesXUnit = "Date"
+    let temperatureDataSeriesYUnit = "°C"
+
     var temperatureFilteredDataSeries: [TemperatureDataPoint]
+    let temperatureFilteredDataSeriesName = "Temperature filtered"
+    let temperatureFilteredDataSeriesXUnit = "Date"
+    let temperatureFilteredDataSeriesYUnit = "°C"
+
     var surfaceVentilationDataSeries: [OnOffDataPoint]
+    let surfaceVentilationDataSeriesName = "Surface ventilation"
+    let surfaceVentilationDataSeriesXUnit = "Date"
+    let surfaceVentilationDataSeriesYUnit = "ON/OFF"
+
     var refillInProgressDataSeries: [OnOffDataPoint]
+    let refillInProgressDataSeriesName = "Refill in progress"
+    let refillInProgressDataSeriesXUnit = "Date"
+    let refillInProgressDataSeriesYUnit = "ON/OFF"
+
     var pHDataSeries: [pHDataPoint]
+    let pHDataSeriesName = "pH"
+    let pHDataSeriesXUnit = "Date"
+    let pHDataSeriesYUnit = "-"
+
     var pHFilteredDataSeries: [pHDataPoint]
+    let pHFilteredDataSeriesName = "pH filtered"
+    let pHFilteredDataSeriesXUnit = "Date"
+    let pHFilteredDataSeriesYUnit = "-"
+
     var conductivityDataSeries: [ConductivityDataPoint]
+    let conductivityDataSeriesName = "Conductivity"
+    let conductivityDataSeriesXUnit = "Date"
+    let conductivityDataSeriesYUnit = "uS/cm"
+
     var conductivityFilteredDataSeries: [ConductivityDataPoint]
+    let conductivityFilteredDataSeriesName = "Conductivity filtered"
+    let conductivityFilteredDataSeriesXUnit = "Date"
+    let conductivityFilteredDataSeriesYUnit = "uS/cm"
+
     var conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint]
+    let conductivityFilteredCompensatedDataSeriesName = "Conductivity"
+    let conductivityFilteredCompensatedDataSeriesXUnit = "Date"
+    let conductivityFilteredCompensatedDataSeriesYUnit = "uS/cm"
+
     var mainTankLevelSwitchPositionDataSeries: [OnOffDataPoint]
+    let mainTankLevelSwitchPositionDataSeriesName = "Main tank level"
+    let mainTankLevelSwitchPositionDataSeriesXUnit = "Date"
+    let mainTankLevelSwitchPositionDataSeriesYUnit = "HIGH/LOW"
+
     var heaterDataSeries: [OnOffDataPoint]
-    
+    let heaterDataSeriesName = "Heater"
+    let heaterDataSeriesXUnit = "Date"
+    let heaterDataSeriesYUnit = "ON/OFF"
+
+    // default values for numeric scales
     var temperatureYScale = [20.0, 30.0]
     var pHYScale = [6.0, 8.0]
     var conductivityYScale = [40000.0, 60000.0]
