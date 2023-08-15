@@ -7,7 +7,7 @@
 
 import Foundation
 
-class DisplayDataSample {
+struct DisplayDataSample {
     let timestamp: Date
     let temperature: Double
     let temperatureFiltered: Double

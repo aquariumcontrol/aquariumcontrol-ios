@@ -9,22 +9,30 @@ import Foundation
 
 @MainActor class OverviewGetData: ObservableObject {
     @Published var tableData: OverviewData
-       
+    
+    func setTableData(tableData: OverviewData) {
+        self.tableData = tableData
+    }
+    
     init(serverProfile : ServerProfile) {
         self.tableData = OverviewData()
         if (serverProfile.serverAddress != nil) {
             let url = URL(string: "http://\(serverProfile.serverAddress!)/aquarium-web/api/v01/getDataOverview.php")
             if (url != nil) {
-                URLSession.shared.dataTask(with: url!) { data, response, error in
+                let session = URLSession.shared
+                let task = session.dataTask(with: url!) { data, response, error in
                     if let data = data {
                         if let jsonString = String(data: data, encoding: .utf8) {
                             //print("OverviewGetData: jsonString=\(jsonString)")
                             let jsonData = jsonString.data(using: .utf8)!
-                            self.tableData = try! JSONDecoder().decode(OverviewData.self, from: jsonData)
+                            Task {
+                                let tempData = try! JSONDecoder().decode(OverviewData.self, from: jsonData)
+                                await self.setTableData(tableData: tempData)
+                            }
                         }
                     }
                 }
-                .resume()
+                task.resume()
                 
             } else {
                 print("OverviewGetData: could not create URL object. Server address=\(String(describing: serverProfile.serverAddress!))")
@@ -32,6 +40,7 @@ import Foundation
         } else {
             print("OverviewGetData: Invalid server profile")
         }
-        print("OverviewGetData: tableData.timeStamp=\(tableData.timestamp)")
+        // this code is called before completion of the task
+        // print("OverviewGetData: tableData.timeStamp=\(tableData.timestamp)")
     }
 }

@@ -241,18 +241,16 @@ struct MainTankLevelView: View {
 
 struct ChartView: View {
     @ObservedObject var displayGetData : DisplayGetData
-
-    var body: some View {
-        
-        let displayData = DisplayData(displayGetData: displayGetData)
     
+    var body: some View {
+           
         ScrollView(.vertical) {
-            TemperatureView(displayData: displayData)
-            ActuatorView(displayData: displayData)
-            pHView(displayData: displayData)
-            ConductivityView(displayData: displayData)
-            HumidityView(displayData: displayData)
-            MainTankLevelView(displayData: displayData)
+            TemperatureView(displayData: displayGetData.displayData)
+            ActuatorView(displayData: displayGetData.displayData)
+            pHView(displayData: displayGetData.displayData)
+            ConductivityView(displayData: displayGetData.displayData)
+            HumidityView(displayData: displayGetData.displayData)
+            MainTankLevelView(displayData: displayGetData.displayData)
         }
     }
 }
