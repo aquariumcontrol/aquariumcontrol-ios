@@ -19,13 +19,13 @@ struct TopicMenu: View {
             Section("Actions") {
                 ForEach(actionTopics) { topic in
                     HStack {
-                        Image(systemName: topic.image).disabled(flgDisableMenuEntries).foregroundColor(flgDisableMenuEntries ? .gray : .black)
+                        Image(systemName: topic.image).disabled(flgDisableMenuEntries)
                         Button("\(topic.name)") {
                             topicNavigationModel.selectedTopic = topic
                         }
                         .disabled(flgDisableMenuEntries)
-                        .foregroundColor(flgDisableMenuEntries ? .gray : .black)
                     }
+                    .foregroundStyle(flgDisableMenuEntries ? .gray : .black)
                 }
             }
             Section("Setup") {
