@@ -84,18 +84,18 @@ struct ServerProfileEdit: View {
                 }
             Button("Update controller profile") {
                 updateServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                print("\(String(describing: self)): Server profile updated")
+                // print("\(String(describing: self)): Server profile updated")
                 dismiss()
             }
             Button("Delete controller profile") {
-                print("\(String(describing: self)): Server profile deleted")
+                // print("\(String(describing: self)): Server profile deleted")
                 managedObjectContext.delete(serverProfile)
                 try? managedObjectContext.save()
                 dismiss()
             }
             Button("Select controller profile") {
-                updateServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                print("\(String(describing: self)): Server profile selected")
+                serverProfileData.serverProfileSelection = serverProfile
+                // print("\(String(describing: self)): Server profile selected")
                 dismiss()
             }
         }
