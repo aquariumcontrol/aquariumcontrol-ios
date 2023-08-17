@@ -49,6 +49,12 @@ struct TemperatureView : View {
                     .interpolationMethod(.cardinal)
                 }
             }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
+                }
+            }
             .chartYAxisLabel("°C")
             .chartForegroundStyleScale([displayData.temperatureDataSeriesName: Color.red, displayData.temperatureFilteredDataSeriesName: Color.blue, displayData.ambientTemperatureDataSeriesName: Color.green])
             .chartLegend(.visible)
@@ -95,6 +101,12 @@ struct ActuatorView: View {
                     .interpolationMethod(.stepCenter)
                 }
             }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
+                }
+            }
             .chartYAxisLabel("ON")
             .chartForegroundStyleScale([displayData.surfaceVentilationDataSeriesName: Color.blue, displayData.heaterDataSeriesName: Color.red, displayData.refillInProgressDataSeriesName: Color.green])
             .chartLegend(.visible)
@@ -129,6 +141,12 @@ struct pHView: View {
                     )
                     .foregroundStyle(.blue)
                     .interpolationMethod(.cardinal)
+                }
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
                 }
             }
             .chartYScale(domain: displayData.pHYScale)
@@ -176,6 +194,12 @@ struct ConductivityView: View {
                     .interpolationMethod(.cardinal)
                 }
             }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
+                }
+            }
             .chartYScale(domain: displayData.conductivityYScale)
             .chartYAxisLabel("uS/cm")
             .chartForegroundStyleScale([displayData.conductivityDataSeriesName: Color.red, displayData.conductivityFilteredDataSeriesName: Color.blue, displayData.conductivityFilteredCompensatedDataSeriesName: Color.green])
@@ -200,6 +224,12 @@ struct HumidityView: View {
                     )
                     .foregroundStyle(.blue)
                     .interpolationMethod(.cardinal)
+                }
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
                 }
             }
             .chartYAxisLabel("%")
@@ -227,6 +257,12 @@ struct MainTankLevelView: View {
                     )
                     .foregroundStyle(.blue)
                     .interpolationMethod(.stepCenter)
+                }
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour())
                 }
             }
             .chartYAxisLabel("ON/OFF")
