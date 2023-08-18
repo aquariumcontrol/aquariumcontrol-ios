@@ -87,17 +87,22 @@ struct ServerProfileEdit: View {
                 // print("\(String(describing: self)): Server profile updated")
                 dismiss()
             }
+            .buttonStyle(.bordered)
+
             Button("Delete controller profile") {
                 // print("\(String(describing: self)): Server profile deleted")
                 managedObjectContext.delete(serverProfile)
                 try? managedObjectContext.save()
                 dismiss()
             }
+            .buttonStyle(.bordered)
+
             Button("Select controller profile") {
                 serverProfileData.serverProfileSelection = serverProfile
                 // print("\(String(describing: self)): Server profile selected")
                 dismiss()
             }
+            .buttonStyle(.bordered)
         }
         .padding()
     }

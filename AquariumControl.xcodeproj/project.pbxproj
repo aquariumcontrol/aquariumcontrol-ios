@@ -18,6 +18,7 @@
 		C62ADEE32A84017B00083B35 /* Topic.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62ADEE22A84017B00083B35 /* Topic.swift */; };
 		C62ADEE72A84063C00083B35 /* Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62ADEE62A84063C00083B35 /* Display.swift */; };
 		C62ADEE92A841AD600083B35 /* DisplayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62ADEE82A841AD600083B35 /* DisplayData.swift */; };
+		C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66B4E412A8EA94A00D59B45 /* RefillControl.swift */; };
 		C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F732A4885C1002D8688 /* AquariumControlApp.swift */; };
 		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
@@ -44,6 +45,7 @@
 		C62ADEE22A84017B00083B35 /* Topic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Topic.swift; sourceTree = "<group>"; };
 		C62ADEE62A84063C00083B35 /* Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Display.swift; sourceTree = "<group>"; };
 		C62ADEE82A841AD600083B35 /* DisplayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayData.swift; sourceTree = "<group>"; };
+		C66B4E412A8EA94A00D59B45 /* RefillControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillControl.swift; sourceTree = "<group>"; };
 		C6742F702A4885C1002D8688 /* AquariumControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquariumControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6742F732A4885C1002D8688 /* AquariumControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumControlApp.swift; sourceTree = "<group>"; };
 		C6742F752A4885C1002D8688 /* TopicMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicMenu.swift; sourceTree = "<group>"; };
@@ -118,6 +120,14 @@
 			path = Display;
 			sourceTree = "<group>";
 		};
+		C66B4E402A8EA93100D59B45 /* RefillControl */ = {
+			isa = PBXGroup;
+			children = (
+				C66B4E412A8EA94A00D59B45 /* RefillControl.swift */,
+			);
+			path = RefillControl;
+			sourceTree = "<group>";
+		};
 		C6742F672A4885C1002D8688 = {
 			isa = PBXGroup;
 			children = (
@@ -137,6 +147,7 @@
 		C6742F722A4885C1002D8688 /* AquariumControl */ = {
 			isa = PBXGroup;
 			children = (
+				C66B4E402A8EA93100D59B45 /* RefillControl */,
 				C62ADEDB2A84003800083B35 /* Overview */,
 				C6742F732A4885C1002D8688 /* AquariumControlApp.swift */,
 				C62ADEE42A8401B100083B35 /* Topic */,
@@ -231,6 +242,7 @@
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
 				C62ADEE12A8400CF00083B35 /* TopicNagivationModel.swift in Sources */,
+				C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */,
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
 				C608E19B2A8A432100AA4000 /* DisplayDataStringSample.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */,

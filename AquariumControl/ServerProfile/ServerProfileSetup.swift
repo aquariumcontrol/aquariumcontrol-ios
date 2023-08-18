@@ -62,12 +62,14 @@ struct ServerProfileSetup: View {
                     .border(.secondary)
             }
             Toggle("Make this profile the default profile", isOn: $isDefault)
+
             Button("Create new controller profile") {
                 addNewServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
                 print("\(String(describing: self)): New server profile created")
                 dismiss()
             }
-            
+            .buttonStyle(.bordered)
+
         }
         .padding()
     }
