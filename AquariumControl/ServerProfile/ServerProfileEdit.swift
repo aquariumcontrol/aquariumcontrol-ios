@@ -26,13 +26,14 @@ struct ServerProfileEdit: View {
         serverProfile.passWord = self.passWord
         try? managedObjectContext.save()
         if (isDefault) {
+            //print("Setting default server profile id=\(serverProfile.id?.uuidString ?? "not available")")
             serverProfileData.setDefaultServerProfileUUID(defaultServerProfileUUID: serverProfile.id)
         }
     }
     
     init(serverProfile: ServerProfile, useDefault: Bool) {
-        self.serverProfile = serverProfile
-        //print("Initializing ServerProfileEdit. id=\(serverProfile.id?.uuidString ?? "not available")")
+        //self.serverProfile = serverProfile
+        print("Initializing ServerProfileEdit. id=\(serverProfile.id?.uuidString ?? "not available")")
     }
     
     var body: some View {

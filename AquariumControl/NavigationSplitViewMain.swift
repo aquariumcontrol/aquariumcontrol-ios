@@ -31,6 +31,9 @@ struct NavigationSplitViewMain: View {
             else if (topicNavigationModel.selectedTopic?.name == "Display Data") {
                 Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!), serverProfileData: serverProfileData)
             }
+            else if (topicNavigationModel.selectedTopic?.name == "Refill Control") {
+                RefillControl(serverProfileData: serverProfileData)
+            }
             else {
                 VStack {
                     TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select", image: ""))

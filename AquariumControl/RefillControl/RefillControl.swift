@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct RefillControl: View {
+    @ObservedObject var serverProfileData: ServerProfileData
+
     var body: some View {
         VStack {
             Text("Refill Control").font(.largeTitle)
@@ -41,6 +43,6 @@ struct RefillControl: View {
 
 struct RefillControl_Previews: PreviewProvider {
     static var previews: some View {
-        RefillControl()
+        RefillControl(serverProfileData: ServerProfileData())
     }
 }
