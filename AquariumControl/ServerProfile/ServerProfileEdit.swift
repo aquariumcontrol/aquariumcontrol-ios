@@ -32,8 +32,8 @@ struct ServerProfileEdit: View {
     }
     
     init(serverProfile: ServerProfile, useDefault: Bool) {
-        //self.serverProfile = serverProfile
-        print("Initializing ServerProfileEdit. id=\(serverProfile.id?.uuidString ?? "not available")")
+        self.serverProfile = serverProfile
+        //print("Initializing ServerProfileEdit. id=\(serverProfile.id?.uuidString ?? "not available")")
     }
     
     var body: some View {
