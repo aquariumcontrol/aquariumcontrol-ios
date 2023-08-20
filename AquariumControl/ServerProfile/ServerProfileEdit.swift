@@ -33,7 +33,6 @@ struct ServerProfileEdit: View {
     
     init(serverProfile: ServerProfile, useDefault: Bool) {
         self.serverProfile = serverProfile
-        //print("Initializing ServerProfileEdit. id=\(serverProfile.id?.uuidString ?? "not available")")
     }
     
     var body: some View {
@@ -85,7 +84,7 @@ struct ServerProfileEdit: View {
                 }
             Button("Update controller profile") {
                 updateServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                // print("\(String(describing: self)): Server profile updated")
+                //print("ServerProfileEdit: Server profile updated isDefault=\(isDefault ? "true" : "false")")
                 dismiss()
             }
             .buttonStyle(.bordered)
@@ -112,15 +111,15 @@ struct ServerProfileEdit: View {
 struct ServerProfileEditContainer: View {
     @State var serverProfilePreview = ServerProfile()
     @StateObject var serverProfileDataPreview = ServerProfileData()
-
+    
     var body: some View {
         ServerProfileEdit(serverProfile: serverProfilePreview, useDefault: false).environmentObject(serverProfileDataPreview)
     }
 }
 
-struct ServerProfileEdit_Previews: PreviewProvider {
-    
+ struct ServerProfileEdit_Previews: PreviewProvider {
+ 
     static var previews: some View {
-        ServerProfileEditContainer()
+         ServerProfileEditContainer()
     }
-}
+ }
