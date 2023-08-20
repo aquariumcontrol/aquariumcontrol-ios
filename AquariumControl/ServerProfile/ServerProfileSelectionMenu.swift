@@ -12,7 +12,7 @@ struct ServerProfileSelectionMenu: View {
     @Environment(\.managedObjectContext) private var managedObjectContext
     @EnvironmentObject var serverProfileData: ServerProfileData
     @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
-        
+    
     var body: some View {
         VStack {
             Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
@@ -24,7 +24,7 @@ struct ServerProfileSelectionMenu: View {
                                 HStack {
                                     Button("\(serverProfile.profileName!)") {
                                         serverProfileData.serverProfileSelection = serverProfile
-                                        print("Controller \(serverProfile.profileName!) selected")
+                                        print("ServerProfileSelectionMenu: Controller \(serverProfile.profileName!) selected")
                                     }
                                     if serverProfileData.isDefaultProfile(serverProfile: serverProfile) {
                                         Image(systemName: "star").frame(maxWidth: .infinity, alignment: .trailing)
@@ -38,7 +38,7 @@ struct ServerProfileSelectionMenu: View {
                         NavigationLink(destination: ServerProfileSetup().environmentObject(serverProfileData)) {
                             Button("Setup new controller") {
                                 serverProfileData.serverProfileSelection = nil
-                                print("New controller selected")
+                                //print("ServerProfileSelectionMenu: New controller selected")
                             }
                         }
                     }
