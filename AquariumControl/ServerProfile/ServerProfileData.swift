@@ -11,10 +11,10 @@ import SwiftUI
 
 class ServerProfileData: ObservableObject {
     let container = NSPersistentContainer(name: "ServerProfileModel")
-   
+       
     private let userDefaultsKey = "defaultServerProfileUUID"
     
-    private var defaultServerProfileUUID: UUID?
+    var defaultServerProfileUUID: UUID?
     
     @Published var serverProfileSelection: ServerProfile?
     
@@ -24,45 +24,47 @@ class ServerProfileData: ObservableObject {
     
     func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
         guard (defaultServerProfileUUID != nil) else {
+            print("ServerProfileData: defaultServerProfileUUID is nil.")
             return
         }
         UserDefaults.standard.set(defaultServerProfileUUID?.uuidString, forKey: userDefaultsKey)
-        print("Setting default profile UUID to \(defaultServerProfileUUID?.uuidString ?? "nil")")
+        //print("ServerProfileData: Setting default profile UUID to \(defaultServerProfileUUID?.uuidString ?? "nil")")
+        self.defaultServerProfileUUID = defaultServerProfileUUID
     }
        
     init() {
         container.loadPersistentStores { description, error in
             if let error = error {
-                print("Core Data failed to load: \(error.localizedDescription)")
+                print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
             }
             else
             {
-                print("container.loadPersistentStores successful.")
+                print("ServerProfileData: container.loadPersistentStores successful.")
             }
         }
         if let defaultServerProfileUUIDString = UserDefaults.standard.value(forKey: self.userDefaultsKey) as? String {
             self.defaultServerProfileUUID = UUID(uuidString: defaultServerProfileUUIDString)
             if self.defaultServerProfileUUID != nil {
-                print("Default Server profile UUID is \(self.defaultServerProfileUUID?.uuidString ?? "not available")")
+                //print("ServerProfileData: Default Server profile UUID is \(self.defaultServerProfileUUID?.uuidString ?? "not available")")
                 let predicate = NSPredicate(format: "id == %@", self.defaultServerProfileUUID! as CVarArg)
                 let defaultServerFetchRequest = NSFetchRequest<ServerProfile>(entityName: "ServerProfile")
                 defaultServerFetchRequest.predicate = predicate
                 let defaultServerFetchResults = try? container.viewContext.fetch(defaultServerFetchRequest)
                 guard(defaultServerFetchResults != nil) else {
-                    print("fetch result for default server empty.")
+                    print("ServerProfileData: fetch result for default server empty.")
                     return
                 }
                 if defaultServerFetchResults!.isEmpty {
-                    print("Could not find matching server profile for UUID of default server profile.")
+                    print("ServerProfileData: Could not find matching server profile for UUID of default server profile.")
                 }
                 else {
                     self.serverProfileSelection = defaultServerFetchResults!.first
-                    print("Setting profile \(self.serverProfileSelection?.profileName ?? "NIL") as default server profile.")
+                    //print("ServerProfileData: Setting profile \(self.serverProfileSelection?.profileName ?? "NIL") as default server profile.")
                 }
             }
         }
         else {
-            print("Could not retrieve UUID of default server from UserDefaults.")
+            print("ServerProfileData: Could not retrieve UUID of default server from UserDefaults.")
         }
     }
 }
