@@ -28,7 +28,7 @@ import Foundation
         let dateStringNow    = dateFormatter.string(from: dateNow)
         
         let subPageString = "getDataStartStop.php?startdate=\(dateString24hAgo)&starttime=\(timeString)&stopdate=\(dateStringNow)&stoptime=\(timeString)&resolution=day"
-        print("DisplayGetData: subPageString=\(subPageString)")
+        //print("DisplayGetData: subPageString=\(subPageString)")
         
         GetData().decoded([DisplayDataStringSample].self, serverProfile: serverProfile, subPage: subPageString) {
             data in

@@ -33,8 +33,6 @@ import Foundation
             let dateFormatter = DateFormatter()
             dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
             
-            print("RefillGetData: data.count=\(data.count)")
-
             for stringSample in data {
                 tempRefillData.append(RefillEvent(refillStringEvent: stringSample, dateFormatter: dateFormatter))
             }

@@ -37,10 +37,6 @@ class ServerProfileData: ObservableObject {
             if let error = error {
                 print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
             }
-            else
-            {
-                print("ServerProfileData: container.loadPersistentStores successful.")
-            }
         }
         if let defaultServerProfileUUIDString = UserDefaults.standard.value(forKey: self.userDefaultsKey) as? String {
             self.defaultServerProfileUUID = UUID(uuidString: defaultServerProfileUUIDString)

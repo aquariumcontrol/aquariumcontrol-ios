@@ -156,7 +156,6 @@ struct DisplayData {
         pHYScale[1] = max(pHMax ?? 8.0, pHFilteredMax ?? 8.0)
         conductivityYScale[0] = min(conductivityMin ?? 40000.0, conductivityFilteredMin ?? 40000.0, conductivityFilteredCompensatedMin ?? 40000.0)
         conductivityYScale[1] = max(conductivityMax ?? 60000.0, conductivityFilteredMax ?? 60000.0, conductivityFilteredCompensatedMax ?? 60000.0)
-        print("DisplayData: HumidityMin=\(humidityMin ?? 0.0) HumidityMax=\(humidityMax ?? 100.0)")
     }
     
     init () {
@@ -173,7 +172,7 @@ struct DisplayData {
         self.conductivityFilteredCompensatedDataSeries=[ConductivityDataPoint]()
         self.mainTankLevelSwitchPositionDataSeries=[OnOffDataPoint]()
         self.heaterDataSeries=[OnOffDataPoint]()
-        print ("DisplayData: Parameter-less initializer called.")
+        //print ("DisplayData: Parameter-less initializer called.")
     }
     
     // for future development of test cases: sythetic data
