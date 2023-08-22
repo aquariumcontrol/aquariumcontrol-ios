@@ -31,6 +31,7 @@
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
 		C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */; };
 		C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */; };
+		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,6 +62,7 @@
 		C6CFBC102A92C859006CB549 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileData.swift; sourceTree = "<group>"; };
 		C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileEdit.swift; sourceTree = "<group>"; };
+		C6FE54252A93ABEA00E74348 /* GetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -148,6 +150,7 @@
 		C6742F722A4885C1002D8688 /* AquariumControl */ = {
 			isa = PBXGroup;
 			children = (
+				C6FE54292A94B29B00E74348 /* General */,
 				C6CFBC102A92C859006CB549 /* Info.plist */,
 				C66B4E402A8EA93100D59B45 /* RefillControl */,
 				C62ADEDB2A84003800083B35 /* Overview */,
@@ -169,6 +172,14 @@
 				C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		C6FE54292A94B29B00E74348 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				C6FE54252A93ABEA00E74348 /* GetData.swift */,
+			);
+			path = General;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -257,6 +268,7 @@
 				C69B36D32A6C3CA0002DAB9B /* OverviewData.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
+				C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */,
 				C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */,
 				C608E1992A8A3FE700AA4000 /* DisplayGetData.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
