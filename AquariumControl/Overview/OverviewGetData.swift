@@ -18,7 +18,9 @@ import Foundation
         self.tableData = OverviewData()
         GetData().decoded(OverviewData.self, serverProfile: serverProfile, subPage: "getDataOverview.php") {
             data in
+            Task {
                 self.setTableData(tableData: data)
+            }
         }
     }
 }
