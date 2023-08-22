@@ -16,7 +16,21 @@ import Foundation
 
     init(serverProfile : ServerProfile) {
         self.displayData = DisplayData()
-        GetData().decoded([DisplayDataStringSample].self, serverProfile: serverProfile, subPage: "getDataStartStop.php?startdate=2023-08-13&starttime=13:00:31&stopdate=2023-08-14&stoptime=13:00:31&resolution=day") {
+        let dateNow = Date()
+        let date24hAgo = Calendar.current.date(byAdding: .day, value: -1, to: dateNow)
+        let dateFormatter = DateFormatter()
+        let timeFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        timeFormatter.dateFormat = "HH:mm:ss"
+        
+        let dateString24hAgo = dateFormatter.string(from: date24hAgo!)
+        let timeString       = timeFormatter.string(from: date24hAgo!)
+        let dateStringNow    = dateFormatter.string(from: dateNow)
+        
+        let subPageString = "getDataStartStop.php?startdate=\(dateString24hAgo)&starttime=\(timeString)&stopdate=\(dateStringNow)&stoptime=\(timeString)&resolution=day"
+        print("DisplayGetData: subPageString=\(subPageString)")
+        
+        GetData().decoded([DisplayDataStringSample].self, serverProfile: serverProfile, subPage: subPageString) {
             data in
             var humidityDataSeries=[HumidityDataPoint]()
             var ambientTemperatureDataSeries=[TemperatureDataPoint]()
