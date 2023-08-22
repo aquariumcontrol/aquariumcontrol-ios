@@ -12,31 +12,30 @@ struct RefillControl: View {
 
     var body: some View {
         VStack {
-            Text("Refill Control").font(.largeTitle)
-            Button("View refill events of last 24h") {
-                print("Refill events 24h")
+            NavigationStack() {
+                List() {
+                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection!, scope: RefillHistoryScope.Day), scope: RefillHistoryScope.Day)) {
+                        Button("View refill events of last 24h") {
+                            print("Refill events 24h")
+                        }
+                    }
+                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection!, scope: RefillHistoryScope.Week), scope: RefillHistoryScope.Week)) {
+                        Button("View refill events of last 7 days") {
+                            print("Refill events 7 days")
+                        }
+                    }
+                    Button("Start refill control") {
+                        print("Start refill control")
+                    }
+                    Button("Stop refill control") {
+                        print("Stop refill control")
+                    }
+                    Button("Reset errors") {
+                        print("Reset errors")
+                    }
+                }
             }
-            .buttonStyle(.bordered)
-
-            Button("View refill events of last 7 days") {
-                print("Refill events 7 days")
-            }
-            .buttonStyle(.bordered)
-
-            Button("Start refill control") {
-                print("Start refill control")
-            }
-            .buttonStyle(.bordered)
-
-            Button("Stop refill control") {
-                print("Stop refill control")
-            }
-            .buttonStyle(.bordered)
-
-            Button("Reset errors") {
-                print("Reset errors")
-            }
-            .buttonStyle(.bordered)
+            .navigationTitle("Refill Control")
         }
     }
 }

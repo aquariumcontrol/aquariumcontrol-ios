@@ -1,0 +1,46 @@
+//
+//  RefillGetData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 22.08.23.
+//
+
+import Foundation
+
+@MainActor class RefillGetData: ObservableObject {
+    @Published var refillHistoryStringData: [RefillStringEvent]
+    @Published var refillHistoryData: [RefillEvent]
+    
+    func setRefillHistoryData(refillHistoryData: [RefillEvent]) {
+        self.refillHistoryData = refillHistoryData
+    }
+    
+    init(serverProfile: ServerProfile, scope: RefillHistoryScope) {
+        var subPage: String
+        
+        switch(scope) {
+            case .Day: subPage = "getRefillEvents24h.php"
+            case .Week: subPage = "getRefillEvents7d.php"
+        }
+        
+        self.refillHistoryData = [RefillEvent]()
+        self.refillHistoryStringData = [RefillStringEvent]()
+        
+        GetData().decoded([RefillStringEvent].self, serverProfile: serverProfile, subPage: subPage) {
+            data in
+            var tempRefillData = [RefillEvent]()
+            
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+            
+            print("RefillGetData: data.count=\(data.count)")
+
+            for stringSample in data {
+                tempRefillData.append(RefillEvent(refillStringEvent: stringSample, dateFormatter: dateFormatter))
+            }
+            Task {
+                self.setRefillHistoryData(refillHistoryData: tempRefillData)
+            }
+        }
+    }
+}
