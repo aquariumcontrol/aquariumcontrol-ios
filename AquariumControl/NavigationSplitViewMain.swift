@@ -35,7 +35,7 @@ struct NavigationSplitViewMain: View {
                 RefillControl(serverProfileData: serverProfileData)
             }
             else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicBallingControl) {
-                BallingControl(serverProfileData: serverProfileData)
+                BallingControl(serverProfileData: serverProfileData, ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else {
                 VStack {

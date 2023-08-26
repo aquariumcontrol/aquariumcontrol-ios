@@ -9,13 +9,19 @@ import SwiftUI
 
 struct BallingControl: View {
     @ObservedObject var serverProfileData: ServerProfileData
+    @ObservedObject var ballingDosingSetVals: BallingGetDosingData
 
     var body: some View {
         VStack {
             NavigationStack() {
                 List() {
                     Section("Dosing configuration") {
-                        Button("KH Dosing") {}
+                        ForEach(ballingDosingSetVals.ballingDosingData) { setVal in
+                            Button("\(setVal.label)") {
+                                print ("BallingControl: set value for \(setVal.label) selected")
+                                //topicNavigationModel.selectedTopic = topic
+                            }
+                        }
                     }
                     Section("History") {
                         NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
@@ -30,10 +36,15 @@ struct BallingControl: View {
             .navigationTitle("Balling Control")
         }
     }
+    
+    init(serverProfileData: ServerProfileData, ballingDosingSetVals: BallingGetDosingData) {
+        self.serverProfileData = serverProfileData
+        self.ballingDosingSetVals = ballingDosingSetVals
+    }
 }
 
 struct BallingControl_Previews: PreviewProvider {
     static var previews: some View {
-        BallingControl(serverProfileData: ServerProfileData())
+        BallingControl(serverProfileData: ServerProfileData(), ballingDosingSetVals: BallingGetDosingData(serverProfile: ServerProfileData().serverProfileSelection))
     }
 }
