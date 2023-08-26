@@ -9,8 +9,8 @@ import Foundation
 
 class SetupTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-        Topic(name: "Select Controller", image: "gamecontroller"),
-        Topic(name: "Info", image: "info.bubble"),
+        Topic(name: Constants.SetupTopicSelectController, image: "gamecontroller"),
+        Topic(name: Constants.SetupTopicInfo, image: "info.bubble"),
     ]
 }
 

@@ -9,11 +9,11 @@ import Foundation
 
 class ActionTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-       Topic(name: "Display Data", image: "chart.line.uptrend.xyaxis"),
-       Topic(name: "Refill Control", image: "sink"),
-       Topic(name: "Balling Control", image: "syringe"),
-       Topic(name: "Feed Control", image: "popcorn"),
-       Topic(name: "Heating", image: "thermometer.medium"),
-       Topic(name: "Schedule", image: "timer")
+        Topic(name: Constants.ActionTopicDisplayData, image: "chart.line.uptrend.xyaxis"),
+        Topic(name: Constants.ActionTopicRefillControl, image: "sink"),
+        Topic(name: Constants.ActionTopicBallingControl, image: "syringe"),
+        Topic(name: Constants.ActionTopicFeedControl, image: "popcorn"),
+        Topic(name: Constants.ActionTopicHeating, image: "thermometer.medium"),
+        Topic(name: Constants.ActionTopicSchedule, image: "timer")
    ]
 }

@@ -1,0 +1,45 @@
+//
+//  BallingHistory.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 26.08.23.
+//
+
+import SwiftUI
+
+struct BallingHistory: View {
+    @ObservedObject var ballingHistoryGetData: BallingGetData
+    let scope: HistoryScope
+    let dateFormatter: DateFormatter
+    
+    func getScopeText(scope: HistoryScope)->String {
+        switch (scope) {
+        case HistoryScope.Day: return " last 24h"
+        case HistoryScope.Week: return " last 7d"
+        }
+    }
+    
+    var body: some View {
+        VStack {
+            Text("Balling Events of last \(getScopeText(scope: scope))").font(.headline)
+            List {
+                ForEach(ballingHistoryGetData.ballingHistoryData) { ballingEvent in
+                    Text("\(dateFormatter.string(from: ballingEvent.timestamp)): \(ballingEvent.dosingVolume, specifier: "%.2f")ml \(ballingEvent.label)")
+                }
+            }
+        }
+    }
+    
+    init(ballingHistoryGetData: BallingGetData, scope: HistoryScope) {
+        dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.ballingHistoryGetData = ballingHistoryGetData
+        self.scope = scope
+    }
+}
+
+struct BallingHistory_Previews: PreviewProvider {
+    static var previews: some View {
+        BallingHistory(ballingHistoryGetData: BallingGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
+    }
+}

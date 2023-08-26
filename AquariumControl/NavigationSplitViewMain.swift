@@ -25,14 +25,17 @@ struct NavigationSplitViewMain: View {
         }
         detail:
         {
-            if (topicNavigationModel.selectedTopic?.name == "Select Controller") {
+            if (topicNavigationModel.selectedTopic?.name == Constants.SetupTopicSelectController) {
                 ServerProfileSelectionMenu().environmentObject(serverProfileData)
             }
-            else if (topicNavigationModel.selectedTopic?.name == "Display Data") {
+            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicDisplayData) {
                 Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!), serverProfileData: serverProfileData)
             }
-            else if (topicNavigationModel.selectedTopic?.name == "Refill Control") {
+            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicRefillControl) {
                 RefillControl(serverProfileData: serverProfileData)
+            }
+            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicBallingControl) {
+                BallingControl(serverProfileData: serverProfileData)
             }
             else {
                 VStack {
