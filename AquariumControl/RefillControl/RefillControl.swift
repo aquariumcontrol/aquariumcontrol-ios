@@ -14,10 +14,10 @@ struct RefillControl: View {
         VStack {
             NavigationStack() {
                 List() {
-                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: RefillHistoryScope.Day), scope: RefillHistoryScope.Day)) {
+                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
                         Button("View refill events of last 24h") {}
                     }
-                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: RefillHistoryScope.Week), scope: RefillHistoryScope.Week)) {
+                    NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
                         Button("View refill events of last 7 days") {}
                     }
                     Button("Start refill control") {

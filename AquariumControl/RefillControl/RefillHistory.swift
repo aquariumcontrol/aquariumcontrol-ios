@@ -9,13 +9,13 @@ import SwiftUI
 
 struct RefillHistory: View {
     @ObservedObject var refillHistoryGetData: RefillGetData
-    let scope: RefillHistoryScope
+    let scope: HistoryScope
     let dateFormatter: DateFormatter
     
-    func getScopeText(scope: RefillHistoryScope)->String {
+    func getScopeText(scope: HistoryScope)->String {
         switch (scope) {
-        case RefillHistoryScope.Day: return " last 24h"
-        case RefillHistoryScope.Week: return " last 7d"
+        case HistoryScope.Day: return " last 24h"
+        case HistoryScope.Week: return " last 7d"
         }
     }
     
@@ -30,7 +30,7 @@ struct RefillHistory: View {
         }
     }
     
-    init(refillHistoryGetData: RefillGetData, scope: RefillHistoryScope) {
+    init(refillHistoryGetData: RefillGetData, scope: HistoryScope) {
         dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.refillHistoryGetData = refillHistoryGetData
@@ -40,6 +40,6 @@ struct RefillHistory: View {
 
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
-        RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: ServerProfile(), scope: RefillHistoryScope.Day), scope: RefillHistoryScope.Day)
+        RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
     }
 }

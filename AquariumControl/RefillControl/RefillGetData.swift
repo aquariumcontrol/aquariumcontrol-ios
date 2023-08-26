@@ -15,7 +15,7 @@ import Foundation
         self.refillHistoryData = refillHistoryData
     }
     
-    init(serverProfile: ServerProfile?, scope: RefillHistoryScope) {
+    init(serverProfile: ServerProfile?, scope: HistoryScope) {
         guard
             let serverProfile = serverProfile
         else {

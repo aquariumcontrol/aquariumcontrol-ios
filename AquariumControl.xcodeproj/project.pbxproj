@@ -36,7 +36,7 @@
 		C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542A2A94D39000E74348 /* RefillEvent.swift */; };
 		C6FE542D2A94D46800E74348 /* RefillHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542C2A94D46800E74348 /* RefillHistory.swift */; };
 		C6FE542F2A94D90000E74348 /* RefillGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542E2A94D90000E74348 /* RefillGetData.swift */; };
-		C6FE54312A94EB1D00E74348 /* RefillHistoryScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54302A94EB1D00E74348 /* RefillHistoryScope.swift */; };
+		C6FE54312A94EB1D00E74348 /* HistoryScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54302A94EB1D00E74348 /* HistoryScope.swift */; };
 		C6FE54332A94F09400E74348 /* RefillStringEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54322A94F09300E74348 /* RefillStringEvent.swift */; };
 		C6FE54352A9513AB00E74348 /* PostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54342A9513AB00E74348 /* PostData.swift */; };
 		C6FE54372A9515F400E74348 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54362A9515F400E74348 /* Constants.swift */; };
@@ -75,7 +75,7 @@
 		C6FE542A2A94D39000E74348 /* RefillEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillEvent.swift; sourceTree = "<group>"; };
 		C6FE542C2A94D46800E74348 /* RefillHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistory.swift; sourceTree = "<group>"; };
 		C6FE542E2A94D90000E74348 /* RefillGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillGetData.swift; sourceTree = "<group>"; };
-		C6FE54302A94EB1D00E74348 /* RefillHistoryScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistoryScope.swift; sourceTree = "<group>"; };
+		C6FE54302A94EB1D00E74348 /* HistoryScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryScope.swift; sourceTree = "<group>"; };
 		C6FE54322A94F09300E74348 /* RefillStringEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStringEvent.swift; sourceTree = "<group>"; };
 		C6FE54342A9513AB00E74348 /* PostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostData.swift; sourceTree = "<group>"; };
 		C6FE54362A9515F400E74348 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
@@ -146,7 +146,6 @@
 				C6FE542A2A94D39000E74348 /* RefillEvent.swift */,
 				C6FE542C2A94D46800E74348 /* RefillHistory.swift */,
 				C6FE542E2A94D90000E74348 /* RefillGetData.swift */,
-				C6FE54302A94EB1D00E74348 /* RefillHistoryScope.swift */,
 				C6FE54322A94F09300E74348 /* RefillStringEvent.swift */,
 				C63216432A9A729F002A4F71 /* RefillPostData.swift */,
 			);
@@ -201,6 +200,7 @@
 			children = (
 				C6FE54252A93ABEA00E74348 /* GetData.swift */,
 				C6FE54342A9513AB00E74348 /* PostData.swift */,
+				C6FE54302A94EB1D00E74348 /* HistoryScope.swift */,
 				C6FE54362A9515F400E74348 /* Constants.swift */,
 			);
 			path = General;
@@ -282,7 +282,7 @@
 				C6FE54352A9513AB00E74348 /* PostData.swift in Sources */,
 				C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */,
 				C6FE54372A9515F400E74348 /* Constants.swift in Sources */,
-				C6FE54312A94EB1D00E74348 /* RefillHistoryScope.swift in Sources */,
+				C6FE54312A94EB1D00E74348 /* HistoryScope.swift in Sources */,
 				C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */,
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
 				C608E19B2A8A432100AA4000 /* DisplayDataStringSample.swift in Sources */,

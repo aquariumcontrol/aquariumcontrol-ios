@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum RefillHistoryScope {
+enum HistoryScope {
     case Day
     case Week
 }
