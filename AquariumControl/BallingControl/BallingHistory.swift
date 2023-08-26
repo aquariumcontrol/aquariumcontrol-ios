@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BallingHistory: View {
-    @ObservedObject var ballingHistoryGetData: BallingGetData
+    @ObservedObject var ballingHistoryGetData: BallingGetEventData
     let scope: HistoryScope
     let dateFormatter: DateFormatter
     
@@ -30,7 +30,7 @@ struct BallingHistory: View {
         }
     }
     
-    init(ballingHistoryGetData: BallingGetData, scope: HistoryScope) {
+    init(ballingHistoryGetData: BallingGetEventData, scope: HistoryScope) {
         dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.ballingHistoryGetData = ballingHistoryGetData
@@ -40,6 +40,6 @@ struct BallingHistory: View {
 
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
-        BallingHistory(ballingHistoryGetData: BallingGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
+        BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
     }
 }

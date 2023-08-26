@@ -7,21 +7,22 @@
 
 import Foundation
 
-@MainActor class BallingGetData: ObservableObject {
+@MainActor class BallingGetEventData: ObservableObject {
     @Published var ballingHistoryStringData: [BallingStringEvent]
     @Published var ballingHistoryData: [BallingEvent]
     
-    func setBallingHistoryData(BallingHistoryData: [BallingEvent]) {
-        self.ballingHistoryData = BallingHistoryData
+    func setBallingHistoryData(ballingHistoryData: [BallingEvent]) {
+        self.ballingHistoryData = ballingHistoryData
     }
     
     init(serverProfile: ServerProfile?, scope: HistoryScope) {
+        self.ballingHistoryData = [BallingEvent]()
+        self.ballingHistoryStringData = [BallingStringEvent]()
+
         guard
             let serverProfile = serverProfile
         else {
-            ballingHistoryStringData = [BallingStringEvent]()
-            ballingHistoryData = [BallingEvent]()
-            print ("GetData: Invalid server profile.")
+            print("BallingGetEventData: Invalid server profile.")
             return
         }
 
@@ -30,9 +31,6 @@ import Foundation
             case .Day: subPage = "getBallingEvents24h.php"
             case .Week: subPage = "getBallingEvents7d.php"
         }
-        
-        self.ballingHistoryData = [BallingEvent]()
-        self.ballingHistoryStringData = [BallingStringEvent]()
         
         GetData().decoded([BallingStringEvent].self, serverProfile: serverProfile, subPage: subPage) {
             data in
@@ -45,7 +43,7 @@ import Foundation
                 tempBallingData.append(BallingEvent(ballingStringEvent: stringSample, dateFormatter: dateFormatter))
             }
             Task {
-                self.setBallingHistoryData(BallingHistoryData: tempBallingData)
+                self.setBallingHistoryData(ballingHistoryData: tempBallingData)
             }
         }
     }

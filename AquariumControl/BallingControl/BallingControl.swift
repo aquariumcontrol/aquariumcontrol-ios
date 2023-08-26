@@ -14,11 +14,16 @@ struct BallingControl: View {
         VStack {
             NavigationStack() {
                 List() {
-                    NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
-                        Button("View Balling events of last 24h") {}
+                    Section("Dosing configuration") {
+                        Button("KH Dosing") {}
                     }
-                    NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
-                        Button("View Balling events of last 7 days") {}
+                    Section("History") {
+                        NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
+                            Button("View Balling events of last 24h") {}
+                        }
+                        NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
+                            Button("View Balling events of last 7 days") {}
+                        }
                     }
                 }
             }

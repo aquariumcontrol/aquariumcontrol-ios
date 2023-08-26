@@ -21,9 +21,12 @@
 		C63216442A9A729F002A4F71 /* RefillPostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216432A9A729F002A4F71 /* RefillPostData.swift */; };
 		C63216482A9A83B3002A4F71 /* BallingControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216472A9A83B3002A4F71 /* BallingControl.swift */; };
 		C632164A2A9A844E002A4F71 /* BallingHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216492A9A844E002A4F71 /* BallingHistory.swift */; };
-		C632164C2A9A848C002A4F71 /* BallingGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C632164B2A9A848C002A4F71 /* BallingGetData.swift */; };
+		C632164C2A9A848C002A4F71 /* BallingGetEventData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C632164B2A9A848C002A4F71 /* BallingGetEventData.swift */; };
 		C632164E2A9A84D8002A4F71 /* BallingEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C632164D2A9A84D8002A4F71 /* BallingEvent.swift */; };
 		C63216502A9A85D6002A4F71 /* BallingStringEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C632164F2A9A85D6002A4F71 /* BallingStringEvent.swift */; };
+		C63216522A9A9008002A4F71 /* BallingStringSetVal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216512A9A9008002A4F71 /* BallingStringSetVal.swift */; };
+		C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216532A9A906C002A4F71 /* BallingSetVal.swift */; };
+		C63216562A9A916D002A4F71 /* BallingGetDosingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */; };
 		C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66B4E412A8EA94A00D59B45 /* RefillControl.swift */; };
 		C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F732A4885C1002D8688 /* AquariumControlApp.swift */; };
 		C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F752A4885C1002D8688 /* TopicMenu.swift */; };
@@ -62,9 +65,12 @@
 		C63216432A9A729F002A4F71 /* RefillPostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillPostData.swift; sourceTree = "<group>"; };
 		C63216472A9A83B3002A4F71 /* BallingControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingControl.swift; sourceTree = "<group>"; };
 		C63216492A9A844E002A4F71 /* BallingHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingHistory.swift; sourceTree = "<group>"; };
-		C632164B2A9A848C002A4F71 /* BallingGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingGetData.swift; sourceTree = "<group>"; };
+		C632164B2A9A848C002A4F71 /* BallingGetEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingGetEventData.swift; sourceTree = "<group>"; };
 		C632164D2A9A84D8002A4F71 /* BallingEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingEvent.swift; sourceTree = "<group>"; };
 		C632164F2A9A85D6002A4F71 /* BallingStringEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingStringEvent.swift; sourceTree = "<group>"; };
+		C63216512A9A9008002A4F71 /* BallingStringSetVal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingStringSetVal.swift; sourceTree = "<group>"; };
+		C63216532A9A906C002A4F71 /* BallingSetVal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingSetVal.swift; sourceTree = "<group>"; };
+		C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingGetDosingData.swift; sourceTree = "<group>"; };
 		C66B4E412A8EA94A00D59B45 /* RefillControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillControl.swift; sourceTree = "<group>"; };
 		C6742F702A4885C1002D8688 /* AquariumControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquariumControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6742F732A4885C1002D8688 /* AquariumControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumControlApp.swift; sourceTree = "<group>"; };
@@ -154,9 +160,12 @@
 			children = (
 				C63216472A9A83B3002A4F71 /* BallingControl.swift */,
 				C63216492A9A844E002A4F71 /* BallingHistory.swift */,
-				C632164B2A9A848C002A4F71 /* BallingGetData.swift */,
+				C632164B2A9A848C002A4F71 /* BallingGetEventData.swift */,
 				C632164D2A9A84D8002A4F71 /* BallingEvent.swift */,
 				C632164F2A9A85D6002A4F71 /* BallingStringEvent.swift */,
+				C63216512A9A9008002A4F71 /* BallingStringSetVal.swift */,
+				C63216532A9A906C002A4F71 /* BallingSetVal.swift */,
+				C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */,
 			);
 			path = BallingControl;
 			sourceTree = "<group>";
@@ -309,7 +318,7 @@
 				C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */,
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
 				C63216482A9A83B3002A4F71 /* BallingControl.swift in Sources */,
-				C632164C2A9A848C002A4F71 /* BallingGetData.swift in Sources */,
+				C632164C2A9A848C002A4F71 /* BallingGetEventData.swift in Sources */,
 				C632164A2A9A844E002A4F71 /* BallingHistory.swift in Sources */,
 				C608E19B2A8A432100AA4000 /* DisplayDataStringSample.swift in Sources */,
 				C63216442A9A729F002A4F71 /* RefillPostData.swift in Sources */,
@@ -325,12 +334,15 @@
 				C69B36D32A6C3CA0002DAB9B /* OverviewData.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenu.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenu.swift in Sources */,
+				C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */,
 				C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */,
 				C6FE54332A94F09400E74348 /* RefillStringEvent.swift in Sources */,
 				C632164E2A9A84D8002A4F71 /* BallingEvent.swift in Sources */,
+				C63216522A9A9008002A4F71 /* BallingStringSetVal.swift in Sources */,
 				C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */,
 				C608E1992A8A3FE700AA4000 /* DisplayGetData.swift in Sources */,
 				C6742F742A4885C1002D8688 /* AquariumControlApp.swift in Sources */,
+				C63216562A9A916D002A4F71 /* BallingGetDosingData.swift in Sources */,
 				C608E19D2A8A7FF600AA4000 /* DisplayDataSample.swift in Sources */,
 				C63216502A9A85D6002A4F71 /* BallingStringEvent.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */,
