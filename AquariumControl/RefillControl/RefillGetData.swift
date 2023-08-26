@@ -15,9 +15,17 @@ import Foundation
         self.refillHistoryData = refillHistoryData
     }
     
-    init(serverProfile: ServerProfile, scope: RefillHistoryScope) {
+    init(serverProfile: ServerProfile?, scope: RefillHistoryScope) {
+        guard
+            let serverProfile = serverProfile
+        else {
+            refillHistoryStringData = [RefillStringEvent]()
+            refillHistoryData = [RefillEvent]()
+            print ("GetData: Invalid server profile.")
+            return
+        }
+
         var subPage: String
-        
         switch(scope) {
             case .Day: subPage = "getRefillEvents24h.php"
             case .Week: subPage = "getRefillEvents7d.php"
