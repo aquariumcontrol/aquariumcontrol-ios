@@ -15,26 +15,19 @@ struct RefillControl: View {
             NavigationStack() {
                 List() {
                     NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: RefillHistoryScope.Day), scope: RefillHistoryScope.Day)) {
-                        Button("View refill events of last 24h") {
-                            print("Refill events 24h")
-                        }
+                        Button("View refill events of last 24h") {}
                     }
                     NavigationLink(destination: RefillHistory(refillHistoryGetData: RefillGetData(serverProfile: serverProfileData.serverProfileSelection, scope: RefillHistoryScope.Week), scope: RefillHistoryScope.Week)) {
-                        Button("View refill events of last 7 days") {
-                            print("Refill events 7 days")
-                        }
+                        Button("View refill events of last 7 days") {}
                     }
                     Button("Start refill control") {
-                        print("Start refill control")
-                        RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Start)
+                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Start)
                     }
                     Button("Stop refill control") {
-                        print("Stop refill control")
-                        RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Stop)
+                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Stop)
                     }
                     Button("Reset errors") {
-                        print("Reset errors")
-                        RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .ResetErrors)
+                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .ResetErrors)
                     }
                 }
             }
