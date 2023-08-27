@@ -7,10 +7,14 @@
 
 import Foundation
 
+enum SetupTopic: String {
+    case SelectController = "Select Controller"
+    case Info = "Info"
+}
 class SetupTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-        Topic(name: Constants.SetupTopicSelectController, image: "gamecontroller"),
-        Topic(name: Constants.SetupTopicInfo, image: "info.bubble"),
+        Topic(name: SetupTopic.SelectController.rawValue, image: "gamecontroller"),
+        Topic(name: SetupTopic.Info.rawValue, image: "info.bubble"),
     ]
 }
 

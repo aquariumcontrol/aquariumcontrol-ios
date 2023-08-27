@@ -25,16 +25,16 @@ struct NavigationSplitViewMain: View {
         }
         detail:
         {
-            if (topicNavigationModel.selectedTopic?.name == Constants.SetupTopicSelectController) {
+            if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
                 ServerProfileSelectionMenu().environmentObject(serverProfileData)
             }
-            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicDisplayData) {
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
                 Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!), serverProfileData: serverProfileData)
             }
-            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicRefillControl) {
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.RefillControl.rawValue) {
                 RefillControl(serverProfileData: serverProfileData)
             }
-            else if (topicNavigationModel.selectedTopic?.name == Constants.ActionTopicBallingControl) {
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.BallingControl.rawValue) {
                 BallingControl(serverProfileData: serverProfileData, ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else {

@@ -47,7 +47,6 @@
 		C6FE54312A94EB1D00E74348 /* HistoryScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54302A94EB1D00E74348 /* HistoryScope.swift */; };
 		C6FE54332A94F09400E74348 /* RefillStringEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54322A94F09300E74348 /* RefillStringEvent.swift */; };
 		C6FE54352A9513AB00E74348 /* PostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54342A9513AB00E74348 /* PostData.swift */; };
-		C6FE54372A9515F400E74348 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54362A9515F400E74348 /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -94,7 +93,6 @@
 		C6FE54302A94EB1D00E74348 /* HistoryScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryScope.swift; sourceTree = "<group>"; };
 		C6FE54322A94F09300E74348 /* RefillStringEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStringEvent.swift; sourceTree = "<group>"; };
 		C6FE54342A9513AB00E74348 /* PostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostData.swift; sourceTree = "<group>"; };
-		C6FE54362A9515F400E74348 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -233,7 +231,6 @@
 				C6FE54252A93ABEA00E74348 /* GetData.swift */,
 				C6FE54342A9513AB00E74348 /* PostData.swift */,
 				C6FE54302A94EB1D00E74348 /* HistoryScope.swift */,
-				C6FE54362A9515F400E74348 /* Constants.swift */,
 			);
 			path = General;
 			sourceTree = "<group>";
@@ -313,7 +310,6 @@
 				C62ADEE12A8400CF00083B35 /* TopicNagivationModel.swift in Sources */,
 				C6FE54352A9513AB00E74348 /* PostData.swift in Sources */,
 				C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */,
-				C6FE54372A9515F400E74348 /* Constants.swift in Sources */,
 				C6FE54312A94EB1D00E74348 /* HistoryScope.swift in Sources */,
 				C66B4E422A8EA94A00D59B45 /* RefillControl.swift in Sources */,
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,

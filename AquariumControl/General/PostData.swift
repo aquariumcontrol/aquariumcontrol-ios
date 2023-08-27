@@ -8,6 +8,11 @@
 
 import Foundation
 
+enum PostLabel: String {
+    case user = "username"
+    case password = "password"
+}
+
 class PostData: ObservableObject {
     let apiVersion = "v01"
     
@@ -29,8 +34,8 @@ class PostData: ObservableObject {
             
             
             let parameters: [String: String] = [
-                Constants.postLabelUser: userName,
-                Constants.postLabelPassword: passWord
+                PostLabel.user.rawValue: userName,
+                PostLabel.password.rawValue: passWord
             ]
             request.httpBody = parameters.percentEncoded()
             

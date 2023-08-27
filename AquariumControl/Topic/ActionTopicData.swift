@@ -7,13 +7,22 @@
 
 import Foundation
 
+enum ActionTopic: String {
+    case DisplayData = "Display Data";
+    case RefillControl = "Refill Control";
+    case BallingControl = "Balling Control";
+    case FeedControl = "Feed Control";
+    case Heating = "Heating"
+    case Schedule = "Schedule"
+}
+
 class ActionTopicData: ObservableObject {
     @Published var topics: [Topic] = [
-        Topic(name: Constants.ActionTopicDisplayData, image: "chart.line.uptrend.xyaxis"),
-        Topic(name: Constants.ActionTopicRefillControl, image: "sink"),
-        Topic(name: Constants.ActionTopicBallingControl, image: "syringe"),
-        Topic(name: Constants.ActionTopicFeedControl, image: "popcorn"),
-        Topic(name: Constants.ActionTopicHeating, image: "thermometer.medium"),
-        Topic(name: Constants.ActionTopicSchedule, image: "timer")
+        Topic(name: ActionTopic.DisplayData.rawValue, image: "chart.line.uptrend.xyaxis"),
+        Topic(name: ActionTopic.RefillControl.rawValue, image: "sink"),
+        Topic(name: ActionTopic.BallingControl.rawValue, image: "syringe"),
+        Topic(name: ActionTopic.FeedControl.rawValue, image: "popcorn"),
+        Topic(name: ActionTopic.Heating.rawValue, image: "thermometer.medium"),
+        Topic(name: ActionTopic.Schedule.rawValue, image: "timer")
    ]
 }
