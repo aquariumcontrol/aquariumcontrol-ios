@@ -10,8 +10,8 @@ import Foundation
 struct BallingSetVal: Codable, Identifiable {
     let id : UUID
     let pumpId: Int
-    let dosingSpeed: Double
-    let dosingVolume: Double
+    var dosingSpeed: Double
+    var dosingVolume: Double
     let label: String
     
     init(ballingStringSetVal: BallingStringSetVal) {
