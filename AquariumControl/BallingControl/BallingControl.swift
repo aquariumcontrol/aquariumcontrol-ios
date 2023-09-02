@@ -20,7 +20,6 @@ struct BallingControl: View {
                             NavigationLink(destination: BallingAdjustDosing(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx], serverProfile:serverProfileData.serverProfileSelection)) {
                                 Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
                                     print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
-                                    //topicNavigationModel.selectedTopic = topic
                                 }
                             }
                         }
