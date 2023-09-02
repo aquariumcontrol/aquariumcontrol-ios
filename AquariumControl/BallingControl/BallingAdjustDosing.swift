@@ -9,6 +9,7 @@ import SwiftUI
 
 struct BallingAdjustDosing: View {
     @Binding var ballingSetVal: BallingSetVal
+    var serverProfile: ServerProfile?
     
     var body: some View {
         VStack {
@@ -38,7 +39,7 @@ struct BallingAdjustDosing: View {
             .padding()
             Button("Set new values")
             {
-                print("BallingAdjustDosing: Setting new values")
+                _ = BallingPostData(serverProfile: serverProfile, ballingSetVal: ballingSetVal)
             }
             .buttonStyle(.bordered)
         }

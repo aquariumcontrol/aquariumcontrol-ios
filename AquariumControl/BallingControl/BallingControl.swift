@@ -17,7 +17,7 @@ struct BallingControl: View {
                 List() {
                     Section("Dosing configuration") {
                         ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
-                            NavigationLink(destination: BallingAdjustDosing(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
+                            NavigationLink(destination: BallingAdjustDosing(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx], serverProfile:serverProfileData.serverProfileSelection)) {
                                 Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
                                     print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
                                     //topicNavigationModel.selectedTopic = topic

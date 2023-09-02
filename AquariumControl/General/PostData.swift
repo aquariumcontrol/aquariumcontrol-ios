@@ -16,7 +16,7 @@ enum PostLabel: String {
 class PostData: ObservableObject {
     let apiVersion = "v01"
     
-    init(serverProfile: ServerProfile?, subPage: String) {
+    init(serverProfile: ServerProfile?, subPage: String, additionalParameters: [String: String]?) {
         guard
             let serverProfile = serverProfile
         else {
@@ -29,14 +29,23 @@ class PostData: ObservableObject {
             request.setValue("application/json", forHTTPHeaderField: "Accept")
             request.httpMethod = "POST"
             
+            // get base parameters (unwrapping)
             let userName = serverProfile.userName ?? "anonymous"
             let passWord = serverProfile.passWord ?? "password"
             
-            
-            let parameters: [String: String] = [
+            // setup dictionary with base parameters
+            var parameters: [String: String] = [
                 PostLabel.user.rawValue: userName,
                 PostLabel.password.rawValue: passWord
             ]
+            
+            // add further parameters if provided to function
+            if (additionalParameters != nil) {
+                parameters.merge(additionalParameters!) {
+                    (current, new) in
+                    return current
+                }
+            }
             request.httpBody = parameters.percentEncoded()
             
             let task = URLSession.shared.dataTask(with: request) { data, response, error in

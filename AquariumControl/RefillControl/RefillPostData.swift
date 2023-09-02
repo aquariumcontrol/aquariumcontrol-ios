@@ -24,6 +24,6 @@ enum RefillCommand {
             case .Stop: subPage = "postStopRefillControl.php"
         }
         
-        _ = PostData(serverProfile: serverProfile, subPage: subPage)
+        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:nil)
     }
 }
