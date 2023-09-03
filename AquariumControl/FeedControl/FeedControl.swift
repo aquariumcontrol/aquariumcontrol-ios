@@ -8,8 +8,22 @@
 import SwiftUI
 
 struct FeedControl: View {
+    @EnvironmentObject var serverProfileData: ServerProfileData
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            NavigationStack() {
+                List() {
+                    NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
+                        Button("View feed events of last 24h") {}
+                    }
+                    NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
+                        Button("View feed events of last 7 days") {}
+                    }
+                }
+            }
+            .navigationTitle("Feed Control")
+        }
     }
 }
 

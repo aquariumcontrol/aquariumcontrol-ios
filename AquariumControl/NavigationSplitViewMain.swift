@@ -37,6 +37,9 @@ struct NavigationSplitViewMain: View {
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.BallingControl.rawValue) {
                 BallingControl(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.FeedControl.rawValue) {
+                FeedControl()
+            }
             else {
                 VStack {
                     TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select", image: ""))

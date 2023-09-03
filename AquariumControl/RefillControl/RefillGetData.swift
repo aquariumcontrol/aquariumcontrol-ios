@@ -21,7 +21,7 @@ import Foundation
         else {
             refillHistoryStringData = [RefillStringEvent]()
             refillHistoryData = [RefillEvent]()
-            print ("GetData: Invalid server profile.")
+            print ("RefillGetData: Invalid server profile.")
             return
         }
 
