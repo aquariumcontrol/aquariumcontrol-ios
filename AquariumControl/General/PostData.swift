@@ -23,7 +23,17 @@ class PostData: ObservableObject {
             print ("PostData: Invalid server profile.")
             return
         }
-        if let url = URL(string: "http://\(serverProfile.serverAddress!)/aquarium-web/api/\(apiVersion)/\(subPage)") {
+
+        // encode additional parameters in URL
+        var subPageWithAddParams = subPage
+        if (additionalParameters != nil) {
+            subPageWithAddParams = subPageWithAddParams + "?"
+            for additionalParameter in additionalParameters! {
+                subPageWithAddParams = subPageWithAddParams + "\(additionalParameter.key)=\(additionalParameter.value)&"
+            }
+        }
+
+        if let url = URL(string: "http://\(serverProfile.serverAddress!)/aquarium-web/api/\(apiVersion)/\(subPageWithAddParams)") {
             var request = URLRequest(url: url)
             request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -34,18 +44,11 @@ class PostData: ObservableObject {
             let passWord = serverProfile.passWord ?? "password"
             
             // setup dictionary with base parameters
-            var parameters: [String: String] = [
+            let parameters: [String: String] = [
                 PostLabel.user.rawValue: userName,
                 PostLabel.password.rawValue: passWord
             ]
-            
-            // add further parameters if provided to function
-            if (additionalParameters != nil) {
-                parameters.merge(additionalParameters!) {
-                    (current, new) in
-                    return current
-                }
-            }
+                        
             request.httpBody = parameters.percentEncoded()
             
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
