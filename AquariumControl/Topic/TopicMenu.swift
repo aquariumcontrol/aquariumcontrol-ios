@@ -25,7 +25,7 @@ struct TopicMenu: View {
                         }
                         .disabled(flgDisableMenuEntries)
                     }
-                    .foregroundStyle(flgDisableMenuEntries ? .gray : .black)
+                    .foregroundStyle(flgDisableMenuEntries ? .gray : .accentColor)
                 }
             }
             Section("Setup") {
