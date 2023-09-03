@@ -39,6 +39,8 @@ struct TopicMenu: View {
                 }
             }
         }
+        .frame(alignment: .leading)
+        .padding()
         .navigationTitle("Aquarium Controller")
     }
 }
