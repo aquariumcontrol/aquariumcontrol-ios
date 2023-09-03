@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BallingControl: View {
-    @ObservedObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var ballingDosingSetVals: BallingGetDosingData
 
     var body: some View {
@@ -38,14 +38,13 @@ struct BallingControl: View {
         }
     }
     
-    init(serverProfileData: ServerProfileData, ballingDosingSetVals: BallingGetDosingData) {
-        self.serverProfileData = serverProfileData
+    init(ballingDosingSetVals: BallingGetDosingData) {
         self.ballingDosingSetVals = ballingDosingSetVals
     }
 }
 
 struct BallingControl_Previews: PreviewProvider {
     static var previews: some View {
-        BallingControl(serverProfileData: ServerProfileData(), ballingDosingSetVals: BallingGetDosingData(serverProfile: ServerProfileData().serverProfileSelection))
+        BallingControl(ballingDosingSetVals: BallingGetDosingData(serverProfile: ServerProfileData().serverProfileSelection)).environmentObject(ServerProfileData())
     }
 }

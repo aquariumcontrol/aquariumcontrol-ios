@@ -293,7 +293,7 @@ struct ChartView: View {
 
 struct Display: View {
     @ObservedObject var displayGetData: DisplayGetData
-    @ObservedObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ServerProfileData
 
     var body: some View {
         Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
@@ -304,6 +304,6 @@ struct Display: View {
 
 struct Display_Previews: PreviewProvider {
     static var previews: some View {
-        Display(displayGetData: DisplayGetData(serverProfile: ServerProfile()), serverProfileData: ServerProfileData())
+        Display(displayGetData: DisplayGetData(serverProfile: ServerProfile())).environmentObject(ServerProfileData())
     }
 }

@@ -20,22 +20,22 @@ struct NavigationSplitViewMain: View {
                 if (serverProfileData.serverProfileSelection != nil) {
                     Overview(overviewGetData: OverviewGetData(serverProfile : serverProfileData.serverProfileSelection!))
                 }
-                TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel).environmentObject(serverProfileData)
+                TopicMenu(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel)
             }
         }
         detail:
         {
             if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
-                ServerProfileSelectionMenu().environmentObject(serverProfileData)
+                ServerProfileSelectionMenu()
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
-                Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!), serverProfileData: serverProfileData)
+                Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.RefillControl.rawValue) {
-                RefillControl(serverProfileData: serverProfileData)
+                RefillControl()
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.BallingControl.rawValue) {
-                BallingControl(serverProfileData: serverProfileData, ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
+                BallingControl(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else {
                 VStack {

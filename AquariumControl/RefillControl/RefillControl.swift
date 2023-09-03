@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct RefillControl: View {
-    @ObservedObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ServerProfileData
 
     var body: some View {
         VStack {
@@ -38,6 +38,6 @@ struct RefillControl: View {
 
 struct RefillControl_Previews: PreviewProvider {
     static var previews: some View {
-        RefillControl(serverProfileData: ServerProfileData())
+        RefillControl().environmentObject(ServerProfileData())
     }
 }
