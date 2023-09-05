@@ -45,6 +45,9 @@
 		C69D41A72A5742B7004870F2 /* ServerProfileSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ServerProfileSetup.swift */; };
 		C6AD62862A54AD550047DA5B /* NavigationSplitViewMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */; };
 		C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AD62872A54AE150047DA5B /* TopicDetail.swift */; };
+		C6D03B412AA7B6E5002E6BBE /* FeedProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */; };
+		C6D03B432AA7B71D002E6BBE /* FeedStringProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B422AA7B71D002E6BBE /* FeedStringProfile.swift */; };
+		C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */; };
 		C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */; };
 		C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */; };
 		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
@@ -98,6 +101,9 @@
 		C6AD62852A54AD550047DA5B /* NavigationSplitViewMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSplitViewMain.swift; sourceTree = "<group>"; };
 		C6AD62872A54AE150047DA5B /* TopicDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicDetail.swift; sourceTree = "<group>"; };
 		C6CFBC102A92C859006CB549 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfile.swift; sourceTree = "<group>"; };
+		C6D03B422AA7B71D002E6BBE /* FeedStringProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStringProfile.swift; sourceTree = "<group>"; };
+		C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfilePhase.swift; sourceTree = "<group>"; };
 		C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileData.swift; sourceTree = "<group>"; };
 		C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileEdit.swift; sourceTree = "<group>"; };
 		C6FE54252A93ABEA00E74348 /* GetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetData.swift; sourceTree = "<group>"; };
@@ -250,6 +256,9 @@
 				C6982C112AA5013A006B6F22 /* FeedEvent.swift */,
 				C6982C132AA50C94006B6F22 /* FeedHistory.swift */,
 				C6982C152AA50D6D006B6F22 /* FeedStringEvent.swift */,
+				C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */,
+				C6D03B422AA7B71D002E6BBE /* FeedStringProfile.swift */,
+				C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */,
 			);
 			path = FeedControl;
 			sourceTree = "<group>";
@@ -336,6 +345,7 @@
 			files = (
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
+				C6D03B432AA7B71D002E6BBE /* FeedStringProfile.swift in Sources */,
 				C62ADEE12A8400CF00083B35 /* TopicNagivationModel.swift in Sources */,
 				C6FE54352A9513AB00E74348 /* PostData.swift in Sources */,
 				C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */,
@@ -356,6 +366,7 @@
 				C6FE542D2A94D46800E74348 /* RefillHistory.swift in Sources */,
 				C6FE542F2A94D90000E74348 /* RefillGetData.swift in Sources */,
 				C6982C0E2AA4FDF9006B6F22 /* FeedControl.swift in Sources */,
+				C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */,
 				C62ADEE72A84063C00083B35 /* Display.swift in Sources */,
 				C62ADEDA2A7FED5B00083B35 /* OverviewGetData.swift in Sources */,
 				C62ADEE92A841AD600083B35 /* DisplayData.swift in Sources */,
@@ -377,6 +388,7 @@
 				C608E19D2A8A7FF600AA4000 /* DisplayDataSample.swift in Sources */,
 				C63216502A9A85D6002A4F71 /* BallingStringEvent.swift in Sources */,
 				C6982C122AA5013A006B6F22 /* FeedEvent.swift in Sources */,
+				C6D03B412AA7B6E5002E6BBE /* FeedProfile.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetail.swift in Sources */,
 				C62ADEDD2A84006B00083B35 /* SetupTopicData.swift in Sources */,
 			);

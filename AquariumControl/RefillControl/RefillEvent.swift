@@ -8,7 +8,7 @@
 import Foundation
 
 struct RefillEvent: Codable, Identifiable {
-    let id : UUID
+    let id: UUID
     let timestamp: Date
     let duration: Int
     let volume: Double
