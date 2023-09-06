@@ -10,8 +10,12 @@ import Foundation
 struct FeedProfile {
 
     var phases = [FeedProfilePhase]()
+    let profileName: String
+    let profileId: Int
     
     init(feedStringProfile: FeedStringProfile) {
+        profileId = Int(feedStringProfile.ProfileID) ?? 0
+        profileName = feedStringProfile.ProfileName
         
         phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause01Duration, pauseStringSkimmer: feedStringProfile.Pause01Skimmer, pauseStringMPmp1: feedStringProfile.Pause01MPmp1, pauseStringMPmp2: feedStringProfile.Pause01MPmp2, pauseStringAPmp1: feedStringProfile.Pause01APmp1, pauseStringAPmp2: feedStringProfile.Pause01APmp2, feedStringDuration: feedStringProfile.Feed01Duration, feedStringSkimmer: feedStringProfile.Feed01Skimmer, feedStringMPmp1: feedStringProfile.Feed01MPmp1, feedStringMPmp2: feedStringProfile.Feed01MPmp2, feedStringAPmp1: feedStringProfile.Feed01APmp1, feedStringAPmp2: feedStringProfile.Feed01APmp2))
 

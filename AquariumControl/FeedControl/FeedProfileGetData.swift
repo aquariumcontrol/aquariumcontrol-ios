@@ -26,7 +26,7 @@ import Foundation
             return
         }
         
-        let subPage = "getFeedProfile.php"
+        let subPage = "getFeedProfiles.php"
                
         GetData().decoded([FeedStringProfile].self, serverProfile: serverProfile, subPage: subPage) {
             data in
