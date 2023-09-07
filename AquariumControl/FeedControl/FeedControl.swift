@@ -16,12 +16,12 @@ struct FeedControl: View {
             NavigationStack() {
                 List() {
                     Section("Feed profiles") {
-                        ForEach(feedGetProfiles.feedProfileData.indices, id:\.self) { setValIdx in
-//                            NavigationLink(destination: BallingAdjustDosing(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx], serverProfile:serverProfileData.serverProfileSelection)) {
-                            Button("\(feedGetProfiles.feedProfileData[setValIdx].profileName)") {
-                                    print ("FeedControl: set value for \(feedGetProfiles.feedProfileData[setValIdx].profileName) selected")
+                        ForEach(feedGetProfiles.feedProfileData.indices, id:\.self) { profileIdx in
+                            NavigationLink(destination: FeedProfileDisplay(displayData: FeedProfileDisplayData(feedProfile: feedGetProfiles.feedProfileData[profileIdx]))) {
+                            Button("\(feedGetProfiles.feedProfileData[profileIdx].profileName)") {
+                                    print ("FeedControl: profile idx value for \(feedGetProfiles.feedProfileData[profileIdx].profileName) selected")
                                 }
-//                            }
+                            }
                         }
                     }
                     Section("Feed history") {

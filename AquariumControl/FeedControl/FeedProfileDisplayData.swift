@@ -1,0 +1,29 @@
+//
+//  FeedProfileDisplayData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 06.09.23.
+//
+
+import Foundation
+
+class FeedProfileDisplayData {
+    var timeSampleData = [FeedProfileDisplayDataSample]()
+    
+    let profileName: String
+    
+    let referenceDate = Date()
+    
+    init(feedProfile: FeedProfile) {
+        // go through feed profile step by step and create time series data
+        self.profileName = feedProfile.profileName
+        
+        var cumulatedTime = Double(0.0)
+        for feedProfilePhase in feedProfile.phases {
+            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
+            cumulatedTime = cumulatedTime + feedProfilePhase.pauseDuration
+            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: false))
+            cumulatedTime = cumulatedTime + feedProfilePhase.feedDuration
+        }
+    }
+}
