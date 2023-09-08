@@ -17,12 +17,37 @@ struct FeedProfileDisplayDataSample {
     let auxPump2: Bool  // false displayed as 8, true displayed as 9
     let feeder: Bool    // false displayed as 10, true displayed as 11
 
-    let mainPump1YAxisOffset = 3
+    let skimmerYAxisOffset: Int = 0
+    let mainPump1YAxisOffset: Int = 2
+    let mainPump2YAxisOffset: Int = 4
+    let auxPump1YAxisOffset: Int = 6
+    let auxPump2YAxisOffset: Int = 8
+    let feederYAxisOffset: Int = 10
     
+    var skimmerYVal: Int {
+        return skimmerYAxisOffset + (skimmer ? 1 : 0)
+    }
+
     var mainPump1YVal: Int {
         return mainPump1YAxisOffset + (mainPump1 ? 1 : 0)
     }
 
+    var mainPump2YVal: Int {
+        return mainPump2YAxisOffset + (mainPump2 ? 1 : 0)
+    }
+
+    var auxPump1YVal: Int {
+        return auxPump1YAxisOffset + (auxPump1 ? 1 : 0)
+    }
+
+    var auxPump2YVal: Int {
+        return auxPump2YAxisOffset + (auxPump2 ? 1 : 0)
+    }
+
+    var feederYVal: Int {
+        return feederYAxisOffset + (feeder ? 1 : 0)
+    }
+    
     init(timeStampReferenceDate: Date, profileTimeSeconds: Double, skimmer: Bool, mainPump1: Bool,
         mainPump2: Bool, auxPump1: Bool, auxPump2: Bool, feeder: Bool) {
         self.timestamp = timeStampReferenceDate + profileTimeSeconds

@@ -10,33 +10,87 @@ import Charts
 
 struct FeedProfileDisplay: View {
     var displayData: FeedProfileDisplayData
+    
     var body: some View {
         VStack {
-            Text("Feed profile Demo").font(.headline).bold()
+            Text("Feed profile: \(displayData.profileName)").font(.headline).bold()
             Chart {
                 ForEach(displayData.timeSampleData, id: \.timestamp) { item in
                     LineMark(
                         x: .value("s", item.timestamp),
+                        y: .value("ON", item.skimmerYVal),
+                        series: .value("Skimmer", "A")
+                    )
+                    .foregroundStyle(.green)
+                    .interpolationMethod(.stepCenter)
+                }
+                ForEach(displayData.timeSampleData, id: \.timestamp) { item in
+                    LineMark(
+                        x: .value("s", item.timestamp),
                         y: .value("ON", item.mainPump1YVal),
-                        series: .value("Demo data series", "A")
+                        series: .value("Main pump 1", "B")
+                    )
+                    .foregroundStyle(.orange)
+                    .interpolationMethod(.stepCenter)
+                }
+                ForEach(displayData.timeSampleData, id: \.timestamp) { item in
+                    LineMark(
+                        x: .value("s", item.timestamp),
+                        y: .value("ON", item.mainPump2YVal),
+                        series: .value("Main pump 2", "C")
                     )
                     .foregroundStyle(.blue)
                     .interpolationMethod(.stepCenter)
                 }
-            }
-            .chartXAxis {
-                AxisMarks(values: .stride(by: .second, count: 4)) { value in
-                    AxisGridLine()
-                    AxisValueLabel(format: .dateTime.hour())
+                ForEach(displayData.timeSampleData, id: \.timestamp) { item in
+                    LineMark(
+                        x: .value("s", item.timestamp),
+                        y: .value("ON", item.auxPump1YVal),
+                        series: .value("Aux pump 1", "D")
+                    )
+                    .foregroundStyle(.cyan)
+                    .interpolationMethod(.stepCenter)
+                }
+                ForEach(displayData.timeSampleData, id: \.timestamp) { item in
+                    LineMark(
+                        x: .value("s", item.timestamp),
+                        y: .value("ON", item.auxPump2YVal),
+                        series: .value("Aux pump 2", "E")
+                    )
+                    .foregroundStyle(.black)
+                    .interpolationMethod(.stepCenter)
+                }
+                ForEach(displayData.timeSampleData, id: \.timestamp) { item in
+                    LineMark(
+                        x: .value("s", item.timestamp),
+                        y: .value("ON", item.feederYVal),
+                        series: .value("Feeder", "F")
+                    )
+                    .foregroundStyle(.red)
+                    .interpolationMethod(.stepCenter)
                 }
             }
-            .chartYAxisLabel("ON/OFF")
-            .chartForegroundStyleScale(["data series name": Color.blue])
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .second, count: 10)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.minute().second(), orientation: .verticalReversed)
+                }
+            }
+            .chartYAxis {
+                AxisMarks(values: .stride(by: 1)) { value in
+                    AxisGridLine()
+                    let intValue = value.as(Int.self)!
+                    AxisValueLabel {
+                        Text("\((intValue % 2) > 0 ? "ON" : "OFF")")
+                     }
+                }
+            }
+            .chartYAxisLabel("Switch state")
+            .chartForegroundStyleScale(["Skimmer": Color.green, "Main pump 1": Color.orange, "Main pump 2": Color.blue, "Aux. pump 1": Color.cyan, "Aux. pump 2": Color.black, "Feeder": Color.red])
             .chartLegend(.visible)
             .frame(height: 300)
             .padding()
         }
-        .border(.black)
     }
 }
 
