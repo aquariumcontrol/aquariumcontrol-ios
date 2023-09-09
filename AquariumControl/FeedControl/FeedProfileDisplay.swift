@@ -134,6 +134,26 @@ struct SectionHeader: View {
   }
 }
 
+// inspired by
+enum Side: Equatable, Hashable {
+    case left
+    case right
+}
+
+extension View {
+    func padding(sides: [Side], value: CGFloat = 12) -> some View {
+        HStack(spacing: 0) {
+            if sides.contains(.left) {
+                Spacer().frame(width: value)
+            }
+            self
+            if sides.contains(.right) {
+                Spacer().frame(width: value)
+            }
+        }
+    }
+}
+
 struct FeedProfileDisplayListView: View {
     var displayData: FeedProfileDisplayData
     @State var phase1ToggleSkimmer = Bool(true)
@@ -145,22 +165,32 @@ struct FeedProfileDisplayListView: View {
     @State var phase2ToggleMPump1 = Bool(true)
     
     @State var showingSection1 = false
+    @State var showingSubSection1_1 = false
+    @State var showingSubSection1_2 = false
     @State var showingSection2 = false
 
     var body: some View {
         DisclosureGroup("Phase 1", isExpanded: $showingSection1) {
-            Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer)
-            Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1)
-            Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2)
-            Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1)
-            Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2)
-        }
-        .padding()
+            DisclosureGroup("Pause", isExpanded: $showingSubSection1_1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $showingSubSection1_2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
         DisclosureGroup("Phase 2", isExpanded: $showingSection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase2ToggleSkimmer)
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase2ToggleMPump1)
+            Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase2ToggleSkimmer).padding(sides: [.left, .right])
+            Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase2ToggleMPump1).padding(sides: [.left, .right])
         }
-        .padding()
+        .padding(sides: [.left, .right])
     }
 }
 
