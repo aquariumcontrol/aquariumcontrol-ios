@@ -20,7 +20,7 @@ enum FeedDevLabel: String {
     case Seconds = "s"
 }
 
-struct FeedProfileDisplay: View {
+struct FeedProfileDisplayChartView: View {
     var displayData: FeedProfileDisplayData
     
     var body: some View {
@@ -103,6 +103,73 @@ struct FeedProfileDisplay: View {
             .frame(height: 300)
             .padding()
         }
+    }
+}
+
+struct SectionHeader: View {
+  // inspired by https://ondrej-kvasnovsky.medium.com/how-to-make-a-collapsable-and-expandable-list-in-swiftui-c968c479ee14
+    
+  @State var title: String
+  @Binding var isOn: Bool
+  
+  var body: some View {
+    Button(action: {
+      withAnimation {
+        isOn.toggle()
+      }
+    }, label: {
+      if isOn {
+        Text("Hide")
+      } else {
+        Text("Show")
+      }
+    })
+    .font(Font.caption)
+    .foregroundColor(.accentColor)
+    .frame(maxWidth: .infinity, alignment: .trailing)
+    .overlay(
+      Text(title),
+      alignment: .leading
+    )
+  }
+}
+
+struct FeedProfileDisplayListView: View {
+    var displayData: FeedProfileDisplayData
+    @State var phase1ToggleSkimmer = Bool(true)
+    @State var phase1ToggleMPump1 = Bool(true)
+    @State var phase1ToggleMPump2 = Bool(true)
+    @State var phase1ToggleAPump1 = Bool(true)
+    @State var phase1ToggleAPump2 = Bool(true)
+    @State var phase2ToggleSkimmer = Bool(true)
+    @State var phase2ToggleMPump1 = Bool(true)
+    
+    @State var showingSection1 = false
+    @State var showingSection2 = false
+
+    var body: some View {
+        DisclosureGroup("Phase 1", isExpanded: $showingSection1) {
+            Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer)
+            Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1)
+            Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2)
+            Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1)
+            Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2)
+        }
+        .padding()
+        DisclosureGroup("Phase 2", isExpanded: $showingSection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase2ToggleSkimmer)
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase2ToggleMPump1)
+        }
+        .padding()
+    }
+}
+
+struct FeedProfileDisplay: View {
+    var displayData: FeedProfileDisplayData
+
+    var body: some View {
+        FeedProfileDisplayChartView(displayData: displayData)
+        FeedProfileDisplayListView(displayData: displayData)
     }
 }
 
