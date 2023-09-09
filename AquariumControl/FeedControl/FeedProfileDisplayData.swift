@@ -12,9 +12,15 @@ class FeedProfileDisplayData {
     
     let profileName: String
     
-    let referenceDate = Date()
+    let dateFormatter = DateFormatter()
     
     init(feedProfile: FeedProfile) {
+        dateFormatter.dateFormat = "MM/dd/YYYY HH:mm:ss"
+        guard let referenceDate = dateFormatter.date(from: "01/01/2000 0:00:00") else {
+            print("FeedProfileDisplayData: Could not create reference date.")
+            profileName = "Invalid"
+            return
+        }
         // go through feed profile step by step and create time series data
         self.profileName = feedProfile.profileName
         
