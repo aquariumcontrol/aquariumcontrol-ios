@@ -17,13 +17,18 @@ struct FeedProfileDisplayDataSample {
     let auxPump2: Bool  // false displayed as 8, true displayed as 9
     let feeder: Bool    // false displayed as 10, true displayed as 11
 
+    // for the display in the chart, each signal gets assigned a numeric value for OFF and ON
+    // thereby, the position in the chart is determined
+    // the offset is the numeric value representing the OFF state of each signal
+    // with the computed properties, the state of the signal is taken into consideration for the determination of the numeric value
+
     let skimmerYAxisOffset: Int = 0
     let mainPump1YAxisOffset: Int = 2
     let mainPump2YAxisOffset: Int = 4
     let auxPump1YAxisOffset: Int = 6
     let auxPump2YAxisOffset: Int = 8
     let feederYAxisOffset: Int = 10
-    
+
     var skimmerYVal: Int {
         return skimmerYAxisOffset + (skimmer ? 1 : 0)
     }
