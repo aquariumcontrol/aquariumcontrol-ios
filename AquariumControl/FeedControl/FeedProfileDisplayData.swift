@@ -20,12 +20,19 @@ class FeedProfileDisplayData {
         
         var cumulatedTime = Double(0.0)
         for feedProfilePhase in feedProfile.phases {
-            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
-            cumulatedTime = cumulatedTime + feedProfilePhase.pauseDuration
-            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
-            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
-            cumulatedTime = cumulatedTime + feedProfilePhase.feedDuration
-            timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
+            // each phase starts with a pause. During the pause, the feeder is OFF
+            if (feedProfilePhase.pauseDuration > 0.0) {
+                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
+                cumulatedTime = cumulatedTime + feedProfilePhase.pauseDuration
+                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
+            }
+            
+            // after the pause, the feeder is set ON
+            if (feedProfilePhase.feedDuration > 0.0) {
+                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
+                cumulatedTime = cumulatedTime + feedProfilePhase.feedDuration
+                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
+            }
         }
     }
 }
