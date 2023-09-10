@@ -17,10 +17,9 @@ struct FeedControl: View {
                 List() {
                     Section("Feed profiles") {
                         ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
-                            NavigationLink(destination: FeedProfileDisplay(feedProfile: feedProfileGetData.feedProfileData[profileIdx])) {
-                            Button("\(feedProfileGetData.feedProfileData[profileIdx].profileName)") {
-                                    print ("FeedControl: profile idx value for \(feedProfileGetData.feedProfileData[profileIdx].profileName) selected")
-                                }
+                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
+                            NavigationLink(destination: FeedProfileDisplay(feedProfile: feedProfile)) {
+                                Button("\(feedProfile.profileName)") {}
                             }
                         }
                     }
