@@ -21,7 +21,7 @@ enum FeedDevLabel: String {
 }
 
 struct FeedProfileDisplayChartView: View {
-    var displayData: FeedProfileDisplayData
+    @ObservedObject var displayData: FeedProfileDisplayData
     
     var body: some View {
         VStack {
@@ -69,7 +69,7 @@ struct FeedProfileDisplayChartView: View {
                         y: .value(FeedDevLabel.On.rawValue, item.auxPump2YVal),
                         series: .value(FeedDevLabel.AuxPump2.rawValue, "E")
                     )
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.gray)
                     .interpolationMethod(.stepCenter)
                 }
                 ForEach(displayData.timeSampleData, id: \.timestamp) { item in
@@ -98,7 +98,7 @@ struct FeedProfileDisplayChartView: View {
                 }
             }
             .chartYAxisLabel("Switch state")
-            .chartForegroundStyleScale([FeedDevLabel.Skimmer.rawValue: Color.green, FeedDevLabel.MainPump1.rawValue: Color.orange, FeedDevLabel.MainPump2.rawValue: Color.blue, FeedDevLabel.AuxPump1.rawValue: Color.cyan, FeedDevLabel.AuxPump2.rawValue: Color.black, FeedDevLabel.Feeder.rawValue: Color.red])
+            .chartForegroundStyleScale([FeedDevLabel.Skimmer.rawValue: Color.green, FeedDevLabel.MainPump1.rawValue: Color.orange, FeedDevLabel.MainPump2.rawValue: Color.blue, FeedDevLabel.AuxPump1.rawValue: Color.cyan, FeedDevLabel.AuxPump2.rawValue: Color.gray, FeedDevLabel.Feeder.rawValue: Color.red])
             .chartLegend(.visible)
             .frame(height: 300)
             .padding()
@@ -154,57 +154,195 @@ extension View {
     }
 }
 
+struct PhaseVisibility {
+    var section = Bool(false)
+    var subsection1 = Bool(false)
+    var subsection2 = Bool(false)
+}
+
 struct FeedProfileDisplayListView: View {
-    var displayData: FeedProfileDisplayData
-    @State var phase1ToggleSkimmer = Bool(true)
-    @State var phase1ToggleMPump1 = Bool(true)
-    @State var phase1ToggleMPump2 = Bool(true)
-    @State var phase1ToggleAPump1 = Bool(true)
-    @State var phase1ToggleAPump2 = Bool(true)
-    @State var phase2ToggleSkimmer = Bool(true)
-    @State var phase2ToggleMPump1 = Bool(true)
+    @ObservedObject var feedProfile: FeedProfile
     
-    @State var showingSection1 = false
-    @State var showingSubSection1_1 = false
-    @State var showingSubSection1_2 = false
-    @State var showingSection2 = false
+    @State var phaseVisibility = Array(repeating: PhaseVisibility(), count: 10)
 
     var body: some View {
-        DisclosureGroup("Phase 1", isExpanded: $showingSection1) {
-            DisclosureGroup("Pause", isExpanded: $showingSubSection1_1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2).padding(sides: [.left, .right])
+        DisclosureGroup("Phase 1", isExpanded: $phaseVisibility[0].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[0].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].pauseAPmp2).padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
-            DisclosureGroup("Feed", isExpanded: $showingSubSection1_2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase1ToggleSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase1ToggleMPump1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $phase1ToggleMPump2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $phase1ToggleAPump1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $phase1ToggleAPump2).padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[0].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].feedAPmp2).padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
-        DisclosureGroup("Phase 2", isExpanded: $showingSection2) {
-            Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $phase2ToggleSkimmer).padding(sides: [.left, .right])
-            Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $phase2ToggleMPump1).padding(sides: [.left, .right])
-        }
-        .padding(sides: [.left, .right])
+        DisclosureGroup("Phase 2", isExpanded: $phaseVisibility[1].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[1].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[1].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 3", isExpanded: $phaseVisibility[2].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[2].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[2].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[2].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[2].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[2].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[2].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 4", isExpanded: $phaseVisibility[3].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[3].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[3].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 5", isExpanded: $phaseVisibility[4].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[4].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[4].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 6", isExpanded: $phaseVisibility[5].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[5].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[5].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 7", isExpanded: $phaseVisibility[6].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[6].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[6].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 8", isExpanded: $phaseVisibility[7].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[7].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[7].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 9", isExpanded: $phaseVisibility[8].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[8].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[8].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
+        DisclosureGroup("Phase 10", isExpanded: $phaseVisibility[9].section) {
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[9].subsection1) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].pauseSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].pauseMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].pauseMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].pauseAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].pauseAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+            DisclosureGroup("Feed", isExpanded: $phaseVisibility[9].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].feedSkimmer).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].feedMPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].feedMPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].feedAPmp1).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].feedAPmp2).padding(sides: [.left, .right])
+            }.padding(sides: [.left, .right])
+        }.padding(sides: [.left, .right])
     }
 }
 
 struct FeedProfileDisplay: View {
-    var displayData: FeedProfileDisplayData
-
+    @ObservedObject var feedProfile: FeedProfile
+    
     var body: some View {
-        FeedProfileDisplayChartView(displayData: displayData)
-        FeedProfileDisplayListView(displayData: displayData)
+        @StateObject var displayData = FeedProfileDisplayData(feedProfile: feedProfile)
+        ScrollView(.vertical) {
+            FeedProfileDisplayChartView(displayData: displayData)
+            FeedProfileDisplayListView(feedProfile: feedProfile)
+        }
     }
 }
 
 struct FeedProfileDisplay_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileDisplay(displayData: FeedProfileDisplayData(feedProfile: FeedProfile(feedStringProfile: FeedStringProfile(ProfileID: "99", ProfileName: "Preview", Pause01Duration: "1", Pause01Skimmer: FeedDevLabel.On.rawValue, Pause01MPmp1: FeedDevLabel.Off.rawValue, Pause01MPmp2: FeedDevLabel.Off.rawValue, Pause01APmp1: FeedDevLabel.Off.rawValue, Pause01APmp2: FeedDevLabel.Off.rawValue, Feed01Duration: FeedDevLabel.Off.rawValue, Feed01Skimmer: FeedDevLabel.Off.rawValue, Feed01MPmp1: FeedDevLabel.Off.rawValue, Feed01MPmp2: FeedDevLabel.Off.rawValue, Feed01APmp1: FeedDevLabel.Off.rawValue, Feed01APmp2: FeedDevLabel.Off.rawValue, Pause02Duration: FeedDevLabel.Off.rawValue, Pause02Skimmer: FeedDevLabel.Off.rawValue, Pause02MPmp1: FeedDevLabel.Off.rawValue, Pause02MPmp2: FeedDevLabel.Off.rawValue, Pause02APmp1: FeedDevLabel.Off.rawValue, Pause02APmp2: FeedDevLabel.Off.rawValue, Feed02Duration: FeedDevLabel.Off.rawValue, Feed02Skimmer: FeedDevLabel.Off.rawValue, Feed02MPmp1: FeedDevLabel.Off.rawValue, Feed02MPmp2: FeedDevLabel.Off.rawValue, Feed02APmp1: FeedDevLabel.Off.rawValue, Feed02APmp2: FeedDevLabel.Off.rawValue, Pause03Duration: FeedDevLabel.Off.rawValue, Pause03Skimmer: FeedDevLabel.Off.rawValue, Pause03MPmp1: FeedDevLabel.Off.rawValue, Pause03MPmp2: FeedDevLabel.Off.rawValue, Pause03APmp1: FeedDevLabel.Off.rawValue, Pause03APmp2: FeedDevLabel.Off.rawValue, Feed03Duration: FeedDevLabel.Off.rawValue, Feed03Skimmer: FeedDevLabel.Off.rawValue, Feed03MPmp1: FeedDevLabel.Off.rawValue, Feed03MPmp2: FeedDevLabel.Off.rawValue, Feed03APmp1: FeedDevLabel.Off.rawValue, Feed03APmp2: FeedDevLabel.Off.rawValue, Pause04Duration: FeedDevLabel.Off.rawValue, Pause04Skimmer: FeedDevLabel.Off.rawValue, Pause04MPmp1: FeedDevLabel.Off.rawValue, Pause04MPmp2: FeedDevLabel.Off.rawValue, Pause04APmp1: FeedDevLabel.Off.rawValue, Pause04APmp2: FeedDevLabel.Off.rawValue, Feed04Duration: FeedDevLabel.Off.rawValue, Feed04Skimmer: FeedDevLabel.Off.rawValue, Feed04MPmp1: FeedDevLabel.Off.rawValue, Feed04MPmp2: FeedDevLabel.Off.rawValue, Feed04APmp1: FeedDevLabel.Off.rawValue, Feed04APmp2: FeedDevLabel.Off.rawValue, Pause05Duration: FeedDevLabel.Off.rawValue, Pause05Skimmer: FeedDevLabel.Off.rawValue, Pause05MPmp1: FeedDevLabel.Off.rawValue, Pause05MPmp2: FeedDevLabel.Off.rawValue, Pause05APmp1: FeedDevLabel.Off.rawValue, Pause05APmp2: FeedDevLabel.Off.rawValue, Feed05Duration: FeedDevLabel.Off.rawValue, Feed05Skimmer: FeedDevLabel.Off.rawValue, Feed05MPmp1: FeedDevLabel.Off.rawValue, Feed05MPmp2: FeedDevLabel.Off.rawValue, Feed05APmp1: FeedDevLabel.Off.rawValue, Feed05APmp2: FeedDevLabel.Off.rawValue, Pause06Duration: FeedDevLabel.Off.rawValue, Pause06Skimmer: FeedDevLabel.Off.rawValue, Pause06MPmp1: FeedDevLabel.Off.rawValue, Pause06MPmp2: FeedDevLabel.Off.rawValue, Pause06APmp1: FeedDevLabel.Off.rawValue, Pause06APmp2: FeedDevLabel.Off.rawValue, Feed06Duration: FeedDevLabel.Off.rawValue, Feed06Skimmer: FeedDevLabel.Off.rawValue, Feed06MPmp1: FeedDevLabel.Off.rawValue, Feed06MPmp2: FeedDevLabel.Off.rawValue, Feed06APmp1: FeedDevLabel.Off.rawValue, Feed06APmp2: FeedDevLabel.Off.rawValue, Pause07Duration: FeedDevLabel.Off.rawValue, Pause07Skimmer: FeedDevLabel.Off.rawValue, Pause07MPmp1: FeedDevLabel.Off.rawValue, Pause07MPmp2: FeedDevLabel.Off.rawValue, Pause07APmp1: FeedDevLabel.Off.rawValue, Pause07APmp2: FeedDevLabel.Off.rawValue, Feed07Duration: FeedDevLabel.Off.rawValue, Feed07Skimmer: FeedDevLabel.Off.rawValue, Feed07MPmp1: FeedDevLabel.Off.rawValue, Feed07MPmp2: FeedDevLabel.Off.rawValue, Feed07APmp1: FeedDevLabel.Off.rawValue, Feed07APmp2: FeedDevLabel.Off.rawValue, Pause08Duration: FeedDevLabel.Off.rawValue, Pause08Skimmer: FeedDevLabel.Off.rawValue, Pause08MPmp1: FeedDevLabel.Off.rawValue, Pause08MPmp2: FeedDevLabel.Off.rawValue, Pause08APmp1: FeedDevLabel.Off.rawValue, Pause08APmp2: FeedDevLabel.Off.rawValue, Feed08Duration: FeedDevLabel.Off.rawValue, Feed08Skimmer: FeedDevLabel.Off.rawValue, Feed08MPmp1: FeedDevLabel.Off.rawValue, Feed08MPmp2: FeedDevLabel.Off.rawValue, Feed08APmp1: FeedDevLabel.Off.rawValue, Feed08APmp2: FeedDevLabel.Off.rawValue, Pause09Duration: FeedDevLabel.Off.rawValue, Pause09Skimmer: FeedDevLabel.Off.rawValue, Pause09MPmp1: FeedDevLabel.Off.rawValue, Pause09MPmp2: FeedDevLabel.Off.rawValue, Pause09APmp1: FeedDevLabel.Off.rawValue, Pause09APmp2: FeedDevLabel.Off.rawValue, Feed09Duration: FeedDevLabel.Off.rawValue, Feed09Skimmer: FeedDevLabel.Off.rawValue, Feed09MPmp1: FeedDevLabel.Off.rawValue, Feed09MPmp2: FeedDevLabel.Off.rawValue, Feed09APmp1: FeedDevLabel.Off.rawValue, Feed09APmp2: FeedDevLabel.Off.rawValue, Pause10Duration: FeedDevLabel.Off.rawValue, Pause10Skimmer: FeedDevLabel.Off.rawValue, Pause10MPmp1: FeedDevLabel.Off.rawValue, Pause10MPmp2: FeedDevLabel.Off.rawValue, Pause10APmp1: FeedDevLabel.Off.rawValue, Pause10APmp2: FeedDevLabel.Off.rawValue, Feed10Duration: FeedDevLabel.Off.rawValue, Feed10Skimmer: FeedDevLabel.Off.rawValue, Feed10MPmp1: FeedDevLabel.Off.rawValue, Feed10MPmp2: FeedDevLabel.Off.rawValue, Feed10APmp1: FeedDevLabel.Off.rawValue, Feed10APmp2: FeedDevLabel.Off.rawValue))))
+        FeedProfileDisplay(feedProfile: FeedProfile(feedStringProfile: FeedStringProfile(ProfileID: "99", ProfileName: "Preview", Pause01Duration: "1", Pause01Skimmer: FeedDevLabel.On.rawValue, Pause01MPmp1: FeedDevLabel.Off.rawValue, Pause01MPmp2: FeedDevLabel.Off.rawValue, Pause01APmp1: FeedDevLabel.Off.rawValue, Pause01APmp2: FeedDevLabel.Off.rawValue, Feed01Duration: FeedDevLabel.Off.rawValue, Feed01Skimmer: FeedDevLabel.Off.rawValue, Feed01MPmp1: FeedDevLabel.Off.rawValue, Feed01MPmp2: FeedDevLabel.Off.rawValue, Feed01APmp1: FeedDevLabel.Off.rawValue, Feed01APmp2: FeedDevLabel.Off.rawValue, Pause02Duration: FeedDevLabel.Off.rawValue, Pause02Skimmer: FeedDevLabel.Off.rawValue, Pause02MPmp1: FeedDevLabel.Off.rawValue, Pause02MPmp2: FeedDevLabel.Off.rawValue, Pause02APmp1: FeedDevLabel.Off.rawValue, Pause02APmp2: FeedDevLabel.Off.rawValue, Feed02Duration: FeedDevLabel.Off.rawValue, Feed02Skimmer: FeedDevLabel.Off.rawValue, Feed02MPmp1: FeedDevLabel.Off.rawValue, Feed02MPmp2: FeedDevLabel.Off.rawValue, Feed02APmp1: FeedDevLabel.Off.rawValue, Feed02APmp2: FeedDevLabel.Off.rawValue, Pause03Duration: FeedDevLabel.Off.rawValue, Pause03Skimmer: FeedDevLabel.Off.rawValue, Pause03MPmp1: FeedDevLabel.Off.rawValue, Pause03MPmp2: FeedDevLabel.Off.rawValue, Pause03APmp1: FeedDevLabel.Off.rawValue, Pause03APmp2: FeedDevLabel.Off.rawValue, Feed03Duration: FeedDevLabel.Off.rawValue, Feed03Skimmer: FeedDevLabel.Off.rawValue, Feed03MPmp1: FeedDevLabel.Off.rawValue, Feed03MPmp2: FeedDevLabel.Off.rawValue, Feed03APmp1: FeedDevLabel.Off.rawValue, Feed03APmp2: FeedDevLabel.Off.rawValue, Pause04Duration: FeedDevLabel.Off.rawValue, Pause04Skimmer: FeedDevLabel.Off.rawValue, Pause04MPmp1: FeedDevLabel.Off.rawValue, Pause04MPmp2: FeedDevLabel.Off.rawValue, Pause04APmp1: FeedDevLabel.Off.rawValue, Pause04APmp2: FeedDevLabel.Off.rawValue, Feed04Duration: FeedDevLabel.Off.rawValue, Feed04Skimmer: FeedDevLabel.Off.rawValue, Feed04MPmp1: FeedDevLabel.Off.rawValue, Feed04MPmp2: FeedDevLabel.Off.rawValue, Feed04APmp1: FeedDevLabel.Off.rawValue, Feed04APmp2: FeedDevLabel.Off.rawValue, Pause05Duration: FeedDevLabel.Off.rawValue, Pause05Skimmer: FeedDevLabel.Off.rawValue, Pause05MPmp1: FeedDevLabel.Off.rawValue, Pause05MPmp2: FeedDevLabel.Off.rawValue, Pause05APmp1: FeedDevLabel.Off.rawValue, Pause05APmp2: FeedDevLabel.Off.rawValue, Feed05Duration: FeedDevLabel.Off.rawValue, Feed05Skimmer: FeedDevLabel.Off.rawValue, Feed05MPmp1: FeedDevLabel.Off.rawValue, Feed05MPmp2: FeedDevLabel.Off.rawValue, Feed05APmp1: FeedDevLabel.Off.rawValue, Feed05APmp2: FeedDevLabel.Off.rawValue, Pause06Duration: FeedDevLabel.Off.rawValue, Pause06Skimmer: FeedDevLabel.Off.rawValue, Pause06MPmp1: FeedDevLabel.Off.rawValue, Pause06MPmp2: FeedDevLabel.Off.rawValue, Pause06APmp1: FeedDevLabel.Off.rawValue, Pause06APmp2: FeedDevLabel.Off.rawValue, Feed06Duration: FeedDevLabel.Off.rawValue, Feed06Skimmer: FeedDevLabel.Off.rawValue, Feed06MPmp1: FeedDevLabel.Off.rawValue, Feed06MPmp2: FeedDevLabel.Off.rawValue, Feed06APmp1: FeedDevLabel.Off.rawValue, Feed06APmp2: FeedDevLabel.Off.rawValue, Pause07Duration: FeedDevLabel.Off.rawValue, Pause07Skimmer: FeedDevLabel.Off.rawValue, Pause07MPmp1: FeedDevLabel.Off.rawValue, Pause07MPmp2: FeedDevLabel.Off.rawValue, Pause07APmp1: FeedDevLabel.Off.rawValue, Pause07APmp2: FeedDevLabel.Off.rawValue, Feed07Duration: FeedDevLabel.Off.rawValue, Feed07Skimmer: FeedDevLabel.Off.rawValue, Feed07MPmp1: FeedDevLabel.Off.rawValue, Feed07MPmp2: FeedDevLabel.Off.rawValue, Feed07APmp1: FeedDevLabel.Off.rawValue, Feed07APmp2: FeedDevLabel.Off.rawValue, Pause08Duration: FeedDevLabel.Off.rawValue, Pause08Skimmer: FeedDevLabel.Off.rawValue, Pause08MPmp1: FeedDevLabel.Off.rawValue, Pause08MPmp2: FeedDevLabel.Off.rawValue, Pause08APmp1: FeedDevLabel.Off.rawValue, Pause08APmp2: FeedDevLabel.Off.rawValue, Feed08Duration: FeedDevLabel.Off.rawValue, Feed08Skimmer: FeedDevLabel.Off.rawValue, Feed08MPmp1: FeedDevLabel.Off.rawValue, Feed08MPmp2: FeedDevLabel.Off.rawValue, Feed08APmp1: FeedDevLabel.Off.rawValue, Feed08APmp2: FeedDevLabel.Off.rawValue, Pause09Duration: FeedDevLabel.Off.rawValue, Pause09Skimmer: FeedDevLabel.Off.rawValue, Pause09MPmp1: FeedDevLabel.Off.rawValue, Pause09MPmp2: FeedDevLabel.Off.rawValue, Pause09APmp1: FeedDevLabel.Off.rawValue, Pause09APmp2: FeedDevLabel.Off.rawValue, Feed09Duration: FeedDevLabel.Off.rawValue, Feed09Skimmer: FeedDevLabel.Off.rawValue, Feed09MPmp1: FeedDevLabel.Off.rawValue, Feed09MPmp2: FeedDevLabel.Off.rawValue, Feed09APmp1: FeedDevLabel.Off.rawValue, Feed09APmp2: FeedDevLabel.Off.rawValue, Pause10Duration: FeedDevLabel.Off.rawValue, Pause10Skimmer: FeedDevLabel.Off.rawValue, Pause10MPmp1: FeedDevLabel.Off.rawValue, Pause10MPmp2: FeedDevLabel.Off.rawValue, Pause10APmp1: FeedDevLabel.Off.rawValue, Pause10APmp2: FeedDevLabel.Off.rawValue, Feed10Duration: FeedDevLabel.Off.rawValue, Feed10Skimmer: FeedDevLabel.Off.rawValue, Feed10MPmp1: FeedDevLabel.Off.rawValue, Feed10MPmp2: FeedDevLabel.Off.rawValue, Feed10APmp1: FeedDevLabel.Off.rawValue, Feed10APmp2: FeedDevLabel.Off.rawValue)))
     }
 }

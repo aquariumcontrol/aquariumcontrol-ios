@@ -7,9 +7,9 @@
 
 import Foundation
 
-struct FeedProfile {
+class FeedProfile: ObservableObject {
 
-    var phases = [FeedProfilePhase]()
+    @Published var phases = [FeedProfilePhase]()
     let profileName: String
     let profileId: Int
     

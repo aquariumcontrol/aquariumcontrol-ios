@@ -7,19 +7,19 @@
 
 import Foundation
 
-struct FeedProfilePhase {
-    let pauseDuration: Double
-    let pauseSkimmer: Bool
-    let pauseMPmp1: Bool
-    let pauseMPmp2: Bool
-    let pauseAPmp1: Bool
-    let pauseAPmp2: Bool
-    let feedDuration: Double
-    let feedSkimmer: Bool
-    let feedMPmp1: Bool
-    let feedMPmp2: Bool
-    let feedAPmp1: Bool
-    let feedAPmp2: Bool
+class FeedProfilePhase {
+    @Published var pauseDuration: Double
+    @Published var pauseSkimmer: Bool
+    @Published var pauseMPmp1: Bool
+    @Published var pauseMPmp2: Bool
+    @Published var pauseAPmp1: Bool
+    @Published var pauseAPmp2: Bool
+    @Published var feedDuration: Double
+    @Published var feedSkimmer: Bool
+    @Published var feedMPmp1: Bool
+    @Published var feedMPmp2: Bool
+    @Published var feedAPmp1: Bool
+    @Published var feedAPmp2: Bool
 
     init(pauseStringDuration: String, pauseStringSkimmer: String, pauseStringMPmp1: String, pauseStringMPmp2: String, pauseStringAPmp1: String, pauseStringAPmp2: String, feedStringDuration: String, feedStringSkimmer: String, feedStringMPmp1: String, feedStringMPmp2: String, feedStringAPmp1: String, feedStringAPmp2: String) {
         pauseDuration = Double(pauseStringDuration) ?? 0.0

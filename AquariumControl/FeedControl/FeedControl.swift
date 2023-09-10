@@ -9,17 +9,17 @@ import SwiftUI
 
 struct FeedControl: View {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var feedGetProfiles: FeedProfileGetData
+    @ObservedObject var feedProfileGetData: FeedProfileGetData
     
     var body: some View {
         VStack {
             NavigationStack() {
                 List() {
                     Section("Feed profiles") {
-                        ForEach(feedGetProfiles.feedProfileData.indices, id:\.self) { profileIdx in
-                            NavigationLink(destination: FeedProfileDisplay(displayData: FeedProfileDisplayData(feedProfile: feedGetProfiles.feedProfileData[profileIdx]))) {
-                            Button("\(feedGetProfiles.feedProfileData[profileIdx].profileName)") {
-                                    print ("FeedControl: profile idx value for \(feedGetProfiles.feedProfileData[profileIdx].profileName) selected")
+                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
+                            NavigationLink(destination: FeedProfileDisplay(feedProfile: feedProfileGetData.feedProfileData[profileIdx])) {
+                            Button("\(feedProfileGetData.feedProfileData[profileIdx].profileName)") {
+                                    print ("FeedControl: profile idx value for \(feedProfileGetData.feedProfileData[profileIdx].profileName) selected")
                                 }
                             }
                         }
@@ -41,6 +41,6 @@ struct FeedControl: View {
 
 struct FeedControl_Previews: PreviewProvider {
     static var previews: some View {
-        FeedControl(feedGetProfiles: FeedProfileGetData(serverProfile: ServerProfileData().serverProfileSelection)).environmentObject(ServerProfileData())
+        FeedControl(feedProfileGetData: FeedProfileGetData(serverProfile: ServerProfileData().serverProfileSelection)).environmentObject(ServerProfileData())
     }
 }

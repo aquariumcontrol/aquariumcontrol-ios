@@ -7,7 +7,7 @@
 
 import Foundation
 
-class FeedProfileDisplayData {
+class FeedProfileDisplayData: ObservableObject {
     var timeSampleData = [FeedProfileDisplayDataSample]()
     
     let profileName: String
