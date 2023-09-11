@@ -20,8 +20,12 @@ import Foundation
                     if let data = data {
                         if let jsonString = String(data: data, encoding: .utf8) {
                             let jsonData = jsonString.data(using: .utf8)!
-                            let tempResult = try! JSONDecoder().decode(T.self, from: jsonData)
-                            completion(tempResult)
+                            do {
+                                let tempResult = try JSONDecoder().decode(T.self, from: jsonData)
+                                completion(tempResult)
+                            } catch let error {
+                                print("GetData: Error retrieving \(subPage) with API \(self.apiVersion)=\(error)")
+                            }
                         }
                     }
                 }
