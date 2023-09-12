@@ -168,173 +168,376 @@ struct FeedProfileDisplayListView: View {
     
     var body: some View {
 
-        @State var toggleValuePhase1PauseSkimmer: Bool = feedProfile.phases[0].pauseSkimmer
-/*
-        var toggleBindingPhase1PauseSkimmer = Binding<Bool> {toggleValuePhase1PauseSkimmer} set: {_ in feedProfileDisplayData.update(feedProfile: feedProfile)}
-*/
         DisclosureGroup("Phase 1", isExpanded: $phaseVisibility[0].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[0].subsection1) {
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].pauseSkimmer)
                     .onChange(of: feedProfile.phases[0].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
-
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[0].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[0].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[0].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[0].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[0].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].feedSkimmer)
+                    .onChange(of: feedProfile.phases[0].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].feedMPmp1)
+                    .onChange(of: feedProfile.phases[0].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[0].feedMPmp2)
+                    .onChange(of: feedProfile.phases[0].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[0].feedAPmp1)
+                    .onChange(of: feedProfile.phases[0].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[0].feedAPmp2)
+                    .onChange(of: feedProfile.phases[0].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 2", isExpanded: $phaseVisibility[1].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[1].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[1].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[1].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[1].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[1].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[1].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[1].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].feedSkimmer)
+                    .onChange(of: feedProfile.phases[1].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[1].feedMPmp1)
+                    .onChange(of: feedProfile.phases[1].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[1].feedMPmp2)
+                    .onChange(of: feedProfile.phases[1].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[1].feedAPmp1)
+                    .onChange(of: feedProfile.phases[1].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[1].feedAPmp2)
+                    .onChange(of: feedProfile.phases[1].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 3", isExpanded: $phaseVisibility[2].section) {
-            DisclosureGroup("Pause", isExpanded: $phaseVisibility[2].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[2].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[2].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2).padding(sides: [.left, .right])
+            DisclosureGroup("Pause", isExpanded: $phaseVisibility[2].subsection2) {
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[2].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[2].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[2].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[2].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[2].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[2].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[2].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[2].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].feedSkimmer)
+                    .onChange(of: feedProfile.phases[2].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2)
+                    .onChange(of: feedProfile.phases[2].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2)
+                    .onChange(of: feedProfile.phases[2].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2)
+                    .onChange(of: feedProfile.phases[2].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2)
+                    .onChange(of: feedProfile.phases[2].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 4", isExpanded: $phaseVisibility[3].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[3].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[3].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[3].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[3].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[3].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[3].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[3].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].feedSkimmer)
+                    .onChange(of: feedProfile.phases[3].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[3].feedMPmp1)
+                    .onChange(of: feedProfile.phases[3].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[3].feedMPmp2)
+                    .onChange(of: feedProfile.phases[3].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[3].feedAPmp1)
+                    .onChange(of: feedProfile.phases[3].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[3].feedAPmp2)
+                    .onChange(of: feedProfile.phases[3].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 5", isExpanded: $phaseVisibility[4].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[4].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[4].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[4].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[4].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[4].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[4].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[4].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].feedSkimmer)
+                    .onChange(of: feedProfile.phases[4].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[4].feedMPmp1)
+                    .onChange(of: feedProfile.phases[4].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[4].feedMPmp2)
+                    .onChange(of: feedProfile.phases[4].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[4].feedAPmp1)
+                    .onChange(of: feedProfile.phases[4].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[4].feedAPmp2)
+                    .onChange(of: feedProfile.phases[4].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 6", isExpanded: $phaseVisibility[5].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[5].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[5].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[5].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[5].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[5].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[5].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[5].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].feedSkimmer)
+                    .onChange(of: feedProfile.phases[5].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[5].feedMPmp1)
+                    .onChange(of: feedProfile.phases[5].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[5].feedMPmp2)
+                    .onChange(of: feedProfile.phases[5].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[5].feedAPmp1)
+                    .onChange(of: feedProfile.phases[5].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[5].feedAPmp2)
+                    .onChange(of: feedProfile.phases[5].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 7", isExpanded: $phaseVisibility[6].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[6].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[6].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[6].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[6].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[6].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[6].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[6].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].feedSkimmer)
+                    .onChange(of: feedProfile.phases[6].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].feedMPmp1)
+                    .onChange(of: feedProfile.phases[6].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[6].feedMPmp2)
+                    .onChange(of: feedProfile.phases[6].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[6].feedAPmp1)
+                    .onChange(of: feedProfile.phases[6].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[6].feedAPmp2)
+                    .onChange(of: feedProfile.phases[6].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 8", isExpanded: $phaseVisibility[7].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[7].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[7].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[7].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[7].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[7].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[7].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[7].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].feedSkimmer)
+                    .onChange(of: feedProfile.phases[7].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[7].feedMPmp1)
+                    .onChange(of: feedProfile.phases[7].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[7].feedMPmp2)
+                    .onChange(of: feedProfile.phases[7].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[7].feedAPmp1)
+                    .onChange(of: feedProfile.phases[7].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[7].feedAPmp2)
+                    .onChange(of: feedProfile.phases[7].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 9", isExpanded: $phaseVisibility[8].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[8].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[8].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[8].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[8].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[8].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[8].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[8].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].feedSkimmer)
+                    .onChange(of: feedProfile.phases[8].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[8].feedMPmp1)
+                    .onChange(of: feedProfile.phases[8].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[8].feedMPmp2)
+                    .onChange(of: feedProfile.phases[8].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[8].feedAPmp1)
+                    .onChange(of: feedProfile.phases[8].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[8].feedAPmp2)
+                    .onChange(of: feedProfile.phases[8].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
         DisclosureGroup("Phase 10", isExpanded: $phaseVisibility[9].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[9].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].pauseSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].pauseMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].pauseMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].pauseAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].pauseAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].pauseSkimmer)
+                    .onChange(of: feedProfile.phases[9].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].pauseMPmp1)
+                    .onChange(of: feedProfile.phases[9].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].pauseMPmp2)
+                    .onChange(of: feedProfile.phases[9].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].pauseAPmp1)
+                    .onChange(of: feedProfile.phases[9].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].pauseAPmp2)
+                    .onChange(of: feedProfile.phases[9].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[9].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].feedSkimmer).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].feedMPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].feedMPmp2).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].feedAPmp1).padding(sides: [.left, .right])
-                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].feedAPmp2).padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].feedSkimmer)
+                    .onChange(of: feedProfile.phases[9].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].feedMPmp1)
+                    .onChange(of: feedProfile.phases[9].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[9].feedMPmp2)
+                    .onChange(of: feedProfile.phases[9].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump1.rawValue, isOn: $feedProfile.phases[9].feedAPmp1)
+                    .onChange(of: feedProfile.phases[9].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
+                Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[9].feedAPmp2)
+                    .onChange(of: feedProfile.phases[9].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
         }.padding(sides: [.left, .right])
+
     }
 }
 

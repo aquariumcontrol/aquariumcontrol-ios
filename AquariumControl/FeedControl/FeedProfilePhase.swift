@@ -7,7 +7,20 @@
 
 import Foundation
 
-class FeedProfilePhase {
+class FeedProfilePhase: Hashable {
+    static func == (lhs: FeedProfilePhase, rhs: FeedProfilePhase) -> Bool {
+        return lhs.identifier == rhs.identifier
+    }
+    
+    var identifier: String {
+        return UUID().uuidString
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        return hasher.combine(identifier)
+    }
+     
+    let identified = UUID()
     @Published var pauseDuration: Double
     @Published var pauseSkimmer: Bool
     @Published var pauseMPmp1: Bool
