@@ -39,7 +39,7 @@ struct BallingAdjustDosing: View {
             .padding()
             Button("Set new values")
             {
-                print("BallingAdjustDosing: setting new values")
+                //print("BallingAdjustDosing: setting new values")
                 _ = BallingPostData(serverProfile: serverProfile, ballingSetVal: ballingSetVal)
             }
             .buttonStyle(.bordered)
