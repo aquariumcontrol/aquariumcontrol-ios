@@ -19,12 +19,11 @@ import Foundation
             return true
         }
         let result = newName.rangeOfCharacter(from: characterSet.inverted) != nil
-        //print("FeedProfilePostNewName: Testing string \(newName), result is \(result ? "not OK" : "OK")")
         return result
     }
     
     func completionHandler() {
-        print("FeedProfilePostNewName: Completion handler called.")
+        // reload data for correct display of increased feed profiles
         feedProfileGetData.loadData()
     }
     
