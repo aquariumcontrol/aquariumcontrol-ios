@@ -11,23 +11,20 @@ import Foundation
     @Published var feedProfileStringData: [FeedStringProfile]
     @Published var feedProfileData: [FeedProfile]
     
+    private let subPage = "getFeedProfiles.php"
+    private let serverProfile: ServerProfile?
+    
     func setFeedProfileData(feedProfileData: [FeedProfile]) {
         self.feedProfileData = feedProfileData
     }
     
-    init(serverProfile: ServerProfile?) {
-        feedProfileStringData = [FeedStringProfile]()
-        feedProfileData = [FeedProfile]()
-
+    func loadData() {
         guard
-            let serverProfile = serverProfile
+            let serverProfile = self.serverProfile
         else {
             print ("FeedProfileGetData: Invalid server profile.")
             return
         }
-        
-        let subPage = "getFeedProfiles.php"
-               
         GetData().decoded([FeedStringProfile].self, serverProfile: serverProfile, subPage: subPage) {
             data in
             var tempFeedProfileData = [FeedProfile]()
@@ -39,5 +36,13 @@ import Foundation
                 self.setFeedProfileData(feedProfileData: tempFeedProfileData)
             }
         }
+    }
+    
+    init(serverProfile: ServerProfile?) {
+        self.feedProfileStringData = [FeedStringProfile]()
+        self.feedProfileData = [FeedProfile]()
+        self.serverProfile = serverProfile
+                
+        loadData()
     }
 }

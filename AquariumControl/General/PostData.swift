@@ -16,7 +16,7 @@ enum PostLabel: String {
 class PostData: ObservableObject {
     let apiVersion = "v01"
     
-    init(serverProfile: ServerProfile?, subPage: String, additionalParameters: [String: String]?) {
+    init(serverProfile: ServerProfile?, subPage: String, additionalParameters: [String: String]?, completionHandler: @escaping () -> (Void)) {
         guard
             let serverProfile = serverProfile
         else {
@@ -67,6 +67,7 @@ class PostData: ObservableObject {
                     return
                 }
                 
+                completionHandler()
                 /*
                 // do whatever you want with the `data`, e.g.:
                 

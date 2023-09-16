@@ -15,6 +15,10 @@ enum RefillCommand {
 
 @MainActor class RefillPostData: ObservableObject {
     
+    func completionHandler() {
+        // don't need to wait for anything to complete
+    }
+
     init(serverProfile: ServerProfile?, command: RefillCommand) {
         var subPage: String
         
@@ -24,6 +28,6 @@ enum RefillCommand {
             case .Stop: subPage = "postStopRefillControl.php"
         }
         
-        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:nil)
+        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:nil, completionHandler: completionHandler)
     }
 }

@@ -15,6 +15,10 @@ enum BallingPostLabel: String {
 
 @MainActor class BallingPostData: ObservableObject {
     
+    func completionHandler() {
+        // don't need to wait for anything to complete
+    }
+    
     init(serverProfile: ServerProfile?, ballingSetVal : BallingSetVal) {
         let subPage = "postBallingSetVals.php"
         
@@ -25,6 +29,6 @@ enum BallingPostLabel: String {
             BallingPostLabel.volume.rawValue: String(ballingSetVal.dosingVolume)
         ]
 
-        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters)
+        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)
     }
 }

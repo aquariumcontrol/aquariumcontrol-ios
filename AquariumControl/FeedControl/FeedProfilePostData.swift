@@ -153,6 +153,10 @@ enum FeedProfilePostLabel: String {
 
 @MainActor class FeedProfilePostData: ObservableObject {
     
+    func completionHandler() {
+        // don't need to wait for anything to complete
+    }
+
     init(serverProfile: ServerProfile?, feedProfile : FeedProfile) {
         let subPage = "updateFeedProfile.php"
         
@@ -292,6 +296,6 @@ enum FeedProfilePostLabel: String {
             FeedProfilePostLabel.feed10APmp2.rawValue: (feedProfile.phases[9].feedAPmp2) ? "1" : "0",
         ]
 
-        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters)
+        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)
     }
 }

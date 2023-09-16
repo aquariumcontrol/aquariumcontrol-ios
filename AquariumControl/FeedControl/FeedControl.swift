@@ -23,6 +23,9 @@ struct FeedControl: View {
                             }
                         }
                     }
+                    NavigationLink(destination: FeedProfileCreateNew(serverProfile: serverProfileData.serverProfileSelection, feedProfileGetData: feedProfileGetData)) {
+                        Button("Create new feed profile") {}
+                    }
                     Section("Feed history") {
                         NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
                             Button("View feed events of last 24h") {}
