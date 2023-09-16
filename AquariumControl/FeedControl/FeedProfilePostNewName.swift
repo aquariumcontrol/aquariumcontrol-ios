@@ -10,7 +10,6 @@ import Foundation
 @MainActor class FeedProfilePostNewName: ObservableObject {
     private let feedProfileGetData: FeedProfileGetData
     static let characterSet = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
-
     
     static func checkNameIsInvalid(newName: String) -> Bool {
         // inspired by https://stackoverflow.com/questions/27703039/check-if-string-contains-special-characters-in-swift

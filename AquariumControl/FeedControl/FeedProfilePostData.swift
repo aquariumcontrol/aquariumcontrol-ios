@@ -9,7 +9,8 @@ import Foundation
 
 enum FeedProfilePostLabel: String {
     case profileName = "ProfileName"
-    
+    case profileId = "ProfileId"
+
     case pause01Duration = "pause01Duration"
     case pause01Skimmer = "pause01Skimmer"
     case pause01MPmp1 = "pause01MPmp1"

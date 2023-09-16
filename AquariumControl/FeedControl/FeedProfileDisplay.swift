@@ -160,16 +160,60 @@ struct PhaseVisibility {
     var subsection2 = Bool(false)
 }
 
+struct DecNumTextField: View {
+    @Binding var duration: Double
+    private let formatter: NumberFormatter
+    
+    init(duration: Binding<Double>, formatter: NumberFormatter) {
+        self._duration = duration
+        self.formatter = formatter
+    }
+    
+    var body: some View {
+        HStack {
+            Text("Duration")
+            TextField("seconds", value: $duration, formatter: formatter)
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+        }
+        .padding()
+    }
+}
+
 struct FeedProfileDisplayListView: View {
     @ObservedObject var feedProfile: FeedProfile
     @ObservedObject var feedProfileDisplayData: FeedProfileDisplayData
     
     @State var phaseVisibility = Array(repeating: PhaseVisibility(), count: 10)
+    @State var pauseDurationStrings: [String]
+    @State var feedDurationStrings: [String]
     
-    var body: some View {
+    @State var pauseDurationString: String
+    
+    private let formatter = NumberFormatter()
 
+    init(feedProfile: FeedProfile, feedProfileDisplayData: FeedProfileDisplayData) {
+        formatter.numberStyle = .decimal
+        formatter.maximumFractionDigits = 2
+        pauseDurationString = String(feedProfile.phases[0].pauseDuration)
+        self.feedProfile = feedProfile
+        self.feedProfileDisplayData = feedProfileDisplayData
+
+        // initialize array with strings calculated from duration of feed profile phases
+        pauseDurationStrings = Array(repeating: String(), count: 10)
+        feedDurationStrings = Array(repeating: String(), count: 10)
+        for idx in 0...9 {
+            //print("FeedProfileDisplayListView: feedProfile.phases[\(idx)].pauseDuration=\(feedProfile.phases[idx].pauseDuration) feedProfile.phases[\(idx)].feedDuration=\(feedProfile.phases[idx].feedDuration)")
+            pauseDurationStrings[idx] = String(feedProfile.phases[idx].pauseDuration)
+            feedDurationStrings[idx] = String(feedProfile.phases[idx].feedDuration)
+        }
+    }
+
+    var body: some View {
         DisclosureGroup("Phase 1", isExpanded: $phaseVisibility[0].section) {
+            
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[0].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[0].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].pauseSkimmer)
                     .onChange(of: feedProfile.phases[0].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -187,6 +231,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[0].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[0].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].feedSkimmer)
                     .onChange(of: feedProfile.phases[0].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -207,6 +252,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 2", isExpanded: $phaseVisibility[1].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[1].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[1].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].pauseSkimmer)
                     .onChange(of: feedProfile.phases[1].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -224,6 +270,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[1].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[1].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[1].feedSkimmer)
                     .onChange(of: feedProfile.phases[1].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -244,6 +291,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 3", isExpanded: $phaseVisibility[2].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[2].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[2].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].pauseSkimmer)
                     .onChange(of: feedProfile.phases[2].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -261,6 +309,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[2].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[2].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[2].feedSkimmer)
                     .onChange(of: feedProfile.phases[2].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -281,6 +330,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 4", isExpanded: $phaseVisibility[3].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[3].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[3].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].pauseSkimmer)
                     .onChange(of: feedProfile.phases[3].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -298,6 +348,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[3].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[3].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[3].feedSkimmer)
                     .onChange(of: feedProfile.phases[3].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -318,6 +369,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 5", isExpanded: $phaseVisibility[4].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[4].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[4].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].pauseSkimmer)
                     .onChange(of: feedProfile.phases[4].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -335,6 +387,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[4].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[4].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[4].feedSkimmer)
                     .onChange(of: feedProfile.phases[4].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -355,6 +408,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 6", isExpanded: $phaseVisibility[5].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[5].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[5].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].pauseSkimmer)
                     .onChange(of: feedProfile.phases[5].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -372,6 +426,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[5].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[5].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[5].feedSkimmer)
                     .onChange(of: feedProfile.phases[5].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -392,6 +447,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 7", isExpanded: $phaseVisibility[6].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[6].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[6].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].pauseSkimmer)
                     .onChange(of: feedProfile.phases[6].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -409,7 +465,8 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[6].subsection2) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].feedSkimmer)
+               DecNumTextField(duration: $feedProfile.phases[6].feedDuration, formatter: formatter)
+               Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[6].feedSkimmer)
                     .onChange(of: feedProfile.phases[6].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[6].feedMPmp1)
@@ -429,6 +486,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 8", isExpanded: $phaseVisibility[7].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[7].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[7].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].pauseSkimmer)
                     .onChange(of: feedProfile.phases[7].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -446,6 +504,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[7].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[7].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[7].feedSkimmer)
                     .onChange(of: feedProfile.phases[7].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -466,6 +525,7 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 9", isExpanded: $phaseVisibility[8].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[8].subsection1) {
+                DecNumTextField(duration: $feedProfile.phases[8].pauseDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].pauseSkimmer)
                     .onChange(of: feedProfile.phases[8].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -483,6 +543,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[8].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[8].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[8].feedSkimmer)
                     .onChange(of: feedProfile.phases[8].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -503,7 +564,8 @@ struct FeedProfileDisplayListView: View {
 
         DisclosureGroup("Phase 10", isExpanded: $phaseVisibility[9].section) {
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[9].subsection1) {
-                Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].pauseSkimmer)
+               DecNumTextField(duration: $feedProfile.phases[9].pauseDuration, formatter: formatter)
+               Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].pauseSkimmer)
                     .onChange(of: feedProfile.phases[9].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[9].pauseMPmp1)
@@ -520,6 +582,7 @@ struct FeedProfileDisplayListView: View {
                     .padding(sides: [.left, .right])
             }.padding(sides: [.left, .right])
             DisclosureGroup("Feed", isExpanded: $phaseVisibility[9].subsection2) {
+                DecNumTextField(duration: $feedProfile.phases[9].feedDuration, formatter: formatter)
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[9].feedSkimmer)
                     .onChange(of: feedProfile.phases[9].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
@@ -547,6 +610,7 @@ struct FeedProfileDisplay: View {
     private var feedProfileGetData: FeedProfileGetData
     private var serverProfile: ServerProfile?
     @StateObject var displayData: FeedProfileDisplayData
+    @State private var showExecutionAlertNotification = Bool(false)
 
     init(feedProfile: FeedProfile, serverProfile: ServerProfile?, feedProfileGetData: FeedProfileGetData) {
         self.feedProfile = feedProfile
@@ -566,6 +630,15 @@ struct FeedProfileDisplay: View {
             }
             FeedProfileDisplayListView(feedProfile: feedProfile, feedProfileDisplayData: displayData)
             if (serverProfile != nil) {
+                Button("Execute feed profile") {
+                    _ = FeedProfilePostExecute(serverProfile: serverProfile, profileIdToBeExecuted: feedProfile.profileId)
+                    showExecutionAlertNotification = true
+                }
+                .buttonStyle(.bordered)
+                .alert("Sent execution request to controller", isPresented: $showExecutionAlertNotification) {
+                    Button("OK", role: .cancel) { }
+                }
+
                 Button("Delete feed profile") {
                     _ = FeedProfilePostRemove(serverProfile: serverProfile, nameToBeRemoved: feedProfile.profileName, feedProfileGetData: feedProfileGetData)
                     dismiss()
