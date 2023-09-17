@@ -46,12 +46,9 @@ struct FeedControl: View {
                     }
                     Section("Feed schedule entries") {
                         ForEach(feedScheduleGetEntries.feedScheduleEntries.indices, id:\.self) { profileIdx in
-                            let feedScheduleEntry = feedScheduleGetEntries.feedScheduleEntries[profileIdx]
-//                            NavigationLink(destination: FeedScheduleProfile(serverProfile: serverProfileData.serverProfileSelection!, feedProfile: feedProfile)) {
-                            let timeStampString = dateFormatter.string(from: feedScheduleEntry.timestamp)
-                            let repeatDailyString = feedScheduleEntry.repeatDaily ? "Yes" : "No"
-                            Button("\(timeStampString): \(feedScheduleEntry.profileName) [Daily: \(repeatDailyString)]") {}
-//                            }
+                            NavigationLink(destination: FeedScheduleRemoveEntry(serverProfile: serverProfileData.serverProfileSelection!, feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx])) {
+                            Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
+                            }
                         }
                     }
                     Section("Feed history") {

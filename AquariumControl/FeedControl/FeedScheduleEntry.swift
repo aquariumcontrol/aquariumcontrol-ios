@@ -7,16 +7,24 @@
 
 import Foundation
 
-struct FeedScheduleEntry: Codable, Identifiable {
+struct FeedScheduleEntry {
     let id: UUID
     let timestamp: Date
     let profileName: String
     let repeatDaily: Bool
+    let dateFormatter: DateFormatter
+    
+    var stringRepresentation: String {
+        let timeStampString = dateFormatter.string(from: timestamp)
+        let repeatDailyString = repeatDaily ? "Yes" : "No"
+        return "\(timeStampString): \(profileName) [Daily: \(repeatDailyString)]"
+    }
     
     init(feedStringScheduleEntry: FeedStringScheduleEntry, dateFormatter: DateFormatter) {
-        id = UUID()
-        timestamp = dateFormatter.date(from: feedStringScheduleEntry.TimeStamp) ?? Date()
-        profileName = feedStringScheduleEntry.ProfileName
-        repeatDaily = (feedStringScheduleEntry.IsDaily == "1")
+        self.id = UUID()
+        self.timestamp = dateFormatter.date(from: feedStringScheduleEntry.TimeStamp) ?? Date()
+        self.profileName = feedStringScheduleEntry.ProfileName
+        self.repeatDaily = (feedStringScheduleEntry.IsDaily == "1")
+        self.dateFormatter = dateFormatter
     }
 }
