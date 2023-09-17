@@ -1,0 +1,49 @@
+//
+//  FeedScheduleGetEntries.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 17.09.23.
+//
+
+import Foundation
+
+@MainActor class FeedScheduleGetEntries : ObservableObject {
+    @Published var feedScheduleEntries: [FeedScheduleEntry]
+    
+    private let subPage = "getFeedSchedule.php"
+    private let serverProfile: ServerProfile?
+    
+    func setFeedScheduleEntries(feedScheduleEntries: [FeedScheduleEntry]) {
+        self.feedScheduleEntries = feedScheduleEntries
+    }
+    
+    func loadData() {
+        guard
+            let serverProfile = self.serverProfile
+        else {
+            print ("FeedScheduleGetEntries: Invalid server profile.")
+            return
+        }
+        GetData().decoded([FeedStringScheduleEntry].self, serverProfile: serverProfile, subPage: subPage) {
+            data in
+            var tempFeedScheduleEntries = [FeedScheduleEntry]()
+
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+
+            for stringSample in data {
+                tempFeedScheduleEntries.append(FeedScheduleEntry(feedStringScheduleEntry: stringSample, dateFormatter: dateFormatter))
+            }
+            Task {
+                self.setFeedScheduleEntries(feedScheduleEntries: tempFeedScheduleEntries)
+            }
+        }
+    }
+    
+    init(serverProfile: ServerProfile?) {
+        self.feedScheduleEntries = [FeedScheduleEntry]()
+        self.serverProfile = serverProfile
+                
+        loadData()
+    }
+}
