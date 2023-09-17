@@ -22,7 +22,7 @@ import Foundation
 
             // setup dictionary with additional parameters
             let additionalParameters: [String: String] = [
-                FeedProfilePostLabel.profileId.rawValue: profileIdString
+                FeedControlPostLabel.profileId.rawValue: profileIdString
             ]
             
             _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)

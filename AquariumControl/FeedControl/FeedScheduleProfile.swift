@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct FeedScheduleProfile: View {
+    @Environment(\.dismiss) var dismiss
     @ObservedObject var serverProfile: ServerProfile
     @ObservedObject var feedProfile: FeedProfile
     @State private var repeatDaily = Bool(true)
@@ -24,6 +25,11 @@ struct FeedScheduleProfile: View {
             .datePickerStyle(.graphical)
             Toggle("Repeat daily", isOn: $repeatDaily)
                 .padding(sides: [.left, .right])
+            Button("Create schedule entry") {
+                _ = FeedSchedulePostNewEntry(serverProfile: serverProfile, feedProfile: feedProfile, date: executionDate, repeatDaily: repeatDaily)
+                dismiss()
+            }
+            .buttonStyle(.bordered)
         }
         .padding()
     }
