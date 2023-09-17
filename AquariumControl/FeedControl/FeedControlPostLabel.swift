@@ -11,7 +11,7 @@ enum FeedControlPostLabel: String {
     case profileName = "ProfileName"
     case profileId = "ProfileId"
 
-    case timestamp = "Timestamp"
+    case timestamp = "TimeStamp"
     case repeatDaily = "RepeatDaily"
     
     case pause01Duration = "pause01Duration"

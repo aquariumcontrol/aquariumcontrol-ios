@@ -46,8 +46,8 @@ struct FeedControl: View {
                     }
                     Section("Feed schedule entries") {
                         ForEach(feedScheduleGetEntries.feedScheduleEntries.indices, id:\.self) { profileIdx in
-                            NavigationLink(destination: FeedScheduleRemoveEntry(serverProfile: serverProfileData.serverProfileSelection!, feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx])) {
-                            Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
+                            NavigationLink(destination: FeedScheduleRemoveEntry(serverProfile: serverProfileData.serverProfileSelection!, feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], feedScheduleGetEntries: feedScheduleGetEntries)) {
+                                Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
                             }
                         }
                     }

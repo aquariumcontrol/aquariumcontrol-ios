@@ -8,11 +8,17 @@
 import SwiftUI
 
 struct FeedScheduleRemoveEntry: View {
+    @Environment(\.dismiss) var dismiss
     @ObservedObject var serverProfile: ServerProfile
     @Binding var feedScheduleEntry: FeedScheduleEntry
+    @ObservedObject var feedScheduleGetEntries: FeedScheduleGetEntries
+    
     var body: some View {
         Text("Feed schedule entry \(feedScheduleEntry.stringRepresentation)").font(.headline)
-        Button("Remove feed schedule entry") {}
+        Button("Remove feed schedule entry") {
+            _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfile, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries)
+            dismiss()
+        }
             .buttonStyle(.bordered)
     }
 }
