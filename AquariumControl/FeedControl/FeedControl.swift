@@ -15,7 +15,7 @@ struct FeedControl: View {
         VStack {
             NavigationStack() {
                 List() {
-                    Section("Feed profiles") {
+                    Section("Feed profile modification") {
                         ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
                             let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
                             NavigationLink(destination: FeedProfileDisplay(feedProfile: feedProfile, serverProfile: serverProfileData.serverProfileSelection, feedProfileGetData: feedProfileGetData)) {
@@ -25,6 +25,14 @@ struct FeedControl: View {
                     }
                     NavigationLink(destination: FeedProfileCreateNew(serverProfile: serverProfileData.serverProfileSelection, feedProfileGetData: feedProfileGetData)) {
                         Button("Create new feed profile") {}
+                    }
+                    Section("Feed profile scheduling") {
+                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
+                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
+                            NavigationLink(destination: FeedScheduleProfile(serverProfile: serverProfileData.serverProfileSelection!, feedProfile: feedProfile)) {
+                                Button("\(feedProfile.profileName)") {}
+                            }
+                        }
                     }
                     Section("Feed history") {
                         NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {

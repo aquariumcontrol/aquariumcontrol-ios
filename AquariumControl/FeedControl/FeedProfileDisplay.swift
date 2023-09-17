@@ -611,7 +611,7 @@ struct FeedProfileDisplay: View {
     private var serverProfile: ServerProfile?
     @StateObject var displayData: FeedProfileDisplayData
     @State private var showExecutionAlertNotification = Bool(false)
-
+    
     init(feedProfile: FeedProfile, serverProfile: ServerProfile?, feedProfileGetData: FeedProfileGetData) {
         self.feedProfile = feedProfile
         self.serverProfile = serverProfile
@@ -638,7 +638,6 @@ struct FeedProfileDisplay: View {
                 .alert("Sent execution request to controller", isPresented: $showExecutionAlertNotification) {
                     Button("OK", role: .cancel) { }
                 }
-
                 Button("Delete feed profile") {
                     _ = FeedProfilePostRemove(serverProfile: serverProfile, nameToBeRemoved: feedProfile.profileName, feedProfileGetData: feedProfileGetData)
                     dismiss()
