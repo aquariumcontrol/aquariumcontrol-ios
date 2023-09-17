@@ -15,7 +15,7 @@ struct FeedScheduleEntry: Codable, Identifiable {
     
     init(feedStringScheduleEntry: FeedStringScheduleEntry, dateFormatter: DateFormatter) {
         id = UUID()
-        timestamp = dateFormatter.date(from: feedStringScheduleEntry.Timestamp) ?? Date()
+        timestamp = dateFormatter.date(from: feedStringScheduleEntry.TimeStamp) ?? Date()
         profileName = feedStringScheduleEntry.ProfileName
         repeatDaily = (feedStringScheduleEntry.IsDaily == "1")
     }

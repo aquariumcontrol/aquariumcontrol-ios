@@ -9,8 +9,8 @@ import SwiftUI
 
 struct FeedHistory: View {
     @ObservedObject var feedHistoryGetData: FeedHistoryGetData
-    let scope: HistoryScope
-    let dateFormatter: DateFormatter
+    private let scope: HistoryScope
+    private let dateFormatter: DateFormatter
     
     func getScopeText(scope: HistoryScope)->String {
         switch (scope) {

@@ -8,7 +8,7 @@
 import Foundation
 
 struct FeedStringScheduleEntry: Codable {
-    let Timestamp: String
+    let TimeStamp: String
     let ProfileName: String
     let IsDaily: String
 }

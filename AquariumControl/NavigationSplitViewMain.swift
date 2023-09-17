@@ -38,7 +38,7 @@ struct NavigationSplitViewMain: View {
                 BallingControl(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.FeedControl.rawValue) {
-                FeedControl(feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection))
+                FeedControl(feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection), feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
             }
             else {
                 VStack {

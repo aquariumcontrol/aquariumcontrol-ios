@@ -34,6 +34,7 @@ import Foundation
             for stringSample in data {
                 tempFeedScheduleEntries.append(FeedScheduleEntry(feedStringScheduleEntry: stringSample, dateFormatter: dateFormatter))
             }
+            //print("FeedScheduleGetEntries: Retrieved \(tempFeedScheduleEntries.count) entries.")
             Task {
                 self.setFeedScheduleEntries(feedScheduleEntries: tempFeedScheduleEntries)
             }
