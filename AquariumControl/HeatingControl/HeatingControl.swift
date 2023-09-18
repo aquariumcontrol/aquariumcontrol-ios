@@ -10,17 +10,21 @@ import SwiftUI
 struct HeatingControl: View {
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var heatingGetControlData: HeatingGetControlData
+    
     var body: some View {
         VStack {
             if (heatingGetControlData.heatingControlData.isEmpty) {
                 Text("Error: Could not retrieve set values.")
             }
             else {
-                let heatingControlParameters = heatingGetControlData.heatingControlData.first!
-                Text("Switch off temperature=\(heatingControlParameters.heatingSwitchOffTemp)")
-                Text("Switch on temperature=\(heatingControlParameters.heatingSwitchOnTemp)")
+                let heatingSwitchOffTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOnTemp)
+                let heatingSwitchOnTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOffTemp)
+                Text("Switch off temperature=\(heatingSwitchOffTempString)°C")
+                Text("Switch on temperature=\(heatingSwitchOnTempString)°C")
+                RangedSliderView(sliderLowPos: $heatingGetControlData.heatingSwitchOnTemp, sliderHighPos: $heatingGetControlData.heatingSwitchOffTemp, bounds: 10...40)
             }
         }
+        .padding()
     }
 }
 

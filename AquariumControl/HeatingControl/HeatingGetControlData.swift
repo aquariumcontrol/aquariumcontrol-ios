@@ -10,9 +10,13 @@ import Foundation
 @MainActor class HeatingGetControlData: ObservableObject {
     @Published var heatingControlStringData: [HeatingControlStringData]
     @Published var heatingControlData: [HeatingControlData]
+    @Published var heatingSwitchOnTemp: Double
+    @Published var heatingSwitchOffTemp: Double
     
     func setHeatingControlData(heatingControlData: [HeatingControlData]) {
         self.heatingControlData = heatingControlData
+        self.heatingSwitchOnTemp = heatingControlData.first!.heatingSwitchOnTemp
+        self.heatingSwitchOffTemp = heatingControlData.first!.heatingSwitchOffTemp
     }
     
     init(serverProfile: ServerProfile?) {
@@ -21,6 +25,8 @@ import Foundation
         else {
             heatingControlStringData = [HeatingControlStringData]()
             heatingControlData = [HeatingControlData]()
+            heatingSwitchOnTemp = Double(-10.0)
+            heatingSwitchOffTemp = Double(10.0)
             print ("HeatingGetControlData: Invalid server profile.")
             return
         }
@@ -29,6 +35,8 @@ import Foundation
         
         self.heatingControlData = [HeatingControlData]()
         self.heatingControlStringData = [HeatingControlStringData]()
+        self.heatingSwitchOnTemp = Double(-10.0)
+        self.heatingSwitchOffTemp = Double(10.0)
         
         GetData().decoded([HeatingControlStringData].self, serverProfile: serverProfile, subPage: subPage) {
             data in
