@@ -9,14 +9,16 @@
 import SwiftUI
 
 struct RangedSliderView: View {
-    @Binding var sliderLowPos: Double
-    @Binding var sliderHighPos: Double
-    let sliderBounds: ClosedRange<Int>
+    @Binding var sliderLowVal: Double
+    @Binding var sliderHighVal: Double
+    let sliderMinVal: Double
+    let sliderMaxVal: Double
     
-    public init(sliderLowPos: Binding<Double>, sliderHighPos: Binding<Double>, bounds: ClosedRange<Int>) {
-        self._sliderLowPos = sliderLowPos
-        self._sliderHighPos = sliderHighPos
-        self.sliderBounds = bounds
+    public init(sliderLowVal: Binding<Double>, sliderHighVal: Binding<Double>, sliderMinVal: Double, sliderMaxVal: Double) {
+        self._sliderLowVal = sliderLowVal
+        self._sliderHighVal = sliderHighVal
+        self.sliderMaxVal = sliderMaxVal
+        self.sliderMinVal = sliderMinVal
     }
     
     var body: some View {
@@ -33,48 +35,49 @@ struct RangedSliderView: View {
                 .fill(Color.black)
                 .frame(height: 4)
             ZStack {
-                let sliderBoundDifference = sliderBounds.count - 1
-                let _ = print("sliderBoundDifference=\(sliderBoundDifference)")
-                let stepWidthInPixel = CGFloat(sliderSize.width) / CGFloat(sliderBoundDifference)
+                let _ = print("sliderLowVal=\(sliderLowVal) sliderHighVal=\(sliderHighVal)")
+                let _ = print("slidersize.width=\(sliderSize.width)")
+                let sliderDeltaMaxMinVal = sliderMaxVal - sliderMinVal
+                let stepWidthInPixel = CGFloat(sliderSize.width) / CGFloat(sliderDeltaMaxMinVal)
+                let _ = print("sliderDeltaMaxMinVal=\(sliderDeltaMaxMinVal) stepWidthInPixel=\(stepWidthInPixel)")
+                
                 // Calculate Left Thumb initial position
-                let leftThumbLocation: CGFloat = sliderLowPos == Double(sliderBounds.lowerBound)
-                    ? 0
-                    : CGFloat(sliderLowPos - Double(sliderBounds.lowerBound)) * stepWidthInPixel
+                let leftThumbLocation: CGFloat = CGFloat((max(sliderMinVal, min(sliderMaxVal, sliderLowVal)) - sliderMinVal) * stepWidthInPixel)
                 
                 // Calculate right thumb initial position
-                let rightThumbLocation = CGFloat(sliderHighPos) * stepWidthInPixel
-                
+                let rightThumbLocation: CGFloat = CGFloat((max(sliderMinVal, min(sliderMaxVal, sliderHighVal)) - sliderMinVal) * stepWidthInPixel)
+                let _ = print("leftThumbLocation=\(leftThumbLocation) rightThumbLocation=\(rightThumbLocation)")
+
                 // Path between both handles
                 lineBetweenThumbs(from: .init(x: leftThumbLocation, y: sliderViewYCenter), to: .init(x: rightThumbLocation, y: sliderViewYCenter))
                 
                 // Left Thumb Handle
                 let leftThumbPoint = CGPoint(x: leftThumbLocation, y: sliderViewYCenter)
-                thumbView(position: leftThumbPoint, value: Double(sliderLowPos))
+                thumbView(position: leftThumbPoint, value: Double(sliderLowVal), textBelowGraph: true)
                     .highPriorityGesture(DragGesture().onChanged { dragValue in
                         
                         let dragLocation = dragValue.location
                         let xThumbOffset = min(max(0, dragLocation.x), sliderSize.width)
                         
-                        let newValue = Double(sliderBounds.lowerBound) + Double(xThumbOffset / stepWidthInPixel)
+                        let newValue = Double(sliderMinVal + xThumbOffset / stepWidthInPixel)
                         
                         // Stop the range thumbs from colliding each other
-                        if newValue < sliderHighPos {
-                            sliderLowPos = newValue
+                        if newValue < sliderHighVal {
+                            sliderLowVal = newValue
                         }
                     })
                 
                 // Right Thumb Handle
-                thumbView(position: CGPoint(x: rightThumbLocation, y: sliderViewYCenter), value: sliderHighPos)
+                thumbView(position: CGPoint(x: rightThumbLocation, y: sliderViewYCenter), value: sliderHighVal, textBelowGraph: false)
                     .highPriorityGesture(DragGesture().onChanged { dragValue in
                         let dragLocation = dragValue.location
                         let xThumbOffset = min(max(CGFloat(leftThumbLocation), dragLocation.x), sliderSize.width)
                         
-                        var newValue = Double(xThumbOffset / stepWidthInPixel) // convert back the value bound
-                        newValue = min(newValue, Double(sliderBounds.upperBound))
+                        let newValue = Double(sliderMinVal + xThumbOffset / stepWidthInPixel) // convert back the value bound
                         
                         // Stop the range thumbs from colliding each other
-                        if newValue > sliderLowPos {
-                            sliderHighPos = newValue
+                        if newValue > sliderLowVal {
+                            sliderHighVal = newValue
                         }
                     })
             }
@@ -88,12 +91,12 @@ struct RangedSliderView: View {
         }.stroke(Color.black, lineWidth: 4)
     }
     
-    @ViewBuilder func thumbView(position: CGPoint, value: Double) -> some View {
+    @ViewBuilder func thumbView(position: CGPoint, value: Double, textBelowGraph: Bool) -> some View {
         ZStack {
             Text(String(format: "%.1f", value))
                 .font(.body)
 //                .font(.secondaryFont(weight: .semibold, size: 10))
-                .offset(y: -20)
+                .offset(y: textBelowGraph ? -20 : 20)
             Circle()
                 .frame(width: 24, height: 24)
                 .foregroundColor(.black)

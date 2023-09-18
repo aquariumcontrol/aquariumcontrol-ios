@@ -17,12 +17,14 @@ struct HeatingControl: View {
                 Text("Error: Could not retrieve set values.")
             }
             else {
-                let heatingSwitchOffTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOnTemp)
-                let heatingSwitchOnTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOffTemp)
+                let heatingSwitchOffTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOffTemp)
+                let heatingSwitchOnTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOnTemp)
                 Text("Switch off temperature=\(heatingSwitchOffTempString)°C")
                 Text("Switch on temperature=\(heatingSwitchOnTempString)°C")
-                RangedSliderView(sliderLowPos: $heatingGetControlData.heatingSwitchOnTemp, sliderHighPos: $heatingGetControlData.heatingSwitchOffTemp, bounds: 10...40)
+                RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
             }
+            Button("Update heating control parameter") {}
+                .buttonStyle(.bordered)
         }
         .padding()
     }
