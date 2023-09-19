@@ -32,7 +32,7 @@ struct RangedSliderView: View {
         let sliderViewYCenter = sliderSize.height / 2
         ZStack {
             RoundedRectangle(cornerRadius: 2)
-                .fill(Color.black)
+                .fill(Color.primary)
                 .frame(height: 4)
             ZStack {
                 let _ = print("sliderLowVal=\(sliderLowVal) sliderHighVal=\(sliderHighVal)")
@@ -88,18 +88,17 @@ struct RangedSliderView: View {
         Path { path in
             path.move(to: from)
             path.addLine(to: to)
-        }.stroke(Color.black, lineWidth: 4)
+        }.stroke(Color.primary, lineWidth: 4)
     }
     
     @ViewBuilder func thumbView(position: CGPoint, value: Double, textBelowGraph: Bool) -> some View {
         ZStack {
             Text(String(format: "%.1f", value))
                 .font(.body)
-//                .font(.secondaryFont(weight: .semibold, size: 10))
                 .offset(y: textBelowGraph ? -20 : 20)
             Circle()
                 .frame(width: 24, height: 24)
-                .foregroundColor(.black)
+                .foregroundColor(.primary)
                 .shadow(color: Color.black.opacity(0.16), radius: 8, x: 0, y: 2)
                 .contentShape(Rectangle())
         }
