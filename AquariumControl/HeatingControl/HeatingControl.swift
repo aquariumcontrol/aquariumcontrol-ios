@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct HeatingControl: View {
+    @State private var showExecutionAlertNotification = Bool(false)
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var heatingGetControlData: HeatingGetControlData
     
@@ -23,8 +24,15 @@ struct HeatingControl: View {
                 Text("Switch on temperature=\(heatingSwitchOnTempString)°C")
                 RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
             }
-            Button("Update heating control parameter") {}
+            Button("Update heating control parameter") {
+                //print("HeatingControl: Updating control parameters")
+                _ = HeatingPostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)
+                showExecutionAlertNotification = true
+            }
                 .buttonStyle(.bordered)
+                .alert("Updated heating control parameters", isPresented: $showExecutionAlertNotification) {
+                    Button("OK", role: .cancel) { }
+                }
         }
         .padding()
     }

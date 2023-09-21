@@ -70,6 +70,7 @@
 		C6D03B492AA90945002E6BBE /* FeedProfileDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B482AA90945002E6BBE /* FeedProfileDisplay.swift */; };
 		C6D03B4B2AA90E94002E6BBE /* FeedProfileDisplayDataSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B4A2AA90E94002E6BBE /* FeedProfileDisplayDataSample.swift */; };
 		C6D03B4D2AA9159D002E6BBE /* FeedProfileDisplayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B4C2AA9159D002E6BBE /* FeedProfileDisplayData.swift */; };
+		C6D54F442ABCC3CB00231355 /* HeatingPostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D54F432ABCC3CB00231355 /* HeatingPostData.swift */; };
 		C6DA0C532A61BE060064B1DF /* ServerProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */; };
 		C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */; };
 		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
@@ -148,6 +149,7 @@
 		C6D03B482AA90945002E6BBE /* FeedProfileDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDisplay.swift; sourceTree = "<group>"; };
 		C6D03B4A2AA90E94002E6BBE /* FeedProfileDisplayDataSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDisplayDataSample.swift; sourceTree = "<group>"; };
 		C6D03B4C2AA9159D002E6BBE /* FeedProfileDisplayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDisplayData.swift; sourceTree = "<group>"; };
+		C6D54F432ABCC3CB00231355 /* HeatingPostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingPostData.swift; sourceTree = "<group>"; };
 		C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileData.swift; sourceTree = "<group>"; };
 		C6DA0C542A63D0E00064B1DF /* ServerProfileEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileEdit.swift; sourceTree = "<group>"; };
 		C6FE54252A93ABEA00E74348 /* GetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetData.swift; sourceTree = "<group>"; };
@@ -341,6 +343,7 @@
 				C6AB654C2AB78A690047D6B5 /* HeatingGetControlData.swift */,
 				C6AB654E2AB78ADD0047D6B5 /* HeatingControlData.swift */,
 				C6AB65502AB78B2D0047D6B5 /* HeatingControlStringData.swift */,
+				C6D54F432ABCC3CB00231355 /* HeatingPostData.swift */,
 			);
 			path = HeatingControl;
 			sourceTree = "<group>";
@@ -426,6 +429,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6A0D5A52AB389A0001E95DE /* FeedProfilePostData.swift in Sources */,
+				C6D54F442ABCC3CB00231355 /* HeatingPostData.swift in Sources */,
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
 				C6AB65322AB56DE50047D6B5 /* FeedProfileCreateNew.swift in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
