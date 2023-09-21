@@ -35,18 +35,18 @@ struct RangedSliderView: View {
                 .fill(Color.primary)
                 .frame(height: 4)
             ZStack {
-                let _ = print("sliderLowVal=\(sliderLowVal) sliderHighVal=\(sliderHighVal)")
-                let _ = print("slidersize.width=\(sliderSize.width)")
+                //let _ = print("sliderLowVal=\(sliderLowVal) sliderHighVal=\(sliderHighVal)")
+                //let _ = print("slidersize.width=\(sliderSize.width)")
                 let sliderDeltaMaxMinVal = sliderMaxVal - sliderMinVal
                 let stepWidthInPixel = CGFloat(sliderSize.width) / CGFloat(sliderDeltaMaxMinVal)
-                let _ = print("sliderDeltaMaxMinVal=\(sliderDeltaMaxMinVal) stepWidthInPixel=\(stepWidthInPixel)")
+                //let _ = print("sliderDeltaMaxMinVal=\(sliderDeltaMaxMinVal) stepWidthInPixel=\(stepWidthInPixel)")
                 
                 // Calculate Left Thumb initial position
                 let leftThumbLocation: CGFloat = CGFloat((max(sliderMinVal, min(sliderMaxVal, sliderLowVal)) - sliderMinVal) * stepWidthInPixel)
                 
                 // Calculate right thumb initial position
                 let rightThumbLocation: CGFloat = CGFloat((max(sliderMinVal, min(sliderMaxVal, sliderHighVal)) - sliderMinVal) * stepWidthInPixel)
-                let _ = print("leftThumbLocation=\(leftThumbLocation) rightThumbLocation=\(rightThumbLocation)")
+                //let _ = print("leftThumbLocation=\(leftThumbLocation) rightThumbLocation=\(rightThumbLocation)")
 
                 // Path between both handles
                 lineBetweenThumbs(from: .init(x: leftThumbLocation, y: sliderViewYCenter), to: .init(x: rightThumbLocation, y: sliderViewYCenter))
