@@ -14,6 +14,8 @@ struct HeatingControl: View {
     
     var body: some View {
         VStack {
+            Text("Heating Control")
+                .font(.headline)
             if (heatingGetControlData.heatingControlData.isEmpty) {
                 Text("Error: Could not retrieve set values.")
             }
@@ -25,12 +27,12 @@ struct HeatingControl: View {
                 RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
             }
             Button("Update heating control parameter") {
-                //print("HeatingControl: Updating control parameters")
                 _ = HeatingPostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)
                 showExecutionAlertNotification = true
             }
                 .buttonStyle(.bordered)
                 .alert("Updated heating control parameters", isPresented: $showExecutionAlertNotification) {
+                    // giving feedback to user that something happened
                     Button("OK", role: .cancel) { }
                 }
         }
