@@ -43,6 +43,9 @@ struct NavigationSplitViewMain: View {
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingControl(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection))
             }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
+                Schedule(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))
+            }
             else {
                 VStack {
                     TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select", image: ""))
