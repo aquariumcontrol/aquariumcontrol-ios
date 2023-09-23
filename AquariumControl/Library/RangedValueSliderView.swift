@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct RangedSliderView: View {
+struct RangedValueSliderView: View {
     @Binding var sliderLowVal: Double
     @Binding var sliderHighVal: Double
     let sliderMinVal: Double
