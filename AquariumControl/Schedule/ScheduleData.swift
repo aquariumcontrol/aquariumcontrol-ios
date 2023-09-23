@@ -26,6 +26,6 @@ struct ScheduleData {
         stopTime = dateFormatter.date(from: scheduleStringData.stopTime) ?? Date()
         isActive = scheduleStringData.isActive == "1" ? true : false
         
-        print("ScheduleData: Created data object for schedule entry \(scheduleStringData.scheduleType) starting at \(scheduleStringData.startTime), stopping at \(scheduleStringData.stopTime), active=\(scheduleStringData.isActive)")
+        //print("ScheduleData: Created data object for schedule entry \(scheduleStringData.scheduleType) starting at \(scheduleStringData.startTime), stopping at \(scheduleStringData.stopTime), active=\(scheduleStringData.isActive)")
     }
 }

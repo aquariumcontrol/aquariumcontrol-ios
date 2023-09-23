@@ -12,14 +12,9 @@ struct Schedule: View {
     @ObservedObject var scheduleGetData: ScheduleGetData
     @State private var showExecutionAlertNotification = Bool(false)
 
-    private let dateFormatter: DateFormatter
-
     init(scheduleGetData: ScheduleGetData) {
         self.scheduleGetData = scheduleGetData
-        dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-    }
-    
+    }  
     
     var body: some View {
         VStack {
@@ -31,24 +26,24 @@ struct Schedule: View {
                 Text("Error: Could not retrieve schedule values.")
             }
             else {
-                Text("Balling mineral dosing")
-                //let ballingStartTime = dateFormatter(
-                //let ballingStopTime =
-                //Text("Balling mineral dosing start time:\()")
-                //Text("Balling mineral dosing stop time:\()")
-                //RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
-                Text("Refill control")
-                //let refillControlStartTime = dateFormatter(
-                //let refillControlStopTime =
-                //Text("Refill control start time:\()")
-                //Text("Refill control stop time:\()")
-                //RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
-                Text("Ventilation control")
-                //let ventilationControlStartTime = dateFormatter(
-                //let ventilationControlStopTime =
-                //Text("Ventilation control start time:\()")
-                //Text("Ventilation control stop time:\()")
-                //RangedSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
+                VStack {
+                    Text("Balling mineral dosing")
+                    RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleBalling.startTime, sliderStopTime: $scheduleGetData.scheduleBalling.stopTime)
+                }
+                .padding()
+                .border(.primary)
+                VStack {
+                    Text("Refill control")
+                    RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleRefill.startTime, sliderStopTime: $scheduleGetData.scheduleRefill.stopTime)
+                }
+                .padding()
+                .border(.primary)
+                VStack {
+                    Text("Ventilation control")
+                    RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleVentilation.startTime, sliderStopTime: $scheduleGetData.scheduleVentilation.stopTime)
+                }
+                .padding()
+                .border(.primary)
             }
             Button("Update schedule") {
 //                _ = SchedulePostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)

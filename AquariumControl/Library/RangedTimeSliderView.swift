@@ -1,0 +1,138 @@
+//
+//  RangedTimeSliderView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 23.09.23.
+//
+// inspired by https://stackoverflow.com/questions/62587261/swiftui-2-handle-range-slider
+// and
+// https://stackoverflow.com/questions/50950092/calculating-the-difference-between-two-dates-in-swift
+
+import SwiftUI
+
+extension Date {
+    static func - (lhs: Date, rhs: Date) -> TimeInterval {
+        return lhs.timeIntervalSinceReferenceDate - rhs.timeIntervalSinceReferenceDate
+    }
+}
+
+struct RangedTimeSliderView: View {
+    @Binding var sliderStartTime: Date
+    @Binding var sliderStopTime: Date
+    
+    @State var sliderLowVal: Int
+    @State var sliderHighVal: Int
+    private let secondsPerDay = 24 * 3600 - 1
+    private var referenceDate: Date
+    private let dateFormatter = DateFormatter()
+    
+    public init(sliderStartTime: Binding<Date>, sliderStopTime: Binding<Date>) {
+        self._sliderStartTime = sliderStartTime
+        self._sliderStopTime = sliderStopTime
+               
+        referenceDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: sliderStartTime.wrappedValue)!
+
+        let timeIntervalStartTime = sliderStartTime.wrappedValue - referenceDate
+        let timeIntervalStopTime = sliderStopTime.wrappedValue - referenceDate
+               
+        _sliderLowVal = State(initialValue: Int(timeIntervalStartTime.rounded()))
+        _sliderHighVal = State(initialValue: Int(timeIntervalStopTime.rounded()))
+        
+        dateFormatter.dateFormat = "HH:mm:ss"
+        
+        //print("RangedTimeSliderView: init received sliderStartTime=\(dateFormatter.string(from: sliderStartTime.wrappedValue)), sliderStopTime=\(dateFormatter.string(from: sliderStopTime.wrappedValue))")
+    }
+    
+    var body: some View {
+        GeometryReader { geometry in
+            sliderView(sliderSize: geometry.size)
+        }
+    }
+    
+    @ViewBuilder private func sliderView(sliderSize: CGSize) -> some View {
+        let sliderMaxVal = secondsPerDay
+        let sliderMinVal = 0
+        let sliderViewYCenter = sliderSize.height / 2
+        ZStack {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(Color.primary)
+                .frame(height: 4)
+            ZStack {
+                //let _ = print("sliderLowVal=\(sliderLowVal) sliderHighVal=\(sliderHighVal)")
+                //let _ = print("slidersize.width=\(sliderSize.width)")
+                let sliderDeltaMaxMinVal = secondsPerDay
+                let stepWidthInPixel = CGFloat(sliderSize.width) / CGFloat(sliderDeltaMaxMinVal)
+                //let _ = print("sliderDeltaMaxMinVal=\(sliderDeltaMaxMinVal) stepWidthInPixel=\(stepWidthInPixel)")
+                
+                // Calculate Left Thumb initial position
+                let leftThumbLocation: CGFloat = CGFloat(max(sliderMinVal, min(sliderMaxVal, sliderLowVal)) - sliderMinVal) * stepWidthInPixel
+                
+                // Calculate right thumb initial position
+                let rightThumbLocation: CGFloat = CGFloat(max(sliderMinVal, min(sliderMaxVal, sliderHighVal)) - sliderMinVal) * stepWidthInPixel
+                //let _ = print("leftThumbLocation=\(leftThumbLocation) rightThumbLocation=\(rightThumbLocation)")
+
+                // Path between both handles
+                lineBetweenThumbs(from: .init(x: leftThumbLocation, y: sliderViewYCenter), to: .init(x: rightThumbLocation, y: sliderViewYCenter))
+                
+                // Left Thumb Handle
+                let leftThumbPoint = CGPoint(x: leftThumbLocation, y: sliderViewYCenter)
+                thumbView(position: leftThumbPoint, time: sliderStartTime, textBelowGraph: true, textOffsetToRight: true)
+                    .highPriorityGesture(DragGesture().onChanged { dragValue in
+                        
+                        let dragLocation = dragValue.location
+                        let xThumbOffset = min(max(0, dragLocation.x), sliderSize.width)
+                        
+                        let newValue = Double(CGFloat(sliderMinVal) + xThumbOffset / stepWidthInPixel)
+                        
+                        // Stop the range thumbs from colliding each other
+                        if newValue < Double(sliderHighVal) {
+                            sliderLowVal = Int(newValue)
+                        }
+
+                        let timeIntervalNewStartTime = TimeInterval(sliderLowVal)
+                        sliderStartTime = referenceDate + timeIntervalNewStartTime
+                    })
+                
+                // Right Thumb Handle
+                thumbView(position: CGPoint(x: rightThumbLocation, y: sliderViewYCenter), time: sliderStopTime, textBelowGraph: false, textOffsetToRight: false)
+                    .highPriorityGesture(DragGesture().onChanged { dragValue in
+                        let dragLocation = dragValue.location
+                        let xThumbOffset = min(max(CGFloat(leftThumbLocation), dragLocation.x), sliderSize.width)
+                        
+                        let newValue = Double(CGFloat(sliderMinVal) + xThumbOffset / stepWidthInPixel) // convert back the value bound
+                        
+                        // Stop the range thumbs from colliding each other
+                        if newValue > Double(sliderLowVal) {
+                            sliderHighVal = Int(newValue)
+                        }
+                        
+                        let timeIntervalNewStopTime = TimeInterval(sliderHighVal)
+                        sliderStopTime = referenceDate + timeIntervalNewStopTime
+                    })
+            }
+        }
+    }
+    
+    @ViewBuilder func lineBetweenThumbs(from: CGPoint, to: CGPoint) -> some View {
+        Path { path in
+            path.move(to: from)
+            path.addLine(to: to)
+        }.stroke(Color.primary, lineWidth: 4)
+    }
+    
+    @ViewBuilder func thumbView(position: CGPoint, time: Date, textBelowGraph: Bool, textOffsetToRight: Bool) -> some View {
+        ZStack {
+            let timeString = dateFormatter.string(from: time)
+            Text(timeString)
+                .font(.body)
+                .offset(x: textOffsetToRight ? 50 : -50)
+                .offset(y: textBelowGraph ? -20 : 20)
+            Circle()
+                .frame(width: 24, height: 24)
+                .foregroundColor(.primary)
+                .shadow(color: Color.black.opacity(0.16), radius: 8, x: 0, y: 2)
+                .contentShape(Rectangle())
+        }
+        .position(x: position.x, y: position.y)
+    }
+}
