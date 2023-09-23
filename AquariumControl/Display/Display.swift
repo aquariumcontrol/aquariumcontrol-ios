@@ -206,7 +206,7 @@ struct ConductivityView: View {
             .chartLegend(.visible)
             .frame(height: 300)
             .padding()
-        } .border(.black)
+        } .border(.primary)
     }
 }
 
