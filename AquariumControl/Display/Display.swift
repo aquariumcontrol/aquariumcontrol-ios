@@ -62,7 +62,7 @@ struct TemperatureView : View {
             .frame(height: 300)
             .padding()
         }
-        .border(.black)
+        .border(.primary)
     }
 }
 
@@ -113,7 +113,7 @@ struct ActuatorView: View {
             .frame(height: 300)
             .padding()
         }
-        .border(.black)
+        .border(.primary)
     }
 }
 
@@ -155,7 +155,7 @@ struct pHView: View {
             .frame(height: 300)
             .padding()
         }
-        .border(.black)
+        .border(.primary)
     }
 }
 
@@ -239,7 +239,7 @@ struct HumidityView: View {
             .chartYScale(domain: displayData.humidityYScale)
             .padding()
         }
-        .border(.black)
+        .border(.primary)
     }
 }
 
@@ -271,7 +271,7 @@ struct MainTankLevelView: View {
             .frame(height: 300)
             .padding()
         }
-        .border(.black)
+        .border(.primary)
     }
 }
 

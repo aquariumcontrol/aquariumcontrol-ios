@@ -28,6 +28,9 @@ struct NavigationSplitViewMain: View {
             if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
                 ServerProfileSelectionMenu()
             }
+            else if (topicNavigationModel.selectedTopic?.name == SetupTopic.Info.rawValue) {
+                InfoScreen()
+            }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
                 Display(displayGetData: DisplayGetData(serverProfile: serverProfileData.serverProfileSelection!))
             }
@@ -48,7 +51,7 @@ struct NavigationSplitViewMain: View {
             }
             else {
                 VStack {
-                    TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select", image: ""))
+                    TopicDetail(topic: topicNavigationModel.selectedTopic ?? Topic(name: "Select a menu entry.", image: ""))
                 }
                 .padding()
             }

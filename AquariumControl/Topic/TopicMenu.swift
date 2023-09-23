@@ -12,7 +12,13 @@ struct TopicMenu: View {
     @Binding var setupTopics: [Topic]
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
     @EnvironmentObject var serverProfileData: ServerProfileData
-        
+    
+    init(actionTopics: Binding<[Topic]>, setupTopics: Binding<[Topic]>) {
+        self._actionTopics = actionTopics
+        self._setupTopics = setupTopics
+        //Use this if NavigationBarTitle is with Large Font
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font : UIFont(name: "Arial", size: 32)!]
+    }
     var body: some View {
         let flgDisableMenuEntries = (serverProfileData.serverProfileSelection == nil)
         List(selection: $topicNavigationModel.selectedTopic) {

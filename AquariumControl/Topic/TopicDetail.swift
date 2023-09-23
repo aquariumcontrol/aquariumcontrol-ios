@@ -12,7 +12,7 @@ struct TopicDetail: View {
     @EnvironmentObject var topicNavigationModel : TopicNavigationModel
 
     var body : some View {
-        Text("Topic: \(topic.name)")
+        Text(topic.name)
     }
 }
 
