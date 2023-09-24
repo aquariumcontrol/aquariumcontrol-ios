@@ -71,6 +71,12 @@
 		C6CACEEB2ABEB5820016A076 /* RangedTimeSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEEA2ABEB5810016A076 /* RangedTimeSliderView.swift */; };
 		C6CACEED2ABF20A10016A076 /* SchedulePostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEEC2ABF20A10016A076 /* SchedulePostData.swift */; };
 		C6CACEEF2ABF2EC10016A076 /* InfoScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEEE2ABF2EC10016A076 /* InfoScreen.swift */; };
+		C6CACEF12AC031D10016A076 /* HeatingDailyStatsStringData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF02AC031D10016A076 /* HeatingDailyStatsStringData.swift */; };
+		C6CACEF32AC032690016A076 /* HeatingDailyStatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF22AC032690016A076 /* HeatingDailyStatsData.swift */; };
+		C6CACEF52AC033E60016A076 /* HeatingGetDailyStatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF42AC033E60016A076 /* HeatingGetDailyStatsData.swift */; };
+		C6CACEF72AC03AB10016A076 /* HeatingStatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */; };
+		C6CACEF92AC048DB0016A076 /* HeatingDailyStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF82AC048DB0016A076 /* HeatingDailyStatsView.swift */; };
+		C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */; };
 		C6D03B412AA7B6E5002E6BBE /* FeedProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */; };
 		C6D03B432AA7B71D002E6BBE /* FeedStringProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B422AA7B71D002E6BBE /* FeedStringProfile.swift */; };
 		C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */; };
@@ -157,6 +163,12 @@
 		C6CACEEA2ABEB5810016A076 /* RangedTimeSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedTimeSliderView.swift; sourceTree = "<group>"; };
 		C6CACEEC2ABF20A10016A076 /* SchedulePostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulePostData.swift; sourceTree = "<group>"; };
 		C6CACEEE2ABF2EC10016A076 /* InfoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoScreen.swift; sourceTree = "<group>"; };
+		C6CACEF02AC031D10016A076 /* HeatingDailyStatsStringData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingDailyStatsStringData.swift; sourceTree = "<group>"; };
+		C6CACEF22AC032690016A076 /* HeatingDailyStatsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingDailyStatsData.swift; sourceTree = "<group>"; };
+		C6CACEF42AC033E60016A076 /* HeatingGetDailyStatsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingGetDailyStatsData.swift; sourceTree = "<group>"; };
+		C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingStatsData.swift; sourceTree = "<group>"; };
+		C6CACEF82AC048DB0016A076 /* HeatingDailyStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingDailyStatsView.swift; sourceTree = "<group>"; };
+		C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStatsDataPoint.swift; sourceTree = "<group>"; };
 		C6CFBC102A92C859006CB549 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfile.swift; sourceTree = "<group>"; };
 		C6D03B422AA7B71D002E6BBE /* FeedStringProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStringProfile.swift; sourceTree = "<group>"; };
@@ -193,6 +205,7 @@
 			children = (
 				C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */,
 				C6CACEEA2ABEB5810016A076 /* RangedTimeSliderView.swift */,
+				C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */,
 			);
 			path = Library;
 			sourceTree = "<group>";
@@ -363,6 +376,11 @@
 				C6AB654E2AB78ADD0047D6B5 /* HeatingControlData.swift */,
 				C6AB65502AB78B2D0047D6B5 /* HeatingControlStringData.swift */,
 				C6D54F432ABCC3CB00231355 /* HeatingPostData.swift */,
+				C6CACEF02AC031D10016A076 /* HeatingDailyStatsStringData.swift */,
+				C6CACEF22AC032690016A076 /* HeatingDailyStatsData.swift */,
+				C6CACEF42AC033E60016A076 /* HeatingGetDailyStatsData.swift */,
+				C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */,
+				C6CACEF82AC048DB0016A076 /* HeatingDailyStatsView.swift */,
 			);
 			path = HeatingControl;
 			sourceTree = "<group>";
@@ -465,6 +483,7 @@
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
 				C6AB65322AB56DE50047D6B5 /* FeedProfileCreateNew.swift in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
+				C6CACEF52AC033E60016A076 /* HeatingGetDailyStatsData.swift in Sources */,
 				C6D03B492AA90945002E6BBE /* FeedProfileDisplay.swift in Sources */,
 				C6D03B432AA7B71D002E6BBE /* FeedStringProfile.swift in Sources */,
 				C62ADEE12A8400CF00083B35 /* TopicNagivationModel.swift in Sources */,
@@ -480,9 +499,11 @@
 				C6CACEEF2ABF2EC10016A076 /* InfoScreen.swift in Sources */,
 				C6CACEE32ABE24860016A076 /* ScheduleType.swift in Sources */,
 				C6DA0C552A63D0E00064B1DF /* ServerProfileEdit.swift in Sources */,
+				C6CACEF32AC032690016A076 /* HeatingDailyStatsData.swift in Sources */,
 				C6AB65482AB74C170047D6B5 /* FeedSchedulePostRemoveEntry.swift in Sources */,
 				C63216482A9A83B3002A4F71 /* BallingControl.swift in Sources */,
 				C632164C2A9A848C002A4F71 /* BallingGetEventData.swift in Sources */,
+				C6CACEF72AC03AB10016A076 /* HeatingStatsData.swift in Sources */,
 				C6AB654D2AB78A690047D6B5 /* HeatingGetControlData.swift in Sources */,
 				C632164A2A9A844E002A4F71 /* BallingHistory.swift in Sources */,
 				C6CACEEB2ABEB5820016A076 /* RangedTimeSliderView.swift in Sources */,
@@ -504,7 +525,9 @@
 				C6CACEE72ABE26E50016A076 /* ScheduleData.swift in Sources */,
 				C6982C0E2AA4FDF9006B6F22 /* FeedControl.swift in Sources */,
 				C6AB65422AB6F4FD0047D6B5 /* FeedStringScheduleEntry.swift in Sources */,
+				C6CACEF92AC048DB0016A076 /* HeatingDailyStatsView.swift in Sources */,
 				C6CACEE52ABE25290016A076 /* ScheduleGetData.swift in Sources */,
+				C6CACEF12AC031D10016A076 /* HeatingDailyStatsStringData.swift in Sources */,
 				C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */,
 				C62ADEE72A84063C00083B35 /* Display.swift in Sources */,
 				C62ADEDA2A7FED5B00083B35 /* OverviewGetData.swift in Sources */,
@@ -516,6 +539,7 @@
 				C6982C162AA50D6D006B6F22 /* FeedStringEvent.swift in Sources */,
 				C63216582A9B2681002A4F71 /* BallingAdjustDosing.swift in Sources */,
 				C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */,
+				C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */,
 				C6AB653E2AB6EE800047D6B5 /* FeedControlPostLabel.swift in Sources */,
 				C6982C142AA50C94006B6F22 /* FeedHistory.swift in Sources */,
 				C6AB65362AB5B0680047D6B5 /* FeedProfilePostRemove.swift in Sources */,

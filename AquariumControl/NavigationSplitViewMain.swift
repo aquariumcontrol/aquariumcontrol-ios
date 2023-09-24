@@ -44,7 +44,7 @@ struct NavigationSplitViewMain: View {
                 FeedControl(feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection), feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
-                HeatingControl(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection))
+                HeatingControl(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
                 Schedule(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))
