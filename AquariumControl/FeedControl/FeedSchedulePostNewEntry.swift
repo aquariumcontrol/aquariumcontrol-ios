@@ -15,7 +15,7 @@ import Foundation
     }
     
     init(serverProfile: ServerProfile?, feedProfile: FeedProfile, date: Date, repeatDaily: Bool) {
-        let subPage = "scheduleFeedProfile.php"
+        let subPage = "scheduleFeedProfileC.php"
         
         // for converting to SQL timestamp format
         let dateFormatter = DateFormatter()
