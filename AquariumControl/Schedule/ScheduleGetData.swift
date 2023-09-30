@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class ScheduleGetData: ObservableObject {
+@MainActor class ScheduleGetData: ScheduleDataProvider {
     @Published var scheduleStringData: [ScheduleStringData]
     @Published var scheduleData: [ScheduleData]
     @Published var scheduleBalling: ScheduleData

@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct ScheduleView: View {
+struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var scheduleGetData: ScheduleGetData
+    @ObservedObject var scheduleGetData: ViewModel
     @State private var showExecutionAlertNotification = Bool(false)
 
-    init(scheduleGetData: ScheduleGetData) {
+    init(scheduleGetData: ViewModel) {
         self.scheduleGetData = scheduleGetData
     }  
     
@@ -64,6 +64,6 @@ struct ScheduleView: View {
 
 struct Schedule_Previews: PreviewProvider {
     static var previews: some View {
-        ScheduleView(scheduleGetData: ScheduleGetData(serverProfile: ServerProfile()))
+        ScheduleView(scheduleGetData: ScheduleMockData())
     }
 }
