@@ -136,3 +136,13 @@ struct RangedTimeSliderView: View {
         .position(x: position.x, y: position.y)
     }
 }
+
+struct RangedTimeSliderView_Previews: PreviewProvider {
+    @State static var sliderStartTime = Date(timeIntervalSinceReferenceDate: 3600)
+    @State static var sliderStopTime = Date(timeIntervalSinceReferenceDate: 3600*22)
+   
+    static var previews: some View {
+        RangedTimeSliderView(sliderStartTime: $sliderStartTime, sliderStopTime: $sliderStopTime)
+        
+    }
+}

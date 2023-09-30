@@ -104,3 +104,15 @@ struct RangedValueSliderView: View {
         .position(x: position.x, y: position.y)
     }
 }
+
+struct RangedValueSliderView_Previews: PreviewProvider {   
+    @State static var sliderLowVal = Double(0.1)
+    @State static var sliderHighVal = Double(0.9)
+    static var sliderMinVal = Double(0)
+    static var sliderMaxVal = Double(1)
+    
+    static var previews: some View {
+        RangedValueSliderView(sliderLowVal: $sliderLowVal, sliderHighVal: $sliderHighVal, sliderMinVal: sliderMinVal, sliderMaxVal: sliderMaxVal)
+    }
+}
+
