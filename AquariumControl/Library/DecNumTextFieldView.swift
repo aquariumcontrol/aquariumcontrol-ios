@@ -31,10 +31,12 @@ struct DecNumTextFieldView: View {
     }
 }
 
-/*
 struct DecNumTextField_Previews: PreviewProvider {
+    @State static var duration = Double(5)
+    static var numberFormatter = NumberFormatter()
+
     static var previews: some View {
-        DecNumTextField()
+        DecNumTextFieldView(duration: $duration, formatter: DecNumTextField_Previews.numberFormatter, title: "Preview", unit: "sec")
     }
 }
-*/
+
