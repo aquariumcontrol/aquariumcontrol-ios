@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class HeatingGetControlData: ObservableObject {
+@MainActor class HeatingGetControlData: HeatingControlDataProvider {
     @Published var heatingControlStringData: [HeatingControlStringData]
     @Published var heatingControlData: [HeatingControlData]
     @Published var heatingSwitchOnTemp: Double
@@ -18,7 +18,11 @@ import Foundation
         self.heatingSwitchOnTemp = heatingControlData.first!.heatingSwitchOnTemp
         self.heatingSwitchOffTemp = heatingControlData.first!.heatingSwitchOffTemp
     }
-    
+
+    func isEmpty() -> Bool {
+        return heatingControlData.isEmpty
+    }
+
     init(serverProfile: ServerProfile?) {
         guard
             let serverProfile = serverProfile
