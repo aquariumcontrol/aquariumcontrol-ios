@@ -35,10 +35,11 @@ struct SectionHeaderView: View {
   }
 }
 
-/*
 struct SectionHeaderView_Previews: PreviewProvider {
+    @State static var isOn = Bool(true)
+    
     static var previews: some View {
-        SectionHeaderView()
+        SectionHeaderView(title: "Title", isOn: $isOn)
     }
 }
-*/
+
