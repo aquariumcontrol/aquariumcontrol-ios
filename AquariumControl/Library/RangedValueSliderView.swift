@@ -27,7 +27,6 @@ struct RangedValueSliderView: View {
         }
     }
     
-        
     @ViewBuilder private func sliderView(sliderSize: CGSize) -> some View {
         let sliderViewYCenter = sliderSize.height / 2
         ZStack {

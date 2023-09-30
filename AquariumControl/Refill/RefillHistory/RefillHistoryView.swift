@@ -1,0 +1,45 @@
+//
+//  RefillHistory.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 22.08.23.
+//
+
+import SwiftUI
+
+struct RefillHistoryView: View {
+    @ObservedObject var refillHistoryGetData: RefillHistoryGetData
+    let scope: HistoryScope
+    let dateFormatter: DateFormatter
+    
+    func getScopeText(scope: HistoryScope)->String {
+        switch (scope) {
+        case HistoryScope.Day: return " last 24h"
+        case HistoryScope.Week: return " last 7d"
+        }
+    }
+    
+    var body: some View {
+        VStack {
+            Text("Refill Events of last \(getScopeText(scope: scope))").font(.headline)
+            List {
+                ForEach(refillHistoryGetData.refillHistoryData) { refillEvent in
+                    Text("\(dateFormatter.string(from: refillEvent.timestamp)): \(refillEvent.volume, specifier: "%.2f")L")
+                }
+            }
+        }
+    }
+    
+    init(refillHistoryGetData: RefillHistoryGetData, scope: HistoryScope) {
+        dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.refillHistoryGetData = refillHistoryGetData
+        self.scope = scope
+    }
+}
+
+struct RefillHistory_Previews: PreviewProvider {
+    static var previews: some View {
+        RefillHistoryView(refillHistoryGetData: RefillHistoryGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
+    }
+}

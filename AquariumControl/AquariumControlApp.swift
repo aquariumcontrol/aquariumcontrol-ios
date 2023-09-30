@@ -14,7 +14,7 @@ struct AquariumControlApp: App {
     var body: some Scene {
 
         WindowGroup {
-            NavigationSplitViewMain().environment(\.managedObjectContext, serverProfileData.container.viewContext).environmentObject(serverProfileData)
+            MainView().environment(\.managedObjectContext, serverProfileData.container.viewContext).environmentObject(serverProfileData)
         }
     }
 }

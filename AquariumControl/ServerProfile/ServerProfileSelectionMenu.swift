@@ -20,7 +20,7 @@ struct ServerProfileSelectionMenu: View {
                 List(selection: $serverProfileData.serverProfileSelection) {
                     Section("Available Controller") {
                         ForEach(serverProfiles) { serverProfile in
-                            NavigationLink(destination: ServerProfileEdit(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
+                            NavigationLink(destination: ServerProfileEditView(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
                                 HStack {
                                     Button("\(serverProfile.profileName!)") {
                                         serverProfileData.serverProfileSelection = serverProfile
@@ -35,7 +35,7 @@ struct ServerProfileSelectionMenu: View {
                     }
                     
                     Section("Setup") {
-                        NavigationLink(destination: ServerProfileSetup().environmentObject(serverProfileData)) {
+                        NavigationLink(destination: ServerProfileSetupView().environmentObject(serverProfileData)) {
                             Button("Setup new controller") {
                                 serverProfileData.serverProfileSelection = nil
                                 //print("ServerProfileSelectionMenu: New controller selected")
