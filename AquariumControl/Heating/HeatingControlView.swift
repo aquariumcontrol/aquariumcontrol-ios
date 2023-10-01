@@ -28,7 +28,7 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
                     .frame(height: CGFloat(100.0))
             }
             Button("Update heating control parameter") {
-                _ = HeatingPostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)
+                _ = HeatingControlPostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)
                 showExecutionAlertNotification = true
             }
             .buttonStyle(.bordered)

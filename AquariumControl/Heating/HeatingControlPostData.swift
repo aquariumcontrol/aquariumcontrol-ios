@@ -7,12 +7,12 @@
 
 import Foundation
 
-enum HeatingPostLabel: String {
+enum HeatingControlPostLabel: String {
     case heatingSwitchOnTemp = "heatingSwitchOnTemp"
     case heatingSwitchOffTemp = "heatingSwitchOffTemp"
 }
 
-@MainActor class HeatingPostData: ObservableObject {
+@MainActor class HeatingControlPostData: ObservableObject {
     
     func completionHandler() {
         // don't need to wait for anything to complete
@@ -23,8 +23,8 @@ enum HeatingPostLabel: String {
         
         // setup dictionary with additional parameters
         let additionalParameters: [String: String] = [
-            HeatingPostLabel.heatingSwitchOffTemp.rawValue: String(heatingSwitchOffTemp),
-            HeatingPostLabel.heatingSwitchOnTemp.rawValue: String(heatingSwitchOnTemp)
+            HeatingControlPostLabel.heatingSwitchOffTemp.rawValue: String(heatingSwitchOffTemp),
+            HeatingControlPostLabel.heatingSwitchOnTemp.rawValue: String(heatingSwitchOnTemp)
         ]
 
         _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)

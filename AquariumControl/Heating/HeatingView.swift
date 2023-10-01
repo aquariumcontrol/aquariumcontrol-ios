@@ -15,7 +15,7 @@ struct HeatingView: View {
         ScrollView {
             VStack {
                 HeatingControlView<HeatingGetControlData>(heatingGetControlData: heatingGetControlData)
-                HeatingDailyStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
+                HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
             }
             .padding()
         }

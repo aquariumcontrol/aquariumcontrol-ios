@@ -8,8 +8,8 @@
 import SwiftUI
 import Charts
 
-struct HeatingDailyStatsView: View {
-    var heatingStatsData: HeatingStatsData
+struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProvider {
+    var heatingStatsData: ViewModel
 
     var body: some View {
         
@@ -88,5 +88,11 @@ struct HeatingDailyStatsView: View {
             }
         }
         .border(.primary)
+    }
+}
+
+struct HeatingStatsView_Previews: PreviewProvider {
+    static var previews: some View {
+        HeatingStatsView<HeatingStatsMockData>(heatingStatsData: HeatingStatsMockData())
     }
 }

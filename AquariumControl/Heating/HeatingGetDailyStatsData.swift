@@ -8,8 +8,8 @@
 import Foundation
 
 @MainActor class HeatingGetDailyStatsData: ObservableObject {
-    @Published var heatingDailyStatsStringData: [HeatingDailyStatsStringData]
-    @Published var heatingDailyStatsData: [HeatingDailyStatsData]
+    var heatingDailyStatsStringData: [HeatingDailyStatsStringData]
+    var heatingDailyStatsData: [HeatingDailyStatsData]
     @Published var heatingStatsData: HeatingStatsData
     
     func setHeatingDailyStatsData(heatingDailyStatsData: [HeatingDailyStatsData]) {

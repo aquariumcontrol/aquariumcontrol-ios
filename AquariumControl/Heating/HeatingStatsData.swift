@@ -7,18 +7,18 @@
 
 import Foundation
 
-struct HeatingStatsData {
-    let ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint]
+class HeatingStatsData: HeatingStatsDataProvider {
+    var ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint]
     let ambientTemperatureDailyStatsDataSeriesName = "Avg. ambient temperature"
     let ambientTemperatureDailyStatsDataSeriesXUnit = "Date"
     let ambientTemperatureDailyStatsDataSeriesYUnit = "°C"
     
-    let waterTemperatureDailyStatsDataSeries: [DailyStatsDataPoint]
+    var waterTemperatureDailyStatsDataSeries: [DailyStatsDataPoint]
     let waterTemperatureDailyStatsDataSeriesName = "Avg. water temperature"
     let waterTemperatureDailyStatsDataSeriesXUnit = "Date"
     let waterTemperatureDailyStatsDataSeriesYUnit = "°C"
     
-    let energyDailyStatsDataSeries: [DailyStatsDataPoint]
+    var energyDailyStatsDataSeries: [DailyStatsDataPoint]
     let energyDailyStatsDataSeriesName = "Energy consumption"
     let energyDailyStatsDataSeriesXUnit = "Date"
     let energyDailyStatsDataSeriesYUnit = "kWh"
