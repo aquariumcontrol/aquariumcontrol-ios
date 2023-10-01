@@ -27,4 +27,13 @@ struct FeedScheduleEntry {
         self.repeatDaily = (feedStringScheduleEntry.IsDaily == "1")
         self.dateFormatter = dateFormatter
     }
+    
+    init(profileName: String, repeatDaily: Bool) {
+        // this initializer is only used by preview
+        self.id = UUID()
+        self.timestamp = Date()
+        self.profileName = profileName
+        self.repeatDaily = repeatDaily
+        self.dateFormatter = DateFormatter()
+    }
 }

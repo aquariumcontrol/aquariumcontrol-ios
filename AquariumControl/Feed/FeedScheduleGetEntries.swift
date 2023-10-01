@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class FeedScheduleGetEntries : ObservableObject {
+@MainActor class FeedScheduleGetEntries: ObservableObject {
     @Published var feedScheduleEntries: [FeedScheduleEntry]
     
     private let subPage = "getFeedSchedule.php"

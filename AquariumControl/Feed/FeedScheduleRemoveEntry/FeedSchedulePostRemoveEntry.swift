@@ -8,14 +8,18 @@
 import Foundation
 
 @MainActor class FeedSchedulePostRemoveEntry: ObservableObject {
-    private let feedScheduleGetEntries: FeedScheduleGetEntries
+    private var feedScheduleGetEntries: FeedScheduleGetEntries?
 
     func completionHandler() {
         // reload data for correct display of decreased feed schedule entries
-        feedScheduleGetEntries.loadData()
+        guard let myFeedScheduleGetEntries = feedScheduleGetEntries else { return }
+        myFeedScheduleGetEntries.loadData()
     }
     
-    init(serverProfile: ServerProfile?, feedScheduleEntry: FeedScheduleEntry, feedScheduleGetEntries: FeedScheduleGetEntries) {
+    init(serverProfile: ServerProfile?, feedScheduleEntry: FeedScheduleEntry, feedScheduleGetEntries: FeedScheduleGetEntries?) {
+        guard feedScheduleGetEntries != nil else {
+            return
+        }
         self.feedScheduleGetEntries = feedScheduleGetEntries
         
         let subPage = "postRemoveFeedScheduleEntry.php"
