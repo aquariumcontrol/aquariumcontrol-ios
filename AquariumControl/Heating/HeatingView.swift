@@ -7,14 +7,14 @@
 
 import SwiftUI
 
-struct HeatingView: View {
-    @ObservedObject var heatingGetControlData: HeatingGetControlData
-    @ObservedObject var heatingGetDailyStatsData: HeatingGetDailyStatsData
+struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View where ViewModelHeatingControl: HeatingControlDataProvider, ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider  {
+    @ObservedObject var heatingGetControlData: ViewModelHeatingControl
+    @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
         ScrollView {
             VStack {
-                HeatingControlView<HeatingGetControlData>(heatingGetControlData: heatingGetControlData)
+                HeatingControlView(heatingGetControlData: heatingGetControlData)
                 HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
             }
             .padding()
@@ -24,6 +24,6 @@ struct HeatingView: View {
 
 struct HeatingView_Previews: PreviewProvider {
     static var previews: some View {
-        HeatingView(heatingGetControlData: HeatingGetControlData(serverProfile: ServerProfile()), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: ServerProfile()))
+        HeatingView(heatingGetControlData: HeatingControlMockData(), heatingGetDailyStatsData: HeatingDailyStatsMockData())
     }
 }

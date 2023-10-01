@@ -7,7 +7,7 @@
 
 import Foundation
 
-class HeatingStatsData: HeatingStatsDataProvider {
+class HeatingStatsData: HeatingStatsDataProtocol {
     var ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint]
     let ambientTemperatureDailyStatsDataSeriesName = "Avg. ambient temperature"
     let ambientTemperatureDailyStatsDataSeriesXUnit = "Date"

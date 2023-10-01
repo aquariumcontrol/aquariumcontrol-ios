@@ -7,9 +7,9 @@
 
 import Foundation
 
-@MainActor class HeatingGetDailyStatsData: ObservableObject {
-    var heatingDailyStatsStringData: [HeatingDailyStatsStringData]
-    var heatingDailyStatsData: [HeatingDailyStatsData]
+@MainActor class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
+    @Published var heatingDailyStatsStringData: [HeatingDailyStatsStringData]
+    @Published var heatingDailyStatsData: [HeatingDailyStatsData]
     @Published var heatingStatsData: HeatingStatsData
     
     func setHeatingDailyStatsData(heatingDailyStatsData: [HeatingDailyStatsData]) {
@@ -51,7 +51,8 @@ import Foundation
                 waterTempDailyStatsDataSeries.append(DailyStatsDataPoint(date: newDailyStats.date, dailyStatsValue: newDailyStats.waterTempAverage))
                 energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: newDailyStats.date, dailyStatsValue: newDailyStats.energy))
             }
-
+            //print("HeatingGetDailyStatsData: received \(energyDailyStatsDataSeries.count) elements.")
+            
             Task {
                 self.setHeatingDailyStatsData(heatingDailyStatsData: tempHeatingDailyStatsData)
                 self.heatingStatsData = HeatingStatsData(ambientTemperatureDailyStatsDataSeries: ambientTempDailyStatsDataSeries, waterTemperatureDailyStatsDataSeries: waterTempDailyStatsDataSeries, energyDailyStatsDataSeries: energyDailyStatsDataSeries)

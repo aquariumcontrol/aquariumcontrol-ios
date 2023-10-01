@@ -8,7 +8,7 @@
 import SwiftUI
 import Charts
 
-struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProvider {
+struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
     var heatingStatsData: ViewModel
 
     var body: some View {

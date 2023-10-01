@@ -7,7 +7,7 @@
 
 import Foundation
 
-class HeatingStatsMockData: HeatingStatsDataProvider {
+class HeatingStatsMockData: HeatingStatsDataProtocol {
     var ambientTemperatureDailyStatsDataSeries = [DailyStatsDataPoint]()
     let ambientTemperatureDailyStatsDataSeriesName = "Avg. ambient temperature"
     let ambientTemperatureDailyStatsDataSeriesXUnit = "Date"

@@ -19,10 +19,6 @@ import Foundation
         self.heatingSwitchOffTemp = heatingControlData.first!.heatingSwitchOffTemp
     }
 
-    func isEmpty() -> Bool {
-        return heatingControlData.isEmpty
-    }
-
     init(serverProfile: ServerProfile?) {
         guard
             let serverProfile = serverProfile
