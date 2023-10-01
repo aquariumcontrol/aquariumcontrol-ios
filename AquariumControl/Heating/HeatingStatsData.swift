@@ -37,12 +37,11 @@ class HeatingStatsData: HeatingStatsDataProtocol {
         let waterTemperatureDailyStatsMax = waterTemperatureDailyStatsDataSeries.max { $0.dailyStatsValue < $1.dailyStatsValue }?.dailyStatsValue
         let waterTemperatureDailyStatsMin = waterTemperatureDailyStatsDataSeries.max { $0.dailyStatsValue > $1.dailyStatsValue }?.dailyStatsValue
         let energyDailyStatsMax = energyDailyStatsDataSeries.max { $0.dailyStatsValue < $1.dailyStatsValue }?.dailyStatsValue
-        let energyDailyStatsMin = energyDailyStatsDataSeries.max { $0.dailyStatsValue > $1.dailyStatsValue }?.dailyStatsValue
 
         temperatureYScale[0] = min(ambientTemperatureDailyStatsMin ?? 20.0, waterTemperatureDailyStatsMin ?? 20.0)
         temperatureYScale[1] = max(ambientTemperatureDailyStatsMax ?? 30.0, waterTemperatureDailyStatsMax ?? 30.0)
 
-        energyYScale[0] = energyDailyStatsMin ?? 0.0
+        energyYScale[0] = 0.0                           // needs to stay 0, because content starts from 0
         energyYScale[1] = energyDailyStatsMax ?? 1.0
     }
     
