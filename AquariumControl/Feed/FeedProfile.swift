@@ -7,7 +7,7 @@
 
 import Foundation
 
-class FeedProfile: ObservableObject {
+class FeedProfile: ObservableObject, FeedProfileProvider {
 
     @Published var phases = [FeedProfilePhase]()
     let profileName: String

@@ -48,4 +48,21 @@ class FeedProfilePhase: Hashable {
         feedAPmp1 = feedStringAPmp1 == "1" ? true : false
         feedAPmp2 = feedStringAPmp2 == "1" ? true : false
     }
+    
+    init(pauseDuration: Double, pauseSkimmer: Bool, pauseMPmp1: Bool, pauseMPmp2: Bool, pauseAPmp1: Bool, pauseAPmp2: Bool, feedDuration: Double, feedSkimmer: Bool, feedMPmp1: Bool, feedMPmp2: Bool, feedAPmp1:
+        Bool, feedAPmp2: Bool) {
+        // initializer for creating mock data
+        self.pauseDuration = pauseDuration
+        self.pauseSkimmer = pauseSkimmer
+        self.pauseMPmp1 = pauseMPmp1
+        self.pauseMPmp2 = pauseMPmp2
+        self.pauseAPmp1 = pauseAPmp1
+        self.pauseAPmp2 = pauseAPmp2
+        self.feedDuration = feedDuration
+        self.feedSkimmer = feedSkimmer
+        self.feedMPmp1 = feedMPmp1
+        self.feedMPmp2 = feedMPmp2
+        self.feedAPmp1 = feedAPmp1
+        self.feedAPmp2 = feedAPmp2
+    }
 }

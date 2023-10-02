@@ -94,10 +94,9 @@ struct FeedProfileChartView: View {
     }
 }
 
-/*
 struct FeedProfileDisplayChartView_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileDisplayChartView()
+        FeedProfileChartView(displayData: FeedProfileDisplayData(feedProfile: FeedProfileMockData()))
     }
 }
-*/
+

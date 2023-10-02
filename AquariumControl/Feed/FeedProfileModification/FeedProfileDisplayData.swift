@@ -38,7 +38,7 @@ class FeedProfileDisplayData: ObservableObject {
         }
     }
     
-    init(feedProfile: FeedProfile) {
+    init(feedProfile: FeedProfileProvider) {
         dateFormatter.dateFormat = "MM/dd/YYYY HH:mm:ss"
         guard let referenceDate = dateFormatter.date(from: "01/01/2000 0:00:00") else {
             print("FeedProfileDisplayData: Could not create reference date.")
