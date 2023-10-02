@@ -32,22 +32,19 @@ struct PhaseVisibility {
     var subsection2 = Bool(false)
 }
 
-struct FeedProfileModificationElementsView: View {
-    @ObservedObject var feedProfile: FeedProfile
+struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: FeedProfileProvider  {
+    @ObservedObject var feedProfile: ViewModel
     @ObservedObject var feedProfileDisplayData: FeedProfileDisplayData
     
     @State var phaseVisibility = Array(repeating: PhaseVisibility(), count: 10)
     @State var pauseDurationStrings: [String]
     @State var feedDurationStrings: [String]
     
-    @State var pauseDurationString: String
-    
     private let formatter = NumberFormatter()
 
-    init(feedProfile: FeedProfile, feedProfileDisplayData: FeedProfileDisplayData) {
+    init(feedProfile: ViewModel, feedProfileDisplayData: FeedProfileDisplayData) {
         formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 2
-        pauseDurationString = String(feedProfile.phases[0].pauseDuration)
         self.feedProfile = feedProfile
         self.feedProfileDisplayData = feedProfileDisplayData
 
@@ -455,10 +452,11 @@ struct FeedProfileModificationElementsView: View {
     }
 }
 
-/*
- struct FeedProfileModificationElements_Previews: PreviewProvider {
- static var previews: some View {
- FeedProfileModificationElements()
- }
- }
- */
+struct FeedProfileModificationElementsView_Previews: PreviewProvider {
+    static var previews: some View {
+        let feedProfileMockData = FeedProfileMockData()
+        let feedProfileDisplayData = FeedProfileDisplayData(feedProfile: feedProfileMockData)
+        FeedProfileModificationElementsView(feedProfile: feedProfileMockData, feedProfileDisplayData: feedProfileDisplayData)
+    }
+}
+
