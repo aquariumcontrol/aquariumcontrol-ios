@@ -152,6 +152,8 @@ import Foundation
             FeedPostLabel.feed10APmp2.rawValue: (feedProfile.phases[9].feedAPmp2) ? "1" : "0",
         ]
 
-        _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)
+        guard let unwrappedServerProfile = serverProfile else { return }
+        
+        _ = PostData(serverProfile: unwrappedServerProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)
     }
 }
