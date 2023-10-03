@@ -11,10 +11,10 @@ struct FeedProfileCreateNewView: View {
     @State private var newProfileName: String = ""
     @State private var profileNameIsInvalid = true
     private var serverProfile: ServerProfile?
-    private var feedProfileGetData: FeedProfileGetData
+    private var feedProfileGetData: FeedProfileGetData?
     @Environment(\.dismiss) var dismiss
 
-    init(serverProfile: ServerProfile?, feedProfileGetData: FeedProfileGetData) {
+    init(serverProfile: ServerProfile?, feedProfileGetData: FeedProfileGetData?) {
         self.serverProfile = serverProfile
         self.feedProfileGetData = feedProfileGetData
     }
@@ -33,7 +33,9 @@ struct FeedProfileCreateNewView: View {
             Text("Feed profile name shall be one word without special characters.")
                 .font(.caption)
             Button("Create") {
-                _ = FeedProfilePostNewName(serverProfile: serverProfile, newName: newProfileName, feedProfileGetData: feedProfileGetData)
+                if (serverProfile != nil) && (feedProfileGetData != nil) {
+                    _ = FeedProfilePostNewName(serverProfile: serverProfile, newName: newProfileName, feedProfileGetData: feedProfileGetData!)
+                }
                 dismiss()
             }
             .buttonStyle(.bordered)
@@ -42,16 +44,8 @@ struct FeedProfileCreateNewView: View {
     }
 }
 
-struct FeedProfileCreateNewContainer: View {
-    @State var serverProfilePreview = ServerProfile()
-    
-    var body: some View {
-        FeedProfileCreateNewView(serverProfile: serverProfilePreview, feedProfileGetData: FeedProfileGetData(serverProfile: serverProfilePreview))
-    }
-}
-
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileCreateNewContainer()
+        FeedProfileCreateNewView(serverProfile: nil, feedProfileGetData: nil)
     }
 }
