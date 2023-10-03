@@ -14,7 +14,7 @@ import Foundation
         // @todo: reload schedule data for correct display of schedule
     }
     
-    init(serverProfile: ServerProfile?, feedProfile: FeedProfile, date: Date, repeatDaily: Bool) {
+    init(serverProfile: ServerProfile?, feedProfile: any FeedProfileProvider, date: Date, repeatDaily: Bool) {
         let subPage = "scheduleFeedProfileC.php"
         
         // for converting to SQL timestamp format
