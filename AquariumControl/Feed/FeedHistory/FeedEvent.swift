@@ -15,11 +15,19 @@ struct FeedEvent: Codable, Identifiable {
     let profileIdx: Int
     
     init(feedStringEvent: FeedStringEvent, dateFormatter: DateFormatter) {
-        id = UUID()
-        timestamp=dateFormatter.date(from: feedStringEvent.Timestamp) ?? Date()
-        profileIdx=Int(feedStringEvent.ProfileIdx) ?? 0
-        feederOnTime=Double(feedStringEvent.FeederOnTime) ?? 0.0
-        profileName = feedStringEvent.ProfileName
+        self.id = UUID()
+        self.timestamp=dateFormatter.date(from: feedStringEvent.Timestamp) ?? Date()
+        self.profileIdx=Int(feedStringEvent.ProfileIdx) ?? 0
+        self.feederOnTime=Double(feedStringEvent.FeederOnTime) ?? 0.0
+        self.profileName = feedStringEvent.ProfileName
+    }
+    
+    init(timestamp: Date, profileName: String, feederOnTime: Double, profileIdx: Int) {
+        self.id = UUID()
+        self.timestamp = timestamp
+        self.profileName = profileName
+        self.profileIdx = profileIdx
+        self.feederOnTime = feederOnTime
     }
 }
 

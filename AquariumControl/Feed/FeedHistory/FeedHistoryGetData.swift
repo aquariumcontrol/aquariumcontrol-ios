@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class FeedHistoryGetData : ObservableObject {
+@MainActor class FeedHistoryGetData: FeedHistoryDataProvider {
     @Published var feedHistoryStringData: [FeedStringEvent]
     @Published var feedHistoryData: [FeedEvent]
     

@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct FeedHistory: View {
-    @ObservedObject var feedHistoryGetData: FeedHistoryGetData
+struct FeedHistory<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
+    @ObservedObject var feedHistoryGetData: ViewModel
     private let scope: HistoryScope
     private let dateFormatter: DateFormatter
     
@@ -30,7 +30,7 @@ struct FeedHistory: View {
         }
     }
     
-    init(feedHistoryGetData: FeedHistoryGetData, scope: HistoryScope) {
+    init(feedHistoryGetData: ViewModel, scope: HistoryScope) {
         dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.feedHistoryGetData = feedHistoryGetData
@@ -40,7 +40,7 @@ struct FeedHistory: View {
 
 struct FeedHistory_Previews: PreviewProvider {
     static var previews: some View {
-        FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
+        FeedHistory(feedHistoryGetData: FeedHistoryMockData(), scope: HistoryScope.Day)
     }
 }
 
