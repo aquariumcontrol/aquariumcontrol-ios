@@ -32,14 +32,14 @@ struct PhaseVisibility {
     var subsection2 = Bool(false)
 }
 
-struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: FeedProfileProvider  {
-    @ObservedObject var feedProfile: ViewModel
-    @ObservedObject var feedProfileDisplayData: FeedProfileDisplayData
-    
+struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: FeedProfileProvider {
     @State var phaseVisibility = Array(repeating: PhaseVisibility(), count: 10)
     @State var pauseDurationStrings: [String]
     @State var feedDurationStrings: [String]
     
+    @ObservedObject var feedProfile: ViewModel
+
+    private var feedProfileDisplayData: FeedProfileDisplayData
     private let formatter = NumberFormatter()
 
     init(feedProfile: ViewModel, feedProfileDisplayData: FeedProfileDisplayData) {
@@ -60,11 +60,11 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
 
     var body: some View {
         DisclosureGroup("Phase 1", isExpanded: $phaseVisibility[0].section) {
-            
             DisclosureGroup("Pause", isExpanded: $phaseVisibility[0].subsection1) {
                 DecNumTextFieldView(duration: $feedProfile.phases[0].pauseDuration, formatter: formatter, title: "Duration", unit:"seconds")
                 Toggle(FeedDevLabel.Skimmer.rawValue, isOn: $feedProfile.phases[0].pauseSkimmer)
-                    .onChange(of: feedProfile.phases[0].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .onChange(of: feedProfile.phases[0].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile)
+                        print ("Toggle clicked")}
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump1.rawValue, isOn: $feedProfile.phases[0].pauseMPmp1)
                     .onChange(of: feedProfile.phases[0].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }

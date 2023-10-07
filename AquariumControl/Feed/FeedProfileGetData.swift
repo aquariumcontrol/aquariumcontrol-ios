@@ -7,15 +7,15 @@
 
 import Foundation
 
-@MainActor class FeedProfileGetData : ObservableObject {
+@MainActor class FeedProfileGetData : FeedProfileDataProvider {
     @Published var feedProfileStringData: [FeedStringProfile]
-    @Published var feedProfileData: [FeedProfile]
+    @Published var feedProfileDataContainer: FeedProfileDataContainer
     
     private let subPage = "getFeedProfiles.php"
     private let serverProfile: ServerProfile?
     
     func setFeedProfileData(feedProfileData: [FeedProfile]) {
-        self.feedProfileData = feedProfileData
+        self.feedProfileDataContainer = FeedProfileDataContainer(feedProfileData: feedProfileData)
     }
     
     func loadData() {
@@ -40,9 +40,8 @@ import Foundation
     
     init(serverProfile: ServerProfile?) {
         self.feedProfileStringData = [FeedStringProfile]()
-        self.feedProfileData = [FeedProfile]()
         self.serverProfile = serverProfile
-                
+        self.feedProfileDataContainer = FeedProfileDataContainer(feedProfileData: [FeedProfile]())
         loadData()
     }
 }

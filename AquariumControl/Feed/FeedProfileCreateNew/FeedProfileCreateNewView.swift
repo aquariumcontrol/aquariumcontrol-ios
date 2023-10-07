@@ -7,15 +7,14 @@
 
 import SwiftUI
 
-struct FeedProfileCreateNewView: View {
+struct FeedProfileCreateNewView<ViewModel>: View where ViewModel: FeedProfileDataProvider {
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @State private var newProfileName: String = ""
     @State private var profileNameIsInvalid = true
-    private var serverProfile: ServerProfile?
-    private var feedProfileGetData: FeedProfileGetData?
+    private var feedProfileGetData: ViewModel?
     @Environment(\.dismiss) var dismiss
 
-    init(serverProfile: ServerProfile?, feedProfileGetData: FeedProfileGetData?) {
-        self.serverProfile = serverProfile
+    init(feedProfileGetData: ViewModel?) {
         self.feedProfileGetData = feedProfileGetData
     }
 
@@ -33,8 +32,8 @@ struct FeedProfileCreateNewView: View {
             Text("Feed profile name shall be one word without special characters.")
                 .font(.caption)
             Button("Create") {
-                if (serverProfile != nil) && (feedProfileGetData != nil) {
-                    _ = FeedProfilePostNewName(serverProfile: serverProfile, newName: newProfileName, feedProfileGetData: feedProfileGetData!)
+                if (serverProfileData.serverProfileSelection != nil) && (feedProfileGetData != nil) {
+                    _ = FeedProfilePostNewName(serverProfile: serverProfileData.serverProfileSelection, newName: newProfileName, feedProfileGetData: feedProfileGetData! as! FeedProfileGetData)
                 }
                 dismiss()
             }
@@ -46,6 +45,7 @@ struct FeedProfileCreateNewView: View {
 
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileCreateNewView(serverProfile: nil, feedProfileGetData: nil)
+        FeedProfileCreateNewView(
+            feedProfileGetData: FeedProfilesMockData())
     }
 }

@@ -36,6 +36,7 @@ class FeedProfileDisplayData: ObservableObject {
                 timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
             }
         }
+        print("FeedProfileDisplayData executed update. feedProfile. feedProfile.phases[0].pauseSkimmer=\(feedProfile.phases[0].pauseSkimmer ? "ON" : "OFF")")
     }
     
     init(feedProfile: any FeedProfileProvider) {

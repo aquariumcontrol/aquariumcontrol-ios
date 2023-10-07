@@ -9,11 +9,15 @@ import SwiftUI
 
 struct FeedScheduleCreateNewEntryView: View {
     @Environment(\.dismiss) var dismiss
-    var serverProfile: ServerProfile?
+    @EnvironmentObject var serverProfileData: ServerProfileData
     var feedProfile: any FeedProfileProvider
     @State private var repeatDaily = Bool(true)
     @State private var executionDate = Date()
-    
+
+    init(feedProfile: any FeedProfileProvider) {
+        self.feedProfile = feedProfile
+    }
+
     var body: some View {
         VStack {
             Text("Schedule execution of profile \(feedProfile.profileName)").font(.headline)
@@ -26,8 +30,8 @@ struct FeedScheduleCreateNewEntryView: View {
             Toggle("Repeat daily", isOn: $repeatDaily)
                 .padding(sides: [.left, .right])
             Button("Create schedule entry") {
-                if (serverProfile != nil) {
-                    _ = FeedSchedulePostNewEntry(serverProfile: serverProfile, feedProfile: feedProfile, date: executionDate, repeatDaily: repeatDaily)
+                if (serverProfileData.serverProfileSelection != nil) {
+                    _ = FeedSchedulePostNewEntry(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile, date: executionDate, repeatDaily: repeatDaily)
                 }
                 dismiss()
             }
@@ -40,6 +44,6 @@ struct FeedScheduleCreateNewEntryView: View {
 struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     static var previews: some View {
         let feedProfileMockData = FeedProfileMockData()
-        FeedScheduleCreateNewEntryView(serverProfile: nil, feedProfile: feedProfileMockData)
+        FeedScheduleCreateNewEntryView(feedProfile: feedProfileMockData)
     }
 }

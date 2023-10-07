@@ -7,8 +7,9 @@
 
 import Foundation
 
-protocol FeedProfileProvider: ObservableObject {
-    var phases : [FeedProfilePhase] { get set }
+protocol FeedProfileProvider: ObservableObject, Identifiable {
+    var id: UUID { get }
+    var phases: [FeedProfilePhase] { get set }
     var profileName: String { get }
     var profileId: Int { get }
 }

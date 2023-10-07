@@ -41,7 +41,8 @@ struct MainView: View {
                 BallingView(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
-                FeedView(feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection), feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
+                let feedProfileGetData = FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection)
+                FeedView(feedProfileGetData: feedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingView(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection))

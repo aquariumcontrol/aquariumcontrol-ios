@@ -7,8 +7,8 @@
 
 import Foundation
 
-class FeedProfile: ObservableObject, FeedProfileProvider {
-
+class FeedProfile: ObservableObject, Identifiable, FeedProfileProvider {
+    let id = UUID()
     @Published var phases = [FeedProfilePhase]()
     let profileName: String
     let profileId: Int
@@ -36,5 +36,5 @@ class FeedProfile: ObservableObject, FeedProfileProvider {
         phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause09Duration, pauseStringSkimmer: feedStringProfile.Pause09Skimmer, pauseStringMPmp1: feedStringProfile.Pause09MPmp1, pauseStringMPmp2: feedStringProfile.Pause09MPmp2, pauseStringAPmp1: feedStringProfile.Pause09APmp1, pauseStringAPmp2: feedStringProfile.Pause09APmp2, feedStringDuration: feedStringProfile.Feed09Duration, feedStringSkimmer: feedStringProfile.Feed09Skimmer, feedStringMPmp1: feedStringProfile.Feed09MPmp1, feedStringMPmp2: feedStringProfile.Feed09MPmp2, feedStringAPmp1: feedStringProfile.Feed09APmp1, feedStringAPmp2: feedStringProfile.Feed09APmp2))
 
         phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause10Duration, pauseStringSkimmer: feedStringProfile.Pause10Skimmer, pauseStringMPmp1: feedStringProfile.Pause10MPmp1, pauseStringMPmp2: feedStringProfile.Pause10MPmp2, pauseStringAPmp1: feedStringProfile.Pause10APmp1, pauseStringAPmp2: feedStringProfile.Pause10APmp2, feedStringDuration: feedStringProfile.Feed10Duration, feedStringSkimmer: feedStringProfile.Feed10Skimmer, feedStringMPmp1: feedStringProfile.Feed10MPmp1, feedStringMPmp2: feedStringProfile.Feed10MPmp2, feedStringAPmp1: feedStringProfile.Feed10APmp1, feedStringAPmp2: feedStringProfile.Feed10APmp2))
-    }
+    }    
 }

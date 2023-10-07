@@ -7,14 +7,15 @@
 
 import SwiftUI
 
-struct FeedView: View {
+struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: FeedProfileDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var feedProfileGetData: FeedProfileGetData
+    @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
+    // todo: try using feedProfileData instead of feedProfileGetData
     @ObservedObject var feedScheduleGetEntries: FeedScheduleGetEntries
     
     private let dateFormatter: DateFormatter
 
-    init(feedProfileGetData: FeedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries) {
+    init(feedProfileGetData: ViewModelFeedProfileData, feedScheduleGetEntries: FeedScheduleGetEntries) {
         self.feedProfileGetData = feedProfileGetData
         self.feedScheduleGetEntries = feedScheduleGetEntries
         dateFormatter = DateFormatter()
@@ -25,21 +26,23 @@ struct FeedView: View {
         VStack {
             NavigationStack() {
                 List() {
+
                     Section("Feed profile modification") {
-                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
-                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile, serverProfile: serverProfileData.serverProfileSelection, feedProfileGetData: feedProfileGetData)) {
+                        ForEach(feedProfileGetData.feedProfileDataContainer.feedProfileData.indices, id:\.self) {profileIdx in
+                            let feedProfile = feedProfileGetData.feedProfileDataContainer.feedProfileData[profileIdx]
+                            NavigationLink(destination: FeedProfileModificationView(profileIdx: profileIdx, feedProfileGetData: feedProfileGetData)) {
                                 Button("\(feedProfile.profileName)") {}
                             }
                         }
                     }
-                    NavigationLink(destination: FeedProfileCreateNewView(serverProfile: serverProfileData.serverProfileSelection, feedProfileGetData: feedProfileGetData)) {
+ 
+                    NavigationLink(destination: FeedProfileCreateNewView(feedProfileGetData: feedProfileGetData)) {
                         Button("Create new feed profile") {}
                     }
                     Section("Feed profile scheduling") {
-                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
-                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            NavigationLink(destination: FeedScheduleCreateNewEntryView(serverProfile: serverProfileData.serverProfileSelection!, feedProfile: feedProfile)) {
+                        ForEach(feedProfileGetData.feedProfileDataContainer.feedProfileData.indices, id:\.self) { profileIdx in
+                            let feedProfile = feedProfileGetData.feedProfileDataContainer.feedProfileData[profileIdx]
+                            NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile)) {
                                 Button("\(feedProfile.profileName)") {}
                             }
                         }
@@ -68,6 +71,7 @@ struct FeedView: View {
 
 struct FeedControl_Previews: PreviewProvider {
     static var previews: some View {
-        FeedView(feedProfileGetData: FeedProfileGetData(serverProfile: ServerProfileData().serverProfileSelection), feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: ServerProfile())).environmentObject(ServerProfileData())
+        let feedProfileGetData = FeedProfileGetData(serverProfile: ServerProfileData().serverProfileSelection)
+        FeedView(feedProfileGetData: feedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: ServerProfile())).environmentObject(ServerProfileData())
     }
 }
