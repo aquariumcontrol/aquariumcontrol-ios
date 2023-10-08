@@ -28,10 +28,21 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
                 List() {
 
                     Section("Feed profile modification") {
-                        ForEach(feedProfileGetData.feedProfileDataContainer.feedProfileData.indices, id:\.self) {profileIdx in
-                            let feedProfile = feedProfileGetData.feedProfileDataContainer.feedProfileData[profileIdx]
-                            NavigationLink(destination: FeedProfileModificationView(profileIdx: profileIdx, feedProfileGetData: feedProfileGetData)) {
-                                Button("\(feedProfile.profileName)") {}
+                        
+                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) {profileIdx in
+                            
+                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
+                            
+                            // SwiftUI does not allow passing abstract types into view
+                            if feedProfile is FeedProfile {
+                                NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile as! FeedProfile, feedProfileGetData: feedProfileGetData)) {
+                                    Button("\(feedProfile.profileName)") {}
+                                }
+                            }
+                            if feedProfile is FeedProfileMockData {
+                                NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile as! FeedProfileMockData, feedProfileGetData: feedProfileGetData)) {
+                                    Button("\(feedProfile.profileName)") {}
+                                }
                             }
                         }
                     }
@@ -40,8 +51,8 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
                         Button("Create new feed profile") {}
                     }
                     Section("Feed profile scheduling") {
-                        ForEach(feedProfileGetData.feedProfileDataContainer.feedProfileData.indices, id:\.self) { profileIdx in
-                            let feedProfile = feedProfileGetData.feedProfileDataContainer.feedProfileData[profileIdx]
+                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
+                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
                             NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile)) {
                                 Button("\(feedProfile.profileName)") {}
                             }

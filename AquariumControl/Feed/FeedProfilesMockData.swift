@@ -8,14 +8,12 @@
 import Foundation
 
 class FeedProfilesMockData: FeedProfileDataProvider {
-    var feedProfileDataContainer: FeedProfileDataContainer
+    var feedProfileData: [any FeedProfileProvider]
     
     init() {
-        var feedProfiles = [any FeedProfileProvider]()
-        feedProfiles.append(FeedProfileMockData(profileId: 199, profileName: "Preview199"))
-        feedProfiles.append(FeedProfileMockData(profileId: 299, profileName: "Preview299"))
-        feedProfiles.append(FeedProfileMockData(profileId: 399, profileName: "Preview399"))
-
-        feedProfileDataContainer = FeedProfileDataContainer(feedProfileData: feedProfiles)
+        self.feedProfileData = [any FeedProfileProvider]()
+        self.feedProfileData.append(FeedProfileMockData(profileId: 199, profileName: "Preview199"))
+        self.feedProfileData.append(FeedProfileMockData(profileId: 299, profileName: "Preview299"))
+        self.feedProfileData.append(FeedProfileMockData(profileId: 399, profileName: "Preview399"))
     }
 }

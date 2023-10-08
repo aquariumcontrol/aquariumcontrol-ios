@@ -7,22 +7,18 @@
 
 import SwiftUI
 
-struct FeedProfileModificationView: View {
+struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFeedProfile: FeedProfileProvider {
     @State private var showExecutionAlertNotification = Bool(false)
     @EnvironmentObject var serverProfileData: ServerProfileData
     @Environment(\.dismiss) var dismiss
     @StateObject var displayData: FeedProfileDisplayData
-    @ObservedObject var feedProfileDataContainer: FeedProfileDataContainer
     private var feedProfileGetData: any FeedProfileDataProvider
-    private var profileIdx: Int
-    private var feedProfile: any FeedProfileProvider
+    @ObservedObject var feedProfile: ViewModelFeedProfile
     
-    init(profileIdx: Int, feedProfileGetData: any FeedProfileDataProvider) {
-        self.profileIdx = profileIdx
-        self.feedProfileDataContainer = feedProfileGetData.feedProfileDataContainer
+    init(feedProfile: ViewModelFeedProfile, feedProfileGetData: any FeedProfileDataProvider) {
+        self.feedProfile = feedProfile
         self.feedProfileGetData = feedProfileGetData
-        self.feedProfile = feedProfileGetData.feedProfileDataContainer.feedProfileData[profileIdx]
-        let displayData = FeedProfileDisplayData(feedProfile: self.feedProfile)
+        let displayData = FeedProfileDisplayData(feedProfile: feedProfile)
         self._displayData = StateObject(wrappedValue: displayData)
     }
 
@@ -73,6 +69,6 @@ struct FeedProfileModificationView: View {
 
 struct FeedProfileDisplay_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileModificationView(profileIdx: 0, feedProfileGetData: FeedProfilesMockData())
+        FeedProfileModificationView(feedProfile: FeedProfileMockData(), feedProfileGetData: FeedProfilesMockData())
     }
 }

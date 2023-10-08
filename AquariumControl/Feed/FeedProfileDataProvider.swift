@@ -9,5 +9,5 @@ import Foundation
 
 protocol FeedProfileDataProvider: ObservableObject {
    
-    nonisolated var feedProfileDataContainer: FeedProfileDataContainer { get set }
+    nonisolated var feedProfileData: [any FeedProfileProvider] { get set }
 }
