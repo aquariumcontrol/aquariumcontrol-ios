@@ -22,7 +22,8 @@ struct FeedProfileCreateNewView<ViewModel>: View where ViewModel: FeedProfileDat
         VStack {
             Text("Create a new feed profile").font(.largeTitle)
             TextField("Enter new profile name here", text: $newProfileName)
-                .textInputAutocapitalization(.never)
+            // 08.10.2023 broke after XCode Update
+            //.textInputAutocapitalization(.never)
                 .disableAutocorrection(true)
                 .border(.secondary)
                 .onChange(of: newProfileName) {

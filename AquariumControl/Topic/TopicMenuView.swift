@@ -17,7 +17,8 @@ struct TopicMenuView: View {
         self._actionTopics = actionTopics
         self._setupTopics = setupTopics
         //Use this if NavigationBarTitle is with Large Font
-        UINavigationBar.appearance().largeTitleTextAttributes = [.font : UIFont(name: "Arial", size: 32)!]
+        // 08.10.2023 broke after XCode Update
+        //UINavigationBar.appearance().largeTitleTextAttributes = [.font : UIFont(name: "Arial", size: 32)!]
     }
     var body: some View {
         let flgDisableMenuEntries = (serverProfileData.serverProfileSelection == nil)

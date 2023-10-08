@@ -36,28 +36,32 @@ struct ServerProfileSetupView: View {
             HStack {
                 Text("Profile name:").font(.caption)
                 TextField("Type profile name", text: $profileName)
-                    .textInputAutocapitalization(.never)
+                // 08.10.2023 broke after XCode Update
+                //.textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("Server address:").font(.caption)
                 TextField("Type server address", text: $serverAddress)
-                    .textInputAutocapitalization(.never)
+                // 08.10.2023 broke after XCode Update
+                //.textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("User name:").font(.caption)
                 TextField("Type user name", text: $userName)
-                    .textInputAutocapitalization(.never)
+                // 08.10.2023 broke after XCode Update
+                //.textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("Password:").font(.caption)
                 SecureField("Type password", text: $passWord)
-                    .textInputAutocapitalization(.never)
+                // 08.10.2023 broke after XCode Update
+                //.textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }

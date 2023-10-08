@@ -24,7 +24,7 @@ struct DecNumTextFieldView: View {
         HStack {
             Text(title)
             TextField(unit, value: $duration, formatter: formatter)
-                .keyboardType(.decimalPad)
+                //.keyboardType(.decimalPad) 08.10.2023 broke after XCode Update
                 .multilineTextAlignment(.trailing)
         }
         .padding()
