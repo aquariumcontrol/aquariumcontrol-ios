@@ -25,10 +25,10 @@ struct BallingView: View {
                         }
                     }
                     Section("History") {
-                        NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
+                        NavigationLink(destination: BallingHistoryView(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
                             Button("View Balling events of last 24h") {}
                         }
-                        NavigationLink(destination: BallingHistory(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
+                        NavigationLink(destination: BallingHistoryView(ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
                             Button("View Balling events of last 7 days") {}
                         }
                     }
