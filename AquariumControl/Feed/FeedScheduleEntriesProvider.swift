@@ -8,6 +8,6 @@
 import Foundation
 
 protocol FeedScheduleEntriesProvider: ObservableObject {
-    var feedScheduleEntries: [FeedScheduleEntry] { get set }
-    func loadData()
+
+    nonisolated var feedScheduleEntries: [FeedScheduleEntry] { get set }
 }

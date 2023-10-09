@@ -7,15 +7,14 @@
 
 import SwiftUI
 
-struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: FeedProfileDataProvider {
+struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelFeedScheduleData: FeedScheduleEntriesProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
-    // todo: try using feedProfileData instead of feedProfileGetData
-    @ObservedObject var feedScheduleGetEntries: FeedScheduleGetEntries
+    @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
     
     private let dateFormatter: DateFormatter
 
-    init(feedProfileGetData: ViewModelFeedProfileData, feedScheduleGetEntries: FeedScheduleGetEntries) {
+    init(feedProfileGetData: ViewModelFeedProfileData, feedScheduleGetEntries: ViewModelFeedScheduleData) {
         self.feedProfileGetData = feedProfileGetData
         self.feedScheduleGetEntries = feedScheduleGetEntries
         dateFormatter = DateFormatter()
@@ -26,32 +25,28 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
         VStack {
             NavigationStack() {
                 List() {
-
                     Section("Feed profile modification") {
-                        
-                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) {profileIdx in
-                            
-                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            
+                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
                             // SwiftUI does not allow passing abstract types into view
+                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
                             if feedProfile is FeedProfile {
                                 NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile as! FeedProfile, feedProfileGetData: feedProfileGetData)) {
                                     Button("\(feedProfile.profileName)") {}
                                 }
                             }
                             if feedProfile is FeedProfileMockData {
-                                NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile as! FeedProfileMockData, feedProfileGetData: feedProfileGetData)) {
+                                NavigationLink(destination: FeedProfileModificationView(feedProfile: feedProfile as! FeedProfileMockData, feedProfileGetData: feedProfileGetData as! FeedProfilesMockData)) {
                                     Button("\(feedProfile.profileName)") {}
                                 }
                             }
                         }
                     }
- 
                     NavigationLink(destination: FeedProfileCreateNewView(feedProfileGetData: feedProfileGetData)) {
                         Button("Create new feed profile") {}
                     }
                     Section("Feed profile scheduling") {
                         ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
+                            // SwiftUI does not allow passing abstract types into view
                             let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
                             NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile)) {
                                 Button("\(feedProfile.profileName)") {}
@@ -60,7 +55,7 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
                     }
                     Section("Feed schedule entries") {
                         ForEach(feedScheduleGetEntries.feedScheduleEntries.indices, id:\.self) { profileIdx in
-                            NavigationLink(destination: FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], serverProfile: serverProfileData.serverProfileSelection!, feedScheduleGetEntries: feedScheduleGetEntries)) {
+                            NavigationLink(destination: FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleGetEntries)) {
                                 Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
                             }
                         }
@@ -75,6 +70,7 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
                     }
                 }
             }
+  
             .navigationTitle("Feed Control")
         }
     }
@@ -82,7 +78,7 @@ struct FeedView<ViewModelFeedProfileData>: View where ViewModelFeedProfileData: 
 
 struct FeedControl_Previews: PreviewProvider {
     static var previews: some View {
-        let feedProfileGetData = FeedProfileGetData(serverProfile: ServerProfileData().serverProfileSelection)
-        FeedView(feedProfileGetData: feedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: ServerProfile())).environmentObject(ServerProfileData())
+        let feedProfilesMockData = FeedProfilesMockData()
+        FeedView(feedProfileGetData: feedProfilesMockData, feedScheduleGetEntries: FeedScheduleEntriesMockData()).environmentObject(ServerProfileData())
     }
 }

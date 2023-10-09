@@ -7,17 +7,19 @@
 
 import SwiftUI
 
-struct FeedScheduleRemoveEntryView: View {
+struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider>: View where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @Binding var feedScheduleEntry: FeedScheduleEntry
-    var serverProfile: ServerProfile?
-    var feedScheduleGetEntries: FeedScheduleGetEntries?
-
+    var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
+   
     var body: some View {
         Text("Feed schedule entry \(feedScheduleEntry.stringRepresentation)").font(.headline)
         Button("Remove feed schedule entry") {
-            if feedScheduleGetEntries != nil && serverProfile != nil {
-                _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfile, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries)
+            if serverProfileData.serverProfileSelection != nil {
+                if (feedScheduleGetEntries is FeedScheduleGetEntries) {
+                    _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfileData.serverProfileSelection, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries as? FeedScheduleGetEntries)
+                }
             }
             dismiss()
         }
@@ -32,7 +34,7 @@ struct FeedScheduleRemoveEntryContainerView: View {
     @State var feedScheduleEntry = FeedScheduleEntry(profileName: "Preview", repeatDaily: true)
     
     var body: some View {
-        FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleEntry)
+        FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleEntry, feedScheduleGetEntries: FeedScheduleEntriesMockData())
     }
     
 }
