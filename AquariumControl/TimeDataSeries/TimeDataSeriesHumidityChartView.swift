@@ -41,10 +41,9 @@ struct TimeDataSeriesHumidityChartView: View {
     }
 }
 
-/*
 struct TimeDataSeriesHumidityChartView_Previews: PreviewProvider {
     static var previews: some View {
-        TimeDataSeriesHumidityChartView()
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriesHumidityChartView(displayData: timeDataSeries.displayData)
     }
 }
-*/

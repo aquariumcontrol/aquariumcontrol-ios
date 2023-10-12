@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class TimeDataSeriesGetData: ObservableObject {
+@MainActor class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
     @Published var displayData: TimeDataSeries
     
     func setDisplayData(displayData: TimeDataSeries) {

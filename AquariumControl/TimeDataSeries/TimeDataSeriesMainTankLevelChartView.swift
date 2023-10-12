@@ -40,10 +40,9 @@ struct TimeDataSeriesMainTankLevelChartView: View {
     }
 }
 
-/*
 struct TimeDataSeriesMainTankLevelChartView_Previews: PreviewProvider {
     static var previews: some View {
-        TimeDataSeriesMainTankLevelChartView()
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriesMainTankLevelChartView(displayData: timeDataSeries.displayData)
     }
 }
-*/

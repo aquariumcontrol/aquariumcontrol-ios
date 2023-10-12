@@ -61,10 +61,10 @@ struct TimeDataSeriesTemperatureChartView : View {
     }
 }
 
-/*
- struct TimeDataSeriesTemperatureChartView_Previews: PreviewProvider {
- static var previews: some View {
- TimeDataSeriesTemperatureChartView()
- }
- }
- */
+struct TimeDataSeriesTemperatureChartView_Previews: PreviewProvider {
+    static var previews: some View {
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriesTemperatureChartView(displayData: timeDataSeries.displayData)
+    }
+}
+

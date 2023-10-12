@@ -59,10 +59,11 @@ struct TimeDataSeriesConductivityChartView: View {
     }
 }
 
-/*
+
 struct TimeDataSeriesConductivityChartView_Previews: PreviewProvider {
     static var previews: some View {
-        TimeDataSeriesConductivityChartView()
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriesConductivityChartView(displayData: timeDataSeries.displayData)
     }
 }
-*/
+

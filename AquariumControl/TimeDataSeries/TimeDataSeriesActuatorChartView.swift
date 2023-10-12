@@ -59,10 +59,9 @@ struct TimeDataSeriesActuatorChartView: View {
     }
 }
 
-/*
 struct TimeDataSeriesActuatorChartView_Previews: PreviewProvider {
     static var previews: some View {
-        TimeDataSeriesActuatorChartView()
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriesActuatorChartView(displayData: timeDataSeries.displayData)
     }
 }
-*/

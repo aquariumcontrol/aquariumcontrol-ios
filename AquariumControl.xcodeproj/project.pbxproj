@@ -94,6 +94,8 @@
 		C6BF81E82ACA93E200F326E9 /* FeedProfileMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BF81E72ACA93E200F326E9 /* FeedProfileMockData.swift */; };
 		C6BF81EA2ACBE3B500F326E9 /* FeedHistoryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BF81E92ACBE3B500F326E9 /* FeedHistoryDataProvider.swift */; };
 		C6BF81EC2ACBE4F100F326E9 /* FeedHistoryMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BF81EB2ACBE4F100F326E9 /* FeedHistoryMockData.swift */; };
+		C6C4B7262AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C4B7252AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift */; };
+		C6C4B7282AD8724A00B650E0 /* TimeDataSeriesMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */; };
 		C6CACEE12ABE20D20016A076 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE02ABE20D20016A076 /* ScheduleView.swift */; };
 		C6CACEE32ABE24860016A076 /* ScheduleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE22ABE24860016A076 /* ScheduleType.swift */; };
 		C6CACEE52ABE25290016A076 /* ScheduleGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE42ABE25290016A076 /* ScheduleGetData.swift */; };
@@ -218,6 +220,8 @@
 		C6BF81E72ACA93E200F326E9 /* FeedProfileMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileMockData.swift; sourceTree = "<group>"; };
 		C6BF81E92ACBE3B500F326E9 /* FeedHistoryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedHistoryDataProvider.swift; sourceTree = "<group>"; };
 		C6BF81EB2ACBE4F100F326E9 /* FeedHistoryMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedHistoryMockData.swift; sourceTree = "<group>"; };
+		C6C4B7252AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesDataProvider.swift; sourceTree = "<group>"; };
+		C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesMockData.swift; sourceTree = "<group>"; };
 		C6CACEE02ABE20D20016A076 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
 		C6CACEE22ABE24860016A076 /* ScheduleType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleType.swift; sourceTree = "<group>"; };
 		C6CACEE42ABE25290016A076 /* ScheduleGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleGetData.swift; sourceTree = "<group>"; };
@@ -418,6 +422,7 @@
 				C607631D2AC8032800EAE4F3 /* TimeDataSeriespHChartView.swift */,
 				C607631F2AC803CE00EAE4F3 /* TimeDataSeriesConductivityChartView.swift */,
 				C60763212AC8047100EAE4F3 /* TimeDataSeriesHumidityChartView.swift */,
+				C6C4B7252AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift */,
 			);
 			path = TimeDataSeries;
 			sourceTree = "<group>";
@@ -497,6 +502,7 @@
 				C60763432AC9644600EAE4F3 /* HeatingStatsMockData.swift */,
 				C607633F2AC8B9BE00EAE4F3 /* HeatingControlMockData.swift */,
 				C60763392AC8A30B00EAE4F3 /* ScheduleMockData.swift */,
+				C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */,
 				C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
@@ -697,6 +703,7 @@
 				C6CACEE52ABE25290016A076 /* ScheduleGetData.swift in Sources */,
 				C6BF81E82ACA93E200F326E9 /* FeedProfileMockData.swift in Sources */,
 				C6CACEF12AC031D10016A076 /* HeatingDailyStatsStringData.swift in Sources */,
+				C6C4B7282AD8724A00B650E0 /* TimeDataSeriesMockData.swift in Sources */,
 				C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */,
 				C607631E2AC8032800EAE4F3 /* TimeDataSeriespHChartView.swift in Sources */,
 				C62ADEE72A84063C00083B35 /* TimeDataSeriesView.swift in Sources */,
@@ -712,6 +719,7 @@
 				C6742F762A4885C1002D8688 /* TopicMenuView.swift in Sources */,
 				C60763262AC809C700EAE4F3 /* SetupTopic.swift in Sources */,
 				C607633A2AC8A30B00EAE4F3 /* ScheduleMockData.swift in Sources */,
+				C6C4B7262AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift in Sources */,
 				C6982C162AA50D6D006B6F22 /* FeedStringEvent.swift in Sources */,
 				C63216582A9B2681002A4F71 /* BallingAdjustDosingView.swift in Sources */,
 				C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */,

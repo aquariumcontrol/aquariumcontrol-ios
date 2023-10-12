@@ -50,10 +50,10 @@ struct TimeDataSeriespHChartView: View {
     }
 }
 
-/*
- struct TimeDataSeriespHChartView_Previews: PreviewProvider {
- static var previews: some View {
- TimeDataSeriespHChartView()
- }
- }
- */
+struct TimeDataSeriespHChartView_Previews: PreviewProvider {
+    static var previews: some View {
+        let timeDataSeries = TimeDataSeriesMockData()
+        TimeDataSeriespHChartView(displayData: timeDataSeries.displayData)
+    }
+}
+
