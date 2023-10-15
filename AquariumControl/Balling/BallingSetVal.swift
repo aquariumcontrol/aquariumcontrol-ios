@@ -21,4 +21,13 @@ struct BallingSetVal: Codable, Identifiable {
         dosingSpeed=Double(ballingStringSetVal.dosingspeed) ?? 0.0
         label=ballingStringSetVal.label
     }
+    
+    init(pumpId: Int, dosingSpeed: Double, dosingVolume: Double, label: String) {
+        // initializer used by mock data
+        self.id = UUID()
+        self.pumpId = pumpId
+        self.dosingSpeed = dosingSpeed
+        self.dosingVolume = dosingVolume
+        self.label = label
+    }
 }

@@ -9,15 +9,15 @@ import SwiftUI
 
 struct BallingAdjustDosingView: View {
     @Binding var ballingSetVal: BallingSetVal
-    var serverProfile: ServerProfile?
-    
+    @EnvironmentObject var serverProfileData: ServerProfileData
+
     var body: some View {
         VStack {
             Text("Balling Mineral Dosing Configuration")
                 .font(.title)
                 .padding()
-            Text(ballingSetVal.label)
                 .font(.title2)
+            Text(ballingSetVal.label)
                 .fontWeight(.bold)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
@@ -40,7 +40,7 @@ struct BallingAdjustDosingView: View {
             Button("Set new values")
             {
                 //print("BallingAdjustDosing: setting new values")
-                _ = BallingPostData(serverProfile: serverProfile, ballingSetVal: ballingSetVal)
+                _ = BallingPostData(serverProfile: serverProfileData.serverProfileSelection, ballingSetVal: ballingSetVal)
             }
             .buttonStyle(.bordered)
         }
@@ -48,3 +48,16 @@ struct BallingAdjustDosingView: View {
     }
 }
 
+struct BallingAdjustDosingView_Container: View {
+    @State var ballingSetVal = BallingSetVal(pumpId: 1, dosingSpeed: 2.0, dosingVolume: 0.5, label: "PvLbl")
+    
+    var body: some View {
+        BallingAdjustDosingView(ballingSetVal: $ballingSetVal).environmentObject(ServerProfileData())
+    }
+}
+
+struct BallingAdjustDosingView_Previews: PreviewProvider {
+    static var previews: some View {
+        BallingAdjustDosingView_Container()
+    }
+}
