@@ -64,5 +64,25 @@ struct SummaryData: Codable {
         humidityAmbient = "NA"
         heating = "NA"
     }
+    
+    init(timestamp: String, tempWater: String, tempWaterFiltered: String, pH: String, pHFiltered: String, conductivity: String, conductivityFiltered: String, tankLevelSwitch: String, ultraSonicDistance: String, ultraSonicDistanceFiltered: String, surfaceVentilation: String, refillTankLevel: String, refillTankLevelFiltered: String, tempAmbient: String, humidityAmbient: String, heating: String) {
+        // initializer used for mock data
+        self.timestamp = timestamp
+        self.tempWater = tempWater
+        self.tempWaterFiltered = tempWaterFiltered
+        self.pH = pH
+        self.pHFiltered = pHFiltered
+        self.conductivity = conductivity
+        self.conductivityFiltered = conductivityFiltered
+        self.tankLevelSwitch = tankLevelSwitch
+        self.ultraSonicDistance = ultraSonicDistance
+        self.ultraSonicDistanceFiltered = ultraSonicDistanceFiltered
+        self.surfaceVentilation = surfaceVentilation
+        self.refillTankLevel = refillTankLevel
+        self.refillTankLevelFiltered = refillTankLevelFiltered
+        self.tempAmbient = tempAmbient
+        self.humidityAmbient = humidityAmbient
+        self.heating = heating
+    }
 }
 

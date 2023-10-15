@@ -7,14 +7,23 @@
 
 import SwiftUI
 
-struct SummaryView: View {
-    @ObservedObject var overviewGetData: SummaryGetData
+struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: SummaryDataProvider  {
+    @ObservedObject var overviewGetData: ViewModelSummaryData
     
     var body: some View {
-        Text("Timestamp: \(overviewGetData.tableData.timestamp)").font(.system(size: 12))
-        Text("Temperature [°C]: Water=\(overviewGetData.tableData.tempWater) Ambient=\(overviewGetData.tableData.tempAmbient)").font(.system(size: 12))
-        Text("pH: \(overviewGetData.tableData.pH) Conductivity [µS/cm]: \(overviewGetData.tableData.conductivity)").font(.system(size: 12))
-        Text("Humidity [%]: \(overviewGetData.tableData.humidityAmbient) Tank level: \(overviewGetData.tableData.tankLevelSwitch)").font(.system(size: 12))
-        Text("Surface ventilation: \(overviewGetData.tableData.surfaceVentilation) Heating: \(overviewGetData.tableData.heating)").font(.system(size: 12))
+        VStack {
+            Text("Timestamp: \(overviewGetData.tableData.timestamp)").font(.system(size: 12))
+            Text("Temperature [°C]: Water=\(overviewGetData.tableData.tempWater) Ambient=\(overviewGetData.tableData.tempAmbient)").font(.system(size: 12))
+            Text("pH: \(overviewGetData.tableData.pH) Conductivity [µS/cm]: \(overviewGetData.tableData.conductivity)").font(.system(size: 12))
+            Text("Humidity [%]: \(overviewGetData.tableData.humidityAmbient) Tank level: \(overviewGetData.tableData.tankLevelSwitch)").font(.system(size: 12))
+            Text("Surface ventilation: \(overviewGetData.tableData.surfaceVentilation) Heating: \(overviewGetData.tableData.heating)").font(.system(size: 12))
+        }
     }
 }
+
+struct Summary_Previews: PreviewProvider {
+    static var previews: some View {
+        SummaryView(overviewGetData: SummaryMockData())
+    }
+}
+

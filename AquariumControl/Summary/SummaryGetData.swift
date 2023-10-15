@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class SummaryGetData: ObservableObject {
+@MainActor class SummaryGetData: SummaryDataProvider {
     @Published var tableData: SummaryData
     
     func setTableData(tableData: SummaryData) {
