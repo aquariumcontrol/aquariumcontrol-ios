@@ -32,6 +32,7 @@ struct ServerProfileEditView: View {
     }
     
     init(serverProfile: ServerProfile, useDefault: Bool) {
+        print("ServerProfileEditView")
         self.serverProfile = serverProfile
     }
     
@@ -41,8 +42,7 @@ struct ServerProfileEditView: View {
             HStack {
                 Text("Profile name:").font(.caption)
                 TextField("Type profile name", text: $profileName)
-                // 08.10.2023 broke after XCode Update
-                //.textInputAutocapitalization(.never)
+                    .autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
@@ -52,8 +52,7 @@ struct ServerProfileEditView: View {
             HStack {
                 Text("Server address:").font(.caption)
                 TextField("Type server address", text: $serverAddress)
-                // 08.10.2023 broke after XCode Update
-                //.textInputAutocapitalization(.never)
+                    .autocapitalization(.none)
                     .border(.secondary)
                     .onAppear() {
                         serverAddress = serverProfile.serverAddress!
@@ -62,8 +61,7 @@ struct ServerProfileEditView: View {
             HStack {
                 Text("User name:").font(.caption)
                 TextField("Type user name", text: $userName)
-                // 08.10.2023 broke after XCode Update
-                //.textInputAutocapitalization(.never)
+                    .autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
@@ -73,8 +71,7 @@ struct ServerProfileEditView: View {
             HStack {
                 Text("Password:").font(.caption)
                 SecureField("Type password", text: $passWord)
-                // 08.10.2023 broke after XCode Update
-                //.textInputAutocapitalization(.never)
+                    .autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
@@ -112,10 +109,12 @@ struct ServerProfileEditView: View {
 }
 
 struct ServerProfileEditContainer: View {
-    @State var serverProfilePreview = ServerProfile()
     @StateObject var serverProfileDataPreview = ServerProfileData()
-    
+    @Environment(\.managedObjectContext) static var managedObjectContext
+    @State var serverProfilePreview = ServerProfile(context: managedObjectContext)
+
     var body: some View {
+        let _ = print("ServerProfileEditContainer")
         ServerProfileEditView(serverProfile: serverProfilePreview, useDefault: false).environmentObject(serverProfileDataPreview)
     }
 }
@@ -123,6 +122,7 @@ struct ServerProfileEditContainer: View {
  struct ServerProfileEdit_Previews: PreviewProvider {
  
     static var previews: some View {
-         ServerProfileEditContainer()
+        let _ = print("ServerProfileEdit_Preview")
+        ServerProfileEditContainer()
     }
  }
