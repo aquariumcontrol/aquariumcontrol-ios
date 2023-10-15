@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class BallingGetEventData: ObservableObject {
+@MainActor class BallingGetEventData: BallingHistoryDataProvider {
     @Published var ballingHistoryStringData: [BallingStringEvent]
     @Published var ballingHistoryData: [BallingEvent]
     

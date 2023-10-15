@@ -21,4 +21,13 @@ struct BallingEvent: Codable, Identifiable {
         dosingVolume=Double(ballingStringEvent.dosingvolume) ?? 0.0
         label=ballingStringEvent.label
     }
+    
+    init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
+        // initializer used by preview
+        self.id = UUID()
+        self.timestamp = timestamp
+        self.pumpId = pumpId
+        self.dosingVolume = dosingVolume
+        self.label = label
+    }
 }
