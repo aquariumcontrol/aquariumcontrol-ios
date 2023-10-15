@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class BallingGetDosingData: ObservableObject {
+@MainActor class BallingGetDosingData: BallingDosingDataProvider {
     @Published var ballingDosingStringData: [BallingStringSetVal]
     @Published var ballingDosingData: [BallingSetVal]
     
