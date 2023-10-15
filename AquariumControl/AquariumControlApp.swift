@@ -14,7 +14,7 @@ struct AquariumControlApp: App {
     var body: some Scene {
 
         WindowGroup {
-            MainView().environment(\.managedObjectContext, serverProfileData.container.viewContext).environmentObject(serverProfileData)
+            MainView().environment(\.managedObjectContext, ServerProfileData.container.viewContext).environmentObject(serverProfileData)
         }
     }
 }

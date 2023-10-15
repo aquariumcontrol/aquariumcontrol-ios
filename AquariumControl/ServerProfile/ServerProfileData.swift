@@ -10,8 +10,12 @@ import Foundation
 import SwiftUI
 
 class ServerProfileData: ObservableObject {
-    let container = NSPersistentContainer(name: "ServerProfileModel")
-       
+    static let container = NSPersistentContainer(name: "ServerProfileModel")
+    
+    static var context: NSManagedObjectContext {
+        return container.viewContext
+    }
+    
     private let userDefaultsKey = "defaultServerProfileUUID"
     
     var defaultServerProfileUUID: UUID?
@@ -33,7 +37,7 @@ class ServerProfileData: ObservableObject {
     }
        
     init() {
-        container.loadPersistentStores { description, error in
+        ServerProfileData.container.loadPersistentStores { description, error in
             if let error = error {
                 print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
             }
@@ -45,7 +49,7 @@ class ServerProfileData: ObservableObject {
                 let predicate = NSPredicate(format: "id == %@", self.defaultServerProfileUUID! as CVarArg)
                 let defaultServerFetchRequest = NSFetchRequest<ServerProfile>(entityName: "ServerProfile")
                 defaultServerFetchRequest.predicate = predicate
-                let defaultServerFetchResults = try? container.viewContext.fetch(defaultServerFetchRequest)
+                let defaultServerFetchResults = try? ServerProfileData.container.viewContext.fetch(defaultServerFetchRequest)
                 guard(defaultServerFetchResults != nil) else {
                     print("ServerProfileData: fetch result for default server empty.")
                     return
