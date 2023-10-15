@@ -26,7 +26,7 @@ struct MainView: View {
         detail:
         {
             if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
-                ServerProfileSelectionMenu()
+                ServerProfileSelectionMenuView()
             }
             else if (topicNavigationModel.selectedTopic?.name == SetupTopic.Info.rawValue) {
                 InfoView()
