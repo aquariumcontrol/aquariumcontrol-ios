@@ -7,7 +7,7 @@
 
 import Foundation
 
-@MainActor class RefillHistoryGetData: ObservableObject {
+@MainActor class RefillHistoryGetData: RefillHistoryDataProvider {
     @Published var refillHistoryStringData: [RefillStringEvent]
     @Published var refillHistoryData: [RefillEvent]
     

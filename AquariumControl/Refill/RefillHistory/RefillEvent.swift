@@ -19,4 +19,12 @@ struct RefillEvent: Codable, Identifiable {
         duration=Int(refillStringEvent.Duration) ?? 0
         volume=Double(refillStringEvent.Volume) ?? 0.0
     }
+    
+    init(timestamp: Date, duration: Int, volume: Double) {
+        // initializer used for mock data
+        self.id = UUID()
+        self.timestamp = timestamp
+        self.duration = duration
+        self.volume = volume
+    }
 }

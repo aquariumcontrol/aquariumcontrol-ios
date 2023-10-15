@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct RefillHistoryView: View {
-    @ObservedObject var refillHistoryGetData: RefillHistoryGetData
+struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefillHistoryData: RefillHistoryDataProvider {
+    @ObservedObject var refillHistoryGetData: ViewModelRefillHistoryData
     let scope: HistoryScope
     let dateFormatter: DateFormatter
     
@@ -30,7 +30,7 @@ struct RefillHistoryView: View {
         }
     }
     
-    init(refillHistoryGetData: RefillHistoryGetData, scope: HistoryScope) {
+    init(refillHistoryGetData: ViewModelRefillHistoryData, scope: HistoryScope) {
         dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.refillHistoryGetData = refillHistoryGetData
@@ -40,6 +40,6 @@ struct RefillHistoryView: View {
 
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
-        RefillHistoryView(refillHistoryGetData: RefillHistoryGetData(serverProfile: ServerProfile(), scope: HistoryScope.Day), scope: HistoryScope.Day)
+        RefillHistoryView(refillHistoryGetData: RefillHistoryMockData(), scope: HistoryScope.Day)
     }
 }
