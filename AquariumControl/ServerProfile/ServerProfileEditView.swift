@@ -26,7 +26,6 @@ struct ServerProfileEditView: View {
         serverProfile.passWord = self.passWord
         try? managedObjectContext.save()
         if (isDefault) {
-            //print("Setting default server profile id=\(serverProfile.id?.uuidString ?? "not available")")
             serverProfileData.setDefaultServerProfileUUID(defaultServerProfileUUID: serverProfile.id)
         }
     }
@@ -46,7 +45,7 @@ struct ServerProfileEditView: View {
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
-                        profileName = serverProfile.profileName!
+                        profileName = serverProfile.profileName ?? "name not avail."
                     }
             }
             HStack {
@@ -55,7 +54,7 @@ struct ServerProfileEditView: View {
                     .autocapitalization(.none)
                     .border(.secondary)
                     .onAppear() {
-                        serverAddress = serverProfile.serverAddress!
+                        serverAddress = serverProfile.serverAddress ?? "addr. not avail."
                     }
             }
             HStack {
@@ -65,7 +64,7 @@ struct ServerProfileEditView: View {
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
-                        self.userName = serverProfile.userName!
+                        self.userName = serverProfile.userName ?? "user not avail."
                     }
             }
             HStack {
@@ -75,7 +74,7 @@ struct ServerProfileEditView: View {
                     .disableAutocorrection(true)
                     .border(.secondary)
                     .onAppear() {
-                        self.passWord = serverProfile.passWord!
+                        self.passWord = serverProfile.passWord ?? "pwd not avail."
                     }
             }
             Toggle("Make this profile the default profile", isOn: $isDefault)
@@ -84,13 +83,11 @@ struct ServerProfileEditView: View {
                 }
             Button("Update controller profile") {
                 updateServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                //print("ServerProfileEdit: Server profile updated isDefault=\(isDefault ? "true" : "false")")
                 dismiss()
             }
             .buttonStyle(.bordered)
 
             Button("Delete controller profile") {
-                // print("\(String(describing: self)): Server profile deleted")
                 managedObjectContext.delete(serverProfile)
                 try? managedObjectContext.save()
                 dismiss()
@@ -99,7 +96,6 @@ struct ServerProfileEditView: View {
 
             Button("Select controller profile") {
                 serverProfileData.serverProfileSelection = serverProfile
-                // print("\(String(describing: self)): Server profile selected")
                 dismiss()
             }
             .buttonStyle(.bordered)
@@ -111,10 +107,18 @@ struct ServerProfileEditView: View {
 struct ServerProfileEditContainer: View {
     @StateObject var serverProfileDataPreview = ServerProfileData()
     @Environment(\.managedObjectContext) static var managedObjectContext
-    @State var serverProfilePreview = ServerProfile(context: managedObjectContext)
-
+    @State var serverProfilePreview = ServerProfile(context: ServerProfileData.context)
+    
+    init() {
+        // initialize the mock data
+        serverProfilePreview.id = UUID()
+        serverProfilePreview.profileName = "PreviewName"
+        serverProfilePreview.userName = "PreviewUser"
+        serverProfilePreview.passWord = "PreviewPassword"
+        serverProfilePreview.serverAddress = "127.0.0.1"
+    }
+    
     var body: some View {
-        let _ = print("ServerProfileEditContainer")
         ServerProfileEditView(serverProfile: serverProfilePreview, useDefault: false).environmentObject(serverProfileDataPreview)
     }
 }
@@ -122,7 +126,6 @@ struct ServerProfileEditContainer: View {
  struct ServerProfileEdit_Previews: PreviewProvider {
  
     static var previews: some View {
-        let _ = print("ServerProfileEdit_Preview")
         ServerProfileEditContainer()
     }
  }
