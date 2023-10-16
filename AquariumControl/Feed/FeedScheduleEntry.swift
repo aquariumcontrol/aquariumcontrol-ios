@@ -28,12 +28,12 @@ struct FeedScheduleEntry {
         self.dateFormatter = dateFormatter
     }
     
-    init(profileName: String, repeatDaily: Bool) {
+    init(timestamp: Date, profileName: String, repeatDaily: Bool, dateFormatter: DateFormatter) {
         // this initializer is only used by preview
         self.id = UUID()
-        self.timestamp = Date()
+        self.timestamp = timestamp
         self.profileName = profileName
         self.repeatDaily = repeatDaily
-        self.dateFormatter = DateFormatter()
+        self.dateFormatter = dateFormatter
     }
 }

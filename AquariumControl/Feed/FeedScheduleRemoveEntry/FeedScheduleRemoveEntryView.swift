@@ -14,24 +14,33 @@ struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider>: View w
     var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
    
     var body: some View {
-        Text("Feed schedule entry \(feedScheduleEntry.stringRepresentation)").font(.headline)
-        Button("Remove feed schedule entry") {
-            if serverProfileData.serverProfileSelection != nil {
-                if (feedScheduleGetEntries is FeedScheduleGetEntries) {
-                    _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfileData.serverProfileSelection, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries as? FeedScheduleGetEntries)
+        VStack {
+            Text("Feed schedule entry \(feedScheduleEntry.stringRepresentation)").font(.headline)
+            Button("Remove feed schedule entry") {
+                if serverProfileData.serverProfileSelection != nil {
+                    if (feedScheduleGetEntries is FeedScheduleGetEntries) {
+                        _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfileData.serverProfileSelection, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries as? FeedScheduleGetEntries)
+                    }
                 }
+                dismiss()
             }
-            dismiss()
-        }
             .buttonStyle(.bordered)
+        }
     }
 }
 
 struct FeedScheduleRemoveEntryContainerView: View {
     // container is required, because preview cannot generate binding
     // also having environment variable "dismiss" in view causes problems when preview is calling view directly
+    @State var feedScheduleEntry: FeedScheduleEntry
     
-    @State var feedScheduleEntry = FeedScheduleEntry(profileName: "Preview", repeatDaily: true)
+    init() {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "YYYY-MM-dd HH:mm:ss"
+        
+        let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00")
+        _feedScheduleEntry = State(initialValue: FeedScheduleEntry(timestamp: mockDate!, profileName: "PreviewRemoveEntry", repeatDaily: false, dateFormatter: dateFormatter))
+    }
     
     var body: some View {
         FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleEntry, feedScheduleGetEntries: FeedScheduleEntriesMockData())
