@@ -69,6 +69,6 @@ struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFe
 
 struct FeedProfileDisplay_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileModificationView(feedProfile: FeedProfileMockData(), feedProfileGetData: FeedProfilesMockData())
+        FeedProfileModificationView(feedProfile: FeedProfileMockData(), feedProfileGetData: FeedProfilesMockData()).environmentObject(ServerProfileData())
     }
 }
