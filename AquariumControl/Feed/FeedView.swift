@@ -14,7 +14,9 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
     
     private let dateFormatter: DateFormatter
 
-    init(feedProfileGetData: ViewModelFeedProfileData, feedScheduleGetEntries: ViewModelFeedScheduleData) {
+    init(feedProfileGetData: ViewModelFeedProfileData,
+        feedScheduleGetEntries: ViewModelFeedScheduleData) {
+        print("FeedView initializer")
         self.feedProfileGetData = feedProfileGetData
         self.feedScheduleGetEntries = feedScheduleGetEntries
         dateFormatter = DateFormatter()
@@ -22,6 +24,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
     }
     
     var body: some View {
+        
         VStack {
             NavigationStack() {
                 List() {
@@ -53,13 +56,23 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                             }
                         }
                     }
+
                     Section("Feed schedule entries") {
                         ForEach(feedScheduleGetEntries.feedScheduleEntries.indices, id:\.self) { profileIdx in
-                            NavigationLink(destination: FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleGetEntries)) {
-                                Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
+                            // SwiftUI does not allow passing abstract types into view
+                            if feedScheduleGetEntries is FeedScheduleGetEntries {
+                                NavigationLink(destination: FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleGetEntries)) {
+                                    Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
+                                }
+                            }
+                            if feedScheduleGetEntries is FeedScheduleEntriesMockData {
+                                NavigationLink(destination: FeedScheduleRemoveEntryView(feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx], feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleEntriesMockData)) {
+                                    Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
+                                }
                             }
                         }
                     }
+
                     Section("Feed history") {
                         NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
                             Button("View feed events of last 24h") {}
@@ -70,15 +83,20 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                     }
                 }
             }
-  
             .navigationTitle("Feed Control")
         }
+         
+        Text("Test")
     }
 }
 
 struct FeedControl_Previews: PreviewProvider {
     static var previews: some View {
         let feedProfilesMockData = FeedProfilesMockData()
-        FeedView(feedProfileGetData: feedProfilesMockData, feedScheduleGetEntries: FeedScheduleEntriesMockData()).environmentObject(ServerProfileData())
+        let feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
+        
+        FeedView(feedProfileGetData: feedProfilesMockData, feedScheduleGetEntries: feedScheduleEntriesMockData).environmentObject(ServerProfileData())
+
+        Text("Test")
     }
 }
