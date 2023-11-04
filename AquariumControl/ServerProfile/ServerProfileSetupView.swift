@@ -36,28 +36,28 @@ struct ServerProfileSetupView: View {
             HStack {
                 Text("Profile name:").font(.caption)
                 TextField("Type profile name", text: $profileName)
-                    .autocapitalization(.none)
+                    //.autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("Server address:").font(.caption)
                 TextField("Type server address", text: $serverAddress)
-                    .autocapitalization(.none)
+                    //.autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("User name:").font(.caption)
                 TextField("Type user name", text: $userName)
-                    .autocapitalization(.none)
+                    //.autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
             HStack {
                 Text("Password:").font(.caption)
                 SecureField("Type password", text: $passWord)
-                    .autocapitalization(.none)
+                    //.autocapitalization(.none)
                     .disableAutocorrection(true)
                     .border(.secondary)
             }
