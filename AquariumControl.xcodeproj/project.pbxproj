@@ -34,6 +34,9 @@
 		C608E19B2A8A432100AA4000 /* TimeDataSeriesStringSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = C608E19A2A8A432100AA4000 /* TimeDataSeriesStringSample.swift */; };
 		C608E19D2A8A7FF600AA4000 /* TimeDataSeriesSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = C608E19C2A8A7FF600AA4000 /* TimeDataSeriesSample.swift */; };
 		C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */; };
+		C61113892AF6C7670044F95A /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61113882AF6C7670044F95A /* ScheduleTests.swift */; };
+		C61113912AF6CDFC0044F95A /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C61113902AF6CDFC0044F95A /* PreviewSnapshots */; };
+		C61113932AF6CDFC0044F95A /* PreviewSnapshotsTesting in Frameworks */ = {isa = PBXBuildFile; productRef = C61113922AF6CDFC0044F95A /* PreviewSnapshotsTesting */; };
 		C623B1D82ADC2097002CB9F4 /* SummaryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */; };
 		C623B1DA2ADC2375002CB9F4 /* SummaryMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */; };
 		C623B1DC2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */; };
@@ -138,6 +141,16 @@
 		C6FE54352A9513AB00E74348 /* PostData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54342A9513AB00E74348 /* PostData.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C611138A2AF6C7670044F95A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6742F6F2A4885C1002D8688;
+			remoteInfo = AquariumControl;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedValueSliderView.swift; sourceTree = "<group>"; };
 		C60763172AC7FF7200EAE4F3 /* TimeDataSeriesMainTankLevelChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesMainTankLevelChartView.swift; sourceTree = "<group>"; };
@@ -166,6 +179,8 @@
 		C608E19A2A8A432100AA4000 /* TimeDataSeriesStringSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesStringSample.swift; sourceTree = "<group>"; };
 		C608E19C2A8A7FF600AA4000 /* TimeDataSeriesSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesSample.swift; sourceTree = "<group>"; };
 		C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ServerProfileModel.xcdatamodel; sourceTree = "<group>"; };
+		C61113862AF6C7670044F95A /* AquariumControlTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AquariumControlTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C61113882AF6C7670044F95A /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
 		C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryDataProvider.swift; sourceTree = "<group>"; };
 		C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryMockData.swift; sourceTree = "<group>"; };
 		C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistoryDataProvider.swift; sourceTree = "<group>"; };
@@ -274,10 +289,19 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C61113832AF6C7670044F95A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C61113932AF6CDFC0044F95A /* PreviewSnapshotsTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C6742F6D2A4885C1002D8688 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C61113912AF6CDFC0044F95A /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -389,6 +413,14 @@
 			path = RefillHistory;
 			sourceTree = "<group>";
 		};
+		C61113872AF6C7670044F95A /* AquariumControlTests */ = {
+			isa = PBXGroup;
+			children = (
+				C61113882AF6C7670044F95A /* ScheduleTests.swift */,
+			);
+			path = AquariumControlTests;
+			sourceTree = "<group>";
+		};
 		C62ADEDB2A84003800083B35 /* Summary */ = {
 			isa = PBXGroup;
 			children = (
@@ -476,6 +508,7 @@
 			isa = PBXGroup;
 			children = (
 				C6742F722A4885C1002D8688 /* AquariumControl */,
+				C61113872AF6C7670044F95A /* AquariumControlTests */,
 				C6742F712A4885C1002D8688 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -484,6 +517,7 @@
 			isa = PBXGroup;
 			children = (
 				C6742F702A4885C1002D8688 /* AquariumControl.app */,
+				C61113862AF6C7670044F95A /* AquariumControlTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -593,6 +627,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C61113852AF6C7670044F95A /* AquariumControlTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C611138E2AF6C7670044F95A /* Build configuration list for PBXNativeTarget "AquariumControlTests" */;
+			buildPhases = (
+				C61113822AF6C7670044F95A /* Sources */,
+				C61113832AF6C7670044F95A /* Frameworks */,
+				C61113842AF6C7670044F95A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C611138B2AF6C7670044F95A /* PBXTargetDependency */,
+			);
+			name = AquariumControlTests;
+			packageProductDependencies = (
+				C61113922AF6CDFC0044F95A /* PreviewSnapshotsTesting */,
+			);
+			productName = AquariumControlTests;
+			productReference = C61113862AF6C7670044F95A /* AquariumControlTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		C6742F6F2A4885C1002D8688 /* AquariumControl */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C6742F7F2A4885C2002D8688 /* Build configuration list for PBXNativeTarget "AquariumControl" */;
@@ -606,6 +661,9 @@
 			dependencies = (
 			);
 			name = AquariumControl;
+			packageProductDependencies = (
+				C61113902AF6CDFC0044F95A /* PreviewSnapshots */,
+			);
 			productName = AquariumControl;
 			productReference = C6742F702A4885C1002D8688 /* AquariumControl.app */;
 			productType = "com.apple.product-type.application";
@@ -617,9 +675,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1430;
+				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					C61113852AF6C7670044F95A = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = C6742F6F2A4885C1002D8688;
+					};
 					C6742F6F2A4885C1002D8688 = {
 						CreatedOnToolsVersion = 14.3;
 					};
@@ -634,16 +696,27 @@
 				Base,
 			);
 			mainGroup = C6742F672A4885C1002D8688;
+			packageReferences = (
+				C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */,
+			);
 			productRefGroup = C6742F712A4885C1002D8688 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				C6742F6F2A4885C1002D8688 /* AquariumControl */,
+				C61113852AF6C7670044F95A /* AquariumControlTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		C61113842AF6C7670044F95A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C6742F6E2A4885C1002D8688 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -656,6 +729,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C61113822AF6C7670044F95A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C61113892AF6C7670044F95A /* ScheduleTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C6742F6C2A4885C1002D8688 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -792,7 +873,63 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		C611138B2AF6C7670044F95A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
+			targetProxy = C611138A2AF6C7670044F95A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		C611138C2AF6C7670044F95A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = private.AquariumControlTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquariumControl.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AquariumControl";
+			};
+			name = Debug;
+		};
+		C611138D2AF6C7670044F95A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = private.AquariumControlTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquariumControl.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AquariumControl";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		C6742F7D2A4885C2002D8688 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1004,6 +1141,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C611138E2AF6C7670044F95A /* Build configuration list for PBXNativeTarget "AquariumControlTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C611138C2AF6C7670044F95A /* Debug */,
+				C611138D2AF6C7670044F95A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C6742F6B2A4885C1002D8688 /* Build configuration list for PBXProject "AquariumControl" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1023,6 +1169,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/doordash-oss/swiftui-preview-snapshots.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C61113902AF6CDFC0044F95A /* PreviewSnapshots */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
+			productName = PreviewSnapshots;
+		};
+		C61113922AF6CDFC0044F95A /* PreviewSnapshotsTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
+			productName = PreviewSnapshotsTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */ = {

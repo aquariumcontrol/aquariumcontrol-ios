@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 22.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
@@ -64,6 +65,18 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
 
 struct Schedule_Previews: PreviewProvider {
     static var previews: some View {
-        ScheduleView(scheduleGetData: ScheduleMockData())
+//        ScheduleView(scheduleGetData: ScheduleMockData()).previewLayout(.sizeThatFits)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<ScheduleMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "ScheduleView - standard", state: ScheduleMockData())
+            ],
+            configure: { state in
+                ScheduleView(scheduleGetData: ScheduleMockData())
+            }
+        )
     }
 }
