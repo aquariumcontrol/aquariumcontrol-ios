@@ -74,7 +74,7 @@ struct Schedule_Previews: PreviewProvider {
                 .init(name: "ScheduleView - standard", state: ScheduleMockData())
             ],
             configure: { state in
-                ScheduleView(scheduleGetData: ScheduleMockData())
+                ScheduleView(scheduleGetData: state)
             }
         )
     }
