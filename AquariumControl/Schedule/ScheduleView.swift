@@ -65,7 +65,6 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
 
 struct Schedule_Previews: PreviewProvider {
     static var previews: some View {
-//        ScheduleView(scheduleGetData: ScheduleMockData()).previewLayout(.sizeThatFits)
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
