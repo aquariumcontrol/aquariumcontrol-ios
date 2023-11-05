@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 26.08.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct BallingView<ViewModelDosingData>: View where ViewModelDosingData: BallingDosingDataProvider {
@@ -43,8 +44,24 @@ struct BallingView<ViewModelDosingData>: View where ViewModelDosingData: Balling
     }
 }
 
-struct BallingView_Previews: PreviewProvider {
+struct Balling_Previews: PreviewProvider {
     static var previews: some View {
-        BallingView(ballingDosingSetVals: BallingDosingMockData()).environmentObject(ServerProfileData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<BallingDosingMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "Balling - standard",
+                    state: BallingDosingMockData()
+                )
+            ],
+            configure: { state in
+                BallingView(
+                    ballingDosingSetVals: state).environmentObject(ServerProfileData()
+                ).environmentObject(ServerProfileData())
+            }
+        )
     }
 }

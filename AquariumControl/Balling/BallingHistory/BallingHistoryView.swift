@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 26.08.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingHistory: BallingHistoryDataProvider {
@@ -37,9 +38,32 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
         self.scope = scope
     }
 }
-
+/*
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
         BallingHistoryView(ballingHistoryGetData: BallingHistoryMockData(), scope: HistoryScope.Day)
     }
 }
+*/
+struct BallingHistory_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<BallingHistoryPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "BallingHistory - standard", state: BallingHistoryPreviewState())
+            ],
+            configure: { state in
+                BallingHistoryView(ballingHistoryGetData: state.ballingHistoryGetData, scope: state.historyScope)
+            }
+        )
+    }
+    
+    struct BallingHistoryPreviewState {
+        var ballingHistoryGetData = BallingHistoryMockData()
+        var historyScope = HistoryScope.Day
+    }
+}
+

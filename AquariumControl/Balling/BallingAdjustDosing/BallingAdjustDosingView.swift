@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 27.08.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct BallingAdjustDosingView: View {
@@ -48,16 +49,24 @@ struct BallingAdjustDosingView: View {
     }
 }
 
-struct BallingAdjustDosingView_Container: View {
-    @State var ballingSetVal = BallingSetVal(pumpId: 1, dosingSpeed: 2.0, dosingVolume: 0.5, label: "PvLbl")
-    
-    var body: some View {
-        BallingAdjustDosingView(ballingSetVal: $ballingSetVal).environmentObject(ServerProfileData())
-    }
-}
-
-struct BallingAdjustDosingView_Previews: PreviewProvider {
+struct BallingAdjustDosing_Previews: PreviewProvider {
     static var previews: some View {
-        BallingAdjustDosingView_Container()
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<BallingSetVal> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "BallingAdjustDosing - standard",
+                    state: BallingSetVal(pumpId: 1, dosingSpeed: 2.0, dosingVolume: 0.5, label: "PvLbl")
+                )
+            ],
+            configure: { state in
+                BallingAdjustDosingView(
+                    ballingSetVal: .constant(state)
+                ).environmentObject(ServerProfileData())
+            }
+        )
     }
 }
