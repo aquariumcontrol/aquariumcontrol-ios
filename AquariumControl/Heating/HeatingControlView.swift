@@ -12,6 +12,9 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
     @State private var showExecutionAlertNotification = Bool(false)
     @ObservedObject var heatingGetControlData: ViewModel
 
+    let sliderMinVal = Double(20.0)
+    let sliderMaxVal = Double(30.0)
+    
     var body: some View {
         VStack {
             Text("Heating control")
@@ -24,7 +27,7 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
                 let heatingSwitchOnTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOnTemp)
                 Text("Switch off temperature=\(heatingSwitchOffTempString)°C")
                 Text("Switch on temperature=\(heatingSwitchOnTempString)°C")
-                RangedValueSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: 20.0, sliderMaxVal: 30.0)
+                RangedValueSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: sliderMinVal, sliderMaxVal: sliderMaxVal)
                     .frame(height: CGFloat(100.0))
             }
             Button("Update heating control parameter") {
