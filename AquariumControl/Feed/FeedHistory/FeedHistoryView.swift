@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 03.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct FeedHistory<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
@@ -40,7 +41,23 @@ struct FeedHistory<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
 
 struct FeedHistory_Previews: PreviewProvider {
     static var previews: some View {
-        FeedHistory(feedHistoryGetData: FeedHistoryMockData(), scope: HistoryScope.Day)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedHistoryPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedHistory - standard", state: FeedHistoryPreviewState())
+            ],
+            configure: { state in
+                FeedHistory(feedHistoryGetData: state.feedHistoryGetData, scope: state.historyScope)
+            }
+        )
+    }
+    
+    struct FeedHistoryPreviewState {
+        var feedHistoryGetData = FeedHistoryMockData()
+        var historyScope = HistoryScope.Day
     }
 }
 

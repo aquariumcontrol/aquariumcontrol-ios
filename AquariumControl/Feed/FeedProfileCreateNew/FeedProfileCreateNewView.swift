@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 16.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct FeedProfileCreateNewView<ViewModel>: View where ViewModel: FeedProfileDataProvider {
@@ -46,7 +47,17 @@ struct FeedProfileCreateNewView<ViewModel>: View where ViewModel: FeedProfileDat
 
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileCreateNewView(
-            feedProfileGetData: FeedProfilesMockData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedProfilesMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData())
+            ],
+            configure: { state in
+                FeedProfileCreateNewView(feedProfileGetData: state)
+            }
+        )
     }
 }

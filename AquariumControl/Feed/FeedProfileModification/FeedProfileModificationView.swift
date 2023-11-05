@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 06.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFeedProfile: FeedProfileProvider {
@@ -67,8 +68,29 @@ struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFe
     }
 }
 
-struct FeedProfileDisplay_Previews: PreviewProvider {
+struct FeedProfileModification_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileModificationView(feedProfile: FeedProfileMockData(), feedProfileGetData: FeedProfilesMockData()).environmentObject(ServerProfileData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedProfileModificationPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedProfileModification - standard", state: FeedProfileModificationPreviewState())
+            ],
+            configure: { state in
+                FeedProfileModificationView(
+                    feedProfile: state.feedProfile,
+                    feedProfileGetData: state.feedProfileGetData
+                ).environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct FeedProfileModificationPreviewState {
+        var feedProfile = FeedProfileMockData()
+        var feedProfileGetData = FeedProfilesMockData()
     }
 }
+
+

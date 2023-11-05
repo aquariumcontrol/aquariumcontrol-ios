@@ -40,6 +40,7 @@
 		C61113952AF769880044F95A /* SnapshotExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61113942AF769880044F95A /* SnapshotExtensions.swift */; };
 		C61113972AF769FB0044F95A /* LibTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61113962AF769FB0044F95A /* LibTests.swift */; };
 		C61113992AF794750044F95A /* HeatingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61113982AF794750044F95A /* HeatingTests.swift */; };
+		C611139B2AF79E310044F95A /* FeedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C611139A2AF79E310044F95A /* FeedTests.swift */; };
 		C623B1D82ADC2097002CB9F4 /* SummaryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */; };
 		C623B1DA2ADC2375002CB9F4 /* SummaryMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */; };
 		C623B1DC2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */; };
@@ -187,6 +188,7 @@
 		C61113942AF769880044F95A /* SnapshotExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotExtensions.swift; sourceTree = "<group>"; };
 		C61113962AF769FB0044F95A /* LibTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibTests.swift; sourceTree = "<group>"; };
 		C61113982AF794750044F95A /* HeatingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingTests.swift; sourceTree = "<group>"; };
+		C611139A2AF79E310044F95A /* FeedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTests.swift; sourceTree = "<group>"; };
 		C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryDataProvider.swift; sourceTree = "<group>"; };
 		C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryMockData.swift; sourceTree = "<group>"; };
 		C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistoryDataProvider.swift; sourceTree = "<group>"; };
@@ -426,6 +428,7 @@
 				C61113962AF769FB0044F95A /* LibTests.swift */,
 				C61113942AF769880044F95A /* SnapshotExtensions.swift */,
 				C61113982AF794750044F95A /* HeatingTests.swift */,
+				C611139A2AF79E310044F95A /* FeedTests.swift */,
 			);
 			path = AquariumControlTests;
 			sourceTree = "<group>";
@@ -743,6 +746,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C61113992AF794750044F95A /* HeatingTests.swift in Sources */,
+				C611139B2AF79E310044F95A /* FeedTests.swift in Sources */,
 				C61113892AF6C7670044F95A /* ScheduleTests.swift in Sources */,
 				C61113952AF769880044F95A /* SnapshotExtensions.swift in Sources */,
 				C61113972AF769FB0044F95A /* LibTests.swift in Sources */,

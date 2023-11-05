@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 enum Side: Equatable, Hashable {
@@ -454,9 +455,22 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
 
 struct FeedProfileModificationElementsView_Previews: PreviewProvider {
     static var previews: some View {
-        let feedProfileMockData = FeedProfileMockData()
-        let feedProfileDisplayData = FeedProfileDisplayData(feedProfile: feedProfileMockData)
-        FeedProfileModificationElementsView(feedProfile: feedProfileMockData, feedProfileDisplayData: feedProfileDisplayData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedProfileModificationElementsPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedProfileChart - standard", state: FeedProfileModificationElementsPreviewState())
+            ],
+            configure: { state in
+                FeedProfileModificationElementsView(feedProfile: state.feedProfileMockData, feedProfileDisplayData: state.feedProfileDisplayData)
+            }
+        )
+    }
+    
+    struct FeedProfileModificationElementsPreviewState {
+        var feedProfileMockData = FeedProfileMockData()
+        var feedProfileDisplayData = FeedProfileDisplayData(feedProfile: FeedProfileMockData())
     }
 }
-

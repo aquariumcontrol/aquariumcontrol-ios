@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 16.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct FeedScheduleCreateNewEntryView: View {
@@ -12,10 +13,12 @@ struct FeedScheduleCreateNewEntryView: View {
     @EnvironmentObject var serverProfileData: ServerProfileData
     var feedProfile: any FeedProfileProvider
     @State private var repeatDaily = Bool(true)
-    @State private var executionDate = Date()
+    @Binding private var proposedExecutionDate: Date
+    @State private var selectedExecutionDate = Date()
 
-    init(feedProfile: any FeedProfileProvider) {
+    init(feedProfile: any FeedProfileProvider, proposedExecutionDate: Binding<Date>) {
         self.feedProfile = feedProfile
+        self._proposedExecutionDate = proposedExecutionDate
     }
 
     var body: some View {
@@ -23,7 +26,7 @@ struct FeedScheduleCreateNewEntryView: View {
             Text("Schedule execution of profile \(feedProfile.profileName)").font(.headline)
             DatePicker(
                 "Execution date",
-                selection: $executionDate,
+                selection: $selectedExecutionDate,
                 in: Date()...,
                 displayedComponents: [.date, .hourAndMinute])
             .datePickerStyle(.graphical)
@@ -31,7 +34,7 @@ struct FeedScheduleCreateNewEntryView: View {
                 .padding(sides: [.left, .right])
             Button("Create schedule entry") {
                 if (serverProfileData.serverProfileSelection != nil) {
-                    _ = FeedSchedulePostNewEntry(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile, date: executionDate, repeatDaily: repeatDaily)
+                    _ = FeedSchedulePostNewEntry(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile, date: selectedExecutionDate, repeatDaily: repeatDaily)
                 }
                 dismiss()
             }
@@ -43,7 +46,25 @@ struct FeedScheduleCreateNewEntryView: View {
 
 struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     static var previews: some View {
-        let feedProfileMockData = FeedProfileMockData()
-        FeedScheduleCreateNewEntryView(feedProfile: feedProfileMockData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedScheduleCreateNewEntryPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedScheduleCreateNewEntry - standard", state: FeedScheduleCreateNewEntryPreviewState())
+            ],
+            configure: { state in
+                FeedScheduleCreateNewEntryView(
+                    feedProfile: state.feedProfileMockData,
+                    proposedExecutionDate: .constant(state.proposedExecutionDate)
+                )
+            }
+        )
+    }
+    
+    struct FeedScheduleCreateNewEntryPreviewState {
+        var feedProfileMockData = FeedProfileMockData()
+        var proposedExecutionDate = Date(timeIntervalSinceReferenceDate: 3600)
     }
 }

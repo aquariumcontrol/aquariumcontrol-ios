@@ -5,12 +5,14 @@
 //  Created by Uwe Martin on 03.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelFeedScheduleData: FeedScheduleEntriesProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
     @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
+    @State var proposedExecutionDate = Date()
     
     private let dateFormatter: DateFormatter
 
@@ -51,7 +53,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                         ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
                             // SwiftUI does not allow passing abstract types into view
                             let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile)) {
+                            NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile, proposedExecutionDate: $proposedExecutionDate)) {
                                 Button("\(feedProfile.profileName)") {}
                             }
                         }
@@ -84,19 +86,28 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                 }
             }
             .navigationTitle("Feed Control")
-        }
-         
-        Text("Test")
+        }         
     }
 }
 
-struct FeedControl_Previews: PreviewProvider {
+struct Feed_Previews: PreviewProvider {
     static var previews: some View {
-        let feedProfilesMockData = FeedProfilesMockData()
-        let feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
-        
-        FeedView(feedProfileGetData: feedProfilesMockData, feedScheduleGetEntries: feedScheduleEntriesMockData).environmentObject(ServerProfileData())
-
-        Text("Test")
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "Feed - standard", state: FeedPreviewState())
+            ],
+            configure: { state in
+                FeedView(feedProfileGetData: state.feedProfilesMockData, feedScheduleGetEntries: state.feedScheduleEntriesMockData).environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct FeedPreviewState {
+        var feedProfilesMockData = FeedProfilesMockData()
+        var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
     }
 }

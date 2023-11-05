@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -94,9 +95,19 @@ struct FeedProfileChartView: View {
     }
 }
 
-struct FeedProfileDisplayChartView_Previews: PreviewProvider {
+struct FeedProfileChart_Previews: PreviewProvider {
     static var previews: some View {
-        FeedProfileChartView(displayData: FeedProfileDisplayData(feedProfile: FeedProfileMockData()))
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<FeedProfileDisplayData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedProfileChart - standard", state: FeedProfileDisplayData(feedProfile: FeedProfileMockData()))
+            ],
+            configure: { state in
+                FeedProfileChartView(displayData: state)
+            }
+        )
     }
 }
-
