@@ -76,10 +76,10 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                     }
 
                     Section("Feed history") {
-                        NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
+                        NavigationLink(destination: FeedHistoryView(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
                             Button("View feed events of last 24h") {}
                         }
-                        NavigationLink(destination: FeedHistory(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
+                        NavigationLink(destination: FeedHistoryView(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
                             Button("View feed events of last 7 days") {}
                         }
                     }

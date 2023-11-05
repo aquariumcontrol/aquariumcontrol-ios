@@ -8,7 +8,7 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct FeedHistory<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
+struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
     @ObservedObject var feedHistoryGetData: ViewModel
     private let scope: HistoryScope
     private let dateFormatter: DateFormatter
@@ -50,7 +50,7 @@ struct FeedHistory_Previews: PreviewProvider {
                 .init(name: "FeedHistory - standard", state: FeedHistoryPreviewState())
             ],
             configure: { state in
-                FeedHistory(feedHistoryGetData: state.feedHistoryGetData, scope: state.historyScope)
+                FeedHistoryView(feedHistoryGetData: state.feedHistoryGetData, scope: state.historyScope)
             }
         )
     }
