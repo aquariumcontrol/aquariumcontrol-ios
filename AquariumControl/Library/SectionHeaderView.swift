@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct SectionHeaderView: View {
@@ -35,11 +36,28 @@ struct SectionHeaderView: View {
   }
 }
 
-struct SectionHeaderView_Previews: PreviewProvider {
-    @State static var isOn = Bool(true)
-    
+struct SectionHeader_Previews: PreviewProvider {
+
     static var previews: some View {
-        SectionHeaderView(title: "Title", isOn: $isOn)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<SectionHeaderPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "SectionHeaderView - standard", state: SectionHeaderPreviewState()),
+            ],
+            configure: { state in
+                SectionHeaderView(
+                    title: "Title",
+                    isOn: .constant(state.isOn)
+                )
+            }
+        )
+    }
+    
+    struct SectionHeaderPreviewState {
+        var isOn = Bool(true)
     }
 }
 

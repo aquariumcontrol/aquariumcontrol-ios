@@ -6,6 +6,7 @@
 //
 // inspired by https://stackoverflow.com/questions/62587261/swiftui-2-handle-range-slider
 
+import PreviewSnapshots
 import SwiftUI
 
 struct RangedValueSliderView: View {
@@ -105,14 +106,30 @@ struct RangedValueSliderView: View {
     }
 }
 
-struct RangedValueSliderView_Previews: PreviewProvider {   
-    @State static var sliderLowVal = Double(0.1)
-    @State static var sliderHighVal = Double(0.9)
-    static var sliderMinVal = Double(0)
-    static var sliderMaxVal = Double(1)
-    
+struct RangedValueSlider_Previews: PreviewProvider {
+
     static var previews: some View {
-        RangedValueSliderView(sliderLowVal: $sliderLowVal, sliderHighVal: $sliderHighVal, sliderMinVal: sliderMinVal, sliderMaxVal: sliderMaxVal)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<RangedValueSliderPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "RangedValueSliderView - standard", state: RangedValueSliderPreviewState()),
+            ],
+            configure: { state in
+                RangedValueSliderView(
+                    sliderLowVal: .constant(state.sliderLowVal),
+                    sliderHighVal: .constant(state.sliderHighVal),
+                    sliderMinVal: 0,
+                    sliderMaxVal: 1
+                )
+            }
+        )
+    }
+    
+    struct RangedValueSliderPreviewState {
+        var sliderLowVal = Double(0.1)
+        var sliderHighVal = Double(0.9)
     }
 }
-

@@ -6,12 +6,13 @@
 //
 
 import SwiftUI
+import PreviewSnapshots
 
 struct DecNumTextFieldView: View {
     @Binding var duration: Double
-    private let formatter: NumberFormatter
-    private let title: String
-    private let unit: String
+    let formatter: NumberFormatter
+    let title: String
+    let unit: String
     
     init(duration: Binding<Double>, formatter: NumberFormatter, title: String, unit: String) {
         self._duration = duration
@@ -32,11 +33,29 @@ struct DecNumTextFieldView: View {
 }
 
 struct DecNumTextField_Previews: PreviewProvider {
-    @State static var duration = Double(5)
-    static var numberFormatter = NumberFormatter()
 
     static var previews: some View {
-        DecNumTextFieldView(duration: $duration, formatter: DecNumTextField_Previews.numberFormatter, title: "Preview", unit: "sec")
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<DecNumTextFieldPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "DecNumTextFieldView - standard", state: DecNumTextFieldPreviewState()),
+            ],
+            configure: { state in
+                DecNumTextFieldView(
+                    duration: .constant(state.duration),
+                    formatter: NumberFormatter(),
+                    title: "Preview",
+                    unit: "sec"
+                )
+            }
+        )
+    }
+    
+    struct DecNumTextFieldPreviewState {
+        var duration = Double(5)
     }
 }
 

@@ -9,6 +9,7 @@
 // https://stackoverflow.com/questions/50950092/calculating-the-difference-between-two-dates-in-swift
 
 import SwiftUI
+import PreviewSnapshots
 
 extension Date {
     static func - (lhs: Date, rhs: Date) -> TimeInterval {
@@ -136,13 +137,29 @@ struct RangedTimeSliderView: View {
         .position(x: position.x, y: position.y)
     }
 }
+  
+struct RangedTimeSlider_Previews: PreviewProvider {
 
-struct RangedTimeSliderView_Previews: PreviewProvider {
-    @State static var sliderStartTime = Date(timeIntervalSinceReferenceDate: 3600)
-    @State static var sliderStopTime = Date(timeIntervalSinceReferenceDate: 3600*22)
-   
     static var previews: some View {
-        RangedTimeSliderView(sliderStartTime: $sliderStartTime, sliderStopTime: $sliderStopTime)
-        
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<RangedTimeSliderPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "RangedTimeSliderView - standard", state: RangedTimeSliderPreviewState()),
+            ],
+            configure: { state in
+                RangedTimeSliderView(
+                    sliderStartTime: .constant(state.sliderStartTime),
+                    sliderStopTime: .constant(state.sliderStopTime)
+                )
+            }
+        )
+    }
+    
+    struct RangedTimeSliderPreviewState {
+        var sliderStartTime = Date(timeIntervalSinceReferenceDate: 3600)
+        var sliderStopTime = Date(timeIntervalSinceReferenceDate: 3600*22)
     }
 }
