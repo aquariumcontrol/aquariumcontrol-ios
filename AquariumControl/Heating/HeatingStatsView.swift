@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 24.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -91,8 +92,19 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
     }
 }
 
-struct HeatingStatsView_Previews: PreviewProvider {
+struct HeatingStats_Previews: PreviewProvider {
     static var previews: some View {
-        HeatingStatsView<HeatingStatsMockData>(heatingStatsData: HeatingStatsMockData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<HeatingStatsMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "HeatingStatsView - standard", state: HeatingStatsMockData())
+            ],
+            configure: { state in
+                HeatingStatsView(heatingStatsData: HeatingStatsMockData())
+            }
+        )
     }
 }
