@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataProvider {
@@ -45,9 +46,19 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
     }
 }
 
-struct HeatingControlView_Previews: PreviewProvider {
+struct HeatingControl_Previews: PreviewProvider {
     static var previews: some View {
-        HeatingControlView<HeatingControlMockData>(heatingGetControlData: HeatingControlMockData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<HeatingControlMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "HeatingControlView - standard", state: HeatingControlMockData())
+            ],
+            configure: { state in
+                HeatingControlView(heatingGetControlData: HeatingControlMockData())
+            }
+        )
     }
 }
-

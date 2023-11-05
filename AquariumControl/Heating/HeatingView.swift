@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 17.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View where ViewModelHeatingControl: HeatingControlDataProvider, ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider  {
@@ -22,8 +23,27 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View wh
     }
 }
 
-struct HeatingView_Previews: PreviewProvider {
+struct Heating_Previews: PreviewProvider {
     static var previews: some View {
-        HeatingView(heatingGetControlData: HeatingControlMockData(), heatingGetDailyStatsData: HeatingDailyStatsMockData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<HeatingPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "HeatingView - standard", state: HeatingPreviewState()),
+            ],
+            configure: { state in
+                HeatingView(
+                    heatingGetControlData: state.heatingGetControlData,
+                    heatingGetDailyStatsData: state.heatingGetDailyStatsData
+                )
+            }
+        )
+    }
+    
+    struct HeatingPreviewState {
+        var heatingGetControlData = HeatingControlMockData()
+        var heatingGetDailyStatsData = HeatingDailyStatsMockData()
     }
 }
