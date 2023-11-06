@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 17.08.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct RefillView: View {
@@ -36,8 +37,26 @@ struct RefillView: View {
     }
 }
 
-struct RefillView_Previews: PreviewProvider {
+struct Refill_Previews: PreviewProvider {
     static var previews: some View {
-        RefillView().environmentObject(ServerProfileData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<RefillPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "Refill - standard",
+                    state: RefillPreviewState()
+                )
+            ],
+            configure: { state in
+                RefillView().environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct RefillPreviewState {
+        var dummy = Int(0)
     }
 }

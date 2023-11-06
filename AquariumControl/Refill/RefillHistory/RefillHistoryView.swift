@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 22.08.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefillHistoryData: RefillHistoryDataProvider {
@@ -40,6 +41,23 @@ struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefill
 
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
-        RefillHistoryView(refillHistoryGetData: RefillHistoryMockData(), scope: HistoryScope.Day)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<RefillHistoryPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "RefillHistory - standard", state: RefillHistoryPreviewState())
+            ],
+            configure: { state in
+                RefillHistoryView(refillHistoryGetData: state.refillHistoryGetData, scope: state.historyScope)
+            }
+        )
+    }
+    
+    struct RefillHistoryPreviewState {
+        var refillHistoryGetData = RefillHistoryMockData()
+        var historyScope = HistoryScope.Day
     }
 }
+
