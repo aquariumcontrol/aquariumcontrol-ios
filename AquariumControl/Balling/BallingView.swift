@@ -59,7 +59,7 @@ struct Balling_Previews: PreviewProvider {
             ],
             configure: { state in
                 BallingView(
-                    ballingDosingSetVals: state).environmentObject(ServerProfileData()
+                    ballingDosingSetVals: state
                 ).environmentObject(ServerProfileData())
             }
         )
