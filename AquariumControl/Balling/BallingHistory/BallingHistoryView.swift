@@ -38,13 +38,7 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
         self.scope = scope
     }
 }
-/*
-struct BallingHistory_Previews: PreviewProvider {
-    static var previews: some View {
-        BallingHistoryView(ballingHistoryGetData: BallingHistoryMockData(), scope: HistoryScope.Day)
-    }
-}
-*/
+
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -66,4 +60,3 @@ struct BallingHistory_Previews: PreviewProvider {
         var historyScope = HistoryScope.Day
     }
 }
-
