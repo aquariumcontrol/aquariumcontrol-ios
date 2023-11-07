@@ -13,12 +13,13 @@ struct FeedScheduleCreateNewEntryView: View {
     @EnvironmentObject var serverProfileData: ServerProfileData
     var feedProfile: any FeedProfileProvider
     @State private var repeatDaily = Bool(true)
-    @Binding private var proposedExecutionDate: Date
-    @State private var selectedExecutionDate = Date()
+    @Binding private var startDateRange: Date
+    @State private var selectedExecutionDate: Date
 
-    init(feedProfile: any FeedProfileProvider, proposedExecutionDate: Binding<Date>) {
+    init(feedProfile: any FeedProfileProvider, startDateRange: Binding<Date>, selectedExecutionDate: Date) {
         self.feedProfile = feedProfile
-        self._proposedExecutionDate = proposedExecutionDate
+        self._startDateRange = startDateRange
+        self._selectedExecutionDate = State(initialValue: selectedExecutionDate)
     }
 
     var body: some View {
@@ -27,7 +28,7 @@ struct FeedScheduleCreateNewEntryView: View {
             DatePicker(
                 "Execution date",
                 selection: $selectedExecutionDate,
-                in: proposedExecutionDate...,
+                in: startDateRange...,
                 displayedComponents: [.date, .hourAndMinute])
             .datePickerStyle(.graphical)
             Toggle("Repeat daily", isOn: $repeatDaily)
@@ -57,7 +58,8 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
             configure: { state in
                 FeedScheduleCreateNewEntryView(
                     feedProfile: state.feedProfileMockData,
-                    proposedExecutionDate: .constant(state.proposedExecutionDate)
+                    startDateRange: .constant(state.startDateRange),
+                    selectedExecutionDate: state.selectedExecutionDate
                 )
             }
         )
@@ -65,6 +67,7 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     
     struct FeedScheduleCreateNewEntryPreviewState {
         var feedProfileMockData = FeedProfileMockData()
-        var proposedExecutionDate = Date(timeIntervalSinceReferenceDate: 3600)
+        var startDateRange = Date(timeIntervalSinceReferenceDate: 3600)
+        var selectedExecutionDate = Date(timeIntervalSinceReferenceDate: 7200)
     }
 }

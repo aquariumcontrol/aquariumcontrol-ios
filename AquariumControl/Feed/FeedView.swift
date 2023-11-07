@@ -12,8 +12,8 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
     @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
-    @State var proposedExecutionDate = Date()
-    
+    @State var startDateRange = Date()
+    @State var selectedExecutionDate = Date()
     private let dateFormatter: DateFormatter
 
     init(feedProfileGetData: ViewModelFeedProfileData,
@@ -53,7 +53,12 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData>: View where
                         ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
                             // SwiftUI does not allow passing abstract types into view
                             let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            NavigationLink(destination: FeedScheduleCreateNewEntryView(feedProfile: feedProfile, proposedExecutionDate: $proposedExecutionDate)) {
+                            NavigationLink(
+                                destination: FeedScheduleCreateNewEntryView(
+                                    feedProfile: feedProfile,
+                                    startDateRange: $startDateRange,
+                                    selectedExecutionDate: selectedExecutionDate)
+                            ) {
                                 Button("\(feedProfile.profileName)") {}
                             }
                         }
