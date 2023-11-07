@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 22.07.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: SummaryDataProvider  {
@@ -23,7 +24,17 @@ struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: Summa
 
 struct Summary_Previews: PreviewProvider {
     static var previews: some View {
-        SummaryView(overviewGetData: SummaryMockData())
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<SummaryMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "SummaryView - standard", state: SummaryMockData())
+            ],
+            configure: { state in
+                SummaryView(overviewGetData: state)
+            }
+        )
     }
 }
-
