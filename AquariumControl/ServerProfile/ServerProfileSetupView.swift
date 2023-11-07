@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 06.07.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct ServerProfileSetupView: View {
@@ -77,6 +78,24 @@ struct ServerProfileSetupView: View {
 
 struct ServerProfileSetup_Previews: PreviewProvider {
     static var previews: some View {
-        ServerProfileSetupView()
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<ServerProfileSetupPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "ServerProfileSetup - standard",
+                    state: ServerProfileSetupPreviewState()
+                )
+            ],
+            configure: { state in
+                ServerProfileSetupView().environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct ServerProfileSetupPreviewState {
+        var dummy = Int(0)
     }
 }

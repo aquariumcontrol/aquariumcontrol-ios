@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 27.06.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import CoreData
 
@@ -48,17 +49,28 @@ struct ServerProfileSelectionMenuView: View {
     }
 }
 
-struct ServerProfileSelectionMenuContainer: View {
-    @StateObject var serverProfileDataPreview = ServerProfileData()
-
-    var body: some View {
-        ServerProfileSelectionMenuView().environmentObject(serverProfileDataPreview)
-    }
-}
-
-struct ServerProfileSelection_Previews: PreviewProvider {
+struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
     static var previews: some View {
-        ServerProfileSelectionMenuContainer()
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<ServerProfileSelectionMenuPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "ServerProfileSelection - standard",
+                    state: ServerProfileSelectionMenuPreviewState()
+                )
+            ],
+            configure: { state in
+                ServerProfileSelectionMenuView().environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct ServerProfileSelectionMenuPreviewState {
+        var dummy = Int(0)
     }
 }
+

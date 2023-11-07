@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 16.07.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct ServerProfileEditView: View {
@@ -104,28 +105,35 @@ struct ServerProfileEditView: View {
     }
 }
 
-struct ServerProfileEditContainer: View {
-    @StateObject var serverProfileDataPreview = ServerProfileData()
-    @Environment(\.managedObjectContext) static var managedObjectContext
-    @State var serverProfilePreview = ServerProfile(context: ServerProfileData.context)
-    
-    init() {
-        // initialize the mock data
-        serverProfilePreview.id = UUID()
-        serverProfilePreview.profileName = "PreviewName"
-        serverProfilePreview.userName = "PreviewUser"
-        serverProfilePreview.passWord = "PreviewPassword"
-        serverProfilePreview.serverAddress = "127.0.0.1"
+struct ServerProfileEdit_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    var body: some View {
-        ServerProfileEditView(serverProfile: serverProfilePreview, useDefault: false).environmentObject(serverProfileDataPreview)
+    static var snapshots: PreviewSnapshots<ServerProfileEditPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "ServerProfileEdit - standard",
+                    state: ServerProfileEditPreviewState()
+                )
+            ],
+            configure: { state in
+                ServerProfileEditView(serverProfile: state.serverProfilePreview, useDefault: true).environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct ServerProfileEditPreviewState {
+        var serverProfilePreview = ServerProfile(context: ServerProfileData.context)
+        
+        init() {
+            // initialize the mock data
+            serverProfilePreview.id = UUID()
+            serverProfilePreview.profileName = "PreviewName"
+            serverProfilePreview.userName = "PreviewUser"
+            serverProfilePreview.passWord = "PreviewPassword"
+            serverProfilePreview.serverAddress = "127.0.0.1"
+        }
     }
 }
-
- struct ServerProfileEdit_Previews: PreviewProvider {
- 
-    static var previews: some View {
-        ServerProfileEditContainer()
-    }
- }
