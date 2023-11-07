@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -61,10 +62,19 @@ struct TimeDataSeriesTemperatureChartView : View {
     }
 }
 
-struct TimeDataSeriesTemperatureChartView_Previews: PreviewProvider {
+struct TimeDataSeriesTemperatureChart_Previews: PreviewProvider {
     static var previews: some View {
-        let timeDataSeries = TimeDataSeriesMockData()
-        TimeDataSeriesTemperatureChartView(displayData: timeDataSeries.displayData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<TimeDataSeriesMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "TimeDataSeriesTemperatureView - standard", state: TimeDataSeriesMockData())
+            ],
+            configure: { state in
+                TimeDataSeriesTemperatureChartView(displayData: state.displayData)
+            }
+        )
     }
 }
-

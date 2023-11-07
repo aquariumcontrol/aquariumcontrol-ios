@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -40,9 +41,19 @@ struct TimeDataSeriesMainTankLevelChartView: View {
     }
 }
 
-struct TimeDataSeriesMainTankLevelChartView_Previews: PreviewProvider {
+struct TimeDataSeriesMainTankLevelChart_Previews: PreviewProvider {
     static var previews: some View {
-        let timeDataSeries = TimeDataSeriesMockData()
-        TimeDataSeriesMainTankLevelChartView(displayData: timeDataSeries.displayData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<TimeDataSeriesMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "TimeDataSeriesMainTankLevelView - standard", state: TimeDataSeriesMockData())
+            ],
+            configure: { state in
+                TimeDataSeriesMainTankLevelChartView(displayData: state.displayData)
+            }
+        )
     }
 }

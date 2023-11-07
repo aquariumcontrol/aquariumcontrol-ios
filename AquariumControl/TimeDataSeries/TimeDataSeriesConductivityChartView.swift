@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -60,10 +61,19 @@ struct TimeDataSeriesConductivityChartView: View {
 }
 
 
-struct TimeDataSeriesConductivityChartView_Previews: PreviewProvider {
+struct TimeDataSeriesConductivityChart_Previews: PreviewProvider {
     static var previews: some View {
-        let timeDataSeries = TimeDataSeriesMockData()
-        TimeDataSeriesConductivityChartView(displayData: timeDataSeries.displayData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<TimeDataSeriesMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "TimeDataSeriesConductivityView - standard", state: TimeDataSeriesMockData())
+            ],
+            configure: { state in
+                TimeDataSeriesConductivityChartView(displayData: state.displayData)
+            }
+        )
     }
 }
-

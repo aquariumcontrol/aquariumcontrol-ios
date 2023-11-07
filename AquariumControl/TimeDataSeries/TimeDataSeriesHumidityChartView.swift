@@ -5,11 +5,12 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 import Charts
 
 struct TimeDataSeriesHumidityChartView: View {
-    var displayData : TimeDataSeries
+    var displayData: TimeDataSeries
     var body: some View {
         VStack {
             Text(displayData.humidityDataSeriesName).font(.headline).bold()
@@ -30,7 +31,7 @@ struct TimeDataSeriesHumidityChartView: View {
                     AxisValueLabel(format: .dateTime.hour())
                 }
             }
-            .chartYAxisLabel("%")
+            .chartYAxisLabel("Perct.")
             .chartForegroundStyleScale([displayData.humidityDataSeriesName: Color.blue])
             .chartLegend(.visible)
             .frame(height: 300)
@@ -41,9 +42,19 @@ struct TimeDataSeriesHumidityChartView: View {
     }
 }
 
-struct TimeDataSeriesHumidityChartView_Previews: PreviewProvider {
+struct TimeDataSeriesHumidityChart_Previews: PreviewProvider {
     static var previews: some View {
-        let timeDataSeries = TimeDataSeriesMockData()
-        TimeDataSeriesHumidityChartView(displayData: timeDataSeries.displayData)
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<TimeDataSeriesMockData> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "TimeDataSeriesHumidityView - standard", state: TimeDataSeriesMockData())
+            ],
+            configure: { state in
+                TimeDataSeriesHumidityChartView(displayData: state.displayData)
+            }
+        )
     }
 }
