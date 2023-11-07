@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 04.07.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct TopicDetailView: View {
@@ -18,7 +19,18 @@ struct TopicDetailView: View {
 
 struct TopicDetail_Previews: PreviewProvider {
     static var previews: some View {
-        TopicDetailView(topic: Topic(name : "Preview", image: ""))
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<Topic> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "TopicDetailView - standard", state: Topic(name : "Preview", image: ""))
+            ],
+            configure: { state in
+                TopicDetailView(topic: state)
+            }
+        )
     }
 }
 
