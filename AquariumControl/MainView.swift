@@ -5,6 +5,7 @@
 //  Created by Uwe Martin on 04.07.23.
 //
 
+import PreviewSnapshots
 import SwiftUI
 
 struct MainView: View {
@@ -60,5 +61,28 @@ struct MainView: View {
     }
 }
 
+struct Main_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<MainPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "Main - standard",
+                    state: MainPreviewState()
+                )
+            ],
+            configure: { state in
+                MainView().environmentObject(ServerProfileData())
+            }
+        )
+    }
+    
+    struct MainPreviewState {
+        var dummy = Int(0)
+    }
+}
 
 

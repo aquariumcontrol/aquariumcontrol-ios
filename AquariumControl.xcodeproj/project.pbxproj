@@ -115,6 +115,7 @@
 		C6C4B7282AD8724A00B650E0 /* TimeDataSeriesMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */; };
 		C6C8C3E12AFAC662000553D5 /* TimeDataSeriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C8C3E02AFAC662000553D5 /* TimeDataSeriesTests.swift */; };
 		C6C8C3E32AFACFF4000553D5 /* InfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C8C3E22AFACFF4000553D5 /* InfoTests.swift */; };
+		C6C8C3E52AFAD1BE000553D5 /* MainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C8C3E42AFAD1BE000553D5 /* MainTests.swift */; };
 		C6CACEE12ABE20D20016A076 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE02ABE20D20016A076 /* ScheduleView.swift */; };
 		C6CACEE32ABE24860016A076 /* ScheduleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE22ABE24860016A076 /* ScheduleType.swift */; };
 		C6CACEE52ABE25290016A076 /* ScheduleGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEE42ABE25290016A076 /* ScheduleGetData.swift */; };
@@ -272,6 +273,7 @@
 		C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesMockData.swift; sourceTree = "<group>"; };
 		C6C8C3E02AFAC662000553D5 /* TimeDataSeriesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesTests.swift; sourceTree = "<group>"; };
 		C6C8C3E22AFACFF4000553D5 /* InfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoTests.swift; sourceTree = "<group>"; };
+		C6C8C3E42AFAD1BE000553D5 /* MainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTests.swift; sourceTree = "<group>"; };
 		C6CACEE02ABE20D20016A076 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
 		C6CACEE22ABE24860016A076 /* ScheduleType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleType.swift; sourceTree = "<group>"; };
 		C6CACEE42ABE25290016A076 /* ScheduleGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleGetData.swift; sourceTree = "<group>"; };
@@ -450,6 +452,7 @@
 				C6F178012AFA179B00F8DCD9 /* TopicTests.swift */,
 				C6C8C3E02AFAC662000553D5 /* TimeDataSeriesTests.swift */,
 				C6C8C3E22AFACFF4000553D5 /* InfoTests.swift */,
+				C6C8C3E42AFAD1BE000553D5 /* MainTests.swift */,
 			);
 			path = AquariumControlTests;
 			sourceTree = "<group>";
@@ -774,6 +777,7 @@
 				C61113892AF6C7670044F95A /* ScheduleTests.swift in Sources */,
 				C61113952AF769880044F95A /* SnapshotExtensions.swift in Sources */,
 				C61113972AF769FB0044F95A /* LibTests.swift in Sources */,
+				C6C8C3E52AFAD1BE000553D5 /* MainTests.swift in Sources */,
 				C6C8C3E12AFAC662000553D5 /* TimeDataSeriesTests.swift in Sources */,
 				C6F177FE2AFA094F00F8DCD9 /* SummaryTests.swift in Sources */,
 				C611139D2AF7BE450044F95A /* BallingTests.swift in Sources */,
