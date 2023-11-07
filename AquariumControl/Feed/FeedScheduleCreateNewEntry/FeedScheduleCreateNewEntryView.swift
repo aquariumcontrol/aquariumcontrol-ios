@@ -27,7 +27,7 @@ struct FeedScheduleCreateNewEntryView: View {
             DatePicker(
                 "Execution date",
                 selection: $selectedExecutionDate,
-                in: Date()...,
+                in: proposedExecutionDate...,
                 displayedComponents: [.date, .hourAndMinute])
             .datePickerStyle(.graphical)
             Toggle("Repeat daily", isOn: $repeatDaily)
