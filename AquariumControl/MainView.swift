@@ -21,7 +21,7 @@ struct MainView: View {
                 if (serverProfileData.serverProfileSelection != nil) {
                     SummaryView(overviewGetData: SummaryGetData(serverProfile : serverProfileData.serverProfileSelection!))
                 }
-                TopicMenuView(actionTopics: $actionTopicData.topics, setupTopics: $setupTopicData.topics).environmentObject(topicNavigationModel)
+                TopicMenuView(actionTopicData: actionTopicData, setupTopicData: setupTopicData).environmentObject(topicNavigationModel)
             }
         }
         detail:

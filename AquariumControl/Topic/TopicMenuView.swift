@@ -9,23 +9,16 @@ import PreviewSnapshots
 import SwiftUI
 
 struct TopicMenuView: View {
-    @Binding var actionTopics: [Topic]
-    @Binding var setupTopics: [Topic]
+    @ObservedObject var actionTopicData: ActionTopicData
+    @ObservedObject var setupTopicData: SetupTopicData
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
     @EnvironmentObject var serverProfileData: ServerProfileData
     
-    init(actionTopics: Binding<[Topic]>, setupTopics: Binding<[Topic]>) {
-        self._actionTopics = actionTopics
-        self._setupTopics = setupTopics
-        //Use this if NavigationBarTitle is with Large Font
-        // 08.10.2023 broke after XCode Update
-        //UINavigationBar.appearance().largeTitleTextAttributes = [.font : UIFont(name: "Arial", size: 32)!]
-    }
     var body: some View {
         let flgDisableMenuEntries = (serverProfileData.serverProfileSelection == nil)
         List(selection: $topicNavigationModel.selectedTopic) {
             Section("Actions") {
-                ForEach(actionTopics) { topic in
+                ForEach(actionTopicData.topics) { topic in
                     HStack {
                         Image(systemName: topic.image).disabled(flgDisableMenuEntries)
                         Button("\(topic.name)") {
@@ -37,7 +30,7 @@ struct TopicMenuView: View {
                 }
             }
             Section("Setup") {
-                ForEach(setupTopics) { topic in
+                ForEach(setupTopicData.topics) { topic in
                     HStack {
                         Image(systemName: topic.image)
                         Button("\(topic.name)") {
@@ -66,8 +59,8 @@ struct TopicMenu_Previews: PreviewProvider {
             ],
             configure: { state in
                 TopicMenuView(
-                    actionTopics: state.$actionTopics,
-                    setupTopics: state.$setupTopics)
+                    actionTopicData: state.actionTopicDataPreview,
+                    setupTopicData: state.setupTopicDataPreview)
                 .environmentObject(state.topicNavigationModelPreview)
                 .environmentObject(state.serverProfileDataPreview)
             }
@@ -75,17 +68,10 @@ struct TopicMenu_Previews: PreviewProvider {
     }
     
     struct TopicMenuPreviewState {
-        var actionTopicDataPreview = ActionTopicData()
-        var setupTopicDataPreview = SetupTopicData()
+        @StateObject var actionTopicDataPreview = ActionTopicData()
+        @StateObject var setupTopicDataPreview = SetupTopicData()
         var topicNavigationModelPreview = TopicNavigationModel()
         var serverProfileDataPreview = ServerProfileData()
-        @State var actionTopics: [Topic]
-        @State var setupTopics: [Topic]
-        
-        init() {
-            actionTopics = actionTopicDataPreview.topics
-            setupTopics = setupTopicDataPreview.topics
-        }
     }
 }
 
