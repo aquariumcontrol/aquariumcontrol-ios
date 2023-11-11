@@ -25,7 +25,22 @@ struct TimeDataSeriesStringSample: Codable {
     let AmbHum: String
     let Heater: String
        
-    init(Timestamp: String, Temperature: String, TemperatureFiltered: String, pH: String, pHFiltered: String, Conductivity: String, ConductivityFiltered: String, ConductivityCompensated: String, RefillTankLevel: String, RefillTankLevelFiltered: String, RefillInProgress: String, MainTankLevelSwitchStatus: String, SurfaceVentilation: String, AmbTemp: String, AmbHum: String, Heater: String) {
+    init(Timestamp: String,
+         Temperature: String,
+         TemperatureFiltered: String,
+         pH: String,
+         pHFiltered: String,
+         Conductivity: String,
+         ConductivityFiltered: String,
+         ConductivityCompensated: String,
+         RefillTankLevel: String,
+         RefillTankLevelFiltered: String,
+         RefillInProgress: String,
+         MainTankLevelSwitchStatus: String,
+         SurfaceVentilation: String,
+         AmbTemp: String,
+         AmbHum: String,
+         Heater: String) {
         self.Timestamp = Timestamp
         self.Temperature = Temperature
         self.TemperatureFiltered = TemperatureFiltered

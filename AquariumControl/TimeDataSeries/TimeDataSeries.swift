@@ -84,7 +84,7 @@ struct TimeDataSeries {
     let conductivityFilteredDataSeriesYUnit = "uS/cm"
 
     let conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint]
-    let conductivityFilteredCompensatedDataSeriesName = "Conductivity"
+    let conductivityFilteredCompensatedDataSeriesName = "Conductivity filtered compensated"
     let conductivityFilteredCompensatedDataSeriesXUnit = "Date"
     let conductivityFilteredCompensatedDataSeriesYUnit = "uS/cm"
 
@@ -104,7 +104,19 @@ struct TimeDataSeries {
     var conductivityYScale = [40000.0, 60000.0]
     var humidityYScale = [20.0, 80.0]
     
-    init (humidityDataSeries: [HumidityDataPoint], ambientTemperatureDataSeries: [TemperatureDataPoint], temperatureDataSeries: [TemperatureDataPoint], temperatureFilteredDataSeries: [TemperatureDataPoint],        surfaceVentilationDataSeries: [OnOffDataPoint], refillInProgressDataSeries: [OnOffDataPoint], pHDataSeries: [pHDataPoint], pHFilteredDataSeries: [pHDataPoint], conductivityDataSeries: [ConductivityDataPoint], conductivityFilteredDataSeries: [ConductivityDataPoint], conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint], mainTankLevelSwitchPositionDataSeries: [OnOffDataPoint], heaterDataSeries: [OnOffDataPoint]) {
+    init (humidityDataSeries: [HumidityDataPoint],
+          ambientTemperatureDataSeries: [TemperatureDataPoint],
+          temperatureDataSeries: [TemperatureDataPoint],
+          temperatureFilteredDataSeries: [TemperatureDataPoint],
+          surfaceVentilationDataSeries: [OnOffDataPoint],
+          refillInProgressDataSeries: [OnOffDataPoint],
+          pHDataSeries: [pHDataPoint],
+          pHFilteredDataSeries: [pHDataPoint],
+          conductivityDataSeries: [ConductivityDataPoint],
+          conductivityFilteredDataSeries: [ConductivityDataPoint],
+          conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint],
+          mainTankLevelSwitchPositionDataSeries: [OnOffDataPoint],
+          heaterDataSeries: [OnOffDataPoint]) {
         // calculation of minimum and maximum values
         self.humidityDataSeries = humidityDataSeries
         let humidityMax = humidityDataSeries.max { $0.humidity < $1.humidity }?.humidity

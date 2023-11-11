@@ -29,7 +29,7 @@ struct TimeDataSeriesConductivityChartView: View {
                     LineMark(
                         x: .value(displayData.conductivityFilteredDataSeriesXUnit, item.date),
                         y: .value(displayData.conductivityFilteredDataSeriesYUnit, item.conductivity),
-                        series: .value(displayData.conductivityDataSeriesName, "B")
+                        series: .value(displayData.conductivityFilteredDataSeriesName, "B")
                     )
                     .foregroundStyle(.blue)
                     .interpolationMethod(.cardinal)
@@ -52,7 +52,13 @@ struct TimeDataSeriesConductivityChartView: View {
             }
             .chartYScale(domain: displayData.conductivityYScale)
             .chartYAxisLabel("uS/cm")
-            .chartForegroundStyleScale([displayData.conductivityDataSeriesName: Color.red, displayData.conductivityFilteredDataSeriesName: Color.blue, displayData.conductivityFilteredCompensatedDataSeriesName: Color.green])
+            .chartForegroundStyleScale(
+                [
+                    displayData.conductivityDataSeriesName: Color.red,
+                    displayData.conductivityFilteredDataSeriesName: Color.blue,
+                    displayData.conductivityFilteredCompensatedDataSeriesName: Color.green
+                ]
+            )
             .chartLegend(.visible)
             .frame(height: 300)
             .padding()

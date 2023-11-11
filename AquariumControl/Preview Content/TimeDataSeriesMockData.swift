@@ -95,7 +95,20 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
             OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanFalseVal),
             OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
         
-        displayData = TimeDataSeries(humidityDataSeries: humidityDataSeries, ambientTemperatureDataSeries: ambientTemperatureDataSeries, temperatureDataSeries: temperatureDataSeries, temperatureFilteredDataSeries: temperatureFilteredDataSeries, surfaceVentilationDataSeries: surfaceVentilationDataSeries, refillInProgressDataSeries: refillInProgressDataSeries, pHDataSeries: pHDataSeries, pHFilteredDataSeries: pHFilteredDataSeries, conductivityDataSeries: conductivityDataSeries, conductivityFilteredDataSeries: conductivityFilteredDataSeries, conductivityFilteredCompensatedDataSeries: conductivityFilteredCompensatedDataSeries, mainTankLevelSwitchPositionDataSeries: mainTankLevelSwitchPositionDataSeries, heaterDataSeries: heaterDataSeries)
+        displayData = TimeDataSeries(
+            humidityDataSeries: humidityDataSeries,
+            ambientTemperatureDataSeries: ambientTemperatureDataSeries,
+            temperatureDataSeries: temperatureDataSeries,
+            temperatureFilteredDataSeries: temperatureFilteredDataSeries,
+            surfaceVentilationDataSeries: surfaceVentilationDataSeries,
+            refillInProgressDataSeries: refillInProgressDataSeries,
+            pHDataSeries: pHDataSeries,
+            pHFilteredDataSeries: pHFilteredDataSeries,
+            conductivityDataSeries: conductivityDataSeries,
+            conductivityFilteredDataSeries: conductivityFilteredDataSeries,
+            conductivityFilteredCompensatedDataSeries: conductivityFilteredCompensatedDataSeries,
+            mainTankLevelSwitchPositionDataSeries: mainTankLevelSwitchPositionDataSeries,
+            heaterDataSeries: heaterDataSeries)
     }
     
 }
