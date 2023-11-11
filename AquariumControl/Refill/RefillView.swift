@@ -8,8 +8,8 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct RefillView: View {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
         VStack {
@@ -51,7 +51,7 @@ struct Refill_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                RefillView().environmentObject(ServerProfileData())
+                RefillView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
             }
         )
     }

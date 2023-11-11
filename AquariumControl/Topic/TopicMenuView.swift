@@ -8,14 +8,14 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct TopicMenuView: View {
+struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @ObservedObject var actionTopicData: ActionTopicData
     @ObservedObject var setupTopicData: SetupTopicData
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
-    @EnvironmentObject var serverProfileData: ServerProfileData
-    
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     var body: some View {
-        let flgDisableMenuEntries = (serverProfileData.serverProfileSelection == nil)
+        let flgDisableMenuEntries = !(serverProfileData.serverProfileSelection != nil)
+
         List(selection: $topicNavigationModel.selectedTopic) {
             Section("Actions") {
                 ForEach(actionTopicData.topics) { topic in
@@ -58,20 +58,20 @@ struct TopicMenu_Previews: PreviewProvider {
                 .init(name: "TopicMenuView - standard", state: TopicMenuPreviewState()),
             ],
             configure: { state in
-                TopicMenuView(
+                TopicMenuView<ServerProfileMockData>(
                     actionTopicData: state.actionTopicDataPreview,
                     setupTopicData: state.setupTopicDataPreview)
                 .environmentObject(state.topicNavigationModelPreview)
-                .environmentObject(state.serverProfileDataPreview)
+                .environmentObject(state.serverProfileMockData)
             }
         )
     }
     
     struct TopicMenuPreviewState {
-        @StateObject var actionTopicDataPreview = ActionTopicData()
-        @StateObject var setupTopicDataPreview = SetupTopicData()
+        var actionTopicDataPreview = ActionTopicData()
+        var setupTopicDataPreview = SetupTopicData()
         var topicNavigationModelPreview = TopicNavigationModel()
-        var serverProfileDataPreview = ServerProfileData()
+        var serverProfileMockData = ServerProfileMockData()
     }
 }
 

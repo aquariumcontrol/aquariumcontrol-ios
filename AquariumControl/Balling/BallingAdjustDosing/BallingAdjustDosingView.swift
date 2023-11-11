@@ -8,9 +8,9 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct BallingAdjustDosingView: View {
+struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Binding var ballingSetVal: BallingSetVal
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
         VStack {
@@ -63,9 +63,9 @@ struct BallingAdjustDosing_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                BallingAdjustDosingView(
+                BallingAdjustDosingView<ServerProfileMockData>(
                     ballingSetVal: .constant(state)
-                ).environmentObject(ServerProfileData())
+                ).environmentObject(ServerProfileMockData())
             }
         )
     }

@@ -8,10 +8,10 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct ServerProfileEditView: View {
+struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
     @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @State private var profileName: String = ""
     @State private var serverAddress: String = ""
     @State private var userName: String = ""
@@ -119,13 +119,14 @@ struct ServerProfileEdit_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileEditView(serverProfile: state.serverProfilePreview, useDefault: true).environmentObject(ServerProfileData())
+                ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, useDefault: true).environmentObject(state.serverProfileMockData)
             }
         )
     }
     
     struct ServerProfileEditPreviewState {
         var serverProfilePreview = ServerProfile(context: ServerProfileData.context)
+        var serverProfileMockData = ServerProfileMockData()
         
         init() {
             // initialize the mock data

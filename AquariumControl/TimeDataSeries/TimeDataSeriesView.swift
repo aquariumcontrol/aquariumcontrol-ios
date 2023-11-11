@@ -9,9 +9,9 @@ import PreviewSnapshots
 import SwiftUI
 import Charts
 
-struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider>: View where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider {
+struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfileData>: View where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @ObservedObject var displayGetData: ViewModelTimeDataSeriesProvider
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
         VStack {
@@ -40,7 +40,7 @@ struct TimeDataSeries_Previews: PreviewProvider {
                 .init(name: "TimeDataSeriesView - standard", state: TimeDataSeriesMockData())
             ],
             configure: { state in
-                TimeDataSeriesView(displayGetData: state).environmentObject(ServerProfileData())
+                TimeDataSeriesView<TimeDataSeriesMockData, ServerProfileMockData>(displayGetData: state).environmentObject(ServerProfileMockData())
             }
         )
     }

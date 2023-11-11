@@ -9,9 +9,9 @@ import PreviewSnapshots
 import SwiftUI
 import CoreData
 
-struct ServerProfileSelectionMenuView: View {   
+struct ServerProfileSelectionMenuView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(\.managedObjectContext) private var managedObjectContext
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
     
     var body: some View {
@@ -21,7 +21,7 @@ struct ServerProfileSelectionMenuView: View {
                 List(selection: $serverProfileData.serverProfileSelection) {
                     Section("Available Controller") {
                         ForEach(serverProfiles) { serverProfile in
-                            NavigationLink(destination: ServerProfileEditView(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
+                            NavigationLink(destination: ServerProfileEditView<ViewModelServerProfileData>(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
                                 HStack {
                                     Button("\(serverProfile.profileName!)") {
                                         serverProfileData.serverProfileSelection = serverProfile
@@ -36,7 +36,7 @@ struct ServerProfileSelectionMenuView: View {
                     }
                     
                     Section("Setup") {
-                        NavigationLink(destination: ServerProfileSetupView().environmentObject(serverProfileData)) {
+                        NavigationLink(destination: ServerProfileSetupView<ViewModelServerProfileData>()) {
                             Button("Setup new controller") {
                                 serverProfileData.serverProfileSelection = nil
                                 //print("ServerProfileSelectionMenu: New controller selected")
@@ -64,7 +64,7 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileSelectionMenuView().environmentObject(ServerProfileData())
+                ServerProfileSelectionMenuView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
             }
         )
     }

@@ -8,9 +8,9 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct FeedScheduleCreateNewEntryView: View {
+struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     var feedProfile: any FeedProfileProvider
     @State private var repeatDaily = Bool(true)
     @Binding private var startDateRange: Date
@@ -56,11 +56,11 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
                 .init(name: "FeedScheduleCreateNewEntry - standard", state: FeedScheduleCreateNewEntryPreviewState())
             ],
             configure: { state in
-                FeedScheduleCreateNewEntryView(
+                FeedScheduleCreateNewEntryView<ServerProfileMockData>(
                     feedProfile: state.feedProfileMockData,
                     startDateRange: .constant(state.startDateRange),
                     selectedExecutionDate: state.selectedExecutionDate
-                )
+                ).environmentObject(state.serverProfileMockData)
             }
         )
     }
@@ -69,5 +69,6 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
         var feedProfileMockData = FeedProfileMockData()
         var startDateRange = Date(timeIntervalSinceReferenceDate: 3600)
         var selectedExecutionDate = Date(timeIntervalSinceReferenceDate: 7200)
+        var serverProfileMockData = ServerProfileMockData()
     }
 }

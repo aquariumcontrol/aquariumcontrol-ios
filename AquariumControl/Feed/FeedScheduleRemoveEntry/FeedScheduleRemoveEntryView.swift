@@ -8,9 +8,9 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider>: View where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider {
+struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewModelServerProfileData>: View where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @Binding var feedScheduleEntry: FeedScheduleEntry
     var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
    
@@ -41,10 +41,10 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
                 .init(name: "FeedScheduleRemoveEntry - standard", state: FeedScheduleRemoveEntryPreviewState())
             ],
             configure: { state in
-                FeedScheduleRemoveEntryView(
+                FeedScheduleRemoveEntryView<FeedScheduleEntriesMockData, ServerProfileMockData>(
                     feedScheduleEntry: .constant(state.feedScheduleEntry),
                     feedScheduleGetEntries: state.feedScheduleGetEntries
-                )
+                ).environmentObject(state.serverProfileMockData)
             }
         )
     }
@@ -52,6 +52,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
     struct FeedScheduleRemoveEntryPreviewState {
         var feedScheduleEntry: FeedScheduleEntry
         var feedScheduleGetEntries: FeedScheduleEntriesMockData
+        var serverProfileMockData: ServerProfileMockData
         
         init() {
             let dateFormatter = DateFormatter()
@@ -60,6 +61,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
             let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00")
             feedScheduleEntry = FeedScheduleEntry(timestamp: mockDate!, profileName: "PreviewRemoveEntry", repeatDaily: false, dateFormatter: dateFormatter)
             feedScheduleGetEntries = FeedScheduleEntriesMockData()
+            serverProfileMockData = ServerProfileMockData()
         }
 
     }

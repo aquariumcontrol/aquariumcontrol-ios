@@ -8,14 +8,14 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct FeedProfileCreateNewView<ViewModel>: View where ViewModel: FeedProfileDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>: View where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @State private var newProfileName: String = ""
     @State private var profileNameIsInvalid = true
-    private var feedProfileGetData: ViewModel?
+    private var feedProfileGetData: ViewModelFeedProfileData?
     @Environment(\.dismiss) var dismiss
 
-    init(feedProfileGetData: ViewModel?) {
+    init(feedProfileGetData: ViewModelFeedProfileData?) {
         self.feedProfileGetData = feedProfileGetData
     }
 
@@ -56,7 +56,7 @@ struct FeedProfileCreateNew_Previews: PreviewProvider {
                 .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData())
             ],
             configure: { state in
-                FeedProfileCreateNewView(feedProfileGetData: state)
+                FeedProfileCreateNewView<FeedProfilesMockData, ServerProfileMockData>(feedProfileGetData: state)
             }
         )
     }

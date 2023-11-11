@@ -8,8 +8,8 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct BallingView<ViewModelDosingData>: View where ViewModelDosingData: BallingDosingDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where ViewModelDosingData: BallingDosingDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @ObservedObject var ballingDosingSetVals: ViewModelDosingData
 
     var body: some View {
@@ -18,7 +18,7 @@ struct BallingView<ViewModelDosingData>: View where ViewModelDosingData: Balling
                 List() {
                     Section("Dosing configuration") {
                         ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
-                            NavigationLink(destination: BallingAdjustDosingView(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
+                            NavigationLink(destination: BallingAdjustDosingView<ViewModelServerProfileData>(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
                                 Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
                                     print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
                                 }
@@ -58,9 +58,9 @@ struct Balling_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                BallingView(
+                BallingView<BallingDosingMockData, ServerProfileMockData>(
                     ballingDosingSetVals: state
-                ).environmentObject(ServerProfileData())
+                ).environmentObject(ServerProfileMockData())
             }
         )
     }

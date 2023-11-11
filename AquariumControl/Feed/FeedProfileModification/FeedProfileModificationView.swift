@@ -8,9 +8,9 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFeedProfile: FeedProfileProvider {
+struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileData>: View where ViewModelFeedProfile: FeedProfileProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @State private var showExecutionAlertNotification = Bool(false)
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @Environment(\.dismiss) var dismiss
     @StateObject var displayData: FeedProfileDisplayData
     private var feedProfileGetData: any FeedProfileDataProvider
@@ -26,18 +26,16 @@ struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFe
     var body: some View {
         ScrollView(.vertical) {
             FeedProfileChartView(displayData: displayData)
-            if (serverProfileData.serverProfileSelection != nil) {
-                Button("Update feed profile") {
-                    if feedProfile is FeedProfile {
-                        // execute only if not in preview
-                        _ = FeedProfilePostData(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile as! FeedProfile)
-                    }
-                    showExecutionAlertNotification = true
+            Button("Update feed profile") {
+                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
+                    // execute only if not in preview
+                    _ = FeedProfilePostData(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile as! FeedProfile)
                 }
-                .buttonStyle(.bordered)
-                .alert("Sent update request to controller", isPresented: $showExecutionAlertNotification) {
-                    Button("OK", role: .cancel) { }
-                }
+                showExecutionAlertNotification = true
+            }
+            .buttonStyle(.bordered)
+            .alert("Sent update request to controller", isPresented: $showExecutionAlertNotification) {
+                Button("OK", role: .cancel) { }
             }
             if feedProfile is FeedProfile {
                 FeedProfileModificationElementsView<FeedProfile>(feedProfile: feedProfile as! FeedProfile, feedProfileDisplayData: displayData)
@@ -45,25 +43,23 @@ struct FeedProfileModificationView<ViewModelFeedProfile>: View where ViewModelFe
             if feedProfile is FeedProfileMockData {
                 FeedProfileModificationElementsView<FeedProfileMockData>(feedProfile: feedProfile as! FeedProfileMockData, feedProfileDisplayData: displayData)
             }
-            if (serverProfileData.serverProfileSelection != nil) {
-                Button("Execute feed profile") {
-                    if feedProfile is FeedProfile {
-                        _ = FeedProfilePostExecute(serverProfile: serverProfileData.serverProfileSelection, profileIdToBeExecuted: feedProfile.profileId)
-                    }
-                    showExecutionAlertNotification = true
+            Button("Execute feed profile") {
+                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
+                    _ = FeedProfilePostExecute(serverProfile: serverProfileData.serverProfileSelection, profileIdToBeExecuted: feedProfile.profileId)
                 }
-                .buttonStyle(.bordered)
-                .alert("Sent execution request to controller", isPresented: $showExecutionAlertNotification) {
-                    Button("OK", role: .cancel) { }
-                }
-                Button("Delete feed profile") {
-                    if feedProfile is FeedProfile {
-                        _ = FeedProfilePostRemove(serverProfile: serverProfileData.serverProfileSelection, nameToBeRemoved: feedProfile.profileName, feedProfileGetData: feedProfileGetData as! FeedProfileGetData)
-                    }
-                    dismiss()
-                }
-                .buttonStyle(.bordered)
+                showExecutionAlertNotification = true
             }
+            .buttonStyle(.bordered)
+            .alert("Sent execution request to controller", isPresented: $showExecutionAlertNotification) {
+                Button("OK", role: .cancel) { }
+            }
+            Button("Delete feed profile") {
+                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
+                    _ = FeedProfilePostRemove(serverProfile: serverProfileData.serverProfileSelection, nameToBeRemoved: feedProfile.profileName, feedProfileGetData: feedProfileGetData as! FeedProfileGetData)
+                }
+                dismiss()
+            }
+            .buttonStyle(.bordered)
         }
     }
 }
@@ -79,10 +75,10 @@ struct FeedProfileModification_Previews: PreviewProvider {
                 .init(name: "FeedProfileModification - standard", state: FeedProfileModificationPreviewState())
             ],
             configure: { state in
-                FeedProfileModificationView(
+                FeedProfileModificationView<FeedProfileMockData, ServerProfileMockData>(
                     feedProfile: state.feedProfile,
                     feedProfileGetData: state.feedProfileGetData
-                ).environmentObject(ServerProfileData())
+                ).environmentObject(state.serverProfileMockData)
             }
         )
     }
@@ -90,6 +86,7 @@ struct FeedProfileModification_Previews: PreviewProvider {
     struct FeedProfileModificationPreviewState {
         var feedProfile = FeedProfileMockData()
         var feedProfileGetData = FeedProfilesMockData()
+        var serverProfileMockData = ServerProfileMockData()
     }
 }
 

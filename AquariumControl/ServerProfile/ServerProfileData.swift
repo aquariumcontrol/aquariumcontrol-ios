@@ -9,7 +9,7 @@ import CoreData
 import Foundation
 import SwiftUI
 
-class ServerProfileData: ObservableObject {
+class ServerProfileData: ServerProfileDataProvider {
     static let container = NSPersistentContainer(name: "ServerProfileModel")
     
     static var context: NSManagedObjectContext {

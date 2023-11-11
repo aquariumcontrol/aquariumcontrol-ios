@@ -42,6 +42,8 @@
 		C61113992AF794750044F95A /* HeatingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61113982AF794750044F95A /* HeatingTests.swift */; };
 		C611139B2AF79E310044F95A /* FeedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C611139A2AF79E310044F95A /* FeedTests.swift */; };
 		C611139D2AF7BE450044F95A /* BallingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C611139C2AF7BE450044F95A /* BallingTests.swift */; };
+		C61564E22AFD7090007E8C88 /* ServerProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61564E12AFD7090007E8C88 /* ServerProfileDataProvider.swift */; };
+		C61564E42AFD7257007E8C88 /* ServerProfileMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61564E32AFD7257007E8C88 /* ServerProfileMockData.swift */; };
 		C623B1D82ADC2097002CB9F4 /* SummaryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */; };
 		C623B1DA2ADC2375002CB9F4 /* SummaryMockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */; };
 		C623B1DC2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */; };
@@ -198,6 +200,8 @@
 		C61113982AF794750044F95A /* HeatingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingTests.swift; sourceTree = "<group>"; };
 		C611139A2AF79E310044F95A /* FeedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTests.swift; sourceTree = "<group>"; };
 		C611139C2AF7BE450044F95A /* BallingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingTests.swift; sourceTree = "<group>"; };
+		C61564E12AFD7090007E8C88 /* ServerProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileDataProvider.swift; sourceTree = "<group>"; };
+		C61564E32AFD7257007E8C88 /* ServerProfileMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileMockData.swift; sourceTree = "<group>"; };
 		C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryDataProvider.swift; sourceTree = "<group>"; };
 		C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryMockData.swift; sourceTree = "<group>"; };
 		C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistoryDataProvider.swift; sourceTree = "<group>"; };
@@ -492,6 +496,7 @@
 				C6742F822A4B7483002D8688 /* ServerProfileSelectionMenuView.swift */,
 				C6DA0C522A61BE060064B1DF /* ServerProfileData.swift */,
 				C6DA0C542A63D0E00064B1DF /* ServerProfileEditView.swift */,
+				C61564E12AFD7090007E8C88 /* ServerProfileDataProvider.swift */,
 			);
 			path = ServerProfile;
 			sourceTree = "<group>";
@@ -598,6 +603,7 @@
 				C623B1DD2ADC33EB002CB9F4 /* RefillHistoryMockData.swift */,
 				C623B1E12ADC3734002CB9F4 /* BallingHistoryMockData.swift */,
 				C623B1E72ADC4AEE002CB9F4 /* BallingDosingMockData.swift */,
+				C61564E32AFD7257007E8C88 /* ServerProfileMockData.swift */,
 			);
 			path = "Preview Content";
 			sourceTree = "<group>";
@@ -796,6 +802,7 @@
 				C60990EB2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld in Sources */,
 				C6AB65322AB56DE50047D6B5 /* FeedProfileCreateNewView.swift in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
+				C61564E22AFD7090007E8C88 /* ServerProfileDataProvider.swift in Sources */,
 				C6CACEF52AC033E60016A076 /* HeatingGetDailyStatsData.swift in Sources */,
 				C6D03B492AA90945002E6BBE /* FeedProfileModificationView.swift in Sources */,
 				C60763282AC80CC200EAE4F3 /* RefillCommand.swift in Sources */,
@@ -838,6 +845,7 @@
 				C6CACEED2ABF20A10016A076 /* SchedulePostData.swift in Sources */,
 				C60763182AC7FF7200EAE4F3 /* TimeDataSeriesMainTankLevelChartView.swift in Sources */,
 				C62ADEE32A84017B00083B35 /* Topic.swift in Sources */,
+				C61564E42AFD7257007E8C88 /* ServerProfileMockData.swift in Sources */,
 				C6DC5D232AD2E5A9007813FF /* FeedScheduleEntriesMockData.swift in Sources */,
 				C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */,
 				C69D41A72A5742B7004870F2 /* ServerProfileSetupView.swift in Sources */,

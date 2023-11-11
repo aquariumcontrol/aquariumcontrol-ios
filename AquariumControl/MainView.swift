@@ -8,11 +8,11 @@
 import PreviewSnapshots
 import SwiftUI
 
-struct MainView: View {
+struct MainView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @StateObject var topicNavigationModel = TopicNavigationModel()
     @StateObject var actionTopicData = ActionTopicData()
     @StateObject var setupTopicData = SetupTopicData()
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     
     var body: some View {
         NavigationSplitView {
@@ -21,29 +21,31 @@ struct MainView: View {
                 if (serverProfileData.serverProfileSelection != nil) {
                     SummaryView(overviewGetData: SummaryGetData(serverProfile : serverProfileData.serverProfileSelection!))
                 }
-                TopicMenuView(actionTopicData: actionTopicData, setupTopicData: setupTopicData).environmentObject(topicNavigationModel)
+                TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
+                    .environmentObject(topicNavigationModel)
+                    .environmentObject(serverProfileData)
             }
         }
         detail:
         {
             if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
-                ServerProfileSelectionMenuView()
+                ServerProfileSelectionMenuView<ViewModelServerProfileData>()
             }
             else if (topicNavigationModel.selectedTopic?.name == SetupTopic.Info.rawValue) {
                 InfoView()
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
-                TimeDataSeriesView(displayGetData: TimeDataSeriesGetData(serverProfile: serverProfileData.serverProfileSelection!))
+                TimeDataSeriesView<TimeDataSeriesGetData, ViewModelServerProfileData>(displayGetData: TimeDataSeriesGetData(serverProfile: serverProfileData.serverProfileSelection!))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
-                RefillView()
+                RefillView<ViewModelServerProfileData>()
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Balling.rawValue) {
-                BallingView(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
+                BallingView<BallingGetDosingData, ServerProfileData>(ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
                 let feedProfileGetData = FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection)
-                FeedView(feedProfileGetData: feedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
+                FeedView<FeedProfileGetData, FeedScheduleGetEntries, ServerProfileData>(feedProfileGetData: feedProfileGetData, feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingView(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection))
@@ -75,7 +77,7 @@ struct Main_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                MainView().environmentObject(ServerProfileData())
+                MainView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
             }
         )
     }
