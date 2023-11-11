@@ -64,7 +64,9 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileSelectionMenuView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
+                ServerProfileSelectionMenuView<ServerProfileMockData>()
+                    //.environment(\.managedObjectContext, ServerProfileMockData.container.viewContext)
+                    .environmentObject(ServerProfileMockData())
             }
         )
     }

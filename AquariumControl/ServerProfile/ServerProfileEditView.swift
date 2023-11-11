@@ -32,7 +32,6 @@ struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelSe
     }
     
     init(serverProfile: ServerProfile, useDefault: Bool) {
-        print("ServerProfileEditView")
         self.serverProfile = serverProfile
     }
     
