@@ -9,12 +9,8 @@ import CoreData
 import Foundation
 
 class ServerProfileMockData: ServerProfileDataProvider {
-    static let container = NSPersistentContainer(name: "ServerProfileModel")
-    
-    static var context: NSManagedObjectContext {
-        return container.viewContext
-    }
-    
+    static let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+
     var serverProfileSelection: ServerProfile?
     
     func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
@@ -23,4 +19,17 @@ class ServerProfileMockData: ServerProfileDataProvider {
     func isDefaultProfile(serverProfile: ServerProfile) -> Bool {
         return false
     }
+    
+/*    lazy var persistentContainer: NSPersistentContainer = {
+        let description = NSPersistentStoreDescription()
+        description.url = URL(fileURLWithPath: "/dev/null")
+        let container = NSPersistentContainer(name: "ServerProfileModel")
+        container.persistentStoreDescriptions = [description]
+        container.loadPersistentStores { _, error in
+            if let error = error as NSError? {
+                fatalError("Unresolved error \(error), \(error.userInfo)")
+            }
+        }
+        return container
+    }() */
 }
