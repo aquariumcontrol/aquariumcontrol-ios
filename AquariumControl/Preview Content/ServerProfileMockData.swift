@@ -9,7 +9,7 @@ import CoreData
 import Foundation
 
 class ServerProfileMockData: ServerProfileDataProvider {
-    static let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+    //static let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
 
     var serverProfileSelection: ServerProfile?
     
@@ -20,9 +20,11 @@ class ServerProfileMockData: ServerProfileDataProvider {
         return false
     }
     
-/*    lazy var persistentContainer: NSPersistentContainer = {
+    static let container: NSPersistentContainer = {
         let description = NSPersistentStoreDescription()
+        description.type = NSInMemoryStoreType
         description.url = URL(fileURLWithPath: "/dev/null")
+  
         let container = NSPersistentContainer(name: "ServerProfileModel")
         container.persistentStoreDescriptions = [description]
         container.loadPersistentStores { _, error in
@@ -31,5 +33,5 @@ class ServerProfileMockData: ServerProfileDataProvider {
             }
         }
         return container
-    }() */
+    }()
 }

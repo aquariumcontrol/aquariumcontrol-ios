@@ -124,8 +124,9 @@ struct ServerProfileEdit_Previews: PreviewProvider {
     }
     
     struct ServerProfileEditPreviewState {
-        var serverProfilePreview = ServerProfile(context: ServerProfileData.context)
         var serverProfileMockData = ServerProfileMockData()
+        var serverProfilePreview = ServerProfile(context: ServerProfileMockData.container.viewContext)
+        // @todo: change ServerProfileData to ServerProfileMockData
         
         init() {
             // initialize the mock data
