@@ -14,6 +14,7 @@ struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelSe
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @State private var profileName: String = ""
     @State private var serverAddress: String = ""
+    @State private var portString: String = "80"
     @State private var userName: String = ""
     @State private var passWord: String = ""
     @State private var isDefault: Bool = false
@@ -24,6 +25,7 @@ struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelSe
         serverProfile.profileName = self.profileName
         serverProfile.userName = self.userName
         serverProfile.serverAddress = self.serverAddress
+        serverProfile.port = Int32(self.portString) ?? 80
         serverProfile.passWord = self.passWord
         try? managedObjectContext.save()
         if (isDefault) {
@@ -57,6 +59,16 @@ struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelSe
                         serverAddress = serverProfile.serverAddress ?? "addr. not avail."
                     }
             }
+            HStack {
+                Text("Port:").font(.caption)
+                TextField("Type port number", text: $portString)
+                    //.autocapitalization(.none)
+                    .border(.secondary)
+                    .onAppear() {
+                        portString = "\(serverProfile.port)"
+                    }
+            }
+
             HStack {
                 Text("User name:").font(.caption)
                 TextField("Type user name", text: $userName)
@@ -135,6 +147,7 @@ struct ServerProfileEdit_Previews: PreviewProvider {
             serverProfilePreview.userName = "PreviewUser"
             serverProfilePreview.passWord = "PreviewPassword"
             serverProfilePreview.serverAddress = "127.0.0.1"
+            serverProfilePreview.port = 80
         }
     }
 }
