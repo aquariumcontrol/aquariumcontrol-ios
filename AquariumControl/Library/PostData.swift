@@ -33,7 +33,7 @@ class PostData: ObservableObject {
             }
         }
 
-        if let url = URL(string: "http://\(serverProfile.serverAddress!)/aquarium-web/api/\(apiVersion)/\(subPageWithAddParams)") {
+        if let url = URL(string: "http://\(serverProfile.serverAddress!):\(serverProfile.port)/aquarium-web/api/\(apiVersion)/\(subPageWithAddParams)") {
             var request = URLRequest(url: url)
             request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
             request.setValue("application/json", forHTTPHeaderField: "Accept")

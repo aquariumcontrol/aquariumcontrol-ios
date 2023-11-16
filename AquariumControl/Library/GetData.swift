@@ -13,7 +13,7 @@ import Foundation
     
     public func decoded<T: Decodable>(_ objectType: T.Type, serverProfile : ServerProfile, subPage: String, completion: @escaping (T) -> Void) {
         if (serverProfile.serverAddress != nil) {
-            let url = URL(string: "http://\(serverProfile.serverAddress!)/aquarium-web/api/\(apiVersion)/\(subPage)")
+            let url = URL(string: "http://\(serverProfile.serverAddress!):\(serverProfile.port)/aquarium-web/api/\(apiVersion)/\(subPage)")
             if (url != nil) {
                 let session = URLSession.shared
                 let task = session.dataTask(with: url!) { data, response, error in
