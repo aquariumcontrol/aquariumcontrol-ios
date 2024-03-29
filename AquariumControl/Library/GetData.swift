@@ -36,7 +36,6 @@ import Foundation
         } else {
             print("GetData: Invalid server profile")
         }
-        // this code is called before completion of the task
-        // print("OverviewGetData: tableData.timeStamp=\(tableData.timestamp)")
+        // code below this line is called before completion of the task
     }
 }

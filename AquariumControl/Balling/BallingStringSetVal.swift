@@ -9,7 +9,6 @@ import Foundation
 
 struct BallingStringSetVal: Codable {
     let pumpid: String
-    let dosingspeed: String
     let dosingvolume: String
     let label: String
 }

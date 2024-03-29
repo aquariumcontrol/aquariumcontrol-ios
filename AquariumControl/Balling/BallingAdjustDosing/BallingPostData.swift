@@ -19,7 +19,6 @@ import Foundation
         // setup dictionary with additional parameters
         let additionalParameters: [String: String] = [
             BallingPostLabel.pumpId.rawValue: String(ballingSetVal.pumpId),
-            BallingPostLabel.speed.rawValue: String(ballingSetVal.dosingSpeed),
             BallingPostLabel.volume.rawValue: String(ballingSetVal.dosingVolume)
         ]
 

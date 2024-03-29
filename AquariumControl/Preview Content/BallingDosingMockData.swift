@@ -13,8 +13,8 @@ class BallingDosingMockData: BallingDosingDataProvider {
     init() {
         ballingDosingData = [BallingSetVal]()
         
-        ballingDosingData.append(BallingSetVal(pumpId: 1, dosingSpeed: 0.5, dosingVolume: 2.0, label: "PvLbl1"))
-        ballingDosingData.append(BallingSetVal(pumpId: 2, dosingSpeed: 0.6, dosingVolume: 2.1, label: "PvLbl2"))
-        ballingDosingData.append(BallingSetVal(pumpId: 3, dosingSpeed: 0.7, dosingVolume: 2.2, label: "PvLbl3"))
+        ballingDosingData.append(BallingSetVal(pumpId: 1, dosingVolume: 2.0, label: "PvLbl1"))
+        ballingDosingData.append(BallingSetVal(pumpId: 2, dosingVolume: 2.1, label: "PvLbl2"))
+        ballingDosingData.append(BallingSetVal(pumpId: 3, dosingVolume: 2.2, label: "PvLbl3"))
     }
 }

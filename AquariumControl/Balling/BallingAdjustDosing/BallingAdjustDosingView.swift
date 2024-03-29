@@ -23,24 +23,14 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
             VStack {
-                let dosingSpeedString = String(format: "%.2f", ballingSetVal.dosingSpeed)
-                Text("Dosing Speed (ml/s): \(dosingSpeedString)")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Slider(value: $ballingSetVal.dosingSpeed, in: 0.0...5.0)
-                Text("This is the speed of the pump. It is not controlled.")
-                    .font(.caption)
-            }
-            .padding()
-            VStack {
                 let dosingVolumeString = String(format: "%.2f", ballingSetVal.dosingVolume)
                 Text("Dosing Volume (ml/h): \(dosingVolumeString)")
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Slider(value: $ballingSetVal.dosingVolume, in: 0.0...5.0)
             }
             .padding()
-            Button("Set new values")
+            Button("Set new value")
             {
-                //print("BallingAdjustDosing: setting new values")
                 _ = BallingPostData(serverProfile: serverProfileData.serverProfileSelection, ballingSetVal: ballingSetVal)
             }
             .buttonStyle(.bordered)
@@ -59,7 +49,7 @@ struct BallingAdjustDosing_Previews: PreviewProvider {
             configurations: [
                 .init(
                     name: "BallingAdjustDosing - standard",
-                    state: BallingSetVal(pumpId: 1, dosingSpeed: 2.0, dosingVolume: 0.5, label: "PvLbl")
+                    state: BallingSetVal(pumpId: 1, dosingVolume: 0.5, label: "PvLbl")
                 )
             ],
             configure: { state in
