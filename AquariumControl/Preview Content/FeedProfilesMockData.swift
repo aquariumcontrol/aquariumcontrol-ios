@@ -8,7 +8,7 @@
 import Foundation
 
 class FeedProfilesMockData: FeedProfileDataProvider {
-    var feedProfileData: [any FeedProfileProvider]
+    @MainActor var feedProfileData: [any FeedProfileProvider]
     
     init() {
         self.feedProfileData = [any FeedProfileProvider]()

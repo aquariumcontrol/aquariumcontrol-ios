@@ -8,5 +8,5 @@
 import Foundation
 
 protocol BallingHistoryDataProvider: ObservableObject {
-    nonisolated var ballingHistoryData: [BallingEvent] { get set }
+    @MainActor var ballingHistoryData: [BallingEvent] { get set }
 }

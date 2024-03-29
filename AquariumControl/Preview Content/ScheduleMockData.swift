@@ -8,7 +8,7 @@
 
 import Foundation
 
-class ScheduleMockData: ScheduleDataProvider {
+@MainActor class ScheduleMockData: ScheduleDataProvider {
     @Published var scheduleData: [ScheduleData]
     @Published var scheduleBalling: ScheduleData
     @Published var scheduleRefill: ScheduleData

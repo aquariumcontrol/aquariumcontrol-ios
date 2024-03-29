@@ -8,8 +8,8 @@
 import Foundation
 
 protocol ScheduleDataProvider: ObservableObject {
-    nonisolated var scheduleData: [ScheduleData] { get }
-    nonisolated var scheduleBalling: ScheduleData { get set }
-    nonisolated var scheduleRefill: ScheduleData { get set }
-    nonisolated var scheduleVentilation: ScheduleData { get set }
+    @MainActor var scheduleData: [ScheduleData] { get }
+    @MainActor var scheduleBalling: ScheduleData { get set }
+    @MainActor var scheduleRefill: ScheduleData { get set }
+    @MainActor var scheduleVentilation: ScheduleData { get set }
 }

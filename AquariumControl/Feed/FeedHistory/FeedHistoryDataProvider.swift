@@ -8,5 +8,5 @@
 import Foundation
 
 protocol FeedHistoryDataProvider: ObservableObject {
-    nonisolated var feedHistoryData: [FeedEvent] { get set }
+    @MainActor var feedHistoryData: [FeedEvent] { get set }
 }

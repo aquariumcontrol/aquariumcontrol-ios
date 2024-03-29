@@ -8,5 +8,5 @@
 import Foundation
 
 protocol BallingDosingDataProvider: ObservableObject {
-    nonisolated var ballingDosingData: [BallingSetVal] { get set }
+    @MainActor var ballingDosingData: [BallingSetVal] { get set }
 }

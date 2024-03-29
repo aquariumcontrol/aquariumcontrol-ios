@@ -8,7 +8,7 @@
 import Foundation
 
 class RefillHistoryMockData: RefillHistoryDataProvider {
-    var refillHistoryData: [RefillEvent]
+    @MainActor var refillHistoryData: [RefillEvent]
     
     init() {
         let dateFormatter = DateFormatter()

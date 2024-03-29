@@ -17,7 +17,7 @@ import Foundation
         self.feedScheduleEntries = feedScheduleEntries
     }
     
-    func loadData() {
+    @MainActor func loadData() {
         guard
             let serverProfile = self.serverProfile
         else {

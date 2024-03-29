@@ -8,7 +8,7 @@
 import Foundation
 
 protocol HeatingControlDataProvider: ObservableObject {
-    nonisolated var heatingSwitchOnTemp: Double { get set }
-    nonisolated var heatingSwitchOffTemp: Double { get set }
-    nonisolated var heatingControlData: [HeatingControlData] { get }
+    @MainActor var heatingSwitchOnTemp: Double { get set }
+    @MainActor var heatingSwitchOffTemp: Double { get set }
+    @MainActor var heatingControlData: [HeatingControlData] { get }
 }

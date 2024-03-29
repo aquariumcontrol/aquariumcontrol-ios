@@ -8,5 +8,5 @@
 import Foundation
 
 protocol RefillHistoryDataProvider: ObservableObject {
-    nonisolated var refillHistoryData: [RefillEvent] { get }
+    @MainActor var refillHistoryData: [RefillEvent] { get }
 }

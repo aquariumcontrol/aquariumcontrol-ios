@@ -12,7 +12,7 @@ class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
     
     var heatingDailyStatsData = [HeatingDailyStatsData]()
     
-    var heatingStatsData = HeatingStatsData()
+    @MainActor var heatingStatsData: HeatingStatsData;
     
     init() {
         let heatingDailyStatsStringDataDay1 = HeatingDailyStatsStringData(Date: "2023-10-01", Energy: "1.0", AmbientTempAverage: "24.0", WaterTempAverage: "26.0", HeatingControlRuntime: "9999")

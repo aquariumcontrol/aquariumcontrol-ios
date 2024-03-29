@@ -8,5 +8,5 @@
 import Foundation
 
 protocol TimeDataSeriesDataProvider: ObservableObject {
-    nonisolated var displayData: TimeDataSeries { get set }
+    @MainActor var displayData: TimeDataSeries { get set }
 }

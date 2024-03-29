@@ -8,7 +8,7 @@
 import Foundation
 
 protocol HeatingDailyStatsDataProvider: ObservableObject {
-    nonisolated var heatingDailyStatsStringData: [HeatingDailyStatsStringData] { get set }
-    nonisolated var heatingDailyStatsData: [HeatingDailyStatsData] { get set }
-    nonisolated var heatingStatsData: HeatingStatsData { get set }
+    @MainActor var heatingDailyStatsStringData: [HeatingDailyStatsStringData] { get set }
+    @MainActor var heatingDailyStatsData: [HeatingDailyStatsData] { get set }
+    @MainActor var heatingStatsData: HeatingStatsData { get set }
 }

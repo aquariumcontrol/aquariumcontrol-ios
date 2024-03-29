@@ -8,5 +8,5 @@
 import Foundation
 
 protocol SummaryDataProvider: ObservableObject {
-    nonisolated var tableData: SummaryData { get }
+    @MainActor var tableData: SummaryData { get }
 }
