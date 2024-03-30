@@ -32,6 +32,7 @@ struct DecNumTextFieldView: View {
     }
 }
 
+#if arch(arm64)
 struct DecNumTextField_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -58,4 +59,4 @@ struct DecNumTextField_Previews: PreviewProvider {
         var duration = Double(5)
     }
 }
-
+#endif

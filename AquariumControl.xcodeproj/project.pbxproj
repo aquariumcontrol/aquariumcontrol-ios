@@ -246,6 +246,7 @@
 		C6982C152AA50D6D006B6F22 /* FeedStringEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStringEvent.swift; sourceTree = "<group>"; };
 		C69B36D22A6C3CA0002DAB9B /* SummaryData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryData.swift; sourceTree = "<group>"; };
 		C69B36D42A6C4DA9002DAB9B /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
+		C69C85B72BB80AC50033F0A8 /* AppStore TestFlight.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "AppStore TestFlight.xctestplan"; sourceTree = "<group>"; };
 		C69D41A62A5742B7004870F2 /* ServerProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSetupView.swift; sourceTree = "<group>"; };
 		C6A0D5A42AB389A0001E95DE /* FeedProfilePostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfilePostData.swift; sourceTree = "<group>"; };
 		C6AB65312AB56DE50047D6B5 /* FeedProfileCreateNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileCreateNewView.swift; sourceTree = "<group>"; };
@@ -548,6 +549,7 @@
 		C6742F672A4885C1002D8688 = {
 			isa = PBXGroup;
 			children = (
+				C69C85B72BB80AC50033F0A8 /* AppStore TestFlight.xctestplan */,
 				C6742F722A4885C1002D8688 /* AquariumControl */,
 				C61113872AF6C7670044F95A /* AquariumControlTests */,
 				C6742F712A4885C1002D8688 /* Products */,

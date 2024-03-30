@@ -4,11 +4,6 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
-		<key>AppStore TestFlight.xcscheme_^#shared#^_</key>
-		<dict>
-			<key>orderHint</key>
-			<integer>1</integer>
-		</dict>
 		<key>AquariumControl.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
@@ -22,6 +17,11 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
+		<key>C61113852AF6C7670044F95A</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
 		<key>C6742F6F2A4885C1002D8688</key>
 		<dict>
 			<key>primary</key>

@@ -453,6 +453,7 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedProfileModificationElementsView_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -474,3 +475,4 @@ struct FeedProfileModificationElementsView_Previews: PreviewProvider {
         var feedProfileDisplayData = FeedProfileDisplayData(feedProfile: FeedProfileMockData())
     }
 }
+#endif

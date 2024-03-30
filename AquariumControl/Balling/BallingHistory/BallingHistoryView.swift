@@ -39,6 +39,7 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
     }
 }
 
+#if arch(arm64) && DEBUG
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -60,3 +61,4 @@ struct BallingHistory_Previews: PreviewProvider {
         var historyScope = HistoryScope.Day
     }
 }
+#endif

@@ -36,6 +36,7 @@ struct SectionHeaderView: View {
   }
 }
 
+#if arch(arm64)
 struct SectionHeader_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -60,4 +61,4 @@ struct SectionHeader_Previews: PreviewProvider {
         var isOn = Bool(true)
     }
 }
-
+#endif

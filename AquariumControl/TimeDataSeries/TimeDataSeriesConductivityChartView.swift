@@ -66,7 +66,7 @@ struct TimeDataSeriesConductivityChartView: View {
     }
 }
 
-
+#if arch(arm64) && DEBUG
 struct TimeDataSeriesConductivityChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -83,3 +83,4 @@ struct TimeDataSeriesConductivityChart_Previews: PreviewProvider {
         )
     }
 }
+#endif

@@ -23,6 +23,7 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View wh
     }
 }
 
+#if arch(arm64) && DEBUG
 struct Heating_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -47,3 +48,4 @@ struct Heating_Previews: PreviewProvider {
         var heatingGetDailyStatsData = HeatingDailyStatsMockData()
     }
 }
+#endif

@@ -40,9 +40,11 @@ struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileD
             if feedProfile is FeedProfile {
                 FeedProfileModificationElementsView<FeedProfile>(feedProfile: feedProfile as! FeedProfile, feedProfileDisplayData: displayData)
             }
+            #if DEBUG
             if feedProfile is FeedProfileMockData {
                 FeedProfileModificationElementsView<FeedProfileMockData>(feedProfile: feedProfile as! FeedProfileMockData, feedProfileDisplayData: displayData)
             }
+            #endif
             Button("Execute feed profile") {
                 if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
                     _ = FeedProfilePostExecute(serverProfile: serverProfileData.serverProfileSelection, profileIdToBeExecuted: feedProfile.profileId)
@@ -64,6 +66,7 @@ struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileD
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedProfileModification_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -89,5 +92,5 @@ struct FeedProfileModification_Previews: PreviewProvider {
         var serverProfileMockData = ServerProfileMockData()
     }
 }
-
+#endif
 

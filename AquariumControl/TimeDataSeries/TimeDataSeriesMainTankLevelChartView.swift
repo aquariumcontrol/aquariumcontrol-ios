@@ -41,6 +41,7 @@ struct TimeDataSeriesMainTankLevelChartView: View {
     }
 }
 
+#if arch(arm64) && DEBUG
 struct TimeDataSeriesMainTankLevelChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -57,3 +58,4 @@ struct TimeDataSeriesMainTankLevelChart_Previews: PreviewProvider {
         )
     }
 }
+#endif

@@ -22,6 +22,7 @@ struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: Summa
     }
 }
 
+#if arch(arm64)
 struct Summary_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -38,3 +39,4 @@ struct Summary_Previews: PreviewProvider {
         )
     }
 }
+#endif

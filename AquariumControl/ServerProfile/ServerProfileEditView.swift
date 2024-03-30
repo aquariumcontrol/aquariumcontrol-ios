@@ -116,6 +116,7 @@ struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelSe
     }
 }
 
+#if arch(arm64) && DEBUG
 struct ServerProfileEdit_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -151,3 +152,4 @@ struct ServerProfileEdit_Previews: PreviewProvider {
         }
     }
 }
+#endif

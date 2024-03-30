@@ -1,0 +1,31 @@
+{
+  "configurations" : [
+    {
+      "id" : "E54BE3A2-40E1-48A7-A28D-DB8B093ED101",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "distributor" : "com.apple.TestFlight",
+    "preferredScreenCaptureFormat" : "screenshot",
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:AquariumControl.xcodeproj",
+      "identifier" : "C6742F6F2A4885C1002D8688",
+      "name" : "AquariumControl"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:AquariumControl.xcodeproj",
+        "identifier" : "C61113852AF6C7670044F95A",
+        "name" : "AquariumControlTests"
+      }
+    }
+  ],
+  "version" : 1
+}

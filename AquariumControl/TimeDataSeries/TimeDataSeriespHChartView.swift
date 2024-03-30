@@ -51,6 +51,7 @@ struct TimeDataSeriespHChartView: View {
     }
 }
 
+#if arch(arm64) && DEBUG
 struct TimeDataSeriespHChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -67,3 +68,4 @@ struct TimeDataSeriespHChart_Previews: PreviewProvider {
         )
     }
 }
+#endif

@@ -137,7 +137,8 @@ struct RangedTimeSliderView: View {
         .position(x: position.x, y: position.y)
     }
 }
-  
+
+#if arch(arm64)
 struct RangedTimeSlider_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -163,3 +164,4 @@ struct RangedTimeSlider_Previews: PreviewProvider {
         var sliderStopTime = Date(timeIntervalSinceReferenceDate: 3600*22)
     }
 }
+#endif

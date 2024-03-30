@@ -42,6 +42,7 @@ struct TimeDataSeriesHumidityChartView: View {
     }
 }
 
+#if arch(arm64) && DEBUG
 struct TimeDataSeriesHumidityChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -58,3 +59,4 @@ struct TimeDataSeriesHumidityChart_Previews: PreviewProvider {
         )
     }
 }
+#endif

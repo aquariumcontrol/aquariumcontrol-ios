@@ -95,6 +95,7 @@ struct FeedProfileChartView: View {
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedProfileChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -111,3 +112,4 @@ struct FeedProfileChart_Previews: PreviewProvider {
         )
     }
 }
+#endif

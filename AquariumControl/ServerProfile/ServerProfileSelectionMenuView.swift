@@ -49,6 +49,7 @@ struct ServerProfileSelectionMenuView<ViewModelServerProfileData>: View where Vi
     }
 }
 
+#if arch(arm64) && DEBUG
 struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -78,4 +79,4 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
         var context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
     }
 }
-
+#endif

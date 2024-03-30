@@ -46,6 +46,7 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
     }
 }
 
+#if arch(arm64) && DEBUG
 struct HeatingControl_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -62,3 +63,4 @@ struct HeatingControl_Previews: PreviewProvider {
         )
     }
 }
+#endif

@@ -39,6 +39,7 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
     }
 }
 
+#if arch(arm64) && DEBUG
 struct BallingAdjustDosing_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -60,3 +61,4 @@ struct BallingAdjustDosing_Previews: PreviewProvider {
         )
     }
 }
+#endif

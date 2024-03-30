@@ -63,6 +63,7 @@ struct MainView<ViewModelServerProfileData>: View where ViewModelServerProfileDa
     }
 }
 
+#if arch(arm64) && DEBUG
 struct Main_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -86,5 +87,4 @@ struct Main_Previews: PreviewProvider {
         var dummy = Int(0)
     }
 }
-
-
+#endif

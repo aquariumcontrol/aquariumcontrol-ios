@@ -37,6 +37,7 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
     }
 }
 
+#if arch(arm64) && DEBUG
 struct Refill_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -60,3 +61,4 @@ struct Refill_Previews: PreviewProvider {
         var dummy = Int(0)
     }
 }
+#endif

@@ -39,6 +39,7 @@ struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -60,4 +61,4 @@ struct FeedHistory_Previews: PreviewProvider {
         var historyScope = HistoryScope.Day
     }
 }
-
+#endif

@@ -39,6 +39,7 @@ struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefill
     }
 }
 
+#if arch(arm64) && DEBUG
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -60,4 +61,4 @@ struct RefillHistory_Previews: PreviewProvider {
         var historyScope = HistoryScope.Day
     }
 }
-
+#endif

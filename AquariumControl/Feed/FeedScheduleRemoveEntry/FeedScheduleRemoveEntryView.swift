@@ -30,6 +30,7 @@ struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewMod
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -66,4 +67,4 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
 
     }
 }
-
+#endif

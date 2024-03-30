@@ -45,6 +45,7 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData>: View where Vi
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -72,3 +73,4 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
         var serverProfileMockData = ServerProfileMockData()
     }
 }
+#endif

@@ -46,6 +46,7 @@ struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProf
     }
 }
 
+#if arch(arm64) && DEBUG
 struct TopicMenu_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -74,4 +75,4 @@ struct TopicMenu_Previews: PreviewProvider {
         var serverProfileMockData = ServerProfileMockData()
     }
 }
-
+#endif

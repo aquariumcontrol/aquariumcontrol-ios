@@ -106,6 +106,7 @@ struct RangedValueSliderView: View {
     }
 }
 
+#if arch(arm64)
 struct RangedValueSlider_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -133,3 +134,4 @@ struct RangedValueSlider_Previews: PreviewProvider {
         var sliderHighVal = Double(0.9)
     }
 }
+#endif

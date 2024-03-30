@@ -48,7 +48,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button("\(feedProfile.profileName)") {}
                                 }
                             }
-                             
+                            #if DEBUG
                             if feedProfile is FeedProfileMockData {
                                 NavigationLink(
                                     destination: FeedProfileModificationView<FeedProfileMockData, ViewModelServerProfileData>(
@@ -59,6 +59,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button("\(feedProfile.profileName)") {}
                                 }
                             }
+                            #endif
                         }
                     }
                     // adding new server profile
@@ -95,6 +96,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
                                 }
                             }
+                            #if DEBUG
                             if feedScheduleGetEntries is FeedScheduleEntriesMockData {
                                 NavigationLink(
                                     destination: FeedScheduleRemoveEntryView<FeedScheduleEntriesMockData, ViewModelServerProfileData>(
@@ -104,6 +106,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
                                 }
                             }
+                            #endif
                         }
                     }
 
@@ -122,6 +125,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     }
 }
 
+#if arch(arm64) && DEBUG
 struct Feed_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -144,3 +148,4 @@ struct Feed_Previews: PreviewProvider {
         var serverProfileMockData = ServerProfileMockData()
     }
 }
+#endif

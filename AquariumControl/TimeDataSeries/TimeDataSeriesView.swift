@@ -29,6 +29,7 @@ struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfil
     }
 }
 
+#if arch(arm64) && DEBUG
 struct TimeDataSeries_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -45,3 +46,4 @@ struct TimeDataSeries_Previews: PreviewProvider {
         )
     }
 }
+#endif

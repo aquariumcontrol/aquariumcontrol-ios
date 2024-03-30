@@ -45,6 +45,7 @@ struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfile
     }
 }
 
+#if arch(arm64) && DEBUG
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -61,3 +62,4 @@ struct FeedProfileCreateNew_Previews: PreviewProvider {
         )
     }
 }
+#endif

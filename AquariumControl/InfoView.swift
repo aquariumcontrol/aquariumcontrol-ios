@@ -19,6 +19,7 @@ struct InfoView: View {
     }
 }
 
+#if arch(arm64)
 struct Info_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -42,3 +43,4 @@ struct Info_Previews: PreviewProvider {
         var dummy = Int(0)
     }
 }
+#endif

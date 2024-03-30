@@ -17,6 +17,7 @@ struct TopicDetailView: View {
     }
 }
 
+#if arch(arm64)
 struct TopicDetail_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -33,4 +34,4 @@ struct TopicDetail_Previews: PreviewProvider {
         )
     }
 }
-
+#endif
