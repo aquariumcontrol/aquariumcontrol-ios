@@ -10,7 +10,7 @@ import SwiftUI
 
 struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: SummaryDataProvider  {
     @ObservedObject var overviewGetData: ViewModelSummaryData
-    
+
     var body: some View {
         VStack {
             Text("Timestamp: \(overviewGetData.tableData.timestamp)").font(.system(size: 12))

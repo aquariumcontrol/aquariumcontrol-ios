@@ -13,6 +13,7 @@ import Foundation
     @Published var scheduleBalling: ScheduleData
     @Published var scheduleRefill: ScheduleData
     @Published var scheduleVentilation: ScheduleData
+    @Published var scheduleHeating: ScheduleData
     var scheduleUnknown: ScheduleData
     
     private let scheduleStringDataSample = ScheduleStringData(scheduleType: ScheduleType.unknown.rawValue, startTime: "00:00:00", stopTime: "24:00:00", isActive: "1")
@@ -33,6 +34,7 @@ import Foundation
             self.scheduleBalling = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
             self.scheduleRefill = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
             self.scheduleVentilation = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
+            self.scheduleHeating = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
             self.scheduleUnknown = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
             print ("ScheduleGetData: Invalid server profile.")
             return
@@ -46,6 +48,7 @@ import Foundation
         self.scheduleBalling = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
         self.scheduleRefill = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
         self.scheduleVentilation = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
+        self.scheduleHeating = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
         self.scheduleUnknown = ScheduleData(scheduleStringData: scheduleStringDataSample, dateFormatter: dateFormatter)
         
         GetData().decoded([ScheduleStringData].self, serverProfile: serverProfile, subPage: subPage) {
@@ -62,6 +65,7 @@ import Foundation
                         case ScheduleType.balling: self.scheduleBalling = schedule
                         case ScheduleType.refill: self.scheduleRefill  = schedule
                         case ScheduleType.ventilation: self.scheduleVentilation = schedule
+                        case ScheduleType.heating: self.scheduleHeating = schedule
                         case ScheduleType.unknown: self.scheduleUnknown = schedule
                     }
                 }

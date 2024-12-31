@@ -25,6 +25,21 @@ struct MainView<ViewModelServerProfileData>: View where ViewModelServerProfileDa
                     .environmentObject(topicNavigationModel)
                     .environmentObject(serverProfileData)
             }
+            // double tap
+            .onTapGesture(count: 2) {
+                if let serverProfile = serverProfileData.serverProfileSelection {
+                    // Force a refresh of SummaryGetData
+                    serverProfileData.serverProfileSelection = nil
+                    serverProfileData.serverProfileSelection = serverProfile
+                }
+            }
+            .refreshable {
+                if let serverProfile = serverProfileData.serverProfileSelection {
+                    // Force a refresh of SummaryGetData
+                    serverProfileData.serverProfileSelection = nil
+                    serverProfileData.serverProfileSelection = serverProfile
+                }
+            }
         }
         detail:
         {
@@ -49,6 +64,9 @@ struct MainView<ViewModelServerProfileData>: View where ViewModelServerProfileDa
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingView(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection))
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
+                VentilationView(ventilationGetControlData: VentilationGetControlData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
                 ScheduleView(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))

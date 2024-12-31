@@ -13,6 +13,7 @@ struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProf
     @ObservedObject var setupTopicData: SetupTopicData
     @EnvironmentObject var topicNavigationModel: TopicNavigationModel
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    
     var body: some View {
         let flgDisableMenuEntries = !(serverProfileData.serverProfileSelection != nil)
 

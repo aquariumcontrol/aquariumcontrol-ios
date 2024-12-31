@@ -68,22 +68,10 @@ class PostData: ObservableObject {
                 }
                 
                 completionHandler()
-                /*
-                // do whatever you want with the `data`, e.g.:
                 
-                do {
-                    let responseObject = try JSONDecoder().decode(ResponseObject<Foo>.self, from: data)
-                    print(responseObject)
-                } catch {
-                    print(error) // parsing error
-                    
-                    if let responseString = String(data: data, encoding: .utf8) {
-                        print("responseString = \(responseString)")
-                    } else {
-                        print("unable to parse response as string")
-                    }
-                }
-                 */
+                // postprocessing of data only necessary for debugging purposes
+                // let responseString = String(data: data!, encoding: .utf8)
+                // print("PostData: server responded with: \(responseString ?? "<empty String>")")
             }
             
             task.resume()

@@ -12,6 +12,7 @@ enum ActionTopic: String {
     case Refill = "Fresh water refill";
     case Balling = "Balling mineral dosing";
     case Feed = "Feed";
-    case Heating = "Heating"
-    case Schedule = "Schedule"
+    case Heating = "Heating";
+    case Ventilation = "Ventilation";
+    case Schedule = "Schedule";
 }

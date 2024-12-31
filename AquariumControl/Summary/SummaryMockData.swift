@@ -11,6 +11,6 @@ class SummaryMockData: SummaryDataProvider {
     var tableData: SummaryData
     
     init() {
-        tableData = SummaryData(timestamp: "2023-10-15", tempWater: "25.0", tempWaterFiltered: "25.1", pH: "7.0", pHFiltered: "7.1", conductivity: "50000", conductivityFiltered: "50001", tankLevelSwitch: "HIGH", ultraSonicDistance: "100", ultraSonicDistanceFiltered: "101", surfaceVentilation: "ON", refillTankLevel: "70", refillTankLevelFiltered: "71", tempAmbient: "23.0", humidityAmbient: "70.0%", heating: "ON")
+        tableData = SummaryData(timestamp: "2023-10-15", tempWater: "25.0", tempWaterFiltered: "25.1", pH: "7.0", pHFiltered: "7.1", conductivity: "50000", conductivityFiltered: "50001", tankLevelSwitch: "HIGH", surfaceVentilation: "ON", tempAmbient: "23.0", humidityAmbient: "70.0%", heating: "ON")
     }
 }

@@ -14,6 +14,7 @@ class ActionTopicData: ObservableObject {
         Topic(name: ActionTopic.Balling.rawValue, image: "syringe"),
         Topic(name: ActionTopic.Feed.rawValue, image: "popcorn"),
         Topic(name: ActionTopic.Heating.rawValue, image: "thermometer.medium"),
+        Topic(name: ActionTopic.Ventilation.rawValue, image: "fanblades"),
         Topic(name: ActionTopic.Schedule.rawValue, image: "timer")
    ]
 }

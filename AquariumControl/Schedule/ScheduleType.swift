@@ -11,5 +11,6 @@ enum ScheduleType: String {
     case balling = "Balling"
     case refill = "Refill"
     case ventilation = "Ventilation"
+    case heating = "Heating"
     case unknown = "Unknown"
 }
