@@ -48,9 +48,16 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
                 }
                 .padding()
                 .border(.primary)
+                VStack {
+                    Text("Heating control")
+                    RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleHeating.startTime, sliderStopTime: $scheduleGetData.scheduleHeating.stopTime)
+                    Toggle("Activate limitation", isOn: $scheduleGetData.scheduleHeating.isActive)
+                }
+                .padding()
+                .border(.primary)
             }
             Button("Update schedule") {
-                _ = SchedulePostData(serverProfile: serverProfileData.serverProfileSelection, ballingScheduleData: scheduleGetData.scheduleBalling, refillScheduleData: scheduleGetData.scheduleRefill, ventilationScheduleData: scheduleGetData.scheduleVentilation)
+                _ = SchedulePostData(serverProfile: serverProfileData.serverProfileSelection, ballingScheduleData: scheduleGetData.scheduleBalling, refillScheduleData: scheduleGetData.scheduleRefill, ventilationScheduleData: scheduleGetData.scheduleVentilation, heatingScheduleData: scheduleGetData.scheduleHeating)
                 showExecutionAlertNotification = true
             }
                 .buttonStyle(.bordered)

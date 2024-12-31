@@ -17,6 +17,9 @@ enum SchedulePostLabel: String {
     case ventilationStartTime = "VentilationRangeStartTime"
     case ventilationStopTime = "VentilationRangeFinishTime"
     case ventilationIsActive = "VentilationRangeIsActive"
+    case heatingStartTime = "HeatingRangeStartTime"
+    case heatingStopTime = "HeatingRangeFinishTime"
+    case heatingIsActive = "HeatingRangeIsActive"
 }
 
 @MainActor class SchedulePostData: ObservableObject {
@@ -25,7 +28,7 @@ enum SchedulePostLabel: String {
         // don't need to wait for anything to complete
     }
     
-    init(serverProfile: ServerProfile?, ballingScheduleData: ScheduleData, refillScheduleData: ScheduleData, ventilationScheduleData: ScheduleData) {
+    init(serverProfile: ServerProfile?, ballingScheduleData: ScheduleData, refillScheduleData: ScheduleData, ventilationScheduleData: ScheduleData, heatingScheduleData: ScheduleData) {
         let subPage = "updateSchedule.php"
         
         let dateFormatter = DateFormatter()
@@ -41,7 +44,10 @@ enum SchedulePostLabel: String {
             SchedulePostLabel.refillIsActive.rawValue: refillScheduleData.isActive ? "1" : "0",
             SchedulePostLabel.ventilationStartTime.rawValue: dateFormatter.string(from: ventilationScheduleData.startTime),
             SchedulePostLabel.ventilationStopTime.rawValue: dateFormatter.string(from: ventilationScheduleData.stopTime),
-            SchedulePostLabel.ventilationIsActive.rawValue: ventilationScheduleData.isActive ? "1" : "0"
+            SchedulePostLabel.ventilationIsActive.rawValue: ventilationScheduleData.isActive ? "1" : "0",
+            SchedulePostLabel.heatingStartTime.rawValue: dateFormatter.string(from: heatingScheduleData.startTime),
+            SchedulePostLabel.heatingStopTime.rawValue: dateFormatter.string(from: heatingScheduleData.stopTime),
+            SchedulePostLabel.heatingIsActive.rawValue: heatingScheduleData.isActive ? "1" : "0"
         ]
 
         _ = PostData(serverProfile: serverProfile, subPage: subPage, additionalParameters:additionalParameters, completionHandler: completionHandler)

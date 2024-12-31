@@ -12,4 +12,5 @@ protocol ScheduleDataProvider: ObservableObject {
     @MainActor var scheduleBalling: ScheduleData { get set }
     @MainActor var scheduleRefill: ScheduleData { get set }
     @MainActor var scheduleVentilation: ScheduleData { get set }
+    @MainActor var scheduleHeating: ScheduleData { get set }
 }

@@ -10,6 +10,7 @@ import SwiftUI
 
 struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Binding var ballingSetVal: BallingSetVal
+    @State private var showExecutionAlertNotification = Bool(false)
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
@@ -32,8 +33,13 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
             Button("Set new value")
             {
                 _ = BallingPostData(serverProfile: serverProfileData.serverProfileSelection, ballingSetVal: ballingSetVal)
+                showExecutionAlertNotification = true
             }
             .buttonStyle(.bordered)
+            .alert("Updated Balling dosing control parameters", isPresented: $showExecutionAlertNotification) {
+                // giving feedback to user that something happened
+                Button("OK", role: .cancel) { }
+            }
         }
         .padding()
     }

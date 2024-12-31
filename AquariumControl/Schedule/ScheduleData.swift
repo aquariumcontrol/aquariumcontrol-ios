@@ -18,6 +18,7 @@ struct ScheduleData {
             case ScheduleType.balling.rawValue: self.scheduleType = ScheduleType.balling
             case ScheduleType.refill.rawValue: self.scheduleType = ScheduleType.refill
             case ScheduleType.ventilation.rawValue: self.scheduleType = ScheduleType.ventilation
+            case ScheduleType.heating.rawValue: self.scheduleType = ScheduleType.heating
         default:
             self.scheduleType = ScheduleType.unknown
         }
