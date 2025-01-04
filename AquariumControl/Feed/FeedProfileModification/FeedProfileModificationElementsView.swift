@@ -146,13 +146,13 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
                     .onChange(of: feedProfile.phases[2].pauseSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2)
-                    .onChange(of: feedProfile.phases[2].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .onChange(of: feedProfile.phases[2].pauseMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].pauseMPmp2)
                     .onChange(of: feedProfile.phases[2].pauseMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2)
-                    .onChange(of: feedProfile.phases[2].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .onChange(of: feedProfile.phases[2].pauseAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].pauseAPmp2)
                     .onChange(of: feedProfile.phases[2].pauseAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
@@ -164,13 +164,13 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
                     .onChange(of: feedProfile.phases[2].feedSkimmer) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2)
-                    .onChange(of: feedProfile.phases[2].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .onChange(of: feedProfile.phases[2].feedMPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.MainPump2.rawValue, isOn: $feedProfile.phases[2].feedMPmp2)
                     .onChange(of: feedProfile.phases[2].feedMPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2)
-                    .onChange(of: feedProfile.phases[2].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
+                    .onChange(of: feedProfile.phases[2].feedAPmp1) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
                     .padding(sides: [.left, .right])
                 Toggle(FeedDevLabel.AuxPump2.rawValue, isOn: $feedProfile.phases[2].feedAPmp2)
                     .onChange(of: feedProfile.phases[2].feedAPmp2) { state in feedProfileDisplayData.update(feedProfile: feedProfile) }
