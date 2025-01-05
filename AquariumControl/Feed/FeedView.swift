@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 03.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelServerProfileData>: View
@@ -48,7 +47,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button("\(feedProfile.profileName)") {}
                                 }
                             }
-                            #if DEBUG
+                            #if DEBUG && canImport(PreviewSnapshots)
                             if feedProfile is FeedProfileMockData {
                                 NavigationLink(
                                     destination: FeedProfileModificationView<FeedProfileMockData, ViewModelServerProfileData>(
@@ -97,7 +96,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
                                 }
                             }
-                            #if DEBUG
+                            #if DEBUG && canImport(PreviewSnapshots)
                             if feedScheduleGetEntries is FeedScheduleEntriesMockData {
                                 NavigationLink(
                                     destination: FeedScheduleRemoveEntryView<FeedScheduleEntriesMockData, ViewModelServerProfileData>(
@@ -133,7 +132,9 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct Feed_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
