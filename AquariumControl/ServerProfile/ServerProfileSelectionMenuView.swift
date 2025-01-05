@@ -49,7 +49,7 @@ struct ServerProfileSelectionMenuView<ViewModelServerProfileData>: View where Vi
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
     static var previews: some View {

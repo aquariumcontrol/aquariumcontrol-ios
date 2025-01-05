@@ -106,7 +106,7 @@ struct RangedValueSliderView: View {
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct RangedValueSlider_Previews: PreviewProvider {
 
     static var previews: some View {

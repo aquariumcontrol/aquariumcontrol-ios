@@ -84,7 +84,7 @@ struct ServerProfileSetupView<ViewModelServerProfileData>: View where ViewModelS
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct ServerProfileSetup_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

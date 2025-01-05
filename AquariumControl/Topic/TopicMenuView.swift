@@ -47,7 +47,7 @@ struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProf
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct TopicMenu_Previews: PreviewProvider {
 
     static var previews: some View {

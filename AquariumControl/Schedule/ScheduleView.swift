@@ -70,7 +70,7 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct Schedule_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

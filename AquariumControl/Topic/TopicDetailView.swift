@@ -17,7 +17,7 @@ struct TopicDetailView: View {
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && canImport(PreviewSnapshots)
 struct TopicDetail_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

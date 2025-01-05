@@ -85,7 +85,7 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct HeatingStats_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

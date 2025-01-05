@@ -44,7 +44,7 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where 
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct Balling_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

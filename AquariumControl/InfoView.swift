@@ -26,7 +26,7 @@ struct InfoView: View {
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct Info_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

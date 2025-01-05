@@ -453,7 +453,7 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct FeedProfileModificationElementsView_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

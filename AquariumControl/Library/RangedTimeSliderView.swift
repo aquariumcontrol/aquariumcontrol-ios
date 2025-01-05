@@ -138,7 +138,7 @@ struct RangedTimeSliderView: View {
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct RangedTimeSlider_Previews: PreviewProvider {
 
     static var previews: some View {

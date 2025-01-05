@@ -32,7 +32,7 @@ struct DecNumTextFieldView: View {
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && canImport(PreviewSnapshots)
 struct DecNumTextField_Previews: PreviewProvider {
 
     static var previews: some View {

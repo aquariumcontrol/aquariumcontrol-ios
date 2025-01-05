@@ -39,7 +39,7 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

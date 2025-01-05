@@ -22,7 +22,7 @@ struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: Summa
     }
 }
 
-#if arch(arm64)
+#if arch(arm64) && canImport(PreviewSnapshots)
 struct Summary_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
