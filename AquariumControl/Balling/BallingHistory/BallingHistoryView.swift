@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 26.08.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingHistory: BallingHistoryDataProvider {
@@ -48,6 +47,8 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct BallingHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

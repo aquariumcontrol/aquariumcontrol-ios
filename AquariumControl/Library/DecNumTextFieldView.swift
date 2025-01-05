@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import PreviewSnapshots
 
 struct DecNumTextFieldView: View {
     @Binding var duration: Double
@@ -33,6 +32,8 @@ struct DecNumTextFieldView: View {
 }
 
 #if arch(arm64) && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct DecNumTextField_Previews: PreviewProvider {
 
     static var previews: some View {

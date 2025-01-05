@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 27.06.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 import CoreData
 
@@ -50,6 +49,8 @@ struct ServerProfileSelectionMenuView<ViewModelServerProfileData>: View where Vi
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
     static var previews: some View {

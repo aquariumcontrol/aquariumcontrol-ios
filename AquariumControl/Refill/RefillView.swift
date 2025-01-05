@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 17.08.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
@@ -50,6 +49,8 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct Refill_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 16.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>: View where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
@@ -48,6 +47,8 @@ struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfile
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

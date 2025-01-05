@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 enum Side: Equatable, Hashable {
@@ -454,6 +453,8 @@ struct FeedProfileModificationElementsView<ViewModel>: View where ViewModel: Fee
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedProfileModificationElementsView_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

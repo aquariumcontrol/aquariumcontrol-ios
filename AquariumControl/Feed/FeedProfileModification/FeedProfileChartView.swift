@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -96,6 +95,8 @@ struct FeedProfileChartView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedProfileChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

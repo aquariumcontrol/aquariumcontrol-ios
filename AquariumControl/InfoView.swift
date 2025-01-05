@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 23.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct InfoView: View {
@@ -27,6 +26,8 @@ struct InfoView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct Info_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

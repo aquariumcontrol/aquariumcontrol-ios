@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct SectionHeaderView: View {
@@ -37,6 +36,8 @@ struct SectionHeaderView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct SectionHeader_Previews: PreviewProvider {
 
     static var previews: some View {

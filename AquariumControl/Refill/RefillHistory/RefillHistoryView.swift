@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 22.08.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefillHistoryData: RefillHistoryDataProvider {
@@ -48,6 +47,8 @@ struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefill
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

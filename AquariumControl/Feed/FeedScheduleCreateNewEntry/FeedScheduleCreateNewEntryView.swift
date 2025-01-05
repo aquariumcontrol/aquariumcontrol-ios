@@ -6,7 +6,6 @@
 //
 //  Modified by Uwe Martin on 04.01.2025 to force update of feed schedule entries in FeedView
 
-import PreviewSnapshots
 import SwiftUI
 
 struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>: View
@@ -60,6 +59,8 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

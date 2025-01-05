@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 31.12.24.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentilationControl: VentilationControlDataProvider {
@@ -30,6 +29,8 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct Ventilation_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

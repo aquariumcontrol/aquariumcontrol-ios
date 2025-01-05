@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 17.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View where ViewModelHeatingControl: HeatingControlDataProvider, ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider  {
@@ -31,7 +30,9 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View wh
     }
 }
 
-#if arch(arm64) && DEBUG
+#if arch(arm64) && DEBUG && canImport(PreviewSnapShots)
+import PreviewSnapshots
+
 struct Heating_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

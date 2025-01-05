@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 09.08.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -37,6 +36,8 @@ struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfil
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct TimeDataSeries_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

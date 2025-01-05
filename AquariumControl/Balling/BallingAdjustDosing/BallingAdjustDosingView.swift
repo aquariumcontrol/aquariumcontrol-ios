@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 27.08.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
@@ -46,6 +45,8 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct BallingAdjustDosing_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

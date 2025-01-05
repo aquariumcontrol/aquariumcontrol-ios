@@ -9,7 +9,6 @@
 // https://stackoverflow.com/questions/50950092/calculating-the-difference-between-two-dates-in-swift
 
 import SwiftUI
-import PreviewSnapshots
 
 extension Date {
     static func - (lhs: Date, rhs: Date) -> TimeInterval {
@@ -139,6 +138,8 @@ struct RangedTimeSliderView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct RangedTimeSlider_Previews: PreviewProvider {
 
     static var previews: some View {

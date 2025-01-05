@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 30.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 import Charts
 
@@ -67,6 +66,8 @@ struct TimeDataSeriesConductivityChartView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct TimeDataSeriesConductivityChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

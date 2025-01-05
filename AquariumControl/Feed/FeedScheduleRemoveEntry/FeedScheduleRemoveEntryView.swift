@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 17.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewModelServerProfileData>: View where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider, ViewModelServerProfileData: ServerProfileDataProvider {
@@ -31,6 +30,8 @@ struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewMod
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

@@ -6,7 +6,6 @@
 //
 // inspired by https://stackoverflow.com/questions/62587261/swiftui-2-handle-range-slider
 
-import PreviewSnapshots
 import SwiftUI
 
 struct RangedValueSliderView: View {
@@ -107,6 +106,8 @@ struct RangedValueSliderView: View {
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct RangedValueSlider_Previews: PreviewProvider {
 
     static var previews: some View {
