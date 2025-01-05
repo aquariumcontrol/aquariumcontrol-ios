@@ -5,7 +5,6 @@
 //  Created by Uwe Martin on 06.09.23.
 //
 
-import PreviewSnapshots
 import SwiftUI
 
 struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileData>: View where ViewModelFeedProfile: FeedProfileProvider, ViewModelServerProfileData: ServerProfileDataProvider {
@@ -40,7 +39,7 @@ struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileD
             if feedProfile is FeedProfile {
                 FeedProfileModificationElementsView<FeedProfile>(feedProfile: feedProfile as! FeedProfile, feedProfileDisplayData: displayData)
             }
-            #if DEBUG
+            #if DEBUG && canImport(PreviewSnapshots)
             if feedProfile is FeedProfileMockData {
                 FeedProfileModificationElementsView<FeedProfileMockData>(feedProfile: feedProfile as! FeedProfileMockData, feedProfileDisplayData: displayData)
             }
@@ -67,6 +66,8 @@ struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileD
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
 struct FeedProfileModification_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
