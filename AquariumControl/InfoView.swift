@@ -12,9 +12,16 @@ struct InfoView: View {
     var body: some View {
         VStack {
             Text("Aquarium Controller").font(.headline)
-            Text("Version: pre-alpha")
+            Text("Version: 1.1")
             Text("This software comes with no warranty.")
             Text("Usage at your own risk.")
+            Spacer()
+            Text("Demonstration Video")
+            .onTapGesture {
+                guard let youtubeURL = URL(string: "https://youtu.be/TI59Z_V8Q-A") else { return }
+                UIApplication.shared.open(youtubeURL)
+            }
+            .underline()
         }.multilineTextAlignment(.center)
     }
 }
