@@ -10,6 +10,9 @@ import SwiftUI
 
 struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @State private var showStartAlertNotification = Bool(false)
+    @State private var showStopAlertNotification = Bool(false)
+    @State private var showResetAlertNotification = Bool(false)
 
     var body: some View {
         VStack {
@@ -24,11 +27,20 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
                     Button("Start refill control") {
                         _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Start)
                     }
+                    .alert("Requested controller to start refill control", isPresented: $showStartAlertNotification) {
+                        Button("OK", role: .cancel) { }
+                    }
                     Button("Stop refill control") {
                         _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Stop)
                     }
+                    .alert("Requested controller to stop refill control", isPresented: $showStopAlertNotification) {
+                        Button("OK", role: .cancel) { }
+                    }
                     Button("Reset errors") {
                         _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .ResetErrors)
+                    }
+                    .alert("Requested controller to errors", isPresented: $showResetAlertNotification) {
+                        Button("OK", role: .cancel) { }
                     }
                 }
             }
