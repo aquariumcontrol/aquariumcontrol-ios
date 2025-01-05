@@ -3,6 +3,7 @@
 //  AquariumControl
 //
 //  Created by Uwe Martin on 17.09.23.
+//  Updated on 04.01.2025 with completionHandler
 //
 
 import Foundation
@@ -10,12 +11,21 @@ import Foundation
 import Foundation
 
 @MainActor class FeedSchedulePostNewEntry: ObservableObject {
+    private let feedScheduleGetEntries: FeedScheduleGetEntries
+    
     func completionHandler() {
-        // @todo: reload schedule data for correct display of schedule
+        // reload data for correct display of increase feed schedule entries
+        feedScheduleGetEntries.loadData()
     }
     
-    init(serverProfile: ServerProfile?, feedProfile: any FeedProfileProvider, date: Date, repeatDaily: Bool) {
-        let subPage = "scheduleFeedProfileC.php"
+    init(serverProfile: ServerProfile?,
+         feedProfile: any FeedProfileProvider,
+         feedScheduleGetEntries: FeedScheduleGetEntries,
+         date: Date,
+         repeatDaily: Bool) {
+        self.feedScheduleGetEntries = feedScheduleGetEntries
+        
+        let subPage = "scheduleFeedProfile.php"
         
         // for converting to SQL timestamp format
         let dateFormatter = DateFormatter()
