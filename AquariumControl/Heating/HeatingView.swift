@@ -9,6 +9,7 @@ import PreviewSnapshots
 import SwiftUI
 
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View where ViewModelHeatingControl: HeatingControlDataProvider, ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider  {
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var heatingGetControlData: ViewModelHeatingControl
     @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
@@ -19,6 +20,13 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View wh
                 HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
             }
             .padding()
+            .onTapGesture(count: 2) {
+                if let serverProfile = serverProfileData.serverProfileSelection {
+                    // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                    serverProfileData.serverProfileSelection = nil
+                    serverProfileData.serverProfileSelection = serverProfile
+                }
+            }
         }
     }
 }

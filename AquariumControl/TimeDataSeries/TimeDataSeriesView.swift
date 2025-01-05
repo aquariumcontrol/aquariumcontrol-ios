@@ -26,6 +26,13 @@ struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfil
                 TimeDataSeriesMainTankLevelChartView(displayData: displayGetData.displayData)
             }
         }
+        .refreshable {
+            if let serverProfile = serverProfileData.serverProfileSelection {
+                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                serverProfileData.serverProfileSelection = nil
+                serverProfileData.serverProfileSelection = serverProfile
+            }
+        }
     }
 }
 

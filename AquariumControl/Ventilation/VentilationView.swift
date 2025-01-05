@@ -10,13 +10,21 @@ import SwiftUI
 
 struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentilationControl: VentilationControlDataProvider {
     @ObservedObject var ventilationGetControlData: ViewModelVentilationControl
-    
+    @EnvironmentObject var serverProfileData: ServerProfileData
+
     var body: some View {
         ScrollView {
             VStack {
                 VentilationControlView(ventilationGetControlData: ventilationGetControlData)
             }
             .padding()
+            .onTapGesture(count: 2) {
+                if let serverProfile = serverProfileData.serverProfileSelection {
+                    // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                    serverProfileData.serverProfileSelection = nil
+                    serverProfileData.serverProfileSelection = serverProfile
+                }
+            }
         }
     }
 }

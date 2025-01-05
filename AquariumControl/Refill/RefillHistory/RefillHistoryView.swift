@@ -9,6 +9,7 @@ import PreviewSnapshots
 import SwiftUI
 
 struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefillHistoryData: RefillHistoryDataProvider {
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var refillHistoryGetData: ViewModelRefillHistoryData
     let scope: HistoryScope
     let dateFormatter: DateFormatter
@@ -27,6 +28,13 @@ struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefill
                 ForEach(refillHistoryGetData.refillHistoryData) { refillEvent in
                     Text("\(dateFormatter.string(from: refillEvent.timestamp)): \(refillEvent.volume, specifier: "%.2f")L")
                 }
+            }
+        }
+        .refreshable {
+            if let serverProfile = serverProfileData.serverProfileSelection {
+                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                serverProfileData.serverProfileSelection = nil
+                serverProfileData.serverProfileSelection = serverProfile
             }
         }
     }

@@ -9,6 +9,7 @@ import PreviewSnapshots
 import SwiftUI
 
 struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingHistory: BallingHistoryDataProvider {
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var ballingHistoryGetData: ViewModelBallingHistory
     let scope: HistoryScope
     let dateFormatter: DateFormatter
@@ -27,6 +28,13 @@ struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingH
                 ForEach(ballingHistoryGetData.ballingHistoryData) { ballingEvent in
                     Text("\(dateFormatter.string(from: ballingEvent.timestamp)): \(ballingEvent.dosingVolume, specifier: "%.2f")ml \(ballingEvent.label)")
                 }
+            }
+        }
+        .refreshable {
+            if let serverProfile = serverProfileData.serverProfileSelection {
+                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                serverProfileData.serverProfileSelection = nil
+                serverProfileData.serverProfileSelection = serverProfile
             }
         }
     }

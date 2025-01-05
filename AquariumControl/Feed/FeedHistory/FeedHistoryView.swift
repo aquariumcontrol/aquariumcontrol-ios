@@ -9,6 +9,7 @@ import PreviewSnapshots
 import SwiftUI
 
 struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
+    @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var feedHistoryGetData: ViewModel
     private let scope: HistoryScope
     private let dateFormatter: DateFormatter
@@ -27,6 +28,13 @@ struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider
                 ForEach(feedHistoryGetData.feedHistoryData) { feedEvent in
                     Text("\(dateFormatter.string(from: feedEvent.timestamp)): \(feedEvent.profileName)")
                 }
+            }
+        }
+        .refreshable {
+            if let serverProfile = serverProfileData.serverProfileSelection {
+                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
+                serverProfileData.serverProfileSelection = nil
+                serverProfileData.serverProfileSelection = serverProfile
             }
         }
     }
