@@ -73,8 +73,9 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                             let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
                             
                             NavigationLink(
-                                destination: FeedScheduleCreateNewEntryView<ViewModelServerProfileData>(
+                                destination: FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>(
                                     feedProfile: feedProfile,
+                                    feedScheduleGetEntries: feedScheduleGetEntries,
                                     startDateRange: $startDateRange,
                                     selectedExecutionDate: selectedExecutionDate)
                             ) {

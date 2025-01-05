@@ -34,7 +34,10 @@ struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfile
                 .font(.caption)
             Button("Create") {
                 if (serverProfileData.serverProfileSelection != nil) && (feedProfileGetData != nil) {
-                    _ = FeedProfilePostNewName(serverProfile: serverProfileData.serverProfileSelection, newName: newProfileName, feedProfileGetData: feedProfileGetData! as! FeedProfileGetData)
+                    _ = FeedProfilePostNewName(
+                            serverProfile: serverProfileData.serverProfileSelection,
+                            newName: newProfileName,
+                            feedProfileGetData: feedProfileGetData! as! FeedProfileGetData)
                 }
                 dismiss()
             }
