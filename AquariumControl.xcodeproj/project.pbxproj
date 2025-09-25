@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -154,6 +154,7 @@
 		C6F177FE2AFA094F00F8DCD9 /* SummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F177FD2AFA094F00F8DCD9 /* SummaryTests.swift */; };
 		C6F178002AFA0D2800F8DCD9 /* ServerProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F177FF2AFA0D2800F8DCD9 /* ServerProfileTests.swift */; };
 		C6F178022AFA179B00F8DCD9 /* TopicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F178012AFA179B00F8DCD9 /* TopicTests.swift */; };
+		C6F356612E8484EC00238538 /* AquariumControl WatchMonitor Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C6F356412E8484E900238538 /* AquariumControl WatchMonitor Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
 		C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542A2A94D39000E74348 /* RefillEvent.swift */; };
 		C6FE542D2A94D46800E74348 /* RefillHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542C2A94D46800E74348 /* RefillHistoryView.swift */; };
@@ -171,7 +172,42 @@
 			remoteGlobalIDString = C6742F6F2A4885C1002D8688;
 			remoteInfo = AquariumControl;
 		};
+		C6F3564E2E8484EC00238538 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6F356402E8484E900238538;
+			remoteInfo = "AquariumControl WatchMonitor Watch App";
+		};
+		C6F356582E8484EC00238538 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6F356402E8484E900238538;
+			remoteInfo = "AquariumControl WatchMonitor Watch App";
+		};
+		C6F3565F2E8484EC00238538 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6F356402E8484E900238538;
+			remoteInfo = "AquariumControl WatchMonitor Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C6F356652E8484EC00238538 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C6F356612E8484EC00238538 /* AquariumControl WatchMonitor Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedValueSliderView.swift; sourceTree = "<group>"; };
@@ -325,6 +361,9 @@
 		C6F177FD2AFA094F00F8DCD9 /* SummaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryTests.swift; sourceTree = "<group>"; };
 		C6F177FF2AFA0D2800F8DCD9 /* ServerProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileTests.swift; sourceTree = "<group>"; };
 		C6F178012AFA179B00F8DCD9 /* TopicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicTests.swift; sourceTree = "<group>"; };
+		C6F356412E8484E900238538 /* AquariumControl WatchMonitor Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "AquariumControl WatchMonitor Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6F3564D2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "AquariumControl WatchMonitor Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6F356572E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "AquariumControl WatchMonitor Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6FE54252A93ABEA00E74348 /* GetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetData.swift; sourceTree = "<group>"; };
 		C6FE542A2A94D39000E74348 /* RefillEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillEvent.swift; sourceTree = "<group>"; };
 		C6FE542C2A94D46800E74348 /* RefillHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillHistoryView.swift; sourceTree = "<group>"; };
@@ -333,6 +372,23 @@
 		C6FE54322A94F09300E74348 /* RefillStringEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStringEvent.swift; sourceTree = "<group>"; };
 		C6FE54342A9513AB00E74348 /* PostData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C65AA4692E8579A400CC27B5 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				WatchConnectivityManager.swift,
+			);
+			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C65AA4642E85771D00CC27B5 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C65AA4692E8579A400CC27B5 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+		C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch App"; sourceTree = "<group>"; };
+		C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch AppTests"; sourceTree = "<group>"; };
+		C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch AppUITests"; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C61113832AF6C7670044F95A /* Frameworks */ = {
@@ -344,6 +400,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C6742F6D2A4885C1002D8688 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F3563E2E8484E900238538 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F3564A2E8484EC00238538 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F356542E8484EC00238538 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -566,9 +643,13 @@
 		C6742F672A4885C1002D8688 = {
 			isa = PBXGroup;
 			children = (
+				C65AA4642E85771D00CC27B5 /* Shared */,
 				C69C85B72BB80AC50033F0A8 /* AppStore TestFlight.xctestplan */,
 				C6742F722A4885C1002D8688 /* AquariumControl */,
 				C61113872AF6C7670044F95A /* AquariumControlTests */,
+				C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */,
+				C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */,
+				C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */,
 				C6742F712A4885C1002D8688 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -578,6 +659,9 @@
 			children = (
 				C6742F702A4885C1002D8688 /* AquariumControl.app */,
 				C61113862AF6C7670044F95A /* AquariumControlTests.xctest */,
+				C6F356412E8484E900238538 /* AquariumControl WatchMonitor Watch App.app */,
+				C6F3564D2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests.xctest */,
+				C6F356572E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -732,10 +816,12 @@
 				C6742F6C2A4885C1002D8688 /* Sources */,
 				C6742F6D2A4885C1002D8688 /* Frameworks */,
 				C6742F6E2A4885C1002D8688 /* Resources */,
+				C6F356652E8484EC00238538 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C6F356602E8484EC00238538 /* PBXTargetDependency */,
 			);
 			name = AquariumControl;
 			packageProductDependencies = (
@@ -744,6 +830,75 @@
 			productReference = C6742F702A4885C1002D8688 /* AquariumControl.app */;
 			productType = "com.apple.product-type.application";
 		};
+		C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C6F356622E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch App" */;
+			buildPhases = (
+				C6F3563D2E8484E900238538 /* Sources */,
+				C6F3563E2E8484E900238538 /* Frameworks */,
+				C6F3563F2E8484E900238538 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C65AA4642E85771D00CC27B5 /* Shared */,
+				C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */,
+			);
+			name = "AquariumControl WatchMonitor Watch App";
+			packageProductDependencies = (
+			);
+			productName = "AquariumControl WatchMonitor Watch App";
+			productReference = C6F356412E8484E900238538 /* AquariumControl WatchMonitor Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C6F3564C2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C6F356662E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch AppTests" */;
+			buildPhases = (
+				C6F356492E8484EC00238538 /* Sources */,
+				C6F3564A2E8484EC00238538 /* Frameworks */,
+				C6F3564B2E8484EC00238538 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6F3564F2E8484EC00238538 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */,
+			);
+			name = "AquariumControl WatchMonitor Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "AquariumControl WatchMonitor Watch AppTests";
+			productReference = C6F3564D2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C6F356562E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C6F356692E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch AppUITests" */;
+			buildPhases = (
+				C6F356532E8484EC00238538 /* Sources */,
+				C6F356542E8484EC00238538 /* Frameworks */,
+				C6F356552E8484EC00238538 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6F356592E8484EC00238538 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */,
+			);
+			name = "AquariumControl WatchMonitor Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "AquariumControl WatchMonitor Watch AppUITests";
+			productReference = C6F356572E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -751,7 +906,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
+				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					C61113852AF6C7670044F95A = {
@@ -760,6 +915,17 @@
 					};
 					C6742F6F2A4885C1002D8688 = {
 						CreatedOnToolsVersion = 14.3;
+					};
+					C6F356402E8484E900238538 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					C6F3564C2E8484EC00238538 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = C6F356402E8484E900238538;
+					};
+					C6F356562E8484EC00238538 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = C6F356402E8484E900238538;
 					};
 				};
 			};
@@ -781,6 +947,9 @@
 			targets = (
 				C6742F6F2A4885C1002D8688 /* AquariumControl */,
 				C61113852AF6C7670044F95A /* AquariumControlTests */,
+				C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */,
+				C6F3564C2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */,
+				C6F356562E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -799,6 +968,27 @@
 			files = (
 				C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */,
 				C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F3563F2E8484E900238538 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F3564B2E8484EC00238538 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F356552E8484EC00238538 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -970,6 +1160,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C6F3563D2E8484E900238538 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F356492E8484EC00238538 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F356532E8484EC00238538 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -977,6 +1188,21 @@
 			isa = PBXTargetDependency;
 			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
 			targetProxy = C611138A2AF6C7670044F95A /* PBXContainerItemProxy */;
+		};
+		C6F3564F2E8484EC00238538 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */;
+			targetProxy = C6F3564E2E8484EC00238538 /* PBXContainerItemProxy */;
+		};
+		C6F356592E8484EC00238538 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */;
+			targetProxy = C6F356582E8484EC00238538 /* PBXContainerItemProxy */;
+		};
+		C6F356602E8484EC00238538 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */;
+			targetProxy = C6F3565F2E8484EC00238538 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1085,7 +1311,7 @@
 				MTL_FAST_MATH = YES;
 				NEW_SETTING = "";
 				NSAppTransportSecurity = YES;
-				ONLY_ACTIVE_ARCH = NO;
+				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -1142,7 +1368,7 @@
 				MTL_FAST_MATH = YES;
 				NEW_SETTING = "";
 				NSAppTransportSecurity = YES;
-				ONLY_ACTIVE_ARCH = YES;
+				ONLY_ACTIVE_ARCH = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
@@ -1162,6 +1388,7 @@
 				DEVELOPMENT_TEAM = PMUNH7L354;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AquariumControl/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = AquariumControl;
@@ -1245,6 +1472,192 @@
 			};
 			name = Release;
 		};
+		C6F356632E8484EC00238538 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "AquariumControl WatchMonitor";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = private.AquariumControl;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = private.AquariumControl.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		C6F356642E8484EC00238538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "AquariumControl WatchMonitor";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = private.AquariumControl;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = private.AquariumControl.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = NO;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C6F356672E8484EC00238538 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "private.AquariumControl-WatchMonitor-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquariumControl WatchMonitor Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AquariumControl WatchMonitor Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		C6F356682E8484EC00238538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "private.AquariumControl-WatchMonitor-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquariumControl WatchMonitor Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AquariumControl WatchMonitor Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C6F3566A2E8484EC00238538 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "private.AquariumControl-WatchMonitor-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "AquariumControl WatchMonitor Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		C6F3566B2E8484EC00238538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PMUNH7L354;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "private.AquariumControl-WatchMonitor-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "AquariumControl WatchMonitor Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1271,6 +1684,33 @@
 			buildConfigurations = (
 				C6742F802A4885C2002D8688 /* Debug */,
 				C6742F812A4885C2002D8688 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6F356622E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6F356632E8484EC00238538 /* Debug */,
+				C6F356642E8484EC00238538 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6F356662E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6F356672E8484EC00238538 /* Debug */,
+				C6F356682E8484EC00238538 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6F356692E8484EC00238538 /* Build configuration list for PBXNativeTarget "AquariumControl WatchMonitor Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6F3566A2E8484EC00238538 /* Debug */,
+				C6F3566B2E8484EC00238538 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

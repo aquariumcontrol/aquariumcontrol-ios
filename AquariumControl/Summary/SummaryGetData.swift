@@ -6,23 +6,49 @@
 //
 
 import Foundation
+import Combine
 
 @MainActor class SummaryGetData: SummaryDataProvider {
     @Published var tableData: SummaryData
     var serverProfile: ServerProfile;
     
+    // A published property to indicate when the data is being fetched
+    @Published var isFetching = false
+    
+    // Private constant for the API subpage
+    private let subPage = "getDataOverview.php"
+    
+    // An optional property to hold the cancellable for the Combine subscription
+    private var cancellable: AnyCancellable?
+    
     func setTableData(tableData: SummaryData) {
         self.tableData = tableData
+        // Now, send the updated temperature data to the Watch.
+        if let temperature = Double(tableData.tempWater) {
+            WatchConnectivityManager.shared.setTemperature(temperature: temperature)
+        }
     }
-   
+    
+    // public method to trigger a data fetch for allowing WatchOS to retrieve data
+    func fetchData() {
+        guard !isFetching else {
+            return // Prevent multiple simultaneous fetches
+        }
+        
+        isFetching = true
+        
+        GetData().decoded(SummaryData.self, serverProfile: serverProfile, subPage: subPage) {
+            data in
+            Task {
+                self.tableData = data
+                self.isFetching = false
+            }
+        }
+    }
+    
     init(serverProfile : ServerProfile) {
         self.tableData = SummaryData()
         self.serverProfile = serverProfile
-        GetData().decoded(SummaryData.self, serverProfile: serverProfile, subPage: "getDataOverview.php") {
-            data in
-            Task {
-                self.setTableData(tableData: data)
-            }
-        }
+        fetchData()
     }
 }

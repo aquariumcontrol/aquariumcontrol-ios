@@ -18,7 +18,12 @@ struct MainView<ViewModelServerProfileData>: View where ViewModelServerProfileDa
             VStack {
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
                 if (serverProfileData.serverProfileSelection != nil) {
-                    SummaryView(overviewGetData: SummaryGetData(serverProfile : serverProfileData.serverProfileSelection!))
+                    let summaryGetData = SummaryGetData(serverProfile : serverProfileData.serverProfileSelection!);
+                    
+                    SummaryView(overviewGetData: summaryGetData).onAppear {
+                        // Pass the instance to the singleton to that WatchOS can trigger data update
+                        WatchConnectivityManager.shared.summaryGetData = summaryGetData
+                    }
                 }
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
                     .environmentObject(topicNavigationModel)
