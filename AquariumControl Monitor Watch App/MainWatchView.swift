@@ -11,13 +11,13 @@ import SwiftUI
 struct AquariumControlMonitorWatchApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainWatchView()
         }
     }
 }
 
 /// The main content view for the Apple Watch app.
-struct ContentView: View {
+struct MainWatchView: View {
     // The WatchConnectivityManager is an ObservableObject, so we use @StateObject
     // to keep it alive for the lifetime of this view.
     @StateObject private var connectivityManager = WatchConnectivityManager.shared
@@ -47,45 +47,14 @@ struct ContentView: View {
                         .padding()
                 }
                 Spacer()
+                TankLevelPositionView(status: connectivityManager.tank_level_switch)
+                Spacer()
                 HStack {
-                    Image(systemName: "sink")
-                    if let refill = connectivityManager.refill {
-                        if refill {
-                            Text("ON")
-                        }
-                        else {
-                            Text("OFF")
-                        }
-                    }
-                    else {
-                        Text("N/A")
-                    }
                     Spacer()
-                    Image(systemName: "thermometer.medium")
-                    if let heating = connectivityManager.heating {
-                        if heating {
-                            Text("ON")
-                        }
-                        else {
-                            Text("OFF")
-                        }
-                    }
-                    else {
-                        Text("N/A")
-                    }
+                    ActuatorStatusView(imageName: "thermometer.medium", status: connectivityManager.heating)
                     Spacer()
-                    Image(systemName: "fanblades")
-                    if let ventilation = connectivityManager.ventilation {
-                        if ventilation {
-                            Text("ON")
-                        }
-                        else {
-                            Text("OFF")
-                        }
-                    }
-                    else {
-                        Text("N/A")
-                    }
+                    ActuatorStatusView(imageName: "fanblades", status: connectivityManager.ventilation)
+                    Spacer()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensures the content is centered.
@@ -125,15 +94,16 @@ struct ContentView: View {
     let mockManager = WatchConnectivityManager.shared
     mockManager.temperature = nil
     mockManager.statusMessage = "iPhone not reachable"
-    return ContentView()
+    return MainWatchView()
 }
 
-#Preview("Temperature available") {
+#Preview("Data available") {
     let mockManager = WatchConnectivityManager.shared
     mockManager.temperature = 25.5
     mockManager.refill = true
     mockManager.heating = false
     mockManager.ventilation = true
+    mockManager.tank_level_switch = true
     mockManager.statusMessage = "Loaded from preview"
-    return ContentView()
+    return MainWatchView()
 }

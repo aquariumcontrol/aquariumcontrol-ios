@@ -23,10 +23,16 @@ import Combine
     
     func setTableData(tableData: SummaryData) {
         self.tableData = tableData
-        // Now, send the updated temperature data to the Watch.
+        // Send the updated data to the Watch.
         if let temperature = Double(tableData.tempWater) {
             WatchConnectivityManager.shared.setTemperature(temperature: temperature)
         }
+        if let heating = Bool(tableData.heating) {
+            WatchConnectivityManager.shared.setHeatingActuatorState(heating: heating)
+        }
+        if let ventilation = Bool(tableData.surfaceVentilation) {
+            WatchConnectivityManager.shared.setVentilationActuatorState(ventilation: ventilation)
+        }        
     }
     
     // public method to trigger a data fetch for allowing WatchOS to retrieve data

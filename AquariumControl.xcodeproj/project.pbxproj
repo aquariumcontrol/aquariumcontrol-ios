@@ -385,9 +385,9 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C65AA4642E85771D00CC27B5 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C65AA4692E8579A400CC27B5 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
-		C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch App"; sourceTree = "<group>"; };
-		C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch AppTests"; sourceTree = "<group>"; };
-		C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl WatchMonitor Watch AppUITests"; sourceTree = "<group>"; };
+		C6F356422E8484E900238538 /* AquariumControl Monitor Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl Monitor Watch App"; sourceTree = "<group>"; };
+		C6F356502E8484EC00238538 /* AquariumControl Monitor Watch AppTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl Monitor Watch AppTests"; sourceTree = "<group>"; };
+		C6F3565A2E8484EC00238538 /* AquariumControl Monitor Watch AppUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "AquariumControl Monitor Watch AppUITests"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -647,9 +647,9 @@
 				C69C85B72BB80AC50033F0A8 /* AppStore TestFlight.xctestplan */,
 				C6742F722A4885C1002D8688 /* AquariumControl */,
 				C61113872AF6C7670044F95A /* AquariumControlTests */,
-				C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */,
-				C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */,
-				C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */,
+				C6F356422E8484E900238538 /* AquariumControl Monitor Watch App */,
+				C6F356502E8484EC00238538 /* AquariumControl Monitor Watch AppTests */,
+				C6F3565A2E8484EC00238538 /* AquariumControl Monitor Watch AppUITests */,
 				C6742F712A4885C1002D8688 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -844,7 +844,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C65AA4642E85771D00CC27B5 /* Shared */,
-				C6F356422E8484E900238538 /* AquariumControl WatchMonitor Watch App */,
+				C6F356422E8484E900238538 /* AquariumControl Monitor Watch App */,
 			);
 			name = "AquariumControl WatchMonitor Watch App";
 			packageProductDependencies = (
@@ -867,7 +867,7 @@
 				C6F3564F2E8484EC00238538 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				C6F356502E8484EC00238538 /* AquariumControl WatchMonitor Watch AppTests */,
+				C6F356502E8484EC00238538 /* AquariumControl Monitor Watch AppTests */,
 			);
 			name = "AquariumControl WatchMonitor Watch AppTests";
 			packageProductDependencies = (
@@ -890,7 +890,7 @@
 				C6F356592E8484EC00238538 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				C6F3565A2E8484EC00238538 /* AquariumControl WatchMonitor Watch AppUITests */,
+				C6F3565A2E8484EC00238538 /* AquariumControl Monitor Watch AppUITests */,
 			);
 			name = "AquariumControl WatchMonitor Watch AppUITests";
 			packageProductDependencies = (

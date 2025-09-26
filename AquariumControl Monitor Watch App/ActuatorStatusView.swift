@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ActuatorStatusIndicatorView: View {
+struct ActuatorStatusView: View {
     let imageName: String
     let status: Bool?
     
@@ -28,13 +28,13 @@ struct ActuatorStatusIndicatorView: View {
 }
 
 #Preview("iPhone not reachable") {
-    ActuatorStatusIndicatorView(imageName: "fanblades", status: nil)
+    ActuatorStatusView(imageName: "fanblades", status: nil)
 }
 
 #Preview("Data available - Actuator is OFF") {
-    ActuatorStatusIndicatorView(imageName: "fanblades", status: false)
+    ActuatorStatusView(imageName: "fanblades", status: false)
 }
 
-#Preview("Data avilable - Actuator is ON") {
-    ActuatorStatusIndicatorView(imageName: "fanblades", status: true)
+#Preview("Data available - Actuator is ON") {
+    ActuatorStatusView(imageName: "fanblades", status: true)
 }

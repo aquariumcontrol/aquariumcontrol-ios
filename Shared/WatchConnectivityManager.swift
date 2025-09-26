@@ -25,8 +25,20 @@ final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObj
     
     // MARK: - Published Properties
     
-    /// The temperature value received from the iOS app. Published so the SwiftUI view can react to changes.
+    /// The temperature value received from the iOS app.
     @Published var temperature: Double?
+    
+    /// The refill actuator state received from the iOS app.
+    @Published var refill: Bool?
+    
+    /// The heating actuator state received from the iOS app.
+    @Published var heating: Bool?
+    
+    /// The ventilation actuator state received from the iOS app.
+    @Published var ventilation: Bool?
+    
+    /// The tank level switch position received from the iOS app.
+    @Published var tank_level_switch: Bool?
     
     /// A status message to display, like "Loading..." or "Error".
     @Published var statusMessage: String = "Loading..."
@@ -167,6 +179,26 @@ final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObj
     /// Set the temperature value so that WatchApp can retrieve it.
     func setTemperature(temperature: Double) {
         self.temperature = temperature
+    }
+    
+    /// Set the refill actuator state value so that WatchApp can retrieve it.
+    func setRefillActuatorState(refill: Bool) {
+        self.refill = refill
+    }
+
+    /// Set the heating actuator state value so that WatchApp can retrieve it.
+    func setHeatingActuatorState(heating: Bool) {
+        self.heating = refill
+    }
+
+    /// Set the refill actuator state value so that WatchApp can retrieve it.
+    func setVentilationActuatorState(ventilation: Bool) {
+        self.ventilation = ventilation
+    }
+
+    /// Set the refill actuator state value so that WatchApp can retrieve it.
+    func setTankLevelSwitchPosition(position: Bool) {
+        self.tank_level_switch = position
     }
     
     func sessionDidBecomeInactive(_ session: WCSession) {
