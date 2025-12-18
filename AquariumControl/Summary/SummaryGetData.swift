@@ -32,7 +32,7 @@ import Combine
             let fetchedData = try await GetData().decodedAsync(
                 SummaryData.self,
                 serverProfile: serverProfile,
-                action: "load_overview_data"
+                action: "load_overview_signals"
             )
             
             self.tableData = fetchedData

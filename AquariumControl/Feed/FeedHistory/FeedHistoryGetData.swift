@@ -29,7 +29,7 @@ import Foundation
             let fetchedData = try await GetData().decodedAsync(
                 [FeedEvent].self,
                 serverProfile: serverProfile,
-                action: "load_feed_log", //
+                action: "load_feed_log",
                 parameters: ["period": period]
             )
             self.feedHistoryData = fetchedData

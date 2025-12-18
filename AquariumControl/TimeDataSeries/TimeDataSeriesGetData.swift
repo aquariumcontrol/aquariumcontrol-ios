@@ -19,25 +19,7 @@ import Foundation
     
     func loadData() async {
         guard let serverProfile = serverProfile else { return }
-        
-        // Calculate Time Window (Last 24h)
-        let dateNow = Date()
-        let date24hAgo = Calendar.current.date(byAdding: .day, value: -1, to: dateNow) ?? dateNow
-        
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        let timeFormatter = DateFormatter()
-        timeFormatter.dateFormat = "HH:mm:ss"
-        
-        // Build Parameters for getDataStartStop.php
-        let parameters: [String: String] = [
-            "startdate": dateFormatter.string(from: date24hAgo),
-            "starttime": timeFormatter.string(from: date24hAgo),
-            "stopdate": dateFormatter.string(from: dateNow),
-            "stoptime": timeFormatter.string(from: dateNow),
-            "resolution": "day"
-        ]
-        
+                      
         do {
             // Fetch Raw Data
             // Note: subPage is "getDataStartStop.php". The previous code put params in URL,
@@ -45,8 +27,7 @@ import Foundation
             let rawData = try await GetData().decodedAsync(
                 [TimeDataSeriesRawSample].self,
                 serverProfile: serverProfile,
-                subPage: "getDataStartStop.php", //
-                parameters: parameters
+                action: "load_time_data",
             )
             
             // Process into Charts

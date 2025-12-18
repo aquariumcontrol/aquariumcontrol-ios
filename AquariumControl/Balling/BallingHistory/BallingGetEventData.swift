@@ -31,7 +31,7 @@ class BallingGetEventData: BallingHistoryDataProvider {
             let fetchedData = try await GetData().decodedAsync(
                 [BallingEvent].self,
                 serverProfile: serverProfile,
-                action: "load_balling_log", //
+                action: "load_balling_log",
                 parameters: ["period": period]
             )
             self.ballingHistoryData = fetchedData

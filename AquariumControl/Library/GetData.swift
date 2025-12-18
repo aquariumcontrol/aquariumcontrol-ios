@@ -8,9 +8,7 @@
 import Foundation
 
 @MainActor class GetData: ObservableObject {
-    
-    let apiVersion = "v01"
-       
+          
     enum APIError: Error {
         case invalidProfile
         case invalidURL
@@ -32,7 +30,6 @@ import Foundation
         action: String? = nil,
         parameters: [String: String]? = nil
     ) async throws -> T {
-        
         // 1. Validate Profile and Address
         guard let address = serverProfile.serverAddress, !address.isEmpty else {
             print("GetData: Invalid server profile")
@@ -44,8 +41,13 @@ import Foundation
         components.scheme = "http"
         components.host = address
         components.port = Int(serverProfile.port)
-        components.path = "/aquarium-web/api/\(apiVersion)/\(subPage)"
-        
+        // Ensure subPage starts with a "/"
+        if subPage.hasPrefix("/") {
+            components.path = subPage
+        } else {
+            components.path = "/" + subPage
+        }
+
         // Build Query Items
         var queryItems: [URLQueryItem] = []
         if let action = action {
@@ -61,7 +63,7 @@ import Foundation
         }
         
         guard let url = components.url else {
-            print("GetData: Could not create URL object. Address=\(address)")
+            print("GetData: Could not create URL object. Address=\(address) Port=\(serverProfile.port) subPage=\(subPage)")
             throw APIError.invalidURL
         }
 
