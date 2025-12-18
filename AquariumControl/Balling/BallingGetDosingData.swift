@@ -8,7 +8,6 @@
 import Foundation
 
 @MainActor class BallingGetDosingData: BallingDosingDataProvider {
-    @Published var ballingDosingStringData: [BallingStringSetVal]
     @Published var ballingDosingData: [BallingSetVal]
     
     func setBallingDosingData(ballingDosingData: [BallingSetVal]) {
@@ -16,27 +15,30 @@ import Foundation
     }
     
     init(serverProfile: ServerProfile?) {
-        self.ballingDosingStringData = [BallingStringSetVal]()
         self.ballingDosingData = [BallingSetVal]()
 
-        guard
-            let serverProfile = serverProfile
-        else {
+        guard let serverProfile = serverProfile else {
             print("BallingGetDosingData: Invalid server profile.")
             return
         }
 
-        let subPage = "getBallingSetVals.php"
+        // Updated subPage to use the action parameter style
+        let action = "load_balling_set_vals"
                 
-        GetData().decoded([BallingStringSetVal].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempBallingDosingData = [BallingSetVal]()
-                        
-            for stringSample in data {
-                tempBallingDosingData.append(BallingSetVal(ballingStringSetVal: stringSample))
-            }
-            Task {
-                self.setBallingDosingData(ballingDosingData: tempBallingDosingData)
+        // 1. Wrap the async call in a Task because init is not async
+        Task {
+            do {
+                // 2. Use the new decodedAsync method
+                let data = try await GetData().decodedAsync(
+                    [BallingSetVal].self,
+                    serverProfile: serverProfile,
+                    action: action
+                )
+                
+                // 3. Update the published property
+                self.setBallingDosingData(ballingDosingData: data)
+            } catch {
+                print("BallingGetDosingData: Error loading data: \(error)")
             }
         }
     }

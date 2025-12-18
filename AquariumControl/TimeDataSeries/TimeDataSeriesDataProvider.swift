@@ -7,6 +7,8 @@
 
 import Foundation
 
+@MainActor
 protocol TimeDataSeriesDataProvider: ObservableObject {
-    @MainActor var displayData: TimeDataSeries { get set }
+    var displayData: TimeDataSeries { get set }
+    func loadData() async
 }

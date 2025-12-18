@@ -10,32 +10,92 @@ import Foundation
 @MainActor class GetData: ObservableObject {
     
     let apiVersion = "v01"
-    
-    public func decoded<T: Decodable>(_ objectType: T.Type, serverProfile : ServerProfile, subPage: String, completion: @escaping (T) -> Void) {
-        if (serverProfile.serverAddress != nil) {
-            let url = URL(string: "http://\(serverProfile.serverAddress!):\(serverProfile.port)/aquarium-web/api/\(apiVersion)/\(subPage)")
-            if (url != nil) {
-                let session = URLSession.shared
-                let task = session.dataTask(with: url!) { data, response, error in
-                    if let data = data {
-                        if let jsonString = String(data: data, encoding: .utf8) {
-                            let jsonData = jsonString.data(using: .utf8)!
-                            do {
-                                let tempResult = try JSONDecoder().decode(T.self, from: jsonData)
-                                completion(tempResult)
-                            } catch let error {
-                                print("GetData: Error retrieving \(subPage) with API \(self.apiVersion)=\(error)")
-                            }
-                        }
-                    }
-                }
-                task.resume()
-            } else {
-                print("GetData: could not create URL object. Server address=\(String(describing: serverProfile.serverAddress!))")
-            }
-        } else {
+       
+    enum APIError: Error {
+        case invalidProfile
+        case invalidURL
+        case httpError(statusCode: Int)
+        case decodingError(Error)
+        case encodingError
+    }
+
+    /// Modern async method to fetch and decode data using Basic Auth and Actions
+    /// - Parameters:
+    ///   - objectType: The Decodable type to return
+    ///   - serverProfile: The server configuration
+    ///   - subPage: The file to request (default: "api.php")
+    ///   - action: The API action to perform (e.g. "load_feed_profiles")
+    func decodedAsync<T: Decodable>(
+        _ objectType: T.Type,
+        serverProfile: ServerProfile,
+        subPage: String = "api.php", // Default to the central API entry point
+        action: String? = nil,
+        parameters: [String: String]? = nil
+    ) async throws -> T {
+        
+        // 1. Validate Profile and Address
+        guard let address = serverProfile.serverAddress, !address.isEmpty else {
             print("GetData: Invalid server profile")
+            throw APIError.invalidProfile
         }
-        // code below this line is called before completion of the task
+        
+        // 2. Safely Construct URL with Query Parameters
+        var components = URLComponents()
+        components.scheme = "http"
+        components.host = address
+        components.port = Int(serverProfile.port)
+        components.path = "/aquarium-web/api/\(apiVersion)/\(subPage)"
+        
+        // Build Query Items
+        var queryItems: [URLQueryItem] = []
+        if let action = action {
+            queryItems.append(URLQueryItem(name: "action", value: action))
+        }
+        if let params = parameters {
+            for (key, value) in params {
+                queryItems.append(URLQueryItem(name: key, value: value))
+            }
+        }
+        if !queryItems.isEmpty {
+            components.queryItems = queryItems
+        }
+        
+        guard let url = components.url else {
+            print("GetData: Could not create URL object. Address=\(address)")
+            throw APIError.invalidURL
+        }
+
+        // 3. Configure Request with Authentication
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        
+        // Basic Authentication Logic
+        let userName = serverProfile.userName ?? "anonymous"
+        let passWord = serverProfile.passWord ?? "password"
+        let loginString = "\(userName):\(passWord)"
+        
+        guard let loginData = loginString.data(using: .utf8) else {
+            throw APIError.encodingError
+        }
+        let base64LoginString = loginData.base64EncodedString()
+        request.setValue("Basic \(base64LoginString)", forHTTPHeaderField: "Authorization")
+
+        // 4. Perform Network Request
+        let (data, response) = try await URLSession.shared.data(for: request)
+        
+        // 5. Check HTTP Status Code
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            print("GetData: HTTP Error \(httpResponse.statusCode)")
+            throw APIError.httpError(statusCode: httpResponse.statusCode)
+        }
+
+        // 6. Decode
+        do {
+            let decodedObject = try JSONDecoder().decode(T.self, from: data)
+            return decodedObject
+        } catch {
+            print("GetData: Decoding error for \(subPage)?action=\(action ?? ""): \(error)")
+            throw APIError.decodingError(error)
+        }
     }
 }

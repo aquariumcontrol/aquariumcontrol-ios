@@ -1,5 +1,5 @@
 //
-//  FeedControl.swift
+//  FeedView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 03.09.23.
@@ -15,119 +15,125 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
     @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
-    @State var startDateRange = Date()
-    @State var selectedExecutionDate = Date()
-    private let dateFormatter: DateFormatter
-
+    
+    // State for scheduling dates
+    @State private var startDateRange = Date()
+    @State private var selectedExecutionDate = Date()
+    
     init(feedProfileGetData: ViewModelFeedProfileData,
-        feedScheduleGetEntries: ViewModelFeedScheduleData) {
-        print("FeedView initializer")
+         feedScheduleGetEntries: ViewModelFeedScheduleData) {
         self.feedProfileGetData = feedProfileGetData
         self.feedScheduleGetEntries = feedScheduleGetEntries
-        dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
     }
     
     var body: some View {
-        VStack {
-            NavigationStack() {
-                List() {
-                    Section("Feed profile modification") {
-                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
-                            // SwiftUI does not allow passing abstract types into view
-                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            
-                            if feedProfile is FeedProfile {
-                                NavigationLink(
-                                    destination: FeedProfileModificationView<FeedProfile, ViewModelServerProfileData>(
-                                        feedProfile: feedProfile as! FeedProfile,
-                                        feedProfileGetData: feedProfileGetData as! FeedProfileGetData
-                                    )
-                                ) {
-                                    Button("\(feedProfile.profileName)") {}
-                                }
-                            }
-                            #if DEBUG && canImport(PreviewSnapshots)
-                            if feedProfile is FeedProfileMockData {
-                                NavigationLink(
-                                    destination: FeedProfileModificationView<FeedProfileMockData, ViewModelServerProfileData>(
-                                        feedProfile: feedProfile as! FeedProfileMockData,
-                                        feedProfileGetData: feedProfileGetData as! FeedProfilesMockData
-                                    )
-                                ) {
-                                    Button("\(feedProfile.profileName)") {}
-                                }
-                            }
-                            #endif
+        NavigationStack {
+            List {
+                // MARK: - 1. Modification
+                Section("Feed profile modification") {
+                    ForEach(feedProfileGetData.feedProfileData) { feedProfile in
+                        NavigationLink(
+                            destination: FeedProfileModificationView<ViewModelServerProfileData>(
+                                feedProfile: feedProfile,
+                                feedProfileGetData: feedProfileGetData
+                            )
+                        ) {
+                            Text(feedProfile.profileName)
                         }
                     }
-                    // adding new server profile
-                    NavigationLink(destination: FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>(feedProfileGetData: feedProfileGetData)) {
-                        Button("Create new feed profile") {}
+                }
+                
+                // MARK: - 2. Creation
+                NavigationLink(
+                    destination: FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>(
+                        feedProfileGetData: feedProfileGetData
+                    )
+                ) {
+                    Text("Create new feed profile")
+                        .foregroundColor(.blue)
+                }
+                
+                // MARK: - 3. Scheduling
+                Section("Feed profile scheduling") {
+                    ForEach(feedProfileGetData.feedProfileData) { feedProfile in
+                        NavigationLink(
+                            destination: FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>(
+                                feedProfile: feedProfile,
+                                feedScheduleGetEntries: feedScheduleGetEntries,
+                                startDateRange: $startDateRange,
+                                selectedExecutionDate: selectedExecutionDate
+                            )
+                        ) {
+                            Text(feedProfile.profileName)
+                        }
+                    }
+                }
+
+                // MARK: - 4. Scheduled Entries (Removal)
+                Section("Feed schedule entries") {
+                    if feedScheduleGetEntries.feedScheduleEntries.isEmpty {
+                        Text("No scheduled entries")
+                            .foregroundColor(.secondary)
+                    } else {
+                        ForEach($feedScheduleGetEntries.feedScheduleEntries) { $entry in
+                            NavigationLink(
+                                destination: FeedScheduleRemoveEntryView<ViewModelFeedScheduleData, ViewModelServerProfileData>(
+                                    feedScheduleEntry: $entry,
+                                    feedScheduleGetEntries: feedScheduleGetEntries
+                                )
+                            ) {
+                                Text(entry.stringRepresentation)
+                            }
+                        }
+                    }
+                }
+
+                // MARK: - 5. History
+                Section("Feed history") {
+                    NavigationLink(
+                        destination: FeedHistoryView(
+                            feedHistoryGetData: FeedHistoryGetData(
+                                serverProfile: serverProfileData.serverProfileSelection,
+                                scope: .Day
+                            ),
+                            scope: .Day
+                        )
+                    ) {
+                        Text("View feed events of last 24h")
                     }
                     
-                    Section("Feed profile scheduling") {
-                        ForEach(feedProfileGetData.feedProfileData.indices, id:\.self) { profileIdx in
-                            // SwiftUI does not allow passing abstract types into view
-                            let feedProfile = feedProfileGetData.feedProfileData[profileIdx]
-                            
-                            NavigationLink(
-                                destination: FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>(
-                                    feedProfile: feedProfile,
-                                    feedScheduleGetEntries: feedScheduleGetEntries,
-                                    startDateRange: $startDateRange,
-                                    selectedExecutionDate: selectedExecutionDate)
-                            ) {
-                                Button("\(feedProfile.profileName)") {}
-                            }
-                        }
-                    }
-
-                    Section("Feed schedule entries") {
-                        ForEach(feedScheduleGetEntries.feedScheduleEntries.indices, id:\.self) { profileIdx in
-                            // SwiftUI does not allow passing abstract types into view
-                            if feedScheduleGetEntries is FeedScheduleGetEntries {
-                                NavigationLink(
-                                    destination: FeedScheduleRemoveEntryView<FeedScheduleGetEntries, ViewModelServerProfileData>(
-                                        feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx],
-                                        feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleGetEntries
-                                    )
-                                ) {
-                                    Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
-                                }
-                            }
-                            #if DEBUG && canImport(PreviewSnapshots)
-                            if feedScheduleGetEntries is FeedScheduleEntriesMockData {
-                                NavigationLink(
-                                    destination: FeedScheduleRemoveEntryView<FeedScheduleEntriesMockData, ViewModelServerProfileData>(
-                                        feedScheduleEntry: $feedScheduleGetEntries.feedScheduleEntries[profileIdx],
-                                        feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleEntriesMockData)
-                                ) {
-                                    Button(feedScheduleGetEntries.feedScheduleEntries[profileIdx].stringRepresentation) {}
-                                }
-                            }
-                            #endif
-                        }
-                    }
-
-                    Section("Feed history") {
-                        NavigationLink(destination: FeedHistoryView(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
-                            Button("View feed events of last 24h") {}
-                        }
-                        NavigationLink(destination: FeedHistoryView(feedHistoryGetData: FeedHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
-                            Button("View feed events of last 7 days") {}
-                        }
+                    NavigationLink(
+                        destination: FeedHistoryView(
+                            feedHistoryGetData: FeedHistoryGetData(
+                                serverProfile: serverProfileData.serverProfileSelection,
+                                scope: .Week
+                            ),
+                            scope: .Week
+                        )
+                    ) {
+                        Text("View feed events of last 7 days")
                     }
                 }
             }
             .navigationTitle("Feed Control")
-        }
-        .refreshable {
-            if let serverProfile = serverProfileData.serverProfileSelection {
-                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                serverProfileData.serverProfileSelection = nil
-                serverProfileData.serverProfileSelection = serverProfile
+            // Load data when view appears
+            .task {
+                await loadAllData()
             }
+            // Native Pull-to-Refresh
+            .refreshable {
+                await loadAllData()
+            }
+        }
+    }
+    
+    // MARK: - Helpers
+    
+    private func loadAllData() async {
+        // Run fetches in parallel for speed
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await feedProfileGetData.loadData() }
+            group.addTask { await feedScheduleGetEntries.loadData() }
         }
     }
 }

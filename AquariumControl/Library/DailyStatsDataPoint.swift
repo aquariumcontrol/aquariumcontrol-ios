@@ -2,17 +2,13 @@
 //  DailyStatsDataPoint.swift
 //  AquariumControl
 //
-//  Created by Uwe Martin on 24.09.23.
+//  Created by Uwe Martin on 04.01.2025.
 //
 
 import Foundation
 
-struct DailyStatsDataPoint {
-    var date: Date
-    var dailyStatsValue: Double
-    
-    init(date: Date, dailyStatsValue: Double) {
-        self.date = date
-        self.dailyStatsValue = dailyStatsValue        
-    }
+struct DailyStatsDataPoint: Identifiable {
+    let id = UUID()
+    let date: Date
+    let dailyStatsValue: Double
 }

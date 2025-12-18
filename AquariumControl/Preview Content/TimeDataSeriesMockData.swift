@@ -7,108 +7,61 @@
 
 import Foundation
 
-class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
-    var displayData: TimeDataSeries
-    private let booleanTrueVal: Int = 1
-    private let booleanFalseVal: Int = 0
-
-    private let dateFormatter = DateFormatter()
+@MainActor
+class TimeDataSeriesMockData: ObservableObject, TimeDataSeriesDataProvider {
+    // MARK: - Protocol Conformance
+    @Published var displayData: TimeDataSeries
+    
+    private let dateFormatter: DateFormatter = {
+        let df = DateFormatter()
+        df.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return df
+    }()
     
     init() {
-        dateFormatter.dateFormat = "YYYY-MM-dd HH:mm"
+        // Initialize with empty data container
+        self.displayData = TimeDataSeries()
         
-        let humidityDataSeries = [
-            HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), humidity: 66),
-            HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), humidity: 68),
-            HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), humidity: 66),
-            HumidityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), humidity: 70)]
-
-        let ambientTemperatureDataSeries = [
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 18.2),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 18.4),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 18.9),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 18.0)]
-    
-        let temperatureDataSeries = [
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 24.2),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 22.4),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 22.9),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 26.0)]
-
-        let temperatureFilteredDataSeries = [
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), temperature: 22.3),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), temperature: 22.5),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), temperature: 22.6),
-            TemperatureDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), temperature: 22.3)]
-
-        let surfaceVentilationDataSeries = [
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanFalseVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanTrueVal)]
-    
-        let refillInProgressDataSeries = [
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
-    
-        let pHDataSeries = [
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), pH: 7.2),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), pH: 7.4),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), pH: 7.9),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), pH: 7.0)]
-
-        let pHFilteredDataSeries = [
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), pH: 7.2),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), pH: 7.2),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), pH: 7.2),
-            pHDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), pH: 7.2)]
-
-        let conductivityDataSeries = [
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50022.2),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50022.4),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50022.9),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50022.0)]
-
-        let conductivityFilteredDataSeries = [
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50022.3),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50022.5),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50022.6),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50022.3)]
-
-        let conductivityFilteredCompensatedDataSeries = [
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), conductivity: 50020.3),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), conductivity: 50020.5),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), conductivity: 50020.6),
-            ConductivityDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), conductivity: 50020.3)]
-
-        let mainTankLevelSwitchPositionDataSeries = [
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
-    
-        let heaterDataSeries = [
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:00") ?? Date(), isOn: booleanTrueVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:01") ?? Date(), isOn: booleanFalseVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:02") ?? Date(), isOn: booleanFalseVal),
-            OnOffDataPoint(date: dateFormatter.date(from: "2023-01-01 10:03") ?? Date(), isOn: booleanFalseVal)]
-        
-        displayData = TimeDataSeries(
-            humidityDataSeries: humidityDataSeries,
-            ambientTemperatureDataSeries: ambientTemperatureDataSeries,
-            temperatureDataSeries: temperatureDataSeries,
-            temperatureFilteredDataSeries: temperatureFilteredDataSeries,
-            surfaceVentilationDataSeries: surfaceVentilationDataSeries,
-            refillInProgressDataSeries: refillInProgressDataSeries,
-            pHDataSeries: pHDataSeries,
-            pHFilteredDataSeries: pHFilteredDataSeries,
-            conductivityDataSeries: conductivityDataSeries,
-            conductivityFilteredDataSeries: conductivityFilteredDataSeries,
-            conductivityFilteredCompensatedDataSeries: conductivityFilteredCompensatedDataSeries,
-            mainTankLevelSwitchPositionDataSeries: mainTankLevelSwitchPositionDataSeries,
-            heaterDataSeries: heaterDataSeries)
+        // Pre-populate mock data for previews
+        self.generateMockData()
     }
     
+    /// Conformance to TimeDataSeriesDataProvider protocol
+    func loadData() async {
+        // Mocking a slight delay to simulate network latency
+        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+        generateMockData()
+    }
+    
+    private func generateMockData() {
+        var rawSamples = [TimeDataSeriesRawSample]()
+        let now = Date()
+        
+        // Generate 24 mock samples (one per hour)
+        for i in 0..<24 {
+            let timestamp = Calendar.current.date(byAdding: .hour, value: -i, to: now) ?? now
+            
+            // Create raw samples that mimic the API output
+            let sample = TimeDataSeriesRawSample(
+                timestamp: timestamp,
+                temperature: 25.0 + Double.random(in: -0.5...0.5),
+                temperatureFiltered: 25.1,
+                pH: 8.2 + Double.random(in: -0.1...0.1),
+                pHFiltered: 8.2,
+                conductivity: 50000.0 + Double.random(in: -100...100),
+                conductivityFiltered: 50000.0,
+                conductivityFilteredCompensated: 49950.0,
+                refillInProgress: Int.random(in: 0...1),
+                mainTankLevel: 1,
+                surfaceVentilation: 0,
+                temperatureAmbient: 22.0,
+                humidityAmbient: 45.0,
+                heater: Int.random(in: 0...1)
+            )
+            rawSamples.append(sample)
+        }
+        
+        // Use the existing TimeDataSeries logic to process raw samples into chart points
+        self.displayData = TimeDataSeries(rawSamples: rawSamples)
+    }
 }

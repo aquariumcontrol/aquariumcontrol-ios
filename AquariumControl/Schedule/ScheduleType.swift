@@ -7,10 +7,10 @@
 
 import Foundation
 
-enum ScheduleType: String {
-    case balling = "Balling"
-    case refill = "Refill"
-    case ventilation = "Ventilation"
-    case heating = "Heating"
-    case unknown = "Unknown"
+enum ScheduleType: String, Codable {
+    case balling = "balling"
+    case refill = "refill"
+    case ventilation = "ventilation"
+    case heating = "heating"
+    case unknown = "unknown"
 }

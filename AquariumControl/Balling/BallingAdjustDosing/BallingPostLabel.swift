@@ -8,6 +8,6 @@
 import Foundation
 
 enum BallingPostLabel: String {
-    case pumpId = "pumpid"
-    case volume = "dosingvolume"
+    case pumpId = "pumpId"
+    case dosingVolume = "dosingVolume"
 }

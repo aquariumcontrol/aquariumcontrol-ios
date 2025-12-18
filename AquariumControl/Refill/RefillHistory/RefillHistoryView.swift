@@ -1,5 +1,5 @@
 //
-//  RefillHistory.swift
+//  RefillHistoryView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.08.23.
@@ -7,40 +7,41 @@
 
 import SwiftUI
 
-struct RefillHistoryView<ViewModelRefillHistoryData>: View where ViewModelRefillHistoryData: RefillHistoryDataProvider {
+struct RefillHistoryView<ViewModel>: View where ViewModel: RefillHistoryDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var refillHistoryGetData: ViewModelRefillHistoryData
+    @ObservedObject var refillHistoryGetData: ViewModel
     let scope: HistoryScope
-    let dateFormatter: DateFormatter
-    
-    func getScopeText(scope: HistoryScope)->String {
-        switch (scope) {
-        case HistoryScope.Day: return " last 24h"
-        case HistoryScope.Week: return " last 7d"
+      
+    var scopeText: String {
+        switch scope {
+        case .Day: return " last 24h"
+        case .Week: return " last 7d"
         }
     }
     
     var body: some View {
         VStack {
-            Text("Refill Events of last \(getScopeText(scope: scope))").font(.headline)
+            Text("Refill Events of last \(scopeText)")
+                .font(.headline)
+            
             List {
                 ForEach(refillHistoryGetData.refillHistoryData) { refillEvent in
-                    Text("\(dateFormatter.string(from: refillEvent.timestamp)): \(refillEvent.volume, specifier: "%.2f")L")
+                    HStack {
+                        Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                        Text("\(refillEvent.volume, specifier: "%.2f")L")
+                    }
                 }
             }
         }
+        .task {
+            await refillHistoryGetData.loadData()
+        }
         .refreshable {
-            if let serverProfile = serverProfileData.serverProfileSelection {
-                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                serverProfileData.serverProfileSelection = nil
-                serverProfileData.serverProfileSelection = serverProfile
-            }
+            await refillHistoryGetData.loadData()
         }
     }
     
-    init(refillHistoryGetData: ViewModelRefillHistoryData, scope: HistoryScope) {
-        dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+    init(refillHistoryGetData: ViewModel, scope: HistoryScope) {
         self.refillHistoryGetData = refillHistoryGetData
         self.scope = scope
     }

@@ -7,7 +7,9 @@
 
 import Foundation
 
+@MainActor
 protocol FeedProfileDataProvider: ObservableObject {
-   
-    @MainActor var feedProfileData: [any FeedProfileProvider] { get set }
+    var feedProfileData: [FeedProfile] { get set }
+    
+    func loadData() async
 }

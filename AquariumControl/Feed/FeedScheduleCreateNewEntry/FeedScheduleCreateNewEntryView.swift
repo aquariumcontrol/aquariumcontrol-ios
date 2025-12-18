@@ -1,10 +1,9 @@
 //
-//  FeedScheduleProfile.swift
+//  FeedScheduleCreateNewEntryView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 16.09.23.
 //
-//  Modified by Uwe Martin on 04.01.2025 to force update of feed schedule entries in FeedView
 
 import SwiftUI
 
@@ -14,11 +13,20 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
 {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    
+    // Data Dependencies
     var feedProfile: any FeedProfileProvider
     @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
-    @State private var repeatDaily = Bool(true)
-    @Binding private var startDateRange: Date
+    
+    // Bindings & State
+    @Binding var startDateRange: Date
     @State private var selectedExecutionDate: Date
+    @State private var repeatDaily = true
+    
+    // Loading & Error State
+    @State private var isCreating = false
+    @State private var showError = false
+    @State private var errorMessage = ""
 
     init(feedProfile: any FeedProfileProvider,
          feedScheduleGetEntries: ViewModelFeedScheduleData,
@@ -31,63 +39,77 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
     }
 
     var body: some View {
-        VStack {
-            Text("Schedule execution of profile \(feedProfile.profileName)").font(.headline)
+        VStack(spacing: 20) {
+            Text("Schedule execution of profile")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+            
+            Text(feedProfile.profileName)
+                .font(.headline)
+            
+            Divider()
+            
             DatePicker(
                 "Execution date",
                 selection: $selectedExecutionDate,
                 in: startDateRange...,
-                displayedComponents: [.date, .hourAndMinute])
+                displayedComponents: [.date, .hourAndMinute]
+            )
             .datePickerStyle(.graphical)
+            
             Toggle("Repeat daily", isOn: $repeatDaily)
-                .padding(sides: [.left, .right])
-            Button("Create schedule entry") {
-                if (serverProfileData.serverProfileSelection != nil) {
-                    _ = FeedSchedulePostNewEntry(
-                            serverProfile: serverProfileData.serverProfileSelection,
-                            feedProfile: feedProfile,
-                            feedScheduleGetEntries: feedScheduleGetEntries as! FeedScheduleGetEntries,
-                            date: selectedExecutionDate,
-                            repeatDaily: repeatDaily)
+                .padding(.horizontal)
+            
+            Button {
+                createScheduleEntry()
+            } label: {
+                if isCreating {
+                    ProgressView()
+                } else {
+                    Text("Create schedule entry")
                 }
-                dismiss()
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.borderedProminent)
+            .disabled(isCreating)
+            
+            Spacer()
         }
         .padding()
-    }
-}
-
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
-import PreviewSnapshots
-
-struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
-    static var previews: some View {
-        snapshots.previews.previewLayout(.sizeThatFits)
+        .alert("Creation Failed", isPresented: $showError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(errorMessage)
+        }
     }
     
-    static var snapshots: PreviewSnapshots<FeedScheduleCreateNewEntryPreviewState> {
-        PreviewSnapshots(
-            configurations: [
-                .init(name: "FeedScheduleCreateNewEntry - standard", state: FeedScheduleCreateNewEntryPreviewState())
-            ],
-            configure: { state in
-                FeedScheduleCreateNewEntryView<ServerProfileMockData, FeedScheduleEntriesMockData>(
-                    feedProfile: state.feedProfileMockData,
-                    feedScheduleGetEntries: state.feedScheduleEntriesMockData,
-                    startDateRange: .constant(state.startDateRange),
-                    selectedExecutionDate: state.selectedExecutionDate)
-                .environmentObject(state.serverProfileMockData)
+    // MARK: - Actions
+    
+    private func createScheduleEntry() {
+        isCreating = true
+        
+        Task {
+            do {
+                // 1. Call Service
+                try await FeedScheduleService.createEntry(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    feedProfile: feedProfile,
+                    date: selectedExecutionDate,
+                    isDaily: repeatDaily
+                )
+                
+                // 2. Refresh Data
+                // Assuming ViewModelFeedScheduleData has a loadData() method similar to other providers
+                await feedScheduleGetEntries.loadData()
+                
+                // 3. Dismiss on success
+                dismiss()
+                
+            } catch {
+                errorMessage = "Could not create entry: \(error.localizedDescription)"
+                showError = true
             }
-        )
-    }
-    
-    struct FeedScheduleCreateNewEntryPreviewState {
-        var feedProfileMockData = FeedProfileMockData()
-        var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
-        var startDateRange = Date(timeIntervalSinceReferenceDate: 3600)
-        var selectedExecutionDate = Date(timeIntervalSinceReferenceDate: 7200)
-        var serverProfileMockData = ServerProfileMockData()
+            
+            isCreating = false
+        }
     }
 }
-#endif

@@ -17,13 +17,12 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
                 VentilationControlView(ventilationGetControlData: ventilationGetControlData)
             }
             .padding()
-            .onTapGesture(count: 2) {
-                if let serverProfile = serverProfileData.serverProfileSelection {
-                    // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                    serverProfileData.serverProfileSelection = nil
-                    serverProfileData.serverProfileSelection = serverProfile
-                }
-            }
+        }
+        .task {
+            await ventilationGetControlData.loadData()
+        }
+        .refreshable {
+            await ventilationGetControlData.loadData()
         }
     }
 }

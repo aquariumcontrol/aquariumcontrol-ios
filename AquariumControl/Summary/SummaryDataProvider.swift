@@ -7,6 +7,8 @@
 
 import Foundation
 
+@MainActor
 protocol SummaryDataProvider: ObservableObject {
-    @MainActor var tableData: SummaryData { get set }
+    var tableData: SummaryData { get set }
+    func loadData() async
 }

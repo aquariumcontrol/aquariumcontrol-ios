@@ -1,5 +1,5 @@
 //
-//  ServerProfileSelectionData.swift
+//  ServerProfileData.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 14.07.23.
@@ -10,61 +10,106 @@ import Foundation
 import SwiftUI
 
 class ServerProfileData: ServerProfileDataProvider {
-    static let container = NSPersistentContainer(name: "ServerProfileModel")
     
-    static var context: NSManagedObjectContext {
-        return container.viewContext
+    // Singleton Container
+    static let container: NSPersistentContainer = {
+        let container = NSPersistentContainer(name: "ServerProfileModel")
+        container.loadPersistentStores { description, error in
+            if let error = error {
+                print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
+            }
+        }
+        return container
+    }()
+    
+    // Helper to access context easily
+    var viewContext: NSManagedObjectContext {
+        return Self.container.viewContext
     }
     
     private let userDefaultsKey = "defaultServerProfileUUID"
-    
     var defaultServerProfileUUID: UUID?
     
     @Published var serverProfileSelection: ServerProfile?
+    
+    init() {
+        // Load default selection on startup
+        if let uuidString = UserDefaults.standard.string(forKey: userDefaultsKey),
+           let uuid = UUID(uuidString: uuidString) {
+            
+            self.defaultServerProfileUUID = uuid
+            
+            // Fetch the object for this UUID
+            let req: NSFetchRequest<ServerProfile> = ServerProfile.fetchRequest()
+            req.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+            
+            if let match = try? viewContext.fetch(req).first {
+                self.serverProfileSelection = match
+            }
+        }
+    }
+    
+    // MARK: - Protocol Implementation
     
     func isDefaultProfile(serverProfile: ServerProfile) -> Bool {
         return serverProfile.id == defaultServerProfileUUID
     }
     
     func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
-        guard (defaultServerProfileUUID != nil) else {
-            print("ServerProfileData: defaultServerProfileUUID is nil.")
-            return
-        }
-        UserDefaults.standard.set(defaultServerProfileUUID?.uuidString, forKey: userDefaultsKey)
-        //print("ServerProfileData: Setting default profile UUID to \(defaultServerProfileUUID?.uuidString ?? "nil")")
-        self.defaultServerProfileUUID = defaultServerProfileUUID
+        guard let uuid = defaultServerProfileUUID else { return }
+        UserDefaults.standard.set(uuid.uuidString, forKey: userDefaultsKey)
+        self.defaultServerProfileUUID = uuid
     }
-       
-    init() {
-        ServerProfileData.container.loadPersistentStores { description, error in
-            if let error = error {
-                print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
-            }
+    
+    // MARK: - CRUD Operations
+    
+    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
+        let newProfile = ServerProfile(context: viewContext)
+        newProfile.id = UUID()
+        newProfile.profileName = name
+        newProfile.serverAddress = address
+        newProfile.port = Int32(port) ?? 80
+        newProfile.userName = user
+        newProfile.passWord = pass
+        
+        saveContext()
+        
+        if isDefault {
+            setDefaultServerProfileUUID(defaultServerProfileUUID: newProfile.id)
+            self.serverProfileSelection = newProfile
         }
-        if let defaultServerProfileUUIDString = UserDefaults.standard.value(forKey: self.userDefaultsKey) as? String {
-            self.defaultServerProfileUUID = UUID(uuidString: defaultServerProfileUUIDString)
-            if self.defaultServerProfileUUID != nil {
-                //print("ServerProfileData: Default Server profile UUID is \(self.defaultServerProfileUUID?.uuidString ?? "not available")")
-                let predicate = NSPredicate(format: "id == %@", self.defaultServerProfileUUID! as CVarArg)
-                let defaultServerFetchRequest = NSFetchRequest<ServerProfile>(entityName: "ServerProfile")
-                defaultServerFetchRequest.predicate = predicate
-                let defaultServerFetchResults = try? ServerProfileData.container.viewContext.fetch(defaultServerFetchRequest)
-                guard(defaultServerFetchResults != nil) else {
-                    print("ServerProfileData: fetch result for default server empty.")
-                    return
-                }
-                if defaultServerFetchResults!.isEmpty {
-                    print("ServerProfileData: Could not find matching server profile for UUID of default server profile.")
-                }
-                else {
-                    self.serverProfileSelection = defaultServerFetchResults!.first
-                    //print("ServerProfileData: Setting profile \(self.serverProfileSelection?.profileName ?? "NIL") as default server profile.")
-                }
-            }
+    }
+    
+    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
+        profile.profileName = name
+        profile.serverAddress = address
+        profile.port = Int32(port) ?? 80
+        profile.userName = user
+        profile.passWord = pass
+        
+        saveContext()
+        
+        if isDefault {
+            setDefaultServerProfileUUID(defaultServerProfileUUID: profile.id)
         }
-        else {
-            print("ServerProfileData: Could not retrieve UUID of default server from UserDefaults.")
+    }
+    
+    func deleteProfile(_ profile: ServerProfile) {
+        // If deleting the active selection, clear it
+        if serverProfileSelection == profile {
+            serverProfileSelection = nil
+        }
+        viewContext.delete(profile)
+        saveContext()
+    }
+    
+    private func saveContext() {
+        if viewContext.hasChanges {
+            do {
+                try viewContext.save()
+            } catch {
+                print("ServerProfileData: Error saving context: \(error)")
+            }
         }
     }
 }

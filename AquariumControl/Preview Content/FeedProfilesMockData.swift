@@ -7,13 +7,25 @@
 
 import Foundation
 
-class FeedProfilesMockData: FeedProfileDataProvider {
-    @MainActor var feedProfileData: [any FeedProfileProvider]
+@MainActor
+class FeedProfilesMockData: ObservableObject, FeedProfileDataProvider {
+    @Published var feedProfileData: [FeedProfile] = []
     
     init() {
-        self.feedProfileData = [any FeedProfileProvider]()
-        self.feedProfileData.append(FeedProfileMockData(profileId: 199, profileName: "Preview199"))
-        self.feedProfileData.append(FeedProfileMockData(profileId: 299, profileName: "Preview299"))
-        self.feedProfileData.append(FeedProfileMockData(profileId: 399, profileName: "Preview399"))
+        // Initialize with concrete FeedProfile objects
+        self.feedProfileData = [
+            FeedProfile(profileId: 199, profileName: "Preview199", phases: createMockPhases()),
+            FeedProfile(profileId: 299, profileName: "Preview299", phases: createMockPhases()),
+            FeedProfile(profileId: 399, profileName: "Preview399", phases: createMockPhases())
+        ]
+    }
+    
+    func loadData() async {
+        // No-op for mock data
+    }
+    
+    private func createMockPhases() -> [FeedProfilePhase] {
+        // Returns a single phase as a sample; in real use, you'd provide 10
+        return [FeedProfilePhase(pauseDuration: 500, pauseSkimmer: true, pauseMPmp1: true, pauseMPmp2: true, pauseAPmp1: true, pauseAPmp2: true, feedDuration: 2500, feedSkimmer: true, feedMPmp1: true, feedMPmp2: true, feedAPmp1: true, feedAPmp2: true)]
     }
 }

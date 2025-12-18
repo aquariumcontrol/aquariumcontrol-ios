@@ -9,78 +9,67 @@ import SwiftUI
 import Charts
 
 struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
-    var heatingStatsData: ViewModel
+    // Note: We observe the object to ensure view redraws when data changes
+    @ObservedObject var heatingStatsData: ViewModel
 
     var body: some View {
-        
-            VStack {
-                Text("Heating daily statistics").font(.headline).bold()
-                HStack {
-                    Text("\(heatingStatsData.energyYScale[0], specifier: "%.1f") ... \(heatingStatsData.energyYScale[1], specifier: "%.1f") kWh").font(.caption).frame(maxWidth: .infinity, alignment: .leading).foregroundStyle(.gray).padding()
-                    Text("\(heatingStatsData.temperatureYScale[0], specifier: "%2.0f") ... \(heatingStatsData.temperatureYScale[1], specifier: "%2.0f")°C").font(.caption).frame(maxWidth: .infinity, alignment: .trailing).foregroundStyle(.gray).padding()
+        VStack(spacing: 10) {
+            Text("Heating daily statistics")
+                .font(.headline)
+            
+            // Legend / Scale Info
+            HStack {
+                Text("\(heatingStatsData.energyYScale[0], specifier: "%.1f")...\(heatingStatsData.energyYScale[1], specifier: "%.1f") kWh")
+                    .font(.caption)
+                    .foregroundColor(.red)
+                Spacer()
+                Text("\(heatingStatsData.temperatureYScale[0], specifier: "%.0f")...\(heatingStatsData.temperatureYScale[1], specifier: "%.0f") °C")
+                    .font(.caption)
+                    .foregroundColor(.blue)
+            }
+            .padding(.horizontal)
+
+            Chart {
+                // 1. Energy Bars (Left Axis context)
+                ForEach(heatingStatsData.energyDailyStatsDataSeries, id: \.date) { item in
+                    BarMark(
+                        x: .value("Date", item.date),
+                        y: .value("Energy", item.dailyStatsValue)
+                    )
+                    .foregroundStyle(.red.opacity(0.6))
                 }
-                ZStack {
-                    
-                    Chart {
-                        ForEach(heatingStatsData.energyDailyStatsDataSeries, id: \.date) { item in
-                            BarMark(
-                                x: .value(heatingStatsData.energyDailyStatsDataSeriesXUnit, item.date),
-                                y: .value(heatingStatsData.energyDailyStatsDataSeriesYUnit, item.dailyStatsValue)
-                                //series: .value(heatingStatsData.energyDailyStatsDataSeriesName, "C")
-                            )
-                            .foregroundStyle(.red)
-                            .interpolationMethod(.stepCenter)
-                        }
-                    }
-                    .chartXAxis {
-                        AxisMarks(values: .stride(by: .month, count: 4)) { value in
-                            AxisGridLine()
-                            AxisValueLabel(format: .dateTime.month())
-                        }
-                    }
-                    .chartYAxis(.hidden)
-                    .chartForegroundStyleScale([heatingStatsData.ambientTemperatureDailyStatsDataSeriesName: Color.green, heatingStatsData.waterTemperatureDailyStatsDataSeriesName: Color.blue, heatingStatsData.energyDailyStatsDataSeriesName: Color.red])
-                    .chartYScale(domain: heatingStatsData.energyYScale)
-                    .frame(height: 300)
-                    .padding()
-                    
-                    Chart {
-                        ForEach(heatingStatsData.ambientTemperatureDailyStatsDataSeries, id: \.date) { item in
-                            LineMark(
-                                x: .value(heatingStatsData.ambientTemperatureDailyStatsDataSeriesXUnit, item.date),
-                                y: .value(heatingStatsData.ambientTemperatureDailyStatsDataSeriesYUnit, item.dailyStatsValue),
-                                series: .value(heatingStatsData.ambientTemperatureDailyStatsDataSeriesName, "A")
-                            )
-                            .foregroundStyle(.green)
-                            .interpolationMethod(.cardinal)
-                        }
-                        ForEach(heatingStatsData.waterTemperatureDailyStatsDataSeries, id: \.date) { item in
-                            LineMark(
-                                x: .value(heatingStatsData.waterTemperatureDailyStatsDataSeriesXUnit, item.date),
-                                y: .value(heatingStatsData.waterTemperatureDailyStatsDataSeriesYUnit, item.dailyStatsValue),
-                                series: .value(heatingStatsData.waterTemperatureDailyStatsDataSeriesName, "B")
-                            )
-                            .foregroundStyle(.blue)
-                            .interpolationMethod(.cardinal)
-                        }
-                    }
-                    .chartXAxis(.hidden)
-                    .chartXAxis {
-                        AxisMarks(values: .stride(by: .month, count: 1)) { value in
-                            AxisGridLine()
-                            AxisValueLabel(format: .dateTime.month())
-                        }
-                    }
-                    .chartForegroundStyleScale([heatingStatsData.ambientTemperatureDailyStatsDataSeriesName: Color.green, heatingStatsData.waterTemperatureDailyStatsDataSeriesName: Color.blue, heatingStatsData.energyDailyStatsDataSeriesName: Color.red])
-                    .chartLegend(.visible)
-                    .chartYScale(domain: heatingStatsData.temperatureYScale)
-                    .chartYAxis(.hidden)
-                    .frame(height: 300)
-                    .padding()
+                
+                // 2. Ambient Temp Line (Right Axis context)
+                ForEach(heatingStatsData.ambientTemperatureDailyStatsDataSeries, id: \.date) { item in
+                    LineMark(
+                        x: .value("Date", item.date),
+                        y: .value("Ambient", item.dailyStatsValue)
+                    )
+                    .foregroundStyle(.green)
+                    .interpolationMethod(.catmullRom)
                 }
-      
+                
+                // 3. Water Temp Line (Right Axis context)
+                ForEach(heatingStatsData.waterTemperatureDailyStatsDataSeries, id: \.date) { item in
+                    LineMark(
+                        x: .value("Date", item.date),
+                        y: .value("Water", item.dailyStatsValue)
+                    )
+                    .foregroundStyle(.blue)
+                    .interpolationMethod(.catmullRom)
+                }
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day, count: 7)) { value in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.day().month())
+                }
+            }
+            .frame(height: 300)
+            .padding()
         }
-        .border(.primary)
+        .background(Color(UIColor.secondarySystemBackground))
+        .cornerRadius(10)
     }
 }
 

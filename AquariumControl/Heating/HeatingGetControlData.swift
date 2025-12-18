@@ -2,52 +2,57 @@
 //  HeatingGetControlData.swift
 //  AquariumControl
 //
-//  Created by Uwe Martin on 17.09.23.
+//  Created by Uwe Martin on 31.12.24.
 //
 
 import Foundation
 
 @MainActor class HeatingGetControlData: HeatingControlDataProvider {
-    @Published var heatingControlStringData: [HeatingControlStringData]
-    @Published var heatingControlData: [HeatingControlData]
-    @Published var heatingSwitchOnTemp: Double
-    @Published var heatingSwitchOffTemp: Double
+    // Store the list directly
+    @Published var heatingControlData: [HeatingControlData] = []
     
-    func setHeatingControlData(heatingControlData: [HeatingControlData]) {
-        self.heatingControlData = heatingControlData
-        self.heatingSwitchOnTemp = heatingControlData.first!.heatingSwitchOnTemp
-        self.heatingSwitchOffTemp = heatingControlData.first!.heatingSwitchOffTemp
+    // Computed properties mapped to the first element (or defaults)
+    var heatingSwitchOnTemp: Double {
+        get { heatingControlData.first?.heatingSwitchOnTemp ?? -10.0 }
+        set {
+            if !heatingControlData.isEmpty {
+                heatingControlData[0].heatingSwitchOnTemp = newValue
+            } else {
+                // If empty, creating a placeholder to allow UI binding is optional but tricky.
+                // Usually we wait for data load.
+            }
+        }
+    }
+    
+    var heatingSwitchOffTemp: Double {
+        get { heatingControlData.first?.heatingSwitchOffTemp ?? 10.0 }
+        set {
+            if !heatingControlData.isEmpty {
+                heatingControlData[0].heatingSwitchOffTemp = newValue
+            }
+        }
     }
 
+    private let serverProfile: ServerProfile?
+
     init(serverProfile: ServerProfile?) {
-        guard
-            let serverProfile = serverProfile
-        else {
-            heatingControlStringData = [HeatingControlStringData]()
-            heatingControlData = [HeatingControlData]()
-            heatingSwitchOnTemp = Double(-10.0)
-            heatingSwitchOffTemp = Double(10.0)
-            print ("HeatingGetControlData: Invalid server profile.")
-            return
-        }
+        self.serverProfile = serverProfile
+    }
+    
+    func loadData() async {
+        guard let serverProfile = serverProfile else { return }
         
-        let subPage = "getHeatingSetVals.php"
-        
-        self.heatingControlData = [HeatingControlData]()
-        self.heatingControlStringData = [HeatingControlStringData]()
-        self.heatingSwitchOnTemp = Double(-10.0)
-        self.heatingSwitchOffTemp = Double(10.0)
-        
-        GetData().decoded([HeatingControlStringData].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempHeatingControlData = [HeatingControlData]()
-                        
-            for stringSample in data {
-                tempHeatingControlData.append(HeatingControlData(heatingControlStringData: stringSample))
-            }
-            Task {
-                self.setHeatingControlData(heatingControlData: tempHeatingControlData)
-            }
+        do {
+            // Action: load_heating_set_vals
+            let fetchedData = try await GetData().decodedAsync(
+                [HeatingControlData].self,
+                serverProfile: serverProfile,
+                action: "load_heating_set_vals"
+            )
+            self.heatingControlData = fetchedData
+            
+        } catch {
+            print("HeatingGetControlData: Error loading data: \(error)")
         }
     }
 }

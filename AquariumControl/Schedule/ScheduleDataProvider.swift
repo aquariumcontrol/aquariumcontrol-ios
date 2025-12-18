@@ -7,10 +7,13 @@
 
 import Foundation
 
+@MainActor
 protocol ScheduleDataProvider: ObservableObject {
-    @MainActor var scheduleData: [ScheduleData] { get }
-    @MainActor var scheduleBalling: ScheduleData { get set }
-    @MainActor var scheduleRefill: ScheduleData { get set }
-    @MainActor var scheduleVentilation: ScheduleData { get set }
-    @MainActor var scheduleHeating: ScheduleData { get set }
+    var scheduleData: [ScheduleData] { get }
+    var scheduleBalling: ScheduleData { get set }
+    var scheduleRefill: ScheduleData { get set }
+    var scheduleVentilation: ScheduleData { get set }
+    var scheduleHeating: ScheduleData { get set }
+    
+    func loadData() async
 }

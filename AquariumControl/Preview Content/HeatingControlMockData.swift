@@ -8,12 +8,34 @@
 
 import Foundation
 
-class HeatingControlMockData: HeatingControlDataProvider {
-    var heatingSwitchOnTemp = Double(24.0)
-    var heatingSwitchOffTemp = Double(25.5)
-    var heatingControlData = [HeatingControlData]()
+@MainActor
+class HeatingControlMockData: ObservableObject, HeatingControlDataProvider {
+    // MARK: - Protocol Conformance
+    @Published var heatingSwitchOnTemp: Double = 24.0
+    @Published var heatingSwitchOffTemp: Double = 25.5
+    @Published var heatingControlData: [HeatingControlData] = []
     
     init() {
-        heatingControlData.append(HeatingControlData(heatingSwitchOnTemp: heatingSwitchOnTemp, heatingSwitchOffTemp: heatingSwitchOffTemp))
+        // Initialize with default mock content for Previews
+        let initialData = HeatingControlData(
+            heatingSwitchOnTemp: heatingSwitchOnTemp,
+            heatingSwitchOffTemp: heatingSwitchOffTemp
+        )
+        self.heatingControlData = [initialData]
+    }
+    
+    /// Simulates the async loading of data from the API
+    func loadData() async {
+        // Mocking a slight delay to simulate network activity
+        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+        
+        // Ensure data is populated if it was cleared
+        if heatingControlData.isEmpty {
+            let mockEntry = HeatingControlData(
+                heatingSwitchOnTemp: heatingSwitchOnTemp,
+                heatingSwitchOffTemp: heatingSwitchOffTemp
+            )
+            self.heatingControlData = [mockEntry]
+        }
     }
 }

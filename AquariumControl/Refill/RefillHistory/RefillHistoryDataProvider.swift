@@ -7,6 +7,8 @@
 
 import Foundation
 
+@MainActor
 protocol RefillHistoryDataProvider: ObservableObject {
-    @MainActor var refillHistoryData: [RefillEvent] { get }
+    var refillHistoryData: [RefillEvent] { get set }
+    func loadData() async
 }

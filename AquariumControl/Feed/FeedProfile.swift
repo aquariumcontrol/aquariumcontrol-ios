@@ -7,34 +7,88 @@
 
 import Foundation
 
-class FeedProfile: ObservableObject, Identifiable, FeedProfileProvider {
-    let id = UUID()
-    @Published var phases = [FeedProfilePhase]()
-    let profileName: String
+import Foundation
+
+struct FeedProfile: Identifiable, Codable, FeedProfileProvider {
+    let id: UUID
     let profileId: Int
+    var profileName: String
+    var phases: [FeedProfilePhase]
     
-    init(feedStringProfile: FeedStringProfile) {
-        profileId = Int(feedStringProfile.ProfileID) ?? 0
-        profileName = feedStringProfile.ProfileName
+    enum CodingKeys: String, CodingKey {
+        case profileId
+        case profileName
+    }
+    
+    struct DynamicKey: CodingKey {
+        var stringValue: String
+        init?(stringValue: String) { self.stringValue = stringValue }
+        var intValue: Int?
+        init?(intValue: Int) { return nil }
+    }
+
+    // Memberwise initializer for Mock Data
+    init(profileId: Int, profileName: String, phases: [FeedProfilePhase] = []) {
+        self.id = UUID()
+        self.profileId = profileId
+        self.profileName = profileName
+        self.phases = phases
+    }
+    
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let dynamicContainer = try decoder.container(keyedBy: DynamicKey.self)
         
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause01Duration, pauseStringSkimmer: feedStringProfile.Pause01Skimmer, pauseStringMPmp1: feedStringProfile.Pause01MPmp1, pauseStringMPmp2: feedStringProfile.Pause01MPmp2, pauseStringAPmp1: feedStringProfile.Pause01APmp1, pauseStringAPmp2: feedStringProfile.Pause01APmp2, feedStringDuration: feedStringProfile.Feed01Duration, feedStringSkimmer: feedStringProfile.Feed01Skimmer, feedStringMPmp1: feedStringProfile.Feed01MPmp1, feedStringMPmp2: feedStringProfile.Feed01MPmp2, feedStringAPmp1: feedStringProfile.Feed01APmp1, feedStringAPmp2: feedStringProfile.Feed01APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause02Duration, pauseStringSkimmer: feedStringProfile.Pause02Skimmer, pauseStringMPmp1: feedStringProfile.Pause02MPmp1, pauseStringMPmp2: feedStringProfile.Pause02MPmp2, pauseStringAPmp1: feedStringProfile.Pause02APmp1, pauseStringAPmp2: feedStringProfile.Pause02APmp2, feedStringDuration: feedStringProfile.Feed02Duration, feedStringSkimmer: feedStringProfile.Feed02Skimmer, feedStringMPmp1: feedStringProfile.Feed02MPmp1, feedStringMPmp2: feedStringProfile.Feed02MPmp2, feedStringAPmp1: feedStringProfile.Feed02APmp1, feedStringAPmp2: feedStringProfile.Feed02APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause03Duration, pauseStringSkimmer: feedStringProfile.Pause03Skimmer, pauseStringMPmp1: feedStringProfile.Pause03MPmp1, pauseStringMPmp2: feedStringProfile.Pause03MPmp2, pauseStringAPmp1: feedStringProfile.Pause03APmp1, pauseStringAPmp2: feedStringProfile.Pause03APmp2, feedStringDuration: feedStringProfile.Feed03Duration, feedStringSkimmer: feedStringProfile.Feed03Skimmer, feedStringMPmp1: feedStringProfile.Feed03MPmp1, feedStringMPmp2: feedStringProfile.Feed03MPmp2, feedStringAPmp1: feedStringProfile.Feed03APmp1, feedStringAPmp2: feedStringProfile.Feed03APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause04Duration, pauseStringSkimmer: feedStringProfile.Pause04Skimmer, pauseStringMPmp1: feedStringProfile.Pause04MPmp1, pauseStringMPmp2: feedStringProfile.Pause04MPmp2, pauseStringAPmp1: feedStringProfile.Pause04APmp1, pauseStringAPmp2: feedStringProfile.Pause04APmp2, feedStringDuration: feedStringProfile.Feed04Duration, feedStringSkimmer: feedStringProfile.Feed04Skimmer, feedStringMPmp1: feedStringProfile.Feed04MPmp1, feedStringMPmp2: feedStringProfile.Feed04MPmp2, feedStringAPmp1: feedStringProfile.Feed04APmp1, feedStringAPmp2: feedStringProfile.Feed04APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause05Duration, pauseStringSkimmer: feedStringProfile.Pause05Skimmer, pauseStringMPmp1: feedStringProfile.Pause05MPmp1, pauseStringMPmp2: feedStringProfile.Pause05MPmp2, pauseStringAPmp1: feedStringProfile.Pause05APmp1, pauseStringAPmp2: feedStringProfile.Pause05APmp2, feedStringDuration: feedStringProfile.Feed05Duration, feedStringSkimmer: feedStringProfile.Feed05Skimmer, feedStringMPmp1: feedStringProfile.Feed05MPmp1, feedStringMPmp2: feedStringProfile.Feed05MPmp2, feedStringAPmp1: feedStringProfile.Feed05APmp1, feedStringAPmp2: feedStringProfile.Feed05APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause06Duration, pauseStringSkimmer: feedStringProfile.Pause06Skimmer, pauseStringMPmp1: feedStringProfile.Pause06MPmp1, pauseStringMPmp2: feedStringProfile.Pause06MPmp2, pauseStringAPmp1: feedStringProfile.Pause06APmp1, pauseStringAPmp2: feedStringProfile.Pause06APmp2, feedStringDuration: feedStringProfile.Feed06Duration, feedStringSkimmer: feedStringProfile.Feed06Skimmer, feedStringMPmp1: feedStringProfile.Feed06MPmp1, feedStringMPmp2: feedStringProfile.Feed06MPmp2, feedStringAPmp1: feedStringProfile.Feed06APmp1, feedStringAPmp2: feedStringProfile.Feed06APmp2))
+        self.id = UUID()
         
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause07Duration, pauseStringSkimmer: feedStringProfile.Pause07Skimmer, pauseStringMPmp1: feedStringProfile.Pause07MPmp1, pauseStringMPmp2: feedStringProfile.Pause07MPmp2, pauseStringAPmp1: feedStringProfile.Pause07APmp1, pauseStringAPmp2: feedStringProfile.Pause07APmp2, feedStringDuration: feedStringProfile.Feed07Duration, feedStringSkimmer: feedStringProfile.Feed07Skimmer, feedStringMPmp1: feedStringProfile.Feed07MPmp1, feedStringMPmp2: feedStringProfile.Feed07MPmp2, feedStringAPmp1: feedStringProfile.Feed07APmp1, feedStringAPmp2: feedStringProfile.Feed07APmp2))
+        // Handle String vs Int for profileId
+        if let idInt = try? container.decode(Int.self, forKey: .profileId) {
+            self.profileId = idInt
+        } else if let idString = try? container.decode(String.self, forKey: .profileId) {
+            self.profileId = Int(idString) ?? 0
+        } else {
+            self.profileId = 0
+        }
+        
+        self.profileName = try container.decode(String.self, forKey: .profileName)
+        
+        var tempPhases: [FeedProfilePhase] = []
+        for i in 1...10 {
+            let index = String(format: "%02d", i)
+            
+            func decodeVal<T: LosslessStringConvertible & Decodable>(_ prefix: String, _ suffix: String, type: T.Type) -> T? {
+                let keyName = "\(prefix)\(index)\(suffix)"
+                guard let key = DynamicKey(stringValue: keyName) else { return nil }
+                
+                if let val = try? dynamicContainer.decode(T.self, forKey: key) { return val }
+                if let strVal = try? dynamicContainer.decode(String.self, forKey: key) {
+                    if type == Bool.self { return (strVal == "1" || strVal.lowercased() == "true") as? T }
+                    return T(strVal)
+                }
+                return nil
+            }
+            
+            tempPhases.append(FeedProfilePhase(
+                pauseDuration: Int(decodeVal("pause", "Duration", type: Int.self) ?? 0),
+                pauseSkimmer: decodeVal("pause", "Skimmer", type: Bool.self) ?? false,
+                pauseMPmp1: decodeVal("pause", "MPmp1", type: Bool.self) ?? false,
+                pauseMPmp2: decodeVal("pause", "MPmp2", type: Bool.self) ?? false,
+                pauseAPmp1: decodeVal("pause", "APmp1", type: Bool.self) ?? false,
+                pauseAPmp2: decodeVal("pause", "APmp2", type: Bool.self) ?? false,
+                feedDuration: Int(decodeVal("feed", "Duration", type: Int.self) ?? 0),
+                feedSkimmer: decodeVal("feed", "Skimmer", type: Bool.self) ?? false,
+                feedMPmp1: decodeVal("feed", "MPmp1", type: Bool.self) ?? false,
+                feedMPmp2: decodeVal("feed", "MPmp2", type: Bool.self) ?? false,
+                feedAPmp1: decodeVal("feed", "APmp1", type: Bool.self) ?? false,
+                feedAPmp2: decodeVal("feed", "APmp2", type: Bool.self) ?? false
+            ))
+        }
+        self.phases = tempPhases
+    }
 
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause08Duration, pauseStringSkimmer: feedStringProfile.Pause08Skimmer, pauseStringMPmp1: feedStringProfile.Pause08MPmp1, pauseStringMPmp2: feedStringProfile.Pause08MPmp2, pauseStringAPmp1: feedStringProfile.Pause08APmp1, pauseStringAPmp2: feedStringProfile.Pause08APmp2, feedStringDuration: feedStringProfile.Feed08Duration, feedStringSkimmer: feedStringProfile.Feed08Skimmer, feedStringMPmp1: feedStringProfile.Feed08MPmp1, feedStringMPmp2: feedStringProfile.Feed08MPmp2, feedStringAPmp1: feedStringProfile.Feed08APmp1, feedStringAPmp2: feedStringProfile.Feed08APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause09Duration, pauseStringSkimmer: feedStringProfile.Pause09Skimmer, pauseStringMPmp1: feedStringProfile.Pause09MPmp1, pauseStringMPmp2: feedStringProfile.Pause09MPmp2, pauseStringAPmp1: feedStringProfile.Pause09APmp1, pauseStringAPmp2: feedStringProfile.Pause09APmp2, feedStringDuration: feedStringProfile.Feed09Duration, feedStringSkimmer: feedStringProfile.Feed09Skimmer, feedStringMPmp1: feedStringProfile.Feed09MPmp1, feedStringMPmp2: feedStringProfile.Feed09MPmp2, feedStringAPmp1: feedStringProfile.Feed09APmp1, feedStringAPmp2: feedStringProfile.Feed09APmp2))
-
-        phases.append(FeedProfilePhase(pauseStringDuration: feedStringProfile.Pause10Duration, pauseStringSkimmer: feedStringProfile.Pause10Skimmer, pauseStringMPmp1: feedStringProfile.Pause10MPmp1, pauseStringMPmp2: feedStringProfile.Pause10MPmp2, pauseStringAPmp1: feedStringProfile.Pause10APmp1, pauseStringAPmp2: feedStringProfile.Pause10APmp2, feedStringDuration: feedStringProfile.Feed10Duration, feedStringSkimmer: feedStringProfile.Feed10Skimmer, feedStringMPmp1: feedStringProfile.Feed10MPmp1, feedStringMPmp2: feedStringProfile.Feed10MPmp2, feedStringAPmp1: feedStringProfile.Feed10APmp1, feedStringAPmp2: feedStringProfile.Feed10APmp2))
-    }    
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(profileId, forKey: .profileId)
+        try container.encode(profileName, forKey: .profileName)
+    }
 }

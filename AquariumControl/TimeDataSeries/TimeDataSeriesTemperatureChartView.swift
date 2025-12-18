@@ -8,41 +8,16 @@
 import SwiftUI
 import Charts
 
-struct TimeDataSeriesTemperatureChartView : View {
+struct TimeDataSeriesTemperatureChartView: View {
     var displayData: TimeDataSeries
 
-    var body : some View {
-        
+    var body: some View {
         VStack {
             Text("Temperature").font(.headline).bold()
+            
             Chart {
-                ForEach(displayData.temperatureDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value(displayData.temperatureDataSeriesXUnit, item.date),
-                        y: .value(displayData.temperatureDataSeriesYUnit, item.temperature),
-                        series: .value(displayData.temperatureDataSeriesName, "A")
-                    )
-                    .foregroundStyle(.red)
-                    .interpolationMethod(.cardinal)
-                }
-                ForEach(displayData.temperatureFilteredDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value(displayData.temperatureFilteredDataSeriesXUnit, item.date),
-                        y: .value(displayData.temperatureFilteredDataSeriesYUnit, item.temperature),
-                        series: .value(displayData.temperatureFilteredDataSeriesName, "B")
-                    )
-                    .foregroundStyle(.blue)
-                    .interpolationMethod(.cardinal)
-                }
-                ForEach(displayData.ambientTemperatureDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value(displayData.ambientTemperatureDataSeriesXUnit, item.date),
-                        y: .value(displayData.ambientTemperatureDataSeriesYUnit, item.temperature),
-                        series: .value(displayData.ambientTemperatureDataSeriesName, "C")
-                    )
-                    .foregroundStyle(.green)
-                    .interpolationMethod(.cardinal)
-                }
+                // We split the chart content into a separate function to help the compiler
+                temperatureContent
             }
             .chartXAxis {
                 AxisMarks(values: .stride(by: .hour, count: 4)) { value in
@@ -51,7 +26,11 @@ struct TimeDataSeriesTemperatureChartView : View {
                 }
             }
             .chartYAxisLabel("°C")
-            .chartForegroundStyleScale([displayData.temperatureDataSeriesName: Color.red, displayData.temperatureFilteredDataSeriesName: Color.blue, displayData.ambientTemperatureDataSeriesName: Color.green])
+            .chartForegroundStyleScale([
+                displayData.temperatureDataSeriesName: Color.red,
+                displayData.temperatureFilteredDataSeriesName: Color.blue,
+                displayData.ambientTemperatureDataSeriesName: Color.green
+            ])
             .chartLegend(.visible)
             .chartYScale(domain: displayData.temperatureYScale)
             .frame(height: 300)
@@ -59,8 +38,45 @@ struct TimeDataSeriesTemperatureChartView : View {
         }
         .border(.primary)
     }
+    
+    // MARK: - Sub-expressions
+    // Breaking the chart content out enables the compiler to check it separately.
+    @ChartContentBuilder
+    private var temperatureContent: some ChartContent {
+        // Series A: Raw Temp (Red)
+        ForEach(displayData.temperatureDataSeries, id: \.date) { item in
+            LineMark(
+                x: .value(displayData.temperatureDataSeriesXUnit, item.date),
+                y: .value(displayData.temperatureDataSeriesYUnit, item.temperature),
+                series: .value(displayData.temperatureDataSeriesName, "A")
+            )
+            .foregroundStyle(.red)
+            .interpolationMethod(.cardinal)
+        }
+        
+        // Series B: Filtered Temp (Blue)
+        ForEach(displayData.temperatureFilteredDataSeries, id: \.date) { item in
+            LineMark(
+                x: .value(displayData.temperatureDataSeriesXUnit, item.date),
+                y: .value(displayData.temperatureDataSeriesYUnit, item.temperature),
+                series: .value(displayData.temperatureFilteredDataSeriesName, "B")
+            )
+            .foregroundStyle(.blue)
+            .interpolationMethod(.cardinal)
+        }
+        
+        // Series C: Ambient Temp (Green)
+        ForEach(displayData.ambientTemperatureDataSeries, id: \.date) { item in
+            LineMark(
+                x: .value(displayData.temperatureDataSeriesXUnit, item.date),
+                y: .value(displayData.temperatureDataSeriesYUnit, item.temperature),
+                series: .value(displayData.ambientTemperatureDataSeriesName, "C")
+            )
+            .foregroundStyle(.green)
+            .interpolationMethod(.cardinal)
+        }
+    }
 }
-
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 

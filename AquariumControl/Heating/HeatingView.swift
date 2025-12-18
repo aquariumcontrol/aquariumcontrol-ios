@@ -1,5 +1,5 @@
 //
-//  HeatingControl.swift
+//  HeatingView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 17.09.23.
@@ -7,25 +7,36 @@
 
 import SwiftUI
 
-struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View where ViewModelHeatingControl: HeatingControlDataProvider, ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider  {
+struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
+    where ViewModelHeatingControl: HeatingControlDataProvider,
+          ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider
+{
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var heatingGetControlData: ViewModelHeatingControl
     @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
         ScrollView {
-            VStack {
+            VStack(spacing: 20) {
                 HeatingControlView(heatingGetControlData: heatingGetControlData)
                 HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
             }
             .padding()
-            .onTapGesture(count: 2) {
-                if let serverProfile = serverProfileData.serverProfileSelection {
-                    // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                    serverProfileData.serverProfileSelection = nil
-                    serverProfileData.serverProfileSelection = serverProfile
-                }
-            }
+        }
+        .task {
+            // Load data automatically when view appears
+            await loadAllData()
+        }
+        .refreshable {
+            // Native pull-to-refresh
+            await loadAllData()
+        }
+    }
+    
+    private func loadAllData() async {
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await heatingGetControlData.loadData() }
+            // group.addTask { await heatingGetDailyStatsData.loadData() } // Uncomment if Stats provider is updated
         }
     }
 }

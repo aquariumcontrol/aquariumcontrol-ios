@@ -10,9 +10,11 @@ import Charts
 
 struct TimeDataSeriesMainTankLevelChartView: View {
     var displayData: TimeDataSeries
+    
     var body: some View {
         VStack {
             Text(displayData.mainTankLevelSwitchPositionDataSeriesName).font(.headline).bold()
+            
             Chart {
                 ForEach(displayData.mainTankLevelSwitchPositionDataSeries, id: \.date) { item in
                     LineMark(
@@ -25,12 +27,22 @@ struct TimeDataSeriesMainTankLevelChartView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                AxisMarks(values: .stride(by: .hour, count: 4)) { _ in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.hour())
                 }
             }
-            .chartYAxisLabel("ON/OFF")
+            .chartYAxis {
+                AxisMarks(values: .stride(by: 1)) { value in
+                    AxisGridLine()
+                    if let intValue = value.as(Int.self) {
+                        AxisValueLabel {
+                            Text(intValue == 1 ? "HIGH" : "LOW")
+                        }
+                    }
+                }
+            }
+            .chartYAxisLabel("State")
             .chartForegroundStyleScale([displayData.mainTankLevelSwitchPositionDataSeriesName: Color.blue])
             .chartLegend(.visible)
             .frame(height: 300)

@@ -1,5 +1,5 @@
 //
-//  ControllerSetup.swift
+//  ServerProfileSetupView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 06.07.23.
@@ -7,79 +7,61 @@
 
 import SwiftUI
 
-struct ServerProfileSetupView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @State private var profileName: String = ""
-    @State private var serverAddress: String = ""
-    @State private var portString: String = "80"
-    @State private var userName: String = ""
-    @State private var passWord: String = ""
-    @State private var isDefault: Bool = false
+    @EnvironmentObject var serverProfileData: ViewModel
     
-    func addNewServerProfile(profileName: String, serverAddress: String, portString: String, userName: String, passWord: String, isDefault: Bool) {
-        let newServerProfile = ServerProfile(context: managedObjectContext)
-        newServerProfile.id = UUID()
-        newServerProfile.profileName = profileName
-        newServerProfile.serverAddress = serverAddress
-        newServerProfile.port = Int32(portString) ?? 80
-        newServerProfile.userName = userName
-        newServerProfile.passWord = passWord
-        try? managedObjectContext.save()
-        if (isDefault) {
-            serverProfileData.setDefaultServerProfileUUID(defaultServerProfileUUID: newServerProfile.id)
-        }
-    }
+    @State private var profileName = ""
+    @State private var serverAddress = ""
+    @State private var portString = "80"
+    @State private var userName = ""
+    @State private var passWord = ""
+    @State private var isDefault = false
     
     var body: some View {
-        VStack {
-            Text("Create a new server profile").font(.largeTitle)
-            HStack {
-                Text("Profile name:").font(.caption)
-                TextField("Type profile name", text: $profileName)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
+        NavigationStack {
+            Form {
+                Section("Server Details") {
+                    TextField("Profile name", text: $profileName)
+                    TextField("Server address (IP or hostname)", text: $serverAddress)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    TextField("Port (Default 80)", text: $portString)
+                        .keyboardType(.numberPad)
+                }
+                
+                Section("Credentials") {
+                    TextField("User name", text: $userName)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    SecureField("Password", text: $passWord)
+                }
+                
+                Section {
+                    Toggle("Make default profile", isOn: $isDefault)
+                }
             }
-            HStack {
-                Text("Server address:").font(.caption)
-                TextField("Type server address", text: $serverAddress)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
+            .navigationTitle("New Profile")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        serverProfileData.addProfile(
+                            name: profileName,
+                            address: serverAddress,
+                            port: portString,
+                            user: userName,
+                            pass: passWord,
+                            isDefault: isDefault
+                        )
+                        dismiss()
+                    }
+                    .disabled(profileName.isEmpty || serverAddress.isEmpty)
+                }
             }
-            HStack {
-                Text("Port number:").font(.caption)
-                TextField("Type port number", text: $portString)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-            }
-            HStack {
-                Text("User name:").font(.caption)
-                TextField("Type user name", text: $userName)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-            }
-            HStack {
-                Text("Password:").font(.caption)
-                SecureField("Type password", text: $passWord)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-            }
-            Toggle("Make this profile the default profile", isOn: $isDefault)
-
-            Button("Create new controller profile") {
-                addNewServerProfile(profileName: profileName, serverAddress: serverAddress, portString: portString, userName: userName, passWord: passWord, isDefault: isDefault)
-                print("\(String(describing: self)): New server profile created")
-                dismiss()
-            }
-            .buttonStyle(.bordered)
-
         }
-        .padding()
     }
 }
 

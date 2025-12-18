@@ -1,5 +1,5 @@
 //
-//  RefillGetData.swift
+//  RefillHistoryGetData.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.08.23.
@@ -8,45 +8,33 @@
 import Foundation
 
 @MainActor class RefillHistoryGetData: RefillHistoryDataProvider {
-    @Published var refillHistoryStringData: [RefillStringEvent]
-    @Published var refillHistoryData: [RefillEvent]
+    @Published var refillHistoryData: [RefillEvent] = []
     
-    func setRefillHistoryData(refillHistoryData: [RefillEvent]) {
-        self.refillHistoryData = refillHistoryData
-    }
+    private let serverProfile: ServerProfile?
+    private let scope: HistoryScope
     
     init(serverProfile: ServerProfile?, scope: HistoryScope) {
-        guard
-            let serverProfile = serverProfile
-        else {
-            refillHistoryStringData = [RefillStringEvent]()
-            refillHistoryData = [RefillEvent]()
-            print ("RefillGetData: Invalid server profile.")
-            return
-        }
-
-        var subPage: String
-        switch(scope) {
-            case .Day: subPage = "getRefillEvents24h.php"
-            case .Week: subPage = "getRefillEvents7d.php"
-        }
+        self.serverProfile = serverProfile
+        self.scope = scope
+    }
+    
+    func loadData() async {
+        guard let serverProfile = serverProfile else { return }
         
-        self.refillHistoryData = [RefillEvent]()
-        self.refillHistoryStringData = [RefillStringEvent]()
+        let period = (scope == .Week) ? "7d" : "24h"
         
-        GetData().decoded([RefillStringEvent].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempRefillData = [RefillEvent]()
+        do {
+            // Action: load_refill_log
+            let fetchedData = try await GetData().decodedAsync(
+                [RefillEvent].self,
+                serverProfile: serverProfile,
+                action: "load_refill_log",
+                parameters: ["period": period]
+            )
+            self.refillHistoryData = fetchedData
             
-            let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-            
-            for stringSample in data {
-                tempRefillData.append(RefillEvent(refillStringEvent: stringSample, dateFormatter: dateFormatter))
-            }
-            Task {
-                self.setRefillHistoryData(refillHistoryData: tempRefillData)
-            }
+        } catch {
+            print("RefillHistoryGetData: Error loading data: \(error)")
         }
     }
 }

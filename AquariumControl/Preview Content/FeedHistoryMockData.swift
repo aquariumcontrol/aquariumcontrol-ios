@@ -7,16 +7,40 @@
 
 import Foundation
 
-class FeedHistoryMockData: FeedHistoryDataProvider {
-    var feedHistoryData: [FeedEvent]
+@MainActor
+class FeedHistoryMockData: ObservableObject, FeedHistoryDataProvider {
+    // Conformance to FeedHistoryDataProvider
+    @Published var feedHistoryData: [FeedEvent] = []
     
     init() {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "YYYY-MM-dd HH:mm:ss"
+        // Populate with initial mock data
+        generateMockData()
+    }
+    
+    /// Conformance to FeedHistoryDataProvider protocol
+    func loadData() async {
+        // Simulates refreshing data from the provider
+        generateMockData()
         
-        feedHistoryData = [FeedEvent]()
-        feedHistoryData.append(FeedEvent(timestamp: dateFormatter.date(from: "2023-10-03 07:00:00")!, profileName: "Preview 1", feederOnTime: 20.0, profileIdx: 1))
-        feedHistoryData.append(FeedEvent(timestamp: dateFormatter.date(from: "2023-10-03 08:30:00")!, profileName: "Preview 1", feederOnTime: 20.0, profileIdx: 1))
-        feedHistoryData.append(FeedEvent(timestamp: dateFormatter.date(from: "2023-10-03 09:00:20")!, profileName: "Preview 1", feederOnTime: 20.0, profileIdx: 1))
+        // Optional: Simulate network latency for UI testing
+        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+    }
+    
+    private func generateMockData() {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        // Safely parse mock dates
+        let date1 = dateFormatter.date(from: "2023-10-03 07:00:00") ?? Date()
+        let date2 = dateFormatter.date(from: "2023-10-03 08:30:00") ?? Date()
+        let date3 = dateFormatter.date(from: "2023-10-03 09:00:20") ?? Date()
+        
+        // Create concrete FeedEvent objects
+        // Note: 'profileId' is used to match the refactored FeedEvent model
+        self.feedHistoryData = [
+            FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1),
+            FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2),
+            FeedEvent(timestamp: date3, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1)
+        ]
     }
 }

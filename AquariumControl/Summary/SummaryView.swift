@@ -1,5 +1,5 @@
 //
-//  Overview.swift
+//  SummaryView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.07.23.
@@ -7,16 +7,35 @@
 
 import SwiftUI
 
-struct SummaryView<ViewModelSummaryData>: View where ViewModelSummaryData: SummaryDataProvider  {
-    @ObservedObject var overviewGetData: ViewModelSummaryData
-
+struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
+    @ObservedObject var overviewGetData: ViewModel
+    
     var body: some View {
-        VStack {
-            Text("Timestamp: \(overviewGetData.tableData.timestamp)").font(.system(size: 12))
-            Text("Temperature [°C]: Water=\(overviewGetData.tableData.tempWater) Ambient=\(overviewGetData.tableData.tempAmbient)").font(.system(size: 12))
-            Text("pH: \(overviewGetData.tableData.pH) Conductivity [µS/cm]: \(overviewGetData.tableData.conductivity)").font(.system(size: 12))
-            Text("Humidity [%]: \(overviewGetData.tableData.humidityAmbient) Tank level: \(overviewGetData.tableData.tankLevelSwitch)").font(.system(size: 12))
-            Text("Surface ventilation: \(overviewGetData.tableData.surfaceVentilation) Heating: \(overviewGetData.tableData.heating)").font(.system(size: 12))
+        VStack(alignment: .leading, spacing: 10) {
+            Group {
+                Text("Timestamp: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
+                
+                Text("Temperature [°C]:")
+                Text("  Water: \(overviewGetData.tableData.tempWater, specifier: "%.1f")")
+                Text("  Ambient: \(overviewGetData.tableData.tempAmbient, specifier: "%.1f")")
+                
+                Text("pH: \(overviewGetData.tableData.pH, specifier: "%.2f")")
+                Text("Conductivity [µS/cm]: \(overviewGetData.tableData.conductivity, specifier: "%.0f")")
+                
+                Text("Humidity [%]: \(overviewGetData.tableData.humidityAmbient, specifier: "%.1f")")
+                Text("Tank level: \(overviewGetData.tableData.tankLevelSwitch)")
+                
+                Text("Surface ventilation: \(overviewGetData.tableData.ventilationStateString)")
+                Text("Heating: \(overviewGetData.tableData.heatingStateString)")
+            }
+            .font(.system(size: 14))
+        }
+        .padding()
+        .task {
+            await overviewGetData.loadData()
+        }
+        .refreshable {
+            await overviewGetData.loadData()
         }
     }
 }

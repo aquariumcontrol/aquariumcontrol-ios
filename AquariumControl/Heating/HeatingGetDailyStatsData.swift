@@ -2,61 +2,55 @@
 //  HeatingGetDailyStatsData.swift
 //  AquariumControl
 //
-//  Created by Uwe Martin on 24.09.23.
+//  Created by Uwe Martin on 04.01.2025.
 //
 
 import Foundation
 
-@MainActor class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
-    @Published var heatingDailyStatsStringData: [HeatingDailyStatsStringData]
-    @Published var heatingDailyStatsData: [HeatingDailyStatsData]
+@MainActor
+class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
     @Published var heatingStatsData: HeatingStatsData
     
-    func setHeatingDailyStatsData(heatingDailyStatsData: [HeatingDailyStatsData]) {
-        self.heatingDailyStatsData = heatingDailyStatsData
-    }
+    private let serverProfile: ServerProfile?
     
     init(serverProfile: ServerProfile?) {
-        guard
-            let serverProfile = serverProfile
-        else {
-            heatingDailyStatsStringData = [HeatingDailyStatsStringData]()
-            heatingDailyStatsData = [HeatingDailyStatsData]()
-            heatingStatsData = HeatingStatsData()
-            print ("HeatingGetDailyStatsData: Invalid server profile.")
-            return
-        }
+        self.serverProfile = serverProfile
+        self.heatingStatsData = HeatingStatsData() // Start with empty data
+    }
+    
+    func loadData() async {
+        guard let serverProfile = serverProfile else { return }
         
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-
-        let subPage = "getHeatingStats.php"
-        
-        self.heatingDailyStatsData = [HeatingDailyStatsData]()
-        self.heatingDailyStatsStringData = [HeatingDailyStatsStringData]()
-        self.heatingStatsData = HeatingStatsData()
-
-        GetData().decoded([HeatingDailyStatsStringData].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempHeatingDailyStatsData = [HeatingDailyStatsData]()
-
-            var ambientTempDailyStatsDataSeries=[DailyStatsDataPoint]()
-            var waterTempDailyStatsDataSeries=[DailyStatsDataPoint]()
-            var energyDailyStatsDataSeries=[DailyStatsDataPoint]()
-
-            for stringSample in data {
-                let newDailyStats = HeatingDailyStatsData(heatingDailyStatsStringData: stringSample, dateFormatter: dateFormatter)
-                tempHeatingDailyStatsData.append(newDailyStats)
-                ambientTempDailyStatsDataSeries.append(DailyStatsDataPoint(date: newDailyStats.date, dailyStatsValue: newDailyStats.ambientTempAverage))
-                waterTempDailyStatsDataSeries.append(DailyStatsDataPoint(date: newDailyStats.date, dailyStatsValue: newDailyStats.waterTempAverage))
-                energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: newDailyStats.date, dailyStatsValue: newDailyStats.energy))
-            }
-            //print("HeatingGetDailyStatsData: received \(energyDailyStatsDataSeries.count) elements.")
+        do {
+            // 1. Fetch raw data from API
+            // Action: load_heating_stats
+            let rawData = try await GetData().decodedAsync(
+                [HeatingDailyStatsData].self,
+                serverProfile: serverProfile,
+                action: "load_heating_stats"
+            )
             
-            Task {
-                self.setHeatingDailyStatsData(heatingDailyStatsData: tempHeatingDailyStatsData)
-                self.heatingStatsData = HeatingStatsData(ambientTemperatureDailyStatsDataSeries: ambientTempDailyStatsDataSeries, waterTemperatureDailyStatsDataSeries: waterTempDailyStatsDataSeries, energyDailyStatsDataSeries: energyDailyStatsDataSeries)
+            // 2. Map raw data to Chart Series
+            var ambientSeries = [DailyStatsDataPoint]()
+            var waterSeries = [DailyStatsDataPoint]()
+            var energySeries = [DailyStatsDataPoint]()
+            
+            for item in rawData {
+                ambientSeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.ambientTempAverage))
+                waterSeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.waterTempAverage))
+                energySeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.energy))
             }
+            
+            // 3. Update the published object
+            // This triggers the view update
+            self.heatingStatsData = HeatingStatsData(
+                ambientTemperatureDailyStatsDataSeries: ambientSeries,
+                waterTemperatureDailyStatsDataSeries: waterSeries,
+                energyDailyStatsDataSeries: energySeries
+            )
+            
+        } catch {
+            print("HeatingGetDailyStatsData: Error loading stats: \(error)")
         }
     }
 }

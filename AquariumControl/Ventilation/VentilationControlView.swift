@@ -9,39 +9,90 @@ import SwiftUI
 
 struct VentilationControlView<ViewModel>: View where ViewModel: VentilationControlDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @State private var showExecutionAlertNotification = Bool(false)
     @ObservedObject var ventilationGetControlData: ViewModel
+
+    // UI State
+    @State private var isSaving = false
+    @State private var activeAlert: ActiveAlert?
 
     let sliderMinVal = Double(20.0)
     let sliderMaxVal = Double(30.0)
     
-    var body: some View {
-        VStack {
-            Text("Ventilation control")
-                .font(.headline)
-            if (ventilationGetControlData.ventilationControlData.isEmpty) {
-                Text("Error: Could not retrieve set values.")
-            }
-            else {
-                let ventilationSwitchOffTempString = String(format: "%.1f", ventilationGetControlData.ventilationSwitchOffTemp)
-                let ventilationSwitchOnTempString = String(format: "%.1f", ventilationGetControlData.ventilationSwitchOnTemp)
-                Text("Switch off temperature=\(ventilationSwitchOffTempString)°C")
-                Text("Switch on temperature=\(ventilationSwitchOnTempString)°C")
-                RangedValueSliderView(sliderLowVal: $ventilationGetControlData.ventilationSwitchOffTemp, sliderHighVal: $ventilationGetControlData.ventilationSwitchOnTemp, sliderMinVal: sliderMinVal, sliderMaxVal: sliderMaxVal)
-                    .frame(height: CGFloat(100.0))
-            }
-            Button("Update ventilation control parameter") {
-                _ = VentilationControlPostData(serverProfile: serverProfileData.serverProfileSelection, ventilationSwitchOffTemp: ventilationGetControlData.ventilationSwitchOffTemp, ventilationSwitchOnTemp: ventilationGetControlData.ventilationSwitchOnTemp)
-                showExecutionAlertNotification = true
-            }
-            .buttonStyle(.bordered)
-            .padding()
-            .alert("Updated ventilation control parameters", isPresented: $showExecutionAlertNotification) {
-                // giving feedback to user that something happened
-                Button("OK", role: .cancel) { }
+    enum ActiveAlert: Identifiable {
+        case success
+        case error(String)
+        var id: String {
+            switch self {
+            case .success: return "success"
+            case .error(let msg): return msg
             }
         }
-        .border(.primary)
+    }
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Ventilation control")
+                .font(.headline)
+            
+            if ventilationGetControlData.ventilationControlData.isEmpty {
+                Text("Error: Could not retrieve set values.")
+                    .foregroundColor(.secondary)
+            } else {
+                VStack(spacing: 5) {
+                    Text("Switch off temperature = \(ventilationGetControlData.ventilationSwitchOffTemp, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(ventilationGetControlData.ventilationSwitchOnTemp, specifier: "%.1f")°C")
+                }
+                
+                RangedValueSliderView(
+                    sliderLowVal: $ventilationGetControlData.ventilationSwitchOnTemp,
+                    sliderHighVal: $ventilationGetControlData.ventilationSwitchOffTemp,
+                    sliderMinVal: sliderMinVal,
+                    sliderMaxVal: sliderMaxVal
+                )
+                .frame(height: 100.0)
+            }
+            
+            Button {
+                updateSettings()
+            } label: {
+                if isSaving {
+                    ProgressView()
+                } else {
+                    Text("Update ventilation control parameter")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSaving || ventilationGetControlData.ventilationControlData.isEmpty)
+        }
+        .padding()
+        .border(.secondary)
+        .alert(item: $activeAlert) { alert in
+            switch alert {
+            case .success:
+                return Alert(title: Text("Success"), message: Text("Updated ventilation parameters."), dismissButton: .default(Text("OK")))
+            case .error(let msg):
+                return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
+            }
+        }
+    }
+    
+    private func updateSettings() {
+        isSaving = true
+        Task {
+            do {
+                try await VentilationControlService.updateVentilationParameters(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    switchOnTemp: ventilationGetControlData.ventilationSwitchOnTemp,
+                    switchOffTemp: ventilationGetControlData.ventilationSwitchOffTemp
+                )
+                activeAlert = .success
+                // Refresh data to confirm
+                await ventilationGetControlData.loadData()
+            } catch {
+                activeAlert = .error(error.localizedDescription)
+            }
+            isSaving = false
+        }
     }
 }
 

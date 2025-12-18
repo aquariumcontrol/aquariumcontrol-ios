@@ -5,62 +5,127 @@
 //  Created by Uwe Martin on 06.09.23.
 //
 
+//
+//  FeedProfileModificationView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 06.09.23.
+//
+
 import SwiftUI
 
-struct FeedProfileModificationView<ViewModelFeedProfile, ViewModelServerProfileData>: View where ViewModelFeedProfile: FeedProfileProvider, ViewModelServerProfileData: ServerProfileDataProvider {
-    @State private var showExecutionAlertNotification = Bool(false)
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @Environment(\.dismiss) var dismiss
-    @StateObject var displayData: FeedProfileDisplayData
-    private var feedProfileGetData: any FeedProfileDataProvider
-    @ObservedObject var feedProfile: ViewModelFeedProfile
+struct FeedProfileModificationView<ViewModelServer>: View
+where ViewModelServer: ServerProfileDataProvider {
     
-    init(feedProfile: ViewModelFeedProfile, feedProfileGetData: any FeedProfileDataProvider) {
+    @EnvironmentObject var serverProfileData: ViewModelServer
+    @Environment(\.dismiss) var dismiss
+    
+    @State var feedProfile: FeedProfile
+    // The previous screen's data provider, so we can reload it after delete
+    var feedProfileGetData: any FeedProfileDataProvider
+    
+    @StateObject private var displayData: FeedProfileDisplayData
+    
+    // Action States
+    @State private var isBusy = false
+    @State private var activeAlert: ActiveAlert?
+    
+    enum ActiveAlert: Identifiable {
+        case success(String)
+        case error(String)
+        var id: String {
+            switch self {
+            case .success(let s): return s
+            case .error(let s): return s
+            }
+        }
+    }
+
+    init(feedProfile: FeedProfile, feedProfileGetData: any FeedProfileDataProvider) {
         self.feedProfile = feedProfile
         self.feedProfileGetData = feedProfileGetData
-        let displayData = FeedProfileDisplayData(feedProfile: feedProfile)
-        self._displayData = StateObject(wrappedValue: displayData)
+        // Initialize the chart data
+        self._displayData = StateObject(wrappedValue: FeedProfileDisplayData(feedProfile: feedProfile))
     }
 
     var body: some View {
-        ScrollView(.vertical) {
+        ScrollView {
+            // 1. Chart
             FeedProfileChartView(displayData: displayData)
-            Button("Update feed profile") {
-                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
-                    // execute only if not in preview
-                    _ = FeedProfilePostData(serverProfile: serverProfileData.serverProfileSelection, feedProfile: feedProfile as! FeedProfile)
+            
+            // 2. Action Buttons
+            VStack(spacing: 15) {
+                
+                // UPDATE
+                Button("Update feed profile") {
+                    performAction(successMessage: "Profile updated successfully.") {
+                        try await FeedProfileService.updateProfile(
+                            serverProfile: serverProfileData.serverProfileSelection,
+                            feedProfile: feedProfile
+                        )
+                    }
                 }
-                showExecutionAlertNotification = true
-            }
-            .buttonStyle(.bordered)
-            .alert("Sent update request to controller", isPresented: $showExecutionAlertNotification) {
-                Button("OK", role: .cancel) { }
-            }
-            if feedProfile is FeedProfile {
-                FeedProfileModificationElementsView<FeedProfile>(feedProfile: feedProfile as! FeedProfile, feedProfileDisplayData: displayData)
-            }
-            #if DEBUG && canImport(PreviewSnapshots)
-            if feedProfile is FeedProfileMockData {
-                FeedProfileModificationElementsView<FeedProfileMockData>(feedProfile: feedProfile as! FeedProfileMockData, feedProfileDisplayData: displayData)
-            }
-            #endif
-            Button("Execute feed profile") {
-                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
-                    _ = FeedProfilePostExecute(serverProfile: serverProfileData.serverProfileSelection, profileIdToBeExecuted: feedProfile.profileId)
+                .buttonStyle(.borderedProminent)
+                
+                // EDITORS
+                FeedProfileModificationElementsView(
+                    feedProfile: $feedProfile,
+                    feedProfileDisplayData: displayData
+                )
+                
+                Divider()
+                
+                // EXECUTE
+                Button("Execute feed profile") {
+                    performAction(successMessage: "Execution command sent.") {
+                        try await FeedProfileService.executeProfile(
+                            serverProfile: serverProfileData.serverProfileSelection,
+                            profileId: feedProfile.profileId
+                        )
+                    }
                 }
-                showExecutionAlertNotification = true
-            }
-            .buttonStyle(.bordered)
-            .alert("Sent execution request to controller", isPresented: $showExecutionAlertNotification) {
-                Button("OK", role: .cancel) { }
-            }
-            Button("Delete feed profile") {
-                if (feedProfile is FeedProfile) && (serverProfileData.serverProfileSelection != nil) {
-                    _ = FeedProfilePostRemove(serverProfile: serverProfileData.serverProfileSelection, nameToBeRemoved: feedProfile.profileName, feedProfileGetData: feedProfileGetData as! FeedProfileGetData)
+                .buttonStyle(.bordered)
+                
+                // DELETE
+                Button("Delete feed profile", role: .destructive) {
+                    performAction(isDelete: true, successMessage: "Profile deleted.") {
+                        try await FeedProfileService.deleteProfile(
+                            serverProfile: serverProfileData.serverProfileSelection,
+                            profileId: feedProfile.profileId
+                        )
+                    }
                 }
-                dismiss()
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
+            .padding()
+            .disabled(isBusy)
+        }
+        .alert(item: $activeAlert) { alert in
+            switch alert {
+            case .success(let msg):
+                return Alert(title: Text("Success"), message: Text(msg), dismissButton: .default(Text("OK")))
+            case .error(let msg):
+                return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
+            }
+        }
+    }
+    
+    // Helper to handle async actions
+    private func performAction(isDelete: Bool = false, successMessage: String, action: @escaping () async throws -> Void) {
+        isBusy = true
+        Task {
+            do {
+                try await action()
+                if isDelete {
+                    await feedProfileGetData.loadData()
+                    dismiss()
+                } else {
+                    activeAlert = .success(successMessage)
+                }
+            } catch {
+                activeAlert = .error(error.localizedDescription)
+            }
+            isBusy = false
         }
     }
 }

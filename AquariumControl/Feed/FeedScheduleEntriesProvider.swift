@@ -7,7 +7,10 @@
 
 import Foundation
 
+@MainActor
 protocol FeedScheduleEntriesProvider: ObservableObject {
 
-    nonisolated var feedScheduleEntries: [FeedScheduleEntry] { get set }
+    var feedScheduleEntries: [FeedScheduleEntry] { get set }
+    
+    func loadData() async
 }

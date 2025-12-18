@@ -1,5 +1,5 @@
 //
-//  FeedScheduleRemoveEntry.swift
+//  FeedScheduleRemoveEntryView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 17.09.23.
@@ -7,24 +7,88 @@
 
 import SwiftUI
 
-struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewModelServerProfileData>: View where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewModelServerProfileData>: View
+where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
+      ViewModelServerProfileData: ServerProfileDataProvider {
+    
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    
+    // Bindings & Data
     @Binding var feedScheduleEntry: FeedScheduleEntry
     var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
+    
+    // UI State
+    @State private var isRemoving = false
+    @State private var showError = false
+    @State private var errorMessage = ""
    
     var body: some View {
-        VStack {
-            Text("Feed schedule entry \(feedScheduleEntry.stringRepresentation)").font(.headline)
-            Button("Remove feed schedule entry") {
-                if serverProfileData.serverProfileSelection != nil {
-                    if (feedScheduleGetEntries is FeedScheduleGetEntries) {
-                        _ = FeedSchedulePostRemoveEntry(serverProfile: serverProfileData.serverProfileSelection, feedScheduleEntry: feedScheduleEntry, feedScheduleGetEntries: feedScheduleGetEntries as? FeedScheduleGetEntries)
-                    }
+        VStack(spacing: 20) {
+            Text("Confirm Deletion")
+                .font(.headline)
+                .padding(.top)
+            
+            Text("Are you sure you want to remove this entry?")
+                .foregroundColor(.secondary)
+            
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Profile: \(feedScheduleEntry.profileName)") // Assuming entry has this property
+                Text("Time: \(feedScheduleEntry.stringRepresentation)")
+            }
+            .padding()
+            .background(Color(UIColor.secondarySystemBackground))
+            .cornerRadius(8)
+            
+            Button(role: .destructive) {
+                removeEntry()
+            } label: {
+                if isRemoving {
+                    ProgressView()
+                        .tint(.white) // Ensure spinner is visible on red button
+                } else {
+                    Text("Remove feed schedule entry")
                 }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isRemoving)
+            
+            Button("Cancel", role: .cancel) {
                 dismiss()
             }
-            .buttonStyle(.bordered)
+            .disabled(isRemoving)
+        }
+        .padding()
+        .alert("Deletion Failed", isPresented: $showError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(errorMessage)
+        }
+    }
+       
+    private func removeEntry() {
+        isRemoving = true
+        
+        Task {
+            do {
+                // 1. Call the service
+                try await FeedScheduleService.removeEntry(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    entry: feedScheduleEntry
+                )
+                
+                // 2. Refresh the list
+                await feedScheduleGetEntries.loadData()
+                
+                // 3. Dismiss only on success
+                dismiss()
+                
+            } catch {
+                errorMessage = "Could not remove entry: \(error.localizedDescription)"
+                showError = true
+            }
+            
+            isRemoving = false
         }
     }
 }

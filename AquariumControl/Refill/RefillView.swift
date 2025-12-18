@@ -9,45 +9,98 @@ import SwiftUI
 
 struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @State private var showStartAlertNotification = Bool(false)
-    @State private var showStopAlertNotification = Bool(false)
-    @State private var showResetAlertNotification = Bool(false)
+    
+    // UI State
+    @State private var isBusy = false
+    @State private var activeAlert: ActiveAlert?
+    
+    enum ActiveAlert: Identifiable {
+        case success(String)
+        case error(String)
+        var id: String {
+            switch self {
+            case .success(let s): return s
+            case .error(let s): return s
+            }
+        }
+    }
 
     var body: some View {
-        VStack {
-            NavigationStack() {
-                List() {
-                    NavigationLink(destination: RefillHistoryView(refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day), scope: HistoryScope.Day)) {
-                        Button("View refill events of last 24h") {}
-                    }
-                    NavigationLink(destination: RefillHistoryView(refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week), scope: HistoryScope.Week)) {
-                        Button("View refill events of last 7 days") {}
-                    }
+        NavigationStack {
+            List {
+                // MARK: - History Links
+                // Note: Instantiating ViewModels here works but ideally they should be StateObjects or passed in.
+                // Kept as-is to match your architecture.
+                NavigationLink(
+                    destination: RefillHistoryView(
+                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Day),
+                        scope: .Day
+                    )
+                ) {
+                    Text("View refill events of last 24h")
+                        .foregroundColor(.blue)
+                }
+                
+                NavigationLink(
+                    destination: RefillHistoryView(
+                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Week),
+                        scope: .Week
+                    )
+                ) {
+                    Text("View refill events of last 7 days")
+                        .foregroundColor(.blue)
+                }
+                
+                // MARK: - Control Buttons
+                Section("Controls") {
                     Button("Start refill control") {
-                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Start)
+                        performCommand(.Start, successMessage: "Requested controller to start refill control")
                     }
-                    .alert("Requested controller to start refill control", isPresented: $showStartAlertNotification) {
-                        Button("OK", role: .cancel) { }
-                    }
+                    .disabled(isBusy)
+                    
                     Button("Stop refill control") {
-                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .Stop)
+                        performCommand(.Stop, successMessage: "Requested controller to stop refill control")
                     }
-                    .alert("Requested controller to stop refill control", isPresented: $showStopAlertNotification) {
-                        Button("OK", role: .cancel) { }
-                    }
+                    .disabled(isBusy)
+                    
                     Button("Reset errors") {
-                        _ = RefillPostData(serverProfile: serverProfileData.serverProfileSelection, command: .ResetErrors)
+                        performCommand(.ResetErrors, successMessage: "Requested controller to reset errors")
                     }
-                    .alert("Requested controller to errors", isPresented: $showResetAlertNotification) {
-                        Button("OK", role: .cancel) { }
-                    }
+                    .disabled(isBusy)
                 }
             }
             .navigationTitle("Refill Control")
+            .disabled(isBusy)
+            .alert(item: $activeAlert) { alert in
+                switch alert {
+                case .success(let msg):
+                    return Alert(title: Text("Success"), message: Text(msg), dismissButton: .default(Text("OK")))
+                case .error(let msg):
+                    return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
+                }
+            }
+        }
+    }
+    
+    // Helper to handle commands
+    private func performCommand(_ command: RefillCommand, successMessage: String) {
+        isBusy = true
+        Task {
+            do {
+                try await RefillService.sendCommand(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    command: command
+                )
+                activeAlert = .success(successMessage)
+            } catch {
+                activeAlert = .error(error.localizedDescription)
+            }
+            isBusy = false
         }
     }
 }
 
+// Previews
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
@@ -59,13 +112,11 @@ struct Refill_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<RefillPreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(
-                    name: "Refill - standard",
-                    state: RefillPreviewState()
-                )
+                .init(name: "Refill - standard", state: RefillPreviewState())
             ],
             configure: { state in
-                RefillView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
+                RefillView<ServerProfileMockData>()
+                    .environmentObject(ServerProfileMockData())
             }
         )
     }

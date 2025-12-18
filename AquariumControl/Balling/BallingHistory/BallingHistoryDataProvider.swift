@@ -7,6 +7,8 @@
 
 import Foundation
 
+@MainActor
 protocol BallingHistoryDataProvider: ObservableObject {
-    @MainActor var ballingHistoryData: [BallingEvent] { get set }
+    var ballingHistoryData: [BallingEvent] { get set }
+    func loadData() async
 }

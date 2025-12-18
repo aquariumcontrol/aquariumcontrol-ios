@@ -1,5 +1,5 @@
 //
-//  ControllerSelection.swift
+//  ServerProfileSelectionMenuView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 27.06.23.
@@ -8,41 +8,71 @@
 import SwiftUI
 import CoreData
 
-struct ServerProfileSelectionMenuView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
-    @Environment(\.managedObjectContext) private var managedObjectContext
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @FetchRequest(sortDescriptors: []) var serverProfiles : FetchedResults<ServerProfile>
+struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
+    @EnvironmentObject var serverProfileData: ViewModel
+    
+    // Fetch directly from Core Data to list available profiles
+    @FetchRequest(
+        entity: ServerProfile.entity(),
+        sortDescriptors: [NSSortDescriptor(keyPath: \ServerProfile.profileName, ascending: true)]
+    ) var serverProfiles: FetchedResults<ServerProfile>
+    
+    @State private var showSetupSheet = false
     
     var body: some View {
-        VStack {
-            Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
-            NavigationStack() {
-                List(selection: $serverProfileData.serverProfileSelection) {
-                    Section("Available Controller") {
-                        ForEach(serverProfiles) { serverProfile in
-                            NavigationLink(destination: ServerProfileEditView<ViewModelServerProfileData>(serverProfile: serverProfile, useDefault: true).environmentObject(serverProfileData)) {
+        NavigationStack {
+            List {
+                Section("Active Profile") {
+                    if let selected = serverProfileData.serverProfileSelection {
+                        Text(selected.profileName ?? "Unknown")
+                            .foregroundColor(.blue)
+                            .bold()
+                    } else {
+                        Text("None Selected").foregroundColor(.secondary)
+                    }
+                }
+                
+                Section("Available Controllers") {
+                    ForEach(serverProfiles) { profile in
+                        HStack {
+                            // Tap to select
+                            Button {
+                                serverProfileData.serverProfileSelection = profile
+                            } label: {
                                 HStack {
-                                    Button("\(serverProfile.profileName!)") {
-                                        serverProfileData.serverProfileSelection = serverProfile
-                                        print("ServerProfileSelectionMenu: Controller \(serverProfile.profileName!) selected")
-                                    }
-                                    if serverProfileData.isDefaultProfile(serverProfile: serverProfile) {
-                                        Image(systemName: "star").frame(maxWidth: .infinity, alignment: .trailing)
+                                    Text(profile.profileName ?? "Unknown")
+                                        .foregroundColor(.primary)
+                                    Spacer()
+                                    if serverProfileData.serverProfileSelection == profile {
+                                        Image(systemName: "checkmark").foregroundColor(.blue)
                                     }
                                 }
                             }
-                        }
-                    }
-                    
-                    Section("Setup") {
-                        NavigationLink(destination: ServerProfileSetupView<ViewModelServerProfileData>()) {
-                            Button("Setup new controller") {
-                                serverProfileData.serverProfileSelection = nil
-                                //print("ServerProfileSelectionMenu: New controller selected")
+                            
+                            // Edit button
+                            NavigationLink(destination: ServerProfileEditView<ViewModel>(
+                                serverProfile: profile,
+                                isDefault: serverProfileData.isDefaultProfile(serverProfile: profile)
+                            )) {
+                                EmptyView()
                             }
+                            .frame(width: 30) // Small touch area for the chevron/edit logic
                         }
                     }
                 }
+            }
+            .navigationTitle("Profiles")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showSetupSheet = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showSetupSheet) {
+                ServerProfileSetupView<ViewModel>()
             }
         }
     }

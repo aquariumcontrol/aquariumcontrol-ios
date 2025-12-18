@@ -1,5 +1,5 @@
 //
-//  ServerProfileEdit.swift
+//  ServerProfileEditView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 16.07.23.
@@ -7,111 +7,77 @@
 
 import SwiftUI
 
-struct ServerProfileEditView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @State private var profileName: String = ""
-    @State private var serverAddress: String = ""
-    @State private var portString: String = "80"
-    @State private var userName: String = ""
-    @State private var passWord: String = ""
-    @State private var isDefault: Bool = false
-    private var serverProfile: ServerProfile
-    private var useDefault: Bool = false
+    @EnvironmentObject var serverProfileData: ViewModel
     
-    func updateServerProfile(profileName: String, serverAddress: String, userName: String, passWord: String, isDefault: Bool) {
-        serverProfile.profileName = self.profileName
-        serverProfile.userName = self.userName
-        serverProfile.serverAddress = self.serverAddress
-        serverProfile.port = Int32(self.portString) ?? 80
-        serverProfile.passWord = self.passWord
-        try? managedObjectContext.save()
-        if (isDefault) {
-            serverProfileData.setDefaultServerProfileUUID(defaultServerProfileUUID: serverProfile.id)
-        }
-    }
+    // The profile being edited
+    @ObservedObject var serverProfile: ServerProfile
     
-    init(serverProfile: ServerProfile, useDefault: Bool) {
+    @State private var profileName: String
+    @State private var serverAddress: String
+    @State private var portString: String
+    @State private var userName: String
+    @State private var passWord: String
+    @State private var isDefault: Bool
+    
+    init(serverProfile: ServerProfile, isDefault: Bool) {
         self.serverProfile = serverProfile
+        
+        // Initialize state from profile
+        _profileName = State(initialValue: serverProfile.profileName ?? "")
+        _serverAddress = State(initialValue: serverProfile.serverAddress ?? "")
+        _portString = State(initialValue: String(serverProfile.port))
+        _userName = State(initialValue: serverProfile.userName ?? "")
+        _passWord = State(initialValue: serverProfile.passWord ?? "")
+        _isDefault = State(initialValue: isDefault)
     }
     
     var body: some View {
-        VStack {
-            Text("Edit server profile").font(.largeTitle)
-            HStack {
-                Text("Profile name:").font(.caption)
-                TextField("Type profile name", text: $profileName)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-                    .onAppear() {
-                        profileName = serverProfile.profileName ?? "name not avail."
-                    }
+        Form {
+            Section("Server Details") {
+                TextField("Profile name", text: $profileName)
+                TextField("Server address", text: $serverAddress)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                TextField("Port", text: $portString)
+                    .keyboardType(.numberPad)
             }
-            HStack {
-                Text("Server address:").font(.caption)
-                TextField("Type server address", text: $serverAddress)
-                    //.autocapitalization(.none)
-                    .border(.secondary)
-                    .onAppear() {
-                        serverAddress = serverProfile.serverAddress ?? "addr. not avail."
-                    }
+            
+            Section("Credentials") {
+                TextField("User name", text: $userName)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                SecureField("Password", text: $passWord)
             }
-            HStack {
-                Text("Port:").font(.caption)
-                TextField("Type port number", text: $portString)
-                    //.autocapitalization(.none)
-                    .border(.secondary)
-                    .onAppear() {
-                        portString = "\(serverProfile.port)"
-                    }
+            
+            Section {
+                Toggle("Set as Default", isOn: $isDefault)
             }
-
-            HStack {
-                Text("User name:").font(.caption)
-                TextField("Type user name", text: $userName)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-                    .onAppear() {
-                        self.userName = serverProfile.userName ?? "user not avail."
-                    }
-            }
-            HStack {
-                Text("Password:").font(.caption)
-                SecureField("Type password", text: $passWord)
-                    //.autocapitalization(.none)
-                    .disableAutocorrection(true)
-                    .border(.secondary)
-                    .onAppear() {
-                        self.passWord = serverProfile.passWord ?? "pwd not avail."
-                    }
-            }
-            Toggle("Make this profile the default profile", isOn: $isDefault)
-                .onAppear() {
-                    isDefault = serverProfileData.isDefaultProfile(serverProfile: serverProfile)
+            
+            Section {
+                Button("Update Profile") {
+                    serverProfileData.updateProfile(
+                        serverProfile,
+                        name: profileName,
+                        address: serverAddress,
+                        port: portString,
+                        user: userName,
+                        pass: passWord,
+                        isDefault: isDefault
+                    )
+                    dismiss()
                 }
-            Button("Update controller profile") {
-                updateServerProfile(profileName: profileName, serverAddress: serverAddress, userName: userName, passWord: passWord, isDefault: isDefault)
-                dismiss()
+                .disabled(profileName.isEmpty || serverAddress.isEmpty)
+                
+                Button("Delete Profile", role: .destructive) {
+                    serverProfileData.deleteProfile(serverProfile)
+                    // If we are in a navigation stack, this view will be popped automatically
+                    // as the object is deleted from CoreData.
+                }
             }
-            .buttonStyle(.bordered)
-
-            Button("Delete controller profile") {
-                managedObjectContext.delete(serverProfile)
-                try? managedObjectContext.save()
-                dismiss()
-            }
-            .buttonStyle(.bordered)
-
-            Button("Select controller profile") {
-                serverProfileData.serverProfileSelection = serverProfile
-                dismiss()
-            }
-            .buttonStyle(.bordered)
         }
-        .padding()
+        .navigationTitle("Edit Profile")
     }
 }
 

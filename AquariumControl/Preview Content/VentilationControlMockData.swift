@@ -8,12 +8,34 @@
 
 import Foundation
 
-class VentilationControlMockData: VentilationControlDataProvider {
-    var ventilationSwitchOnTemp = Double(28.0)
-    var ventilationSwitchOffTemp = Double(27.5)
-    var ventilationControlData = [VentilationControlData]()
+@MainActor
+class VentilationControlMockData: ObservableObject, VentilationControlDataProvider {
+    // Conformance to VentilationControlDataProvider
+    @Published var ventilationSwitchOnTemp: Double = 28.0
+    @Published var ventilationSwitchOffTemp: Double = 27.5
+    @Published var ventilationControlData: [VentilationControlData] = []
     
     init() {
-        ventilationControlData.append(VentilationControlData(ventilationSwitchOnTemp: ventilationSwitchOnTemp, ventilationSwitchOffTemp: ventilationSwitchOffTemp))
+        // Initialize with default mock content for Previews
+        let initialData = VentilationControlData(
+            ventilationSwitchOnTemp: ventilationSwitchOnTemp,
+            ventilationSwitchOffTemp: ventilationSwitchOffTemp
+        )
+        self.ventilationControlData = [initialData]
+    }
+    
+    /// Simulates the async loading of data from the API
+    func loadData() async {
+        // In a mock, we can simply ensure the data array is populated
+        if ventilationControlData.isEmpty {
+            let mockEntry = VentilationControlData(
+                ventilationSwitchOnTemp: ventilationSwitchOnTemp,
+                ventilationSwitchOffTemp: ventilationSwitchOffTemp
+            )
+            self.ventilationControlData = [mockEntry]
+        }
+        
+        // Mocking a slight delay to simulate network activity
+        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
     }
 }

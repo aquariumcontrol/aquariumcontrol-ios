@@ -7,6 +7,8 @@
 
 import Foundation
 
+@MainActor
 protocol FeedHistoryDataProvider: ObservableObject {
-    @MainActor var feedHistoryData: [FeedEvent] { get set }
+    var feedHistoryData: [FeedEvent] { get set }
+    func loadData() async
 }

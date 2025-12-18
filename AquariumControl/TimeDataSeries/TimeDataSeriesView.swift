@@ -1,5 +1,5 @@
 //
-//  DisplayData.swift
+//  TimeDataSeriesView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 09.08.23.
@@ -8,29 +8,46 @@
 import SwiftUI
 import Charts
 
-struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfileData>: View where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfileData>: View
+where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
+      ViewModelServerProfileData: ServerProfileDataProvider
+{
     @ObservedObject var displayGetData: ViewModelTimeDataSeriesProvider
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
         VStack {
-            Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "Preview")")
+            Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                .font(.subheadline)
+                .padding(.top)
             
             ScrollView(.vertical) {
+                // 1. Temperature Chart
                 TimeDataSeriesTemperatureChartView(displayData: displayGetData.displayData)
-                TimeDataSeriesActuatorChartView(displayData: displayGetData.displayData)
+                
+                // 2. pH Chart
                 TimeDataSeriespHChartView(displayData: displayGetData.displayData)
-                TimeDataSeriesConductivityChartView(displayData: displayGetData.displayData)
+                
+                // 3. Humidity Chart
                 TimeDataSeriesHumidityChartView(displayData: displayGetData.displayData)
+                
+                // 4. Main Tank Level
                 TimeDataSeriesMainTankLevelChartView(displayData: displayGetData.displayData)
+                
+                // 5. Actuators
+                TimeDataSeriesActuatorChartView(displayData: displayGetData.displayData)
+                
+                // 6. Conductivity
+                TimeDataSeriesConductivityChartView(displayData: displayGetData.displayData)
             }
         }
+        .task {
+            // Load data on appear
+            await displayGetData.loadData()
+        }
         .refreshable {
-            if let serverProfile = serverProfileData.serverProfileSelection {
-                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                serverProfileData.serverProfileSelection = nil
-                serverProfileData.serverProfileSelection = serverProfile
-            }
+            // Pull to refresh
+            await displayGetData.loadData()
         }
     }
 }

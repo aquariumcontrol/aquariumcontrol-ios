@@ -7,44 +7,38 @@
 
 import Foundation
 
-@MainActor class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
-    @Published var feedScheduleEntries: [FeedScheduleEntry]
+@MainActor
+class FeedScheduleGetEntries: ObservableObject, FeedScheduleEntriesProvider {
+    @Published var feedScheduleEntries: [FeedScheduleEntry] = []
     
-    private let subPage = "getFeedSchedule.php"
     private let serverProfile: ServerProfile?
     
-    func setFeedScheduleEntries(feedScheduleEntries: [FeedScheduleEntry]) {
-        self.feedScheduleEntries = feedScheduleEntries
+    init(serverProfile: ServerProfile?) {
+        self.serverProfile = serverProfile
+        // Initial load is now handled by the View via .task,
+        // but we can keep it here if desired.
     }
     
-    @MainActor func loadData() {
-        guard
-            let serverProfile = self.serverProfile
-        else {
-            print ("FeedScheduleGetEntries: Invalid server profile.")
+    /// Conformance to FeedScheduleEntriesProvider protocol
+    func loadData() async {
+        guard let serverProfile = self.serverProfile else {
+            print("FeedScheduleGetEntries: Invalid server profile.")
             return
         }
-        GetData().decoded([FeedStringScheduleEntry].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempFeedScheduleEntries = [FeedScheduleEntry]()
-
-            let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-
-            for stringSample in data {
-                tempFeedScheduleEntries.append(FeedScheduleEntry(feedStringScheduleEntry: stringSample, dateFormatter: dateFormatter))
-            }
-            //print("FeedScheduleGetEntries: Retrieved \(tempFeedScheduleEntries.count) entries.")
-            Task {
-                self.setFeedScheduleEntries(feedScheduleEntries: tempFeedScheduleEntries)
-            }
+        
+        do {
+            // Updated to use the centralized api.php with the specific action.
+            // This handles the basic auth and JSON decoding automatically.
+            let fetchedData = try await GetData().decodedAsync(
+                [FeedScheduleEntry].self,
+                serverProfile: serverProfile,
+                action: "load_feed_schedule"
+            )
+            
+            self.feedScheduleEntries = fetchedData
+            
+        } catch {
+            print("FeedScheduleGetEntries: Error loading data: \(error)")
         }
-    }
-    
-    init(serverProfile: ServerProfile?) {
-        self.feedScheduleEntries = [FeedScheduleEntry]()
-        self.serverProfile = serverProfile
-                
-        loadData()
     }
 }

@@ -6,11 +6,17 @@
 //
 
 import Foundation
+import CoreData
 
 protocol ServerProfileDataProvider: ObservableObject {
-    nonisolated var serverProfileSelection: ServerProfile? { get set }
-
-    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?)
+    var serverProfileSelection: ServerProfile? { get set }
     
+    // Core Data Management
+    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool)
+    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool)
+    func deleteProfile(_ profile: ServerProfile)
+    
+    // Selection Logic
+    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?)
     func isDefaultProfile(serverProfile: ServerProfile) -> Bool
 }

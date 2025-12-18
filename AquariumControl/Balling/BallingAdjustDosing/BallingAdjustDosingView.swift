@@ -7,40 +7,79 @@
 
 import SwiftUI
 
-struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+struct BallingAdjustDosingView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Binding var ballingSetVal: BallingSetVal
-    @State private var showExecutionAlertNotification = Bool(false)
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @EnvironmentObject var serverProfileData: ViewModel
+    
+    // New state to manage UI feedback
+    @State private var isSaving = false
+    @State private var showSuccessAlert = false
+    @State private var errorMessage: String?
+    @State private var showErrorAlert = false
 
     var body: some View {
-        VStack {
+        VStack(spacing: 20) {
             Text("Balling Mineral Dosing Configuration")
-                .font(.title)
-                .padding()
                 .font(.title2)
+                .padding(.top)
+
             Text(ballingSetVal.label)
-                .fontWeight(.bold)
+                .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-            VStack {
-                let dosingVolumeString = String(format: "%.2f", ballingSetVal.dosingVolume)
-                Text("Dosing Volume (ml/h): \(dosingVolumeString)")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Slider(value: $ballingSetVal.dosingVolume, in: 0.0...5.0)
+                .padding(.horizontal)
+
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Dosing Volume: \(ballingSetVal.dosingVolume, specifier: "%.2f") ml/h")
+                
+                Slider(value: $ballingSetVal.dosingVolume, in: 0.0...5.0) {
+                    Text("Dosing Volume") // Accessibility label
+                }
             }
             .padding()
-            Button("Set new value")
-            {
-                _ = BallingPostData(serverProfile: serverProfileData.serverProfileSelection, ballingSetVal: ballingSetVal)
-                showExecutionAlertNotification = true
+
+            Button {
+                saveDosingConfiguration()
+            } label: {
+                if isSaving {
+                    ProgressView()
+                        .padding(.horizontal)
+                } else {
+                    Text("Set new value")
+                }
             }
-            .buttonStyle(.bordered)
-            .alert("Updated Balling dosing control parameters", isPresented: $showExecutionAlertNotification) {
-                // giving feedback to user that something happened
-                Button("OK", role: .cancel) { }
-            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSaving) // Prevent double-tapping
         }
         .padding()
+        // Success Alert
+        .alert("Success", isPresented: $showSuccessAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("Updated Balling dosing control parameters.")
+        }
+        // Error Alert
+        .alert("Error", isPresented: $showErrorAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(errorMessage ?? "Unknown error occurred.")
+        }
+    }
+    
+    private func saveDosingConfiguration() {
+        isSaving = true
+        Task {
+            do {
+                try await BallingDosingService.updateDosing(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    ballingSetVal: ballingSetVal
+                )
+                showSuccessAlert = true
+            } catch {
+                errorMessage = "Failed to update: \(error.localizedDescription)"
+                showErrorAlert = true
+            }
+            isSaving = false
+        }
     }
 }
 

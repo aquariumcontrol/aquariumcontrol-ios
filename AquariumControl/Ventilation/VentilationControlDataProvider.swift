@@ -7,8 +7,11 @@
 
 import Foundation
 
+@MainActor
 protocol VentilationControlDataProvider: ObservableObject {
-    @MainActor var ventilationSwitchOnTemp: Double { get set }
-    @MainActor var ventilationSwitchOffTemp: Double { get set }
-    @MainActor var ventilationControlData: [VentilationControlData] { get }
+    var ventilationSwitchOnTemp: Double { get set }
+    var ventilationSwitchOffTemp: Double { get set }
+    var ventilationControlData: [VentilationControlData] { get }
+    
+    func loadData() async
 }

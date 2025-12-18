@@ -1,5 +1,5 @@
 //
-//  OverviewData.swift
+//  SummaryData.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.07.23.
@@ -9,52 +9,85 @@ import Foundation
 
 struct SummaryData: Codable {
     
-    let timestamp: String
-    let tempWater: String
-    let tempWaterFiltered: String
-    let pH: String
-    let pHFiltered: String
-    let conductivity: String
-    let conductivityFiltered: String
+    let timestamp: Date
+    let tempWater: Double
+    let tempWaterFiltered: Double
+    let pH: Double
+    let pHFiltered: Double
+    let conductivity: Double
+    let conductivityFiltered: Double
     let tankLevelSwitch: String
-    let surfaceVentilation: String
-    let tempAmbient: String
-    let humidityAmbient: String
-    let heating: String
+    let surfaceVentilation: Bool
+    let tempAmbient: Double
+    let humidityAmbient: Double
+    let heating: Bool
+
+    // MARK: - Display Helpers
+    
+    var heatingStateString: String {
+        return heating ? "ON" : "OFF"
+    }
+    
+    var ventilationStateString: String {
+        return surfaceVentilation ? "ON" : "OFF"
+    }
+    
+    // Map JSON keys (camelCase from api.php)
+    enum CodingKeys: String, CodingKey {
+        case timestamp
+        case tempWater
+        case tempWaterFiltered
+        case pH
+        case pHFiltered
+        case conductivity
+        case conductivityFiltered
+        case tankLevelSwitch
+        case surfaceVentilation
+        case tempAmbient
+        case humidityAmbient
+        case heating
+    }
 
     init(from decoder: Decoder) throws {
-        var container = try decoder.unkeyedContainer()
-        timestamp = try container.decode(String.self)
-        tempWater = try container.decode(String.self)
-        tempWaterFiltered = try container.decode(String.self)
-        pH = try container.decode(String.self)
-        pHFiltered = try container.decode(String.self)
-        conductivity = try container.decode(String.self)
-        conductivityFiltered = try container.decode(String.self)
-        tankLevelSwitch = try container.decode(String.self)
-        surfaceVentilation = try container.decode(String.self)
-        tempAmbient = try container.decode(String.self)
-        humidityAmbient = try container.decode(String.self)
-        heating = try container.decode(String.self)
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        // Helper to safely decode Double/String -> Double
+        func decodeDouble(_ key: CodingKeys) -> Double {
+            if let val = try? container.decode(Double.self, forKey: key) { return val }
+            if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
+            return 0.0
+        }
+        
+        // Helper to safely decode Bool/String/Int -> Bool
+        func decodeBool(_ key: CodingKeys) -> Bool {
+            if let val = try? container.decode(Bool.self, forKey: key) { return val }
+            if let intVal = try? container.decode(Int.self, forKey: key) { return intVal != 0 }
+            if let strVal = try? container.decode(String.self, forKey: key) {
+                return (strVal == "1" || strVal.lowercased() == "true" || strVal == "ON")
+            }
+            return false
+        }
+        
+        self.timestamp = {
+            let str = try? container.decode(String.self, forKey: .timestamp)
+            return DateFormatter.defaultDisplayFormatter.date(from: str ?? "") ?? Date()
+        }()
+        
+        self.tempWater = decodeDouble(.tempWater)
+        self.tempWaterFiltered = decodeDouble(.tempWaterFiltered)
+        self.pH = decodeDouble(.pH)
+        self.pHFiltered = decodeDouble(.pHFiltered)
+        self.conductivity = decodeDouble(.conductivity)
+        self.conductivityFiltered = decodeDouble(.conductivityFiltered)
+        self.tankLevelSwitch = (try? container.decode(String.self, forKey: .tankLevelSwitch)) ?? "NA"
+        self.surfaceVentilation = decodeBool(.surfaceVentilation)
+        self.tempAmbient = decodeDouble(.tempAmbient)
+        self.humidityAmbient = decodeDouble(.humidityAmbient)
+        self.heating = decodeBool(.heating)
     }
     
-    init() {
-        timestamp = "NA"
-        tempWater = "NA"
-        tempWaterFiltered = "NA"
-        pH = "NA"
-        pHFiltered = "NA"
-        conductivity = "NA"
-        conductivityFiltered = "NA"
-        tankLevelSwitch = "NA"
-        surfaceVentilation = "NA"
-        tempAmbient = "NA"
-        humidityAmbient = "NA"
-        heating = "NA"
-    }
-    
-    init(timestamp: String, tempWater: String, tempWaterFiltered: String, pH: String, pHFiltered: String, conductivity: String, conductivityFiltered: String, tankLevelSwitch: String, surfaceVentilation: String, tempAmbient: String, humidityAmbient: String, heating: String) {
-        // initializer used for mock data
+    // Default / Mock Init
+    init(timestamp: Date = Date(), tempWater: Double = 0, tempWaterFiltered: Double = 0, pH: Double = 0, pHFiltered: Double = 0, conductivity: Double = 0, conductivityFiltered: Double = 0, tankLevelSwitch: String = "NA", surfaceVentilation: Bool = false, tempAmbient: Double = 0, humidityAmbient: Double = 0, heating: Bool = false) {
         self.timestamp = timestamp
         self.tempWater = tempWater
         self.tempWaterFiltered = tempWaterFiltered
@@ -69,4 +102,3 @@ struct SummaryData: Codable {
         self.heating = heating
     }
 }
-

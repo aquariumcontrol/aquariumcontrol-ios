@@ -7,41 +7,37 @@
 
 import Foundation
 
-@MainActor class FeedProfileGetData : FeedProfileDataProvider {
-    @Published var feedProfileStringData: [FeedStringProfile]
-    @Published var feedProfileData: [any FeedProfileProvider]
-
-    private let subPage = "getFeedProfiles.php"
+@MainActor
+class FeedProfileGetData: FeedProfileDataProvider {
+    
+    @Published var feedProfileData: [FeedProfile] = []
+    
     private let serverProfile: ServerProfile?
     
-    func setFeedProfileData(feedProfileData: [FeedProfile]) {
-        self.feedProfileData = feedProfileData
+    init(serverProfile: ServerProfile?) {
+        self.serverProfile = serverProfile
     }
     
-    func loadData() {
-        guard
-            let serverProfile = self.serverProfile
-        else {
-            print ("FeedProfileGetData: Invalid server profile.")
+    func loadData() async {
+        guard let serverProfile = self.serverProfile else {
+            print("FeedProfileGetData: Invalid server profile.")
             return
         }
-        GetData().decoded([FeedStringProfile].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempFeedProfileData = [FeedProfile]()
-                        
-            for stringSample in data {
-                tempFeedProfileData.append(FeedProfile(feedStringProfile: stringSample))
-            }
-            Task {
-                self.setFeedProfileData(feedProfileData: tempFeedProfileData)
-            }
+        
+        do {
+            // Updated call to match the API structure:
+            // 1. subPage defaults to "api.php" inside GetData
+            // 2. We pass the specific action "load_feed_profiles"
+            let fetchedData = try await GetData().decodedAsync(
+                [FeedProfile].self,
+                serverProfile: serverProfile,
+                action: "load_feed_profiles"
+            )
+            
+            self.feedProfileData = fetchedData
+            
+        } catch {
+            print("FeedProfileGetData: Error loading data: \(error)")
         }
-    }
-    
-    init(serverProfile: ServerProfile?) {
-        self.feedProfileStringData = [FeedStringProfile]()
-        self.serverProfile = serverProfile
-        self.feedProfileData = [any FeedProfileProvider]()
-        loadData()
     }
 }

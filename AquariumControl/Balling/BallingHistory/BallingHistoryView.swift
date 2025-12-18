@@ -7,67 +7,45 @@
 
 import SwiftUI
 
-struct BallingHistoryView<ViewModelBallingHistory>: View where ViewModelBallingHistory: BallingHistoryDataProvider {
+struct BallingHistoryView<ViewModel>: View where ViewModel: BallingHistoryDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var ballingHistoryGetData: ViewModelBallingHistory
+    @ObservedObject var ballingHistoryGetData: ViewModel
     let scope: HistoryScope
-    let dateFormatter: DateFormatter
-    
-    func getScopeText(scope: HistoryScope)->String {
-        switch (scope) {
-        case HistoryScope.Day: return " last 24h"
-        case HistoryScope.Week: return " last 7d"
+       
+    var scopeText: String {
+        switch scope {
+        case .Day: return " last 24h"
+        case .Week: return " last 7d"
         }
     }
     
     var body: some View {
         VStack {
-            Text("Balling Events of last \(getScopeText(scope: scope))").font(.headline)
+            Text("Balling Events of last \(scopeText)")
+                .font(.headline)
+            
             List {
                 ForEach(ballingHistoryGetData.ballingHistoryData) { ballingEvent in
-                    Text("\(dateFormatter.string(from: ballingEvent.timestamp)): \(ballingEvent.dosingVolume, specifier: "%.2f")ml \(ballingEvent.label)")
+                    HStack {
+                        Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                        Text("\(ballingEvent.dosingVolume, specifier: "%.2f")ml")
+                        Text(ballingEvent.label)
+                    }
                 }
             }
         }
+        .task {
+            // Load on appear
+            await ballingHistoryGetData.loadData()
+        }
         .refreshable {
-            if let serverProfile = serverProfileData.serverProfileSelection {
-                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
-                serverProfileData.serverProfileSelection = nil
-                serverProfileData.serverProfileSelection = serverProfile
-            }
+            // Pull to refresh
+            await ballingHistoryGetData.loadData()
         }
     }
     
-    init(ballingHistoryGetData: ViewModelBallingHistory, scope: HistoryScope) {
-        dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+    init(ballingHistoryGetData: ViewModel, scope: HistoryScope) {
         self.ballingHistoryGetData = ballingHistoryGetData
         self.scope = scope
     }
 }
-
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
-import PreviewSnapshots
-
-struct BallingHistory_Previews: PreviewProvider {
-    static var previews: some View {
-        snapshots.previews.previewLayout(.sizeThatFits)
-    }
-    
-    static var snapshots: PreviewSnapshots<BallingHistoryPreviewState> {
-        PreviewSnapshots(
-            configurations: [
-                .init(name: "BallingHistory - standard", state: BallingHistoryPreviewState())
-            ],
-            configure: { state in
-                BallingHistoryView(ballingHistoryGetData: state.ballingHistoryGetData, scope: state.historyScope)
-            }
-        )
-    }
-    
-    struct BallingHistoryPreviewState {
-        var ballingHistoryGetData = BallingHistoryMockData()
-        var historyScope = HistoryScope.Day
-    }
-}
-#endif

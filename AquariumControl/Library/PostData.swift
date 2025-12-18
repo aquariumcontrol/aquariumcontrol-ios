@@ -4,113 +4,94 @@
 //
 //  Created by Uwe Martin on 22.08.23.
 //
-// inspired by https://stackoverflow.com/questions/26364914/http-request-in-swift-with-post-method
 
 import Foundation
 
-enum PostLabel: String {
-    case user = "username"
-    case password = "password"
-}
-
-class PostData: ObservableObject {
-    let apiVersion = "v01"
+enum PostData {
     
-    init(serverProfile: ServerProfile?, subPage: String, additionalParameters: [String: String]?, completionHandler: @escaping () -> (Void)) {
-        guard
-            let serverProfile = serverProfile
-        else {
-            print ("PostData: Invalid server profile.")
-            return
-        }
-
-        // encode additional parameters in URL
-        var subPageWithAddParams = subPage
-        if (additionalParameters != nil) {
-            subPageWithAddParams = subPageWithAddParams + "?"
-            for additionalParameter in additionalParameters! {
-                subPageWithAddParams = subPageWithAddParams + "\(additionalParameter.key)=\(additionalParameter.value)&"
-            }
-        }
-
-        if let url = URL(string: "http://\(serverProfile.serverAddress!):\(serverProfile.port)/aquarium-web/api/\(apiVersion)/\(subPageWithAddParams)") {
-            var request = URLRequest(url: url)
-            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-            request.setValue("application/json", forHTTPHeaderField: "Accept")
-            request.httpMethod = "POST"
-            
-            // get base parameters (unwrapping)
-            let userName = serverProfile.userName ?? "anonymous"
-            let passWord = serverProfile.passWord ?? "password"
-            
-            // setup dictionary with base parameters
-            let parameters: [String: String] = [
-                PostLabel.user.rawValue: userName,
-                PostLabel.password.rawValue: passWord
-            ]
-                        
-            request.httpBody = parameters.percentEncoded()
-            
-            let task = URLSession.shared.dataTask(with: request) { data, response, error in
-                guard
-                    //let data = data,
-                    let response = response as? HTTPURLResponse,
-                    error == nil
-                else {                                                               // check for fundamental networking error
-                    print("error", error ?? URLError(.badServerResponse))
-                    return
-                }
-                
-                guard (200 ... 299) ~= response.statusCode else {                    // check for http errors
-                    print("PostData: statusCode should be 2xx, but is \(response.statusCode)")
-                    print("PostData: response = \(response)")
-                    return
-                }
-                
-                completionHandler()
-                
-                // postprocessing of data only necessary for debugging purposes
-                // let responseString = String(data: data!, encoding: .utf8)
-                // print("PostData: server responded with: \(responseString ?? "<empty String>")")
-            }
-            
-            task.resume()
-        } else {
-            print("PostData: failed to create URL")
-        }
+    static let apiVersion = "v01"
+    
+    enum PostError: Error {
+        case invalidProfile
+        case invalidURL
+        case encodingError
+        case httpError(statusCode: Int)
+        case noResponse
     }
-}
 
-struct ResponseObject<T: Decodable>: Decodable {
-    let form: T    // often the top level key is `data`, but in the case of https://httpbin.org, it echos the submission under the key `form`
-}
-
-/*
-struct Foo: Decodable {
-    let id: String
-    let name: String
-}
-*/
-
-extension Dictionary {
-    func percentEncoded() -> Data? {
-        map { key, value in
-            let escapedKey = "\(key)".addingPercentEncoding(withAllowedCharacters: .urlQueryValueAllowed) ?? ""
-            let escapedValue = "\(value)".addingPercentEncoding(withAllowedCharacters: .urlQueryValueAllowed) ?? ""
-            return escapedKey + "=" + escapedValue
-        }
-        .joined(separator: "&")
-        .data(using: .utf8)
-    }
-}
-
-extension CharacterSet {
-    static let urlQueryValueAllowed: CharacterSet = {
-        let generalDelimitersToEncode = ":#[]@" // does not include "?" or "/" due to RFC 3986 - Section 3.4
-        let subDelimitersToEncode = "!$&'()*+,;="
+    /// Sends a POST request compatible with the new api.php (JSON Body + Basic Auth)
+    /// - Parameters:
+    ///   - serverProfile: The server configuration (host, port, user, pass)
+    ///   - subPage: The API file (default "api.php")
+    ///   - action: The value for the `?action=` query parameter (e.g. "update_balling_set_vals")
+    ///   - parameters: Dictionary of values to be sent as the JSON body
+    static func send(
+        serverProfile: ServerProfile,
+        subPage: String = "api.php",
+        action: String,
+        parameters: [String: Any]
+    ) async throws {
         
-        var allowed: CharacterSet = .urlQueryAllowed
-        allowed.remove(charactersIn: "\(generalDelimitersToEncode)\(subDelimitersToEncode)")
-        return allowed
-    }()
+        // 1. Validate Profile
+        guard let address = serverProfile.serverAddress, !address.isEmpty else {
+            print("PostData: Invalid server profile.")
+            throw PostError.invalidProfile
+        }
+        
+        // 2. Build URL with Query Parameter for Action
+        // The API routes requests based on ?action=...
+        var components = URLComponents()
+        components.scheme = "http"
+        components.host = address
+        components.port = Int(serverProfile.port)
+        components.path = "/aquarium-web/api/\(apiVersion)/\(subPage)"
+        components.queryItems = [URLQueryItem(name: "action", value: action)]
+        
+        guard let url = components.url else {
+            print("PostData: Failed to create URL")
+            throw PostError.invalidURL
+        }
+        
+        // 3. Configure Request Headers
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type") //
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        
+        // 4. Add Basic Authentication
+        // The API checks PHP_AUTH_USER which requires the Authorization header
+        let userName = serverProfile.userName ?? "anonymous"
+        let passWord = serverProfile.passWord ?? "password"
+        let loginString = "\(userName):\(passWord)"
+        
+        if let loginData = loginString.data(using: .utf8) {
+            let base64LoginString = loginData.base64EncodedString()
+            request.setValue("Basic \(base64LoginString)", forHTTPHeaderField: "Authorization")
+        }
+        
+        // 5. Serialize Parameters to JSON Body
+        // The API reads parameters via json_decode(file_get_contents('php://input'))
+        do {
+            let jsonData = try JSONSerialization.data(withJSONObject: parameters, options: [])
+            request.httpBody = jsonData
+        } catch {
+            print("PostData: Failed to encode parameters to JSON")
+            throw PostError.encodingError
+        }
+        
+        // 6. Execute Request
+        let (_, response) = try await URLSession.shared.data(for: request)
+        
+        // 7. Validate HTTP Status
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw PostError.noResponse
+        }
+        
+        if !(200...299).contains(httpResponse.statusCode) {
+            print("PostData: HTTP Error \(httpResponse.statusCode)")
+            throw PostError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        // Success
+    }
 }

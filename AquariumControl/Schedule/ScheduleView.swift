@@ -10,73 +10,109 @@ import SwiftUI
 struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
     @ObservedObject var scheduleGetData: ViewModel
-    @State private var showExecutionAlertNotification = Bool(false)
+    
+    // UI State
+    @State private var isSaving = false
+    @State private var activeAlert: ActiveAlert?
+    
+    enum ActiveAlert: Identifiable {
+        case success
+        case error(String)
+        var id: String {
+            switch self {
+            case .success: return "success"
+            case .error(let msg): return msg
+            }
+        }
+    }
 
     init(scheduleGetData: ViewModel) {
         self.scheduleGetData = scheduleGetData
-    }  
+    }
     
     var body: some View {
-        VStack {
+        VStack(spacing: 15) {
             Text("Schedule")
                 .font(.headline)
             Text("Time limitation for device actuation")
                 .font(.caption)
-            if (scheduleGetData.scheduleData.isEmpty) {
-                Text("Error: Could not retrieve schedule values.")
-            }
-            else {
-                VStack {
-                    VStack {
-                        Text("Balling mineral dosing")
-                        RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleBalling.startTime, sliderStopTime: $scheduleGetData.scheduleBalling.stopTime)
-                        Toggle("Activate limitation", isOn: $scheduleGetData.scheduleBalling.isActive)
+                .foregroundColor(.secondary)
+            
+            if scheduleGetData.scheduleData.isEmpty {
+                Text("Loading or No Data...")
+                    .foregroundColor(.secondary)
+                    .padding()
+            } else {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        // Balling
+                        ScheduleItemView(title: "Balling mineral dosing", data: $scheduleGetData.scheduleBalling)
+                        
+                        // Refill
+                        ScheduleItemView(title: "Refill control", data: $scheduleGetData.scheduleRefill)
+                        
+                        // Ventilation
+                        ScheduleItemView(title: "Ventilation control", data: $scheduleGetData.scheduleVentilation)
+                        
+                        // Heating
+                        ScheduleItemView(title: "Heating control", data: $scheduleGetData.scheduleHeating)
                     }
                     .padding()
-                    .border(.primary)
-                    VStack {
-                        Text("Refill control")
-                        RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleRefill.startTime, sliderStopTime: $scheduleGetData.scheduleRefill.stopTime)
-                        Toggle("Activate limitation", isOn: $scheduleGetData.scheduleRefill.isActive)
-                    }
-                    .padding()
-                    .border(.primary)
-                    VStack {
-                        Text("Ventilation control")
-                        RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleVentilation.startTime, sliderStopTime: $scheduleGetData.scheduleVentilation.stopTime)
-                        Toggle("Activate limitation", isOn: $scheduleGetData.scheduleVentilation.isActive)
-                    }
-                    .padding()
-                    .border(.primary)
-                    VStack {
-                        Text("Heating control")
-                        RangedTimeSliderView(sliderStartTime: $scheduleGetData.scheduleHeating.startTime, sliderStopTime: $scheduleGetData.scheduleHeating.stopTime)
-                        Toggle("Activate limitation", isOn: $scheduleGetData.scheduleHeating.isActive)
-                    }
-                    .padding()
-                    .border(.primary)
-                }
-                .onTapGesture(count: 2) {
-                    if let serverProfile = serverProfileData.serverProfileSelection {
-                        // Force a refresh of ScheduleGetData
-                        serverProfileData.serverProfileSelection = nil
-                        serverProfileData.serverProfileSelection = serverProfile
-                    }
                 }
             }
-            Button("Update schedule") {
-                _ = SchedulePostData(serverProfile: serverProfileData.serverProfileSelection, ballingScheduleData: scheduleGetData.scheduleBalling, refillScheduleData: scheduleGetData.scheduleRefill, ventilationScheduleData: scheduleGetData.scheduleVentilation, heatingScheduleData: scheduleGetData.scheduleHeating)
-                showExecutionAlertNotification = true
+            
+            Button {
+                updateSchedule()
+            } label: {
+                if isSaving {
+                    ProgressView()
+                } else {
+                    Text("Update schedule")
+                }
             }
-            .buttonStyle(.bordered)
-            .alert("Updated schedule", isPresented: $showExecutionAlertNotification) {
-                // giving feedback to user that something happened
-                Button("OK", role: .cancel) { }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSaving || scheduleGetData.scheduleData.isEmpty)
+            .padding(.bottom)
+        }
+        .alert(item: $activeAlert) { alert in
+            switch alert {
+            case .success:
+                return Alert(title: Text("Success"), message: Text("Schedule updated successfully."), dismissButton: .default(Text("OK")))
+            case .error(let msg):
+                return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
             }
         }
-        .padding()
+        .task {
+            await scheduleGetData.loadData()
+        }
+        .refreshable {
+            await scheduleGetData.loadData()
+        }
+    }
+    
+    private func updateSchedule() {
+        isSaving = true
+        Task {
+            do {
+                try await ScheduleService.updateSchedule(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    balling: scheduleGetData.scheduleBalling,
+                    refill: scheduleGetData.scheduleRefill,
+                    ventilation: scheduleGetData.scheduleVentilation,
+                    heating: scheduleGetData.scheduleHeating
+                )
+                activeAlert = .success
+                // Refresh to confirm changes
+                await scheduleGetData.loadData()
+            } catch {
+                activeAlert = .error(error.localizedDescription)
+            }
+            isSaving = false
+        }
     }
 }
+
+
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots

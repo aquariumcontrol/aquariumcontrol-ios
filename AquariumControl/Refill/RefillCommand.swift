@@ -7,8 +7,8 @@
 
 import Foundation
 
-enum RefillCommand {
-    case ResetErrors
-    case Start
-    case Stop
+enum RefillCommand: String {
+    case ResetErrors = "reset"
+    case Start = "start"
+    case Stop = "stop"
 }

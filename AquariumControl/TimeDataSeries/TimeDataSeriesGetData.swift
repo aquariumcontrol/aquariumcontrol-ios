@@ -1,5 +1,5 @@
 //
-//  OverviewGetData.swift
+//  TimeDataSeriesGetData.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 06.08.23.
@@ -10,64 +10,50 @@ import Foundation
 @MainActor class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
     @Published var displayData: TimeDataSeries
     
-    func setDisplayData(displayData: TimeDataSeries) {
-        self.displayData = displayData
-    }
-
-    init(serverProfile : ServerProfile) {
+    private let serverProfile: ServerProfile?
+    
+    init(serverProfile: ServerProfile?) {
+        self.serverProfile = serverProfile
         self.displayData = TimeDataSeries()
+    }
+    
+    func loadData() async {
+        guard let serverProfile = serverProfile else { return }
+        
+        // Calculate Time Window (Last 24h)
         let dateNow = Date()
-        let date24hAgo = Calendar.current.date(byAdding: .day, value: -1, to: dateNow)
+        let date24hAgo = Calendar.current.date(byAdding: .day, value: -1, to: dateNow) ?? dateNow
+        
         let dateFormatter = DateFormatter()
-        let timeFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
+        let timeFormatter = DateFormatter()
         timeFormatter.dateFormat = "HH:mm:ss"
         
-        let dateString24hAgo = dateFormatter.string(from: date24hAgo!)
-        let timeString       = timeFormatter.string(from: date24hAgo!)
-        let dateStringNow    = dateFormatter.string(from: dateNow)
+        // Build Parameters for getDataStartStop.php
+        let parameters: [String: String] = [
+            "startdate": dateFormatter.string(from: date24hAgo),
+            "starttime": timeFormatter.string(from: date24hAgo),
+            "stopdate": dateFormatter.string(from: dateNow),
+            "stoptime": timeFormatter.string(from: dateNow),
+            "resolution": "day"
+        ]
         
-        let subPageString = "getDataStartStop.php?startdate=\(dateString24hAgo)&starttime=\(timeString)&stopdate=\(dateStringNow)&stoptime=\(timeString)&resolution=day"
-        //print("DisplayGetData: subPageString=\(subPageString)")
-        
-        GetData().decoded([TimeDataSeriesStringSample].self, serverProfile: serverProfile, subPage: subPageString) {
-            data in
-            var humidityDataSeries=[HumidityDataPoint]()
-            var ambientTemperatureDataSeries=[TemperatureDataPoint]()
-            var temperatureDataSeries=[TemperatureDataPoint]()
-            var temperatureFilteredDataSeries=[TemperatureDataPoint]()
-            var surfaceVentilationDataSeries=[OnOffDataPoint]()
-            var refillInProgressDataSeries=[OnOffDataPoint]()
-            var pHDataSeries=[pHDataPoint]()
-            var pHFilteredDataSeries=[pHDataPoint]()
-            var conductivityDataSeries=[ConductivityDataPoint]()
-            var conductivityFilteredDataSeries=[ConductivityDataPoint]()
-            var conductivityFilteredCompensatedDataSeries=[ConductivityDataPoint]()
-            var mainTankLevelSwitchPositionDataSeries=[OnOffDataPoint]()
-            var heaterDataSeries=[OnOffDataPoint]()
-            let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-            for stringSample in data {
-                let displayDataSample = TimeDataSeriesSample(displayDataStringSample: stringSample, dateFormatter: dateFormatter)
-                
-                humidityDataSeries.append(HumidityDataPoint(date: displayDataSample.timestamp, humidity: displayDataSample.humidityAmbient))
-                ambientTemperatureDataSeries.append(TemperatureDataPoint(date: displayDataSample.timestamp, temperature: displayDataSample.temperatureAmbient))
-                temperatureDataSeries.append(TemperatureDataPoint(date: displayDataSample.timestamp, temperature: displayDataSample.temperature))
-                temperatureFilteredDataSeries.append(TemperatureDataPoint(date: displayDataSample.timestamp, temperature: displayDataSample.temperatureFiltered))
-                surfaceVentilationDataSeries.append(OnOffDataPoint(date: displayDataSample.timestamp, isOn: displayDataSample.surfaceVentilation))
-                pHDataSeries.append(pHDataPoint(date: displayDataSample.timestamp, pH: displayDataSample.pH))
-                pHFilteredDataSeries.append(pHDataPoint(date: displayDataSample.timestamp, pH: displayDataSample.pHFiltered))
-                conductivityDataSeries.append(ConductivityDataPoint(date: displayDataSample.timestamp, conductivity: displayDataSample.conductivity))
-                conductivityFilteredDataSeries.append(ConductivityDataPoint(date: displayDataSample.timestamp, conductivity: displayDataSample.conductivityFiltered))
-                conductivityFilteredCompensatedDataSeries.append(ConductivityDataPoint(date: displayDataSample.timestamp, conductivity: displayDataSample.conductivityFilteredCompensated))
-                mainTankLevelSwitchPositionDataSeries.append(OnOffDataPoint(date: displayDataSample.timestamp, isOn: displayDataSample.mainTankLevel))
-                heaterDataSeries.append(OnOffDataPoint(date: displayDataSample.timestamp, isOn: displayDataSample.heater))
-                refillInProgressDataSeries.append(OnOffDataPoint(date: displayDataSample.timestamp, isOn: displayDataSample.refillInProgress))
-            }
-            let displayData = TimeDataSeries(humidityDataSeries: humidityDataSeries, ambientTemperatureDataSeries: ambientTemperatureDataSeries, temperatureDataSeries: temperatureDataSeries, temperatureFilteredDataSeries: temperatureFilteredDataSeries, surfaceVentilationDataSeries: surfaceVentilationDataSeries, refillInProgressDataSeries: refillInProgressDataSeries, pHDataSeries: pHDataSeries, pHFilteredDataSeries: pHFilteredDataSeries, conductivityDataSeries: conductivityDataSeries, conductivityFilteredDataSeries: conductivityFilteredDataSeries, conductivityFilteredCompensatedDataSeries: conductivityFilteredCompensatedDataSeries, mainTankLevelSwitchPositionDataSeries: mainTankLevelSwitchPositionDataSeries, heaterDataSeries: heaterDataSeries)
-            Task {
-                self.setDisplayData(displayData: displayData)
-            }
+        do {
+            // Fetch Raw Data
+            // Note: subPage is "getDataStartStop.php". The previous code put params in URL,
+            // but our new GetData supports a 'parameters' dictionary.
+            let rawData = try await GetData().decodedAsync(
+                [TimeDataSeriesRawSample].self,
+                serverProfile: serverProfile,
+                subPage: "getDataStartStop.php", //
+                parameters: parameters
+            )
+            
+            // Process into Charts
+            self.displayData = TimeDataSeries(rawSamples: rawData)
+            
+        } catch {
+            print("TimeDataSeriesGetData: Error loading data: \(error)")
         }
     }
 }

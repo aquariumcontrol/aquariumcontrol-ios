@@ -7,41 +7,103 @@
 
 import SwiftUI
 
+//
+//  HeatingControlView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 30.09.23.
+//
+
+import SwiftUI
+
 struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @State private var showExecutionAlertNotification = Bool(false)
     @ObservedObject var heatingGetControlData: ViewModel
-
+    
+    // UI State
+    @State private var isSaving = false
+    @State private var activeAlert: ActiveAlert?
+    
     let sliderMinVal = Double(20.0)
     let sliderMaxVal = Double(30.0)
     
-    var body: some View {
-        VStack {
-            Text("Heating control")
-                .font(.headline)
-            if (heatingGetControlData.heatingControlData.isEmpty) {
-                Text("Error: Could not retrieve set values.")
-            }
-            else {
-                let heatingSwitchOffTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOffTemp)
-                let heatingSwitchOnTempString = String(format: "%.1f", heatingGetControlData.heatingSwitchOnTemp)
-                Text("Switch off temperature=\(heatingSwitchOffTempString)°C")
-                Text("Switch on temperature=\(heatingSwitchOnTempString)°C")
-                RangedValueSliderView(sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp, sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp, sliderMinVal: sliderMinVal, sliderMaxVal: sliderMaxVal)
-                    .frame(height: CGFloat(100.0))
-            }
-            Button("Update heating control parameter") {
-                _ = HeatingControlPostData(serverProfile: serverProfileData.serverProfileSelection, heatingSwitchOffTemp: heatingGetControlData.heatingSwitchOffTemp, heatingSwitchOnTemp: heatingGetControlData.heatingSwitchOnTemp)
-                showExecutionAlertNotification = true
-            }
-            .buttonStyle(.bordered)
-            .padding()
-            .alert("Updated heating control parameters", isPresented: $showExecutionAlertNotification) {
-                // giving feedback to user that something happened
-                Button("OK", role: .cancel) { }
+    enum ActiveAlert: Identifiable {
+        case success
+        case error(String)
+        var id: String {
+            switch self {
+            case .success: return "success"
+            case .error(let msg): return msg
             }
         }
-        .border(.primary)
+    }
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Heating control")
+                .font(.headline)
+            
+            if heatingGetControlData.heatingControlData.isEmpty {
+                Text("Error: Could not retrieve set values.")
+                    .foregroundColor(.secondary)
+            } else {
+                VStack(spacing: 5) {
+                    Text("Switch off temperature = \(heatingGetControlData.heatingSwitchOffTemp, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(heatingGetControlData.heatingSwitchOnTemp, specifier: "%.1f")°C")
+                }
+                
+                RangedValueSliderView(
+                    sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp,
+                    sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp,
+                    sliderMinVal: sliderMinVal,
+                    sliderMaxVal: sliderMaxVal
+                )
+                .frame(height: 100.0)
+            }
+            
+            Button {
+                updateHeatingParameters()
+            } label: {
+                if isSaving {
+                    ProgressView()
+                } else {
+                    Text("Update heating control parameter")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSaving || heatingGetControlData.heatingControlData.isEmpty)
+        }
+        .padding()
+        .border(.secondary) // Changed from .primary for a softer look
+        .alert(item: $activeAlert) { alert in
+            switch alert {
+            case .success:
+                return Alert(title: Text("Success"), message: Text("Updated heating control parameters."), dismissButton: .default(Text("OK")))
+            case .error(let msg):
+                return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
+            }
+        }
+    }
+    
+    private func updateHeatingParameters() {
+        isSaving = true
+        Task {
+            do {
+                try await HeatingControlService.updateHeatingParameters(
+                    serverProfile: serverProfileData.serverProfileSelection,
+                    switchOnTemp: heatingGetControlData.heatingSwitchOnTemp,
+                    switchOffTemp: heatingGetControlData.heatingSwitchOffTemp
+                )
+                activeAlert = .success
+                
+                // Optionally refresh data to confirm
+                await heatingGetControlData.loadData()
+                
+            } catch {
+                activeAlert = .error(error.localizedDescription)
+            }
+            isSaving = false
+        }
     }
 }
 

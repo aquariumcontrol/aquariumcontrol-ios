@@ -8,46 +8,51 @@
 import Foundation
 
 @MainActor class VentilationGetControlData: VentilationControlDataProvider {
-    @Published var ventilationControlStringData: [VentilationControlStringData]
-    @Published var ventilationControlData: [VentilationControlData]
-    @Published var ventilationSwitchOnTemp: Double
-    @Published var ventilationSwitchOffTemp: Double
+    // Store the list directly
+    @Published var ventilationControlData: [VentilationControlData] = []
     
-    func setVentilationControlData(ventilationControlData: [VentilationControlData]) {
-        self.ventilationControlData = ventilationControlData
-        self.ventilationSwitchOnTemp = ventilationControlData.first!.ventilationSwitchOnTemp
-        self.ventilationSwitchOffTemp = ventilationControlData.first!.ventilationSwitchOffTemp
+    // Computed properties mapped to the first element (or defaults)
+    var ventilationSwitchOnTemp: Double {
+        get { ventilationControlData.first?.ventilationSwitchOnTemp ?? -10.0 }
+        set {
+            if !ventilationControlData.isEmpty {
+                ventilationControlData[0].ventilationSwitchOnTemp = newValue
+            } else {
+                // If empty, creating a placeholder to allow UI binding is optional but tricky.
+                // Usually we wait for data load.
+            }
+        }
+    }
+    
+    var ventilationSwitchOffTemp: Double {
+        get { ventilationControlData.first?.ventilationSwitchOffTemp ?? 10.0 }
+        set {
+            if !ventilationControlData.isEmpty {
+                ventilationControlData[0].ventilationSwitchOffTemp = newValue
+            }
+        }
     }
 
+    private let serverProfile: ServerProfile?
+
     init(serverProfile: ServerProfile?) {
-        guard
-            let serverProfile = serverProfile
-        else {
-            ventilationControlStringData = [VentilationControlStringData]()
-            ventilationControlData = [VentilationControlData]()
-            ventilationSwitchOnTemp = Double(-10.0)
-            ventilationSwitchOffTemp = Double(10.0)
-            print ("VentilationGetControlData: Invalid server profile.")
-            return
-        }
+        self.serverProfile = serverProfile
+    }
+    
+    func loadData() async {
+        guard let serverProfile = serverProfile else { return }
         
-        let subPage = "getVentilationSetVals.php"
-        
-        self.ventilationControlData = [VentilationControlData]()
-        self.ventilationControlStringData = [VentilationControlStringData]()
-        self.ventilationSwitchOnTemp = Double(-10.0)
-        self.ventilationSwitchOffTemp = Double(10.0)
-        
-        GetData().decoded([VentilationControlStringData].self, serverProfile: serverProfile, subPage: subPage) {
-            data in
-            var tempVentilationControlData = [VentilationControlData]()
-                        
-            for stringSample in data {
-                tempVentilationControlData.append(VentilationControlData(ventilationControlStringData: stringSample))
-            }
-            Task {
-                self.setVentilationControlData(ventilationControlData: tempVentilationControlData)
-            }
+        do {
+            // Action: load_ventilation_set_vals
+            let fetchedData = try await GetData().decodedAsync(
+                [VentilationControlData].self,
+                serverProfile: serverProfile,
+                action: "load_ventilation_set_vals"
+            )
+            self.ventilationControlData = fetchedData
+            
+        } catch {
+            print("VentilationGetControlData: Error loading data: \(error)")
         }
     }
 }

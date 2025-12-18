@@ -7,21 +7,29 @@
 
 import Foundation
 
-class BallingHistoryMockData: BallingHistoryDataProvider {
-    var ballingHistoryData: [BallingEvent]
+@MainActor
+class BallingHistoryMockData: ObservableObject, BallingHistoryDataProvider {
+    @Published var ballingHistoryData: [BallingEvent] = []
     
     init() {
+        // Data can be pre-populated or loaded via loadData()
+    }
+    
+    /// Simulates loading data from the API
+    func loadData() async {
         let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "YYYY-MM-dd HH:mm:ss"
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         
-        let date1 = dateFormatter.date(from: "2023-10-15 08:00:00")
-        let date2 = dateFormatter.date(from: "2023-10-15 08:10:00")
-        let date3 = dateFormatter.date(from: "2023-10-15 08:20:00")
+        // Mock timestamps
+        let date1 = dateFormatter.date(from: "2023-10-15 08:00:00") ?? Date()
+        let date2 = dateFormatter.date(from: "2023-10-15 08:10:00") ?? Date()
+        let date3 = dateFormatter.date(from: "2023-10-15 08:20:00") ?? Date()
 
-        ballingHistoryData = [BallingEvent]()
-        
-        ballingHistoryData.append(BallingEvent(timestamp: date1!, pumpId: 1, dosingVolume: 0.5, label: "PvLbl1"))
-        ballingHistoryData.append(BallingEvent(timestamp: date2!, pumpId: 2, dosingVolume: 0.6, label: "PvLbl2"))
-        ballingHistoryData.append(BallingEvent(timestamp: date3!, pumpId: 3, dosingVolume: 0.7, label: "PvLbl3"))
+        // Populate mock data with realistic labels for Balling dosing
+        self.ballingHistoryData = [
+            BallingEvent(timestamp: date1, pumpId: 1, dosingVolume: 0.5, label: "Calcium"),
+            BallingEvent(timestamp: date2, pumpId: 2, dosingVolume: 0.6, label: "Magnesium"),
+            BallingEvent(timestamp: date3, pumpId: 3, dosingVolume: 0.7, label: "KH")
+        ]
     }
 }

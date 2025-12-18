@@ -7,8 +7,11 @@
 
 import Foundation
 
+@MainActor
 protocol HeatingControlDataProvider: ObservableObject {
-    @MainActor var heatingSwitchOnTemp: Double { get set }
-    @MainActor var heatingSwitchOffTemp: Double { get set }
-    @MainActor var heatingControlData: [HeatingControlData] { get }
+    var heatingSwitchOnTemp: Double { get set }
+    var heatingSwitchOffTemp: Double { get set }
+    var heatingControlData: [HeatingControlData] { get }
+    
+    func loadData() async
 }

@@ -10,9 +10,11 @@ import Charts
 
 struct TimeDataSeriesHumidityChartView: View {
     var displayData: TimeDataSeries
+    
     var body: some View {
         VStack {
             Text(displayData.humidityDataSeriesName).font(.headline).bold()
+            
             Chart {
                 ForEach(displayData.humidityDataSeries, id: \.date) { item in
                     LineMark(
@@ -25,16 +27,16 @@ struct TimeDataSeriesHumidityChartView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .stride(by: .hour, count: 4)) { value in
+                AxisMarks(values: .stride(by: .hour, count: 4)) { _ in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.hour())
                 }
             }
-            .chartYAxisLabel("Perct.")
+            .chartYAxisLabel("Percent")
             .chartForegroundStyleScale([displayData.humidityDataSeriesName: Color.blue])
             .chartLegend(.visible)
-            .frame(height: 300)
             .chartYScale(domain: displayData.humidityYScale)
+            .frame(height: 300)
             .padding()
         }
         .border(.primary)

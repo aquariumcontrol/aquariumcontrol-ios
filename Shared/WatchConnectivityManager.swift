@@ -14,49 +14,44 @@ protocol WatchConnectivityProtocol: AnyObject {
     func sendMessageToPhone(message: [String: Any])
 }
 
-/// A singleton class that manages all Watch Connectivity sessions.
-/// It observes WCSession state and handles incoming messages.
 final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObject {
-    
-    // MARK: - Singleton
-    
-    /// The shared singleton instance.
     static let shared = WatchConnectivityManager()
     
-    // MARK: - Published Properties
-    
-    /// The temperature value received from the iOS app.
     @Published var temperature: Double?
-    
-    /// The refill actuator state received from the iOS app.
     @Published var refill: Bool?
-    
-    /// The heating actuator state received from the iOS app.
     @Published var heating: Bool?
-    
-    /// The ventilation actuator state received from the iOS app.
     @Published var ventilation: Bool?
-    
-    /// The tank level switch position received from the iOS app.
     @Published var tank_level_switch: Bool?
-    
-    /// A status message to display, like "Loading..." or "Error".
-    @Published var statusMessage: String = "Loading..."
-    
-    // A set to hold Combine subscriptions to prevent them from being deallocated.
-    private var cancellables = Set<AnyCancellable>()
-    
-    // MARK: - Initializer
+    @Published var statusMessage: String = "Idle"
     
     private override init() {
         super.init()
         if WCSession.isSupported() {
-            let session = WCSession.default
-            session.delegate = self
-            session.activate()
+            WCSession.default.delegate = self
+            WCSession.default.activate()
+        }
+    }
+    
+    // MARK: - Outgoing Data (Phone -> Watch)
+    
+    /// Sends a dictionary of values to the watch.
+    /// This is called by SummaryGetData whenever new data arrives.
+    func pushSummaryToWatch(data: SummaryData) {
+        let message: [String: Any] = [
+            "temp": data.tempWater,
+            "heating": data.heating,
+            "ventilation": data.surfaceVentilation,
+            "tankLevel": data.tankLevelSwitch,
+            "timestamp": data.timestamp.timeIntervalSince1970
+        ]
+        
+        if WCSession.default.isReachable {
+            WCSession.default.sendMessage(message, replyHandler: nil) { error in
+                print("WatchConnectivity: Error pushing data: \(error.localizedDescription)")
+            }
         } else {
-            print("WCSession is not supported on this device.")
-            statusMessage = "Device not supported."
+            // Transfer user info if watch isn't reachable right now
+            WCSession.default.transferUserInfo(message)
         }
     }
     
@@ -91,7 +86,7 @@ final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObj
     }
     
     // Use of conditional compilation to include specific code for each platform.
-    #if os(watchOS)
+#if os(watchOS)
     /// Called on the watch when a message is received from the paired iOS device.
     func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
         print("Received message on watch: \(message)")
@@ -137,44 +132,26 @@ final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObj
             print("Error sending message: \(error.localizedDescription)")
         })
     }
-    #elseif os(iOS)
+#elseif os(iOS)
     
     weak var summaryGetData: SummaryGetData?
     
-    /// Called on the iOS app when a message is received from the paired Apple Watch.
     func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
-        print("Received message on iOS: \(message)")
-        
-        if let request = message["request"] as? String, request == "temperatureUpdate" {
-            // Use Task to run the data-fetching and reply logic on the MainActor.
-            Task { @MainActor in
-                guard let summaryGetData = summaryGetData else {
-                    let errorMessage: [String: Any] = ["error": "Data provider not set."]
-                    replyHandler(errorMessage)
-                    return
-                }
+        if message["request"] as? String == "fetchSummary" {
+            // We need to access the active SummaryGetData instance.
+            // In a real app, you might pass the provider to the manager or use a Notification.
+            DispatchQueue.main.async {
+                self.statusMessage = "Fetching for Watch..."
                 
-                // Listen for a one-time update from the data provider using Combine.
-                // Store the cancellable in a set to keep the subscription active.
-                summaryGetData.$tableData
-                    .sink { data in
-                        // The .tempWater property is a non-optional String, so we don't need if let on it.
-                        if let temperature = Double(data.tempWater) {
-                            let replyMessage: [String: Any] = ["temperature": temperature]
-                            replyHandler(replyMessage)
-                        } else {
-                            let errorMessage: [String: Any] = ["error": "Temperature not available."]
-                            replyHandler(errorMessage)
-                        }
-                    }
-                    .store(in: &cancellables) // Store the subscription to prevent immediate deallocation
+                // This notification approach allows SummaryGetData to listen and react
+                NotificationCenter.default.post(name: .requestSummaryUpdate, object: nil)
                 
-                
-                // Trigger the data fetch on the SummaryGetData class.
-                summaryGetData.fetchData()
+                // Reply immediately that request was received
+                replyHandler(["status": "fetching"])
             }
         }
     }
+
     
     /// Set the temperature value so that WatchApp can retrieve it.
     func setTemperature(temperature: Double) {
@@ -209,4 +186,8 @@ final class WatchConnectivityManager: NSObject, WCSessionDelegate, ObservableObj
         // Implement logic for session deactivation
     }
     #endif
+}
+
+extension Notification.Name {
+    static let requestSummaryUpdate = Notification.Name("requestSummaryUpdate")
 }

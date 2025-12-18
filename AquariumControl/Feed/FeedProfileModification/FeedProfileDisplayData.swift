@@ -8,62 +8,64 @@
 import Foundation
 
 class FeedProfileDisplayData: ObservableObject {
-    @Published var timeSampleData = [FeedProfileDisplayDataSample]()
-    
+    @Published var timeSampleData: [FeedProfileDisplayDataSample] = []
     let profileName: String
     
-    let dateFormatter = DateFormatter()
+    // Cache formatter
+    private static let referenceDateFormatter: DateFormatter = {
+        let df = DateFormatter()
+        df.dateFormat = "MM/dd/YYYY HH:mm:ss"
+        return df
+    }()
     
-    func update(feedProfile: any FeedProfileProvider) {
-        timeSampleData.removeAll()
-        guard let referenceDate = dateFormatter.date(from: "01/01/2000 0:00:00") else {
-            print("FeedProfileDisplayData: Could not create reference date.")
-            return
-        }
-        var cumulatedTime = Double(0.0)
-        for feedProfilePhase in feedProfile.phases {
-            // each phase starts with a pause. During the pause, the feeder is OFF
-            if (feedProfilePhase.pauseDuration > 0.0) {
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
-                cumulatedTime = cumulatedTime + feedProfilePhase.pauseDuration
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
-            }
-            
-            // after the pause, the feeder is set ON
-            if (feedProfilePhase.feedDuration > 0.0) {
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
-                cumulatedTime = cumulatedTime + feedProfilePhase.feedDuration
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
-            }
-        }
-        print("FeedProfileDisplayData executed update. feedProfile. feedProfile.phases[0].pauseSkimmer=\(feedProfile.phases[0].pauseSkimmer ? "ON" : "OFF")")
+    // Reference date 01/01/2000
+    private let referenceDate: Date
+    
+    init(feedProfile: FeedProfile) {
+        self.profileName = feedProfile.profileName
+        self.referenceDate = Self.referenceDateFormatter.date(from: "01/01/2000 0:00:00") ?? Date()
+        update(feedProfile: feedProfile)
     }
     
-    init(feedProfile: any FeedProfileProvider) {
-        dateFormatter.dateFormat = "MM/dd/YYYY HH:mm:ss"
-        guard let referenceDate = dateFormatter.date(from: "01/01/2000 0:00:00") else {
-            print("FeedProfileDisplayData: Could not create reference date.")
-            profileName = "Invalid"
-            return
-        }
-        // go through feed profile step by step and create time series data
-        self.profileName = feedProfile.profileName
+    func update(feedProfile: FeedProfile) {
+        var samples: [FeedProfileDisplayDataSample] = []
+        var cumulatedSeconds: Double = 0.0
         
-        var cumulatedTime = Double(0.0)
-        for feedProfilePhase in feedProfile.phases {
-            // each phase starts with a pause. During the pause, the feeder is OFF
-            if (feedProfilePhase.pauseDuration > 0.0) {
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
-                cumulatedTime = cumulatedTime + feedProfilePhase.pauseDuration
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.pauseSkimmer, mainPump1: feedProfilePhase.pauseMPmp1, mainPump2: feedProfilePhase.pauseMPmp2, auxPump1: feedProfilePhase.pauseAPmp1, auxPump2: feedProfilePhase.pauseAPmp2, feeder: false))
+        for phase in feedProfile.phases {
+            // Helper to append a point
+            func addPoint(duration: Int, skimmer: Bool, mp1: Bool, mp2: Bool, ap1: Bool, ap2: Bool, feeder: Bool) {
+                if duration > 0 {
+                    let point = FeedProfileDisplayDataSample(
+                        date: referenceDate.addingTimeInterval(cumulatedSeconds),
+                        skimmer: skimmer, mp1: mp1, mp2: mp2, ap1: ap1, ap2: ap2, feeder: feeder
+                    )
+                    // Add twice to create "step" line chart effect (start of interval -> end of interval)
+                    samples.append(point)
+                    cumulatedSeconds += Double(duration)
+                    
+                    let endPoint = FeedProfileDisplayDataSample(
+                        date: referenceDate.addingTimeInterval(cumulatedSeconds),
+                        skimmer: skimmer, mp1: mp1, mp2: mp2, ap1: ap1, ap2: ap2, feeder: feeder
+                    )
+                    samples.append(endPoint)
+                }
             }
             
-            // after the pause, the feeder is set ON
-            if (feedProfilePhase.feedDuration > 0.0) {
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
-                cumulatedTime = cumulatedTime + feedProfilePhase.feedDuration
-                timeSampleData.append(FeedProfileDisplayDataSample(timeStampReferenceDate: referenceDate, profileTimeSeconds: cumulatedTime, skimmer: feedProfilePhase.feedSkimmer, mainPump1: feedProfilePhase.feedMPmp1, mainPump2: feedProfilePhase.feedMPmp2, auxPump1: feedProfilePhase.feedAPmp1, auxPump2: feedProfilePhase.feedAPmp2, feeder: true))
-            }
+            // 1. Pause Phase (Feeder is OFF)
+            addPoint(duration: phase.pauseDuration,
+                     skimmer: phase.pauseSkimmer,
+                     mp1: phase.pauseMPmp1, mp2: phase.pauseMPmp2,
+                     ap1: phase.pauseAPmp1, ap2: phase.pauseAPmp2,
+                     feeder: false)
+            
+            // 2. Feed Phase (Feeder is ON)
+            addPoint(duration: phase.feedDuration,
+                     skimmer: phase.feedSkimmer,
+                     mp1: phase.feedMPmp1, mp2: phase.feedMPmp2,
+                     ap1: phase.feedAPmp1, ap2: phase.feedAPmp2,
+                     feeder: true)
         }
+        
+        self.timeSampleData = samples
     }
 }
