@@ -40,6 +40,14 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where 
             }
             .navigationTitle("Balling Control")
         }
+        .onAppear {
+            Task {
+                await ballingDosingSetVals.loadData()
+            }
+        }
+        .refreshable {
+            await ballingDosingSetVals.loadData()
+        }
     }
     
     init(ballingDosingSetVals: ViewModelDosingData) {

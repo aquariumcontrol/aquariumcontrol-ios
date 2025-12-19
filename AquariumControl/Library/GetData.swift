@@ -91,6 +91,8 @@ import Foundation
             throw APIError.httpError(statusCode: httpResponse.statusCode)
         }
 
+        print("GetData: data received from API: \(data)")
+        
         // 6. Decode
         do {
             let decodedObject = try JSONDecoder().decode(T.self, from: data)

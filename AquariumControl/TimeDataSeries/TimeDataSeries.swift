@@ -52,7 +52,6 @@ struct TimeDataSeries {
     var pHFilteredDataSeries: [pHDataPoint] = []
     var conductivityDataSeries: [ConductivityDataPoint] = []
     var conductivityFilteredDataSeries: [ConductivityDataPoint] = []
-    var conductivityFilteredCompensatedDataSeries: [ConductivityDataPoint] = []
     var mainTankLevelSwitchPositionDataSeries: [OnOffDataPoint] = []
     var heaterDataSeries: [OnOffDataPoint] = []
 
@@ -120,11 +119,10 @@ struct TimeDataSeries {
             
             conductivityDataSeries.append(ConductivityDataPoint(date: sample.timestamp, conductivity: sample.conductivity))
             conductivityFilteredDataSeries.append(ConductivityDataPoint(date: sample.timestamp, conductivity: sample.conductivityFiltered))
-            conductivityFilteredCompensatedDataSeries.append(ConductivityDataPoint(date: sample.timestamp, conductivity: sample.conductivityFilteredCompensated))
             
             surfaceVentilationDataSeries.append(OnOffDataPoint(date: sample.timestamp, isOn: sample.surfaceVentilation))
             refillInProgressDataSeries.append(OnOffDataPoint(date: sample.timestamp, isOn: sample.refillInProgress))
-            mainTankLevelSwitchPositionDataSeries.append(OnOffDataPoint(date: sample.timestamp, isOn: sample.mainTankLevel))
+            mainTankLevelSwitchPositionDataSeries.append(OnOffDataPoint(date: sample.timestamp, isOn: sample.tankLevelSwitchPosition))
             heaterDataSeries.append(OnOffDataPoint(date: sample.timestamp, isOn: sample.heater))
         }
         

@@ -22,14 +22,13 @@ enum BallingDosingService {
         // Prepare the JSON body parameters
         // Keys must match what api.php expects (e.g. requireParams(['dosingVolume', 'pumpId']))
         let jsonParams: [String: Any] = [
-            BallingPostLabel.pumpId.rawValue: ballingSetVal.pumpId,
-            BallingPostLabel.dosingVolume.rawValue: ballingSetVal.dosingVolume
+            BallingDosingApiParameter.pumpId.rawValue: ballingSetVal.pumpId,
+            BallingDosingApiParameter.dosingVolume.rawValue: ballingSetVal.dosingVolume
         ]
         
         // Call the updated PostData
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",                 // Target the single entry point
             action: "update_balling_set_vals",  // Define the routing action
             parameters: jsonParams
         )

@@ -18,20 +18,19 @@ import Foundation
     }
     
     func loadData() async {
+        print("BallingGetDosingData: loadData called")
         guard let serverProfile = serverProfile else {
             print("BallingGetDosingData: Invalid server profile.")
             return
         }
                
         do {
-            // 2. Use the new decodedAsync method
             let fetchedData = try await GetData().decodedAsync(
                 [BallingSetVal].self,
                 serverProfile: serverProfile,
                 action: "load_balling_set_vals"
             )
-            
-            // 3. Update the published property
+            print("BallingGetDosingData: fetchedData contains \(fetchedData.count) entries")
             self.ballingDosingData = fetchedData
         } catch {
             print("BallingGetDosingData: Error loading data: \(error)")

@@ -8,6 +8,10 @@
 import Foundation
 
 class BallingDosingMockData: BallingDosingDataProvider {
+    func loadData() async {
+        // do nothing
+    }
+    
     var ballingDosingData: [BallingSetVal]
     
     init() {

@@ -13,11 +13,10 @@ struct BallingSetVal: Codable, Identifiable {
     var dosingVolume: Double
     let label: String
     
-    // CodingKeys ensure we map correctly even if the API slightly differs
     enum CodingKeys: String, CodingKey {
-        case pumpId
-        case dosingVolume
-        case label
+        case pumpId = "pumpId"
+        case dosingVolume = "dosingVolume"
+        case label = "label"
     }
 
     // Standard initializer
@@ -32,9 +31,23 @@ struct BallingSetVal: Codable, Identifiable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = UUID() // Generate local ID for SwiftUI lists
-        self.pumpId = try container.decode(Int.self, forKey: .pumpId)
-        // Handle dosingVolume as Double (API sends it as float/double)
-        self.dosingVolume = try container.decode(Double.self, forKey: .dosingVolume)
+        // Decode Pump ID (safely)
+        if let val = try? container.decode(Int.self, forKey: .pumpId) {
+            self.pumpId = val
+        } else if let valStr = try? container.decode(String.self, forKey: .pumpId) {
+            self.pumpId = Int(valStr) ?? 0
+        } else {
+            self.pumpId = 0
+        }
+        
+        // Decode Volume (safely)
+        if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
+            self.dosingVolume = val
+        } else if let valStr = try? container.decode(String.self, forKey: .dosingVolume) {
+            self.dosingVolume = Double(valStr) ?? 0.0
+        } else {
+            self.dosingVolume = 0.0
+        }
         self.label = try container.decode(String.self, forKey: .label)
     }
 }

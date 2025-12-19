@@ -32,20 +32,19 @@ struct SummaryData: Codable {
         return surfaceVentilation ? "ON" : "OFF"
     }
     
-    // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
-        case timestamp
-        case tempWater
-        case tempWaterFiltered
-        case pH
-        case pHFiltered
-        case conductivity
-        case conductivityFiltered
-        case tankLevelSwitch
-        case surfaceVentilation
-        case tempAmbient
-        case humidityAmbient
-        case heating
+        case timestamp = "timestamp"
+        case tempWater = "waterTemperature"
+        case tempWaterFiltered = "filteredWaterTemperature"
+        case pH = "phValue"
+        case pHFiltered = "filteredPhValue"
+        case conductivity = "conductivity"
+        case conductivityFiltered = "filteredConductivity"
+        case tankLevelSwitch = "tankLevelSwitchPosition"
+        case surfaceVentilation = "surfaceVentilationStatus"
+        case tempAmbient = "ambientTemperature"
+        case humidityAmbient = "ambientHumidity"
+        case heating = "heatingStatus"
     }
 
     init(from decoder: Decoder) throws {

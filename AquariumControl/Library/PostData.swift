@@ -44,9 +44,14 @@ enum PostData {
         components.scheme = "http"
         components.host = address
         components.port = Int(serverProfile.port)
-        components.path = "/aquarium-web/api/\(apiVersion)/\(subPage)"
         components.queryItems = [URLQueryItem(name: "action", value: action)]
-        
+        // Ensure subPage starts with a "/"
+        if subPage.hasPrefix("/") {
+            components.path = subPage
+        } else {
+            components.path = "/" + subPage
+        }
+
         guard let url = components.url else {
             print("PostData: Failed to create URL")
             throw PostError.invalidURL

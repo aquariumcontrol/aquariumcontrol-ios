@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum BallingPostLabel: String {
+enum BallingDosingApiParameter: String {
     case pumpId = "pumpId"
     case dosingVolume = "dosingVolume"
 }

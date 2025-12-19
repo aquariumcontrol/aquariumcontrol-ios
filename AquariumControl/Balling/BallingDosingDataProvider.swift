@@ -9,4 +9,5 @@ import Foundation
 
 protocol BallingDosingDataProvider: ObservableObject {
     @MainActor var ballingDosingData: [BallingSetVal] { get set }
+    func loadData() async
 }

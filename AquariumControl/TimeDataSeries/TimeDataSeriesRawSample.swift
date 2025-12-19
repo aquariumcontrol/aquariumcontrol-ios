@@ -16,9 +16,10 @@ struct TimeDataSeriesRawSample: Codable {
     let pHFiltered: Double
     let conductivity: Double
     let conductivityFiltered: Double
-    let conductivityFilteredCompensated: Double
     let refillInProgress: Int
-    let mainTankLevel: Int
+    let tankLevelSwitchPosition: Int
+    let tankLevelSwitchInvalid: Int
+    let tankLevelSwitchPositionStabilized: Int
     let surfaceVentilation: Int
     let temperatureAmbient: Double
     let humidityAmbient: Double
@@ -26,28 +27,29 @@ struct TimeDataSeriesRawSample: Codable {
     
     // Map PascalCase JSON keys to camelCase Swift properties
     enum CodingKeys: String, CodingKey {
-        case timestamp = "Timestamp"
-        case temperature = "Temperature"
-        case temperatureFiltered = "TemperatureFiltered"
-        case pH = "pH"
-        case pHFiltered = "pHFiltered"
-        case conductivity = "Conductivity"
-        case conductivityFiltered = "ConductivityFiltered"
-        case conductivityFilteredCompensated = "ConductivityCompensated"
-        case refillInProgress = "RefillInProgress"
-        case mainTankLevel = "MainTankLevelSwitchStatus" // Check API key mapping
-        case surfaceVentilation = "SurfaceVentilation"
-        case temperatureAmbient = "AmbTemp"
-        case humidityAmbient = "AmbHum"
-        case heater = "Heater"
-        // Note: RefillTankLevel keys were in StringSample but seemingly unused in final logic?
+        case timestamp = "timestamp"
+        case temperature = "waterTemperature"
+        case temperatureFiltered = "waterTemperatureFiltered"
+        case pH = "phValue"
+        case pHFiltered = "filteredPhValue"
+        case conductivity = "conductivity"
+        case conductivityFiltered = "filteredConductivity"
+        case refillInProgress = "refillInProgress"
+        case tankLevelSwitchPosition = "tankLevelSwitchPosition"
+        case tankLevelSwitchInvalid = "tankLevelSwitchInvalid"
+        case tankLevelSwitchPositionStabilized = "tankLevelSwitchPositionStabilized"
+        case surfaceVentilation = "surfaceVentilationStatus"
+        case temperatureAmbient = "ambientTemperature"
+        case humidityAmbient = "ambientHumidity"
+        case heater = "heaterStatus"
     }
     
     // For creation of mock data
     init(timestamp: Date, temperature: Double, temperatureFiltered: Double, pH: Double,
          pHFiltered: Double, conductivity: Double, conductivityFiltered: Double,
-         conductivityFilteredCompensated: Double, refillInProgress: Int,
-         mainTankLevel: Int, surfaceVentilation: Int, temperatureAmbient: Double,
+         refillInProgress: Int,
+         tankLevelSwitchPosition: Int, tankLevelSwitchInvalid: Int, tankLevelSwitchPositionStabilized: Int,
+         surfaceVentilation: Int, temperatureAmbient: Double,
          humidityAmbient: Double, heater: Int) {
         self.timestamp = timestamp
         self.temperature = temperature
@@ -56,9 +58,10 @@ struct TimeDataSeriesRawSample: Codable {
         self.pHFiltered = pHFiltered
         self.conductivity = conductivity
         self.conductivityFiltered = conductivityFiltered
-        self.conductivityFilteredCompensated = conductivityFilteredCompensated
         self.refillInProgress = refillInProgress
-        self.mainTankLevel = mainTankLevel
+        self.tankLevelSwitchPosition = tankLevelSwitchPosition
+        self.tankLevelSwitchInvalid = tankLevelSwitchInvalid
+        self.tankLevelSwitchPositionStabilized = tankLevelSwitchPositionStabilized
         self.surfaceVentilation = surfaceVentilation
         self.temperatureAmbient = temperatureAmbient
         self.humidityAmbient = humidityAmbient
@@ -83,7 +86,7 @@ struct TimeDataSeriesRawSample: Codable {
 
         // Decode Date
         let dateStr = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.sqlDateFormatter.date(from: dateStr) {
+        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateStr) {
             self.timestamp = date
         } else {
             self.timestamp = Date()
@@ -95,23 +98,13 @@ struct TimeDataSeriesRawSample: Codable {
         self.pHFiltered = decodeDouble(.pHFiltered)
         self.conductivity = decodeDouble(.conductivity)
         self.conductivityFiltered = decodeDouble(.conductivityFiltered)
-        self.conductivityFilteredCompensated = decodeDouble(.conductivityFilteredCompensated)
         self.temperatureAmbient = decodeDouble(.temperatureAmbient)
         self.humidityAmbient = decodeDouble(.humidityAmbient)
-        
         self.refillInProgress = decodeInt(.refillInProgress)
-        self.mainTankLevel = decodeInt(.mainTankLevel)
+        self.tankLevelSwitchPosition = decodeInt(.tankLevelSwitchPosition)
+        self.tankLevelSwitchInvalid = decodeInt(.tankLevelSwitchInvalid)
+        self.tankLevelSwitchPositionStabilized = decodeInt(.tankLevelSwitchPositionStabilized)
         self.surfaceVentilation = decodeInt(.surfaceVentilation)
         self.heater = decodeInt(.heater)
     }
-}
-
-// Ensure DateFormatter extension exists
-extension DateFormatter {
-    static let sqlDateFormatter: DateFormatter = {
-        let df = DateFormatter()
-        df.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        df.locale = Locale(identifier: "en_US_POSIX")
-        return df
-    }()
 }
