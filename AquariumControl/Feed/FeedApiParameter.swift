@@ -5,7 +5,7 @@
 //  Created by Uwe Martin on 19.12.25.
 //
 
-enum FeedProfileApiParameter: String {
+enum FeedApiParameter: String {
     case pause = "pause"
     case feed = "feed"
     case skimmer = "Skimmer"
@@ -16,4 +16,7 @@ enum FeedProfileApiParameter: String {
     case duration = "Duration"
     case profileId = "profileId"
     case profileName = "profileName"
+    case isWeekly = "isWeekly"
+    case isDaily = "isDaily"
+    case timestamp = "timestamp"
 }

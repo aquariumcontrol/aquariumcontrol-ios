@@ -42,7 +42,7 @@ enum FeedProfileService {
         
         // 3. Prepare JSON Parameters
         let parameters: [String: Any] = [
-            "profileName": newName
+            FeedApiParameter.profileName.rawValue: newName
         ]
         
         // 4. Send Request
@@ -61,7 +61,7 @@ enum FeedProfileService {
         guard let serverProfile = serverProfile else { throw FeedError.invalidProfile }
         
         var parameters: [String: Any] = [
-            "profileId": feedProfile.profileId
+            FeedApiParameter.profileId.rawValue: feedProfile.profileId
         ]
         
         // Dynamically generate keys for all 10 phases
@@ -74,20 +74,20 @@ enum FeedProfileService {
             let b2s = { (b: Bool) in b ? "1" : "0" }
             
             // Pause Params
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.duration.rawValue)"] = String(phase.pauseDuration * 1000) // conversion to milliseconds
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.skimmer.rawValue)"] = b2s(phase.pauseSkimmer)
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump1.rawValue)"] = b2s(phase.pauseMainPump1)
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump2.rawValue)"] = b2s(phase.pauseMainPump2)
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump1.rawValue)"] = b2s(phase.pauseAuxPump1)
-            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump2.rawValue)"] = b2s(phase.pauseAuxPump2)
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.duration.rawValue)"] = String(phase.pauseDuration * 1000) // conversion to milliseconds
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.skimmer.rawValue)"] = b2s(phase.pauseSkimmer)
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.mainPump1.rawValue)"] = b2s(phase.pauseMainPump1)
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.mainPump2.rawValue)"] = b2s(phase.pauseMainPump2)
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.auxPump1.rawValue)"] = b2s(phase.pauseAuxPump1)
+            parameters["\(FeedApiParameter.pause.rawValue)\(fmt)\(FeedApiParameter.auxPump2.rawValue)"] = b2s(phase.pauseAuxPump2)
             
             // Feed Params
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.duration.rawValue)"] = String(phase.feedDuration * 1000) // conversion to milliseconds
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.skimmer.rawValue)"] = b2s(phase.feedSkimmer)
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump1.rawValue)"] = b2s(phase.feedMainPump1)
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump2.rawValue)"] = b2s(phase.feedMainPump2)
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump1.rawValue)"] = b2s(phase.feedAuxPump1)
-            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump2.rawValue)"] = b2s(phase.feedAuxPump2)
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.duration.rawValue)"] = String(phase.feedDuration * 1000) // conversion to milliseconds
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.skimmer.rawValue)"] = b2s(phase.feedSkimmer)
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.mainPump1.rawValue)"] = b2s(phase.feedMainPump1)
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.mainPump2.rawValue)"] = b2s(phase.feedMainPump2)
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.auxPump1.rawValue)"] = b2s(phase.feedAuxPump1)
+            parameters["\(FeedApiParameter.feed.rawValue)\(fmt)\(FeedApiParameter.auxPump2.rawValue)"] = b2s(phase.feedAuxPump2)
         }
         
         try await PostData.send(
@@ -106,7 +106,8 @@ enum FeedProfileService {
         try await PostData.send(
             serverProfile: serverProfile,
             action: "execute_feed_profile",
-            parameters: ["profileId": profileId]
+            parameters: [:],
+            getParameters: [FeedApiParameter.profileId.rawValue: String(profileId)]
         )
     }
     
@@ -120,7 +121,7 @@ enum FeedProfileService {
             serverProfile: serverProfile,
             action: "delete_feed_profile",
             parameters: [:],
-            getParameters: [FeedProfileApiParameter.profileId.rawValue: String(profileId)]
+            getParameters: [FeedApiParameter.profileId.rawValue: String(profileId)]
         )
     }
 }

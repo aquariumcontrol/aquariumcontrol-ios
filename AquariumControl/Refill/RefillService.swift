@@ -35,7 +35,7 @@ enum RefillService {
         let response = try await GetData().decodedAsync(
             RefillResponse.self,
             serverProfile: serverProfile,
-            action: "set_refill_state", //
+            action: "set_refill_state",
             parameters: ["command": command.rawValue]
         )
         

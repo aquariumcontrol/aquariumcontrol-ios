@@ -34,9 +34,10 @@ struct BallingHistoryView<ViewModel>: View where ViewModel: BallingHistoryDataPr
                 }
             }
         }
-        .task {
-            // Load on appear
-            await ballingHistoryGetData.loadData()
+        .onAppear {
+            Task {
+                await ballingHistoryGetData.loadData()
+            }
         }
         .refreshable {
             // Pull to refresh

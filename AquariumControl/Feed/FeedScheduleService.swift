@@ -32,14 +32,14 @@ enum FeedScheduleService {
     ) async throws {
         guard let serverProfile = serverProfile else { throw FeedScheduleError.invalidProfile }
         
-        let timestampStr = sqlParamFormatter.string(from: date)
+        let timestampStr = DateFormatter.defaultDisplayFormatter.string(from: date)
         let isDailyInt = isDaily ? 1 : 0
         
         let parameters: [String: Any] = [
-            "profileId": feedProfile.profileId,
-            "timestamp": timestampStr,
-            "isWeekly": 0,
-            "isDaily": isDailyInt,
+            FeedApiParameter.profileId.rawValue: feedProfile.profileId,
+            FeedApiParameter.timestamp.rawValue: timestampStr,
+            FeedApiParameter.isWeekly.rawValue: 0,
+            FeedApiParameter.isDaily.rawValue: isDailyInt,
         ]
         
         try await PostData.send(
@@ -57,7 +57,7 @@ enum FeedScheduleService {
     ) async throws {
         guard let serverProfile = serverProfile else { throw FeedScheduleError.invalidProfile }
         
-        let timestampStr = sqlParamFormatter.string(from: entry.timestamp)
+        let timestampStr = DateFormatter.defaultDisplayFormatter.string(from: entry.timestamp)
         
         let parameters: [String: Any] = [
             "timestamp": timestampStr
@@ -66,7 +66,7 @@ enum FeedScheduleService {
         try await PostData.send(
             serverProfile: serverProfile,
             subPage: "api.php",
-            action: "delete_feed_schedule_entry", //
+            action: "delete_feed_schedule_entry",
             parameters: parameters
         )
     }

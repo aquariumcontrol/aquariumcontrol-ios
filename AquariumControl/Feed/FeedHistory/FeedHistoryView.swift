@@ -29,18 +29,22 @@ struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider
                 }
             }
         }
+        .onAppear {
+            Task {
+                await feedHistoryGetData.loadData()
+            }
+        }
         .refreshable {
             if let serverProfile = serverProfileData.serverProfileSelection {
-                // Force a refresh of HeatingControlDataProvider, HeatingDailyStatsDataProvider
                 serverProfileData.serverProfileSelection = nil
                 serverProfileData.serverProfileSelection = serverProfile
             }
+            await feedHistoryGetData.loadData()
         }
     }
     
     init(feedHistoryGetData: ViewModel, scope: HistoryScope) {
-        dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        dateFormatter = DateFormatter.defaultDisplayFormatter
         self.feedHistoryGetData = feedHistoryGetData
         self.scope = scope
     }

@@ -69,18 +69,18 @@ struct FeedProfile: Identifiable, Codable, FeedProfileProvider {
             }
             
             tempPhases.append(FeedProfilePhase(
-                pauseDuration: Int(decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.duration.rawValue, type: Int.self) ?? 0),
-                pauseSkimmer: decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.skimmer.rawValue, type: Bool.self) ?? false,
-                pauseMainPump1: decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.mainPump1.rawValue, type: Bool.self) ?? false,
-                pauseMainPump2: decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.mainPump2.rawValue, type: Bool.self) ?? false,
-                pauseAuxPump1: decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.auxPump1.rawValue, type: Bool.self) ?? false,
-                pauseAuxPump2: decodeVal(FeedProfileApiParameter.pause.rawValue, FeedProfileApiParameter.auxPump2.rawValue, type: Bool.self) ?? false,
-                feedDuration: Int(decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.duration.rawValue, type: Int.self) ?? 0),
-                feedSkimmer: decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.skimmer.rawValue, type: Bool.self) ?? false,
-                feedMainPump1: decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.mainPump1.rawValue, type: Bool.self) ?? false,
-                feedMainPump2: decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.mainPump2.rawValue, type: Bool.self) ?? false,
-                feedAuxPump1: decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.auxPump1.rawValue, type: Bool.self) ?? false,
-                feedAuxPump2: decodeVal(FeedProfileApiParameter.feed.rawValue, FeedProfileApiParameter.auxPump1.rawValue, type: Bool.self) ?? false
+                pauseDuration: Int(decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.duration.rawValue, type: Int.self) ?? 0),
+                pauseSkimmer: decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.skimmer.rawValue, type: Bool.self) ?? false,
+                pauseMainPump1: decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.mainPump1.rawValue, type: Bool.self) ?? false,
+                pauseMainPump2: decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.mainPump2.rawValue, type: Bool.self) ?? false,
+                pauseAuxPump1: decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false,
+                pauseAuxPump2: decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.auxPump2.rawValue, type: Bool.self) ?? false,
+                feedDuration: Int(decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.duration.rawValue, type: Int.self) ?? 0),
+                feedSkimmer: decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.skimmer.rawValue, type: Bool.self) ?? false,
+                feedMainPump1: decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.mainPump1.rawValue, type: Bool.self) ?? false,
+                feedMainPump2: decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.mainPump2.rawValue, type: Bool.self) ?? false,
+                feedAuxPump1: decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false,
+                feedAuxPump2: decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false
             ))
         }
         self.phases = tempPhases
