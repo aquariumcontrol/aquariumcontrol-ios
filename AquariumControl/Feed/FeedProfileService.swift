@@ -48,7 +48,6 @@ enum FeedProfileService {
         // 4. Send Request
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
             action: "create_feed_profile",
             parameters: parameters
         )
@@ -62,7 +61,7 @@ enum FeedProfileService {
         guard let serverProfile = serverProfile else { throw FeedError.invalidProfile }
         
         var parameters: [String: Any] = [
-            "ProfileName": feedProfile.profileName
+            "profileId": feedProfile.profileId
         ]
         
         // Dynamically generate keys for all 10 phases
@@ -75,25 +74,24 @@ enum FeedProfileService {
             let b2s = { (b: Bool) in b ? "1" : "0" }
             
             // Pause Params
-            parameters["pause\(fmt)Duration"] = String(phase.pauseDuration)
-            parameters["pause\(fmt)Skimmer"] = b2s(phase.pauseSkimmer)
-            parameters["pause\(fmt)MPmp1"]   = b2s(phase.pauseMPmp1)
-            parameters["pause\(fmt)MPmp2"]   = b2s(phase.pauseMPmp2)
-            parameters["pause\(fmt)APmp1"]   = b2s(phase.pauseAPmp1)
-            parameters["pause\(fmt)APmp2"]   = b2s(phase.pauseAPmp2)
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.duration.rawValue)"] = String(phase.pauseDuration * 1000) // conversion to milliseconds
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.skimmer.rawValue)"] = b2s(phase.pauseSkimmer)
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump1.rawValue)"] = b2s(phase.pauseMainPump1)
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump2.rawValue)"] = b2s(phase.pauseMainPump2)
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump1.rawValue)"] = b2s(phase.pauseAuxPump1)
+            parameters["\(FeedProfileApiParameter.pause.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump2.rawValue)"] = b2s(phase.pauseAuxPump2)
             
             // Feed Params
-            parameters["feed\(fmt)Duration"] = String(phase.feedDuration)
-            parameters["feed\(fmt)Skimmer"] = b2s(phase.feedSkimmer)
-            parameters["feed\(fmt)MPmp1"]   = b2s(phase.feedMPmp1)
-            parameters["feed\(fmt)MPmp2"]   = b2s(phase.feedMPmp2)
-            parameters["feed\(fmt)APmp1"]   = b2s(phase.feedAPmp1)
-            parameters["feed\(fmt)APmp2"]   = b2s(phase.feedAPmp2)
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.duration.rawValue)"] = String(phase.feedDuration * 1000) // conversion to milliseconds
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.skimmer.rawValue)"] = b2s(phase.feedSkimmer)
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump1.rawValue)"] = b2s(phase.feedMainPump1)
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.mainPump2.rawValue)"] = b2s(phase.feedMainPump2)
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump1.rawValue)"] = b2s(phase.feedAuxPump1)
+            parameters["\(FeedProfileApiParameter.feed.rawValue)\(fmt)\(FeedProfileApiParameter.auxPump2.rawValue)"] = b2s(phase.feedAuxPump2)
         }
         
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
             action: "update_feed_profile",
             parameters: parameters
         )
@@ -107,7 +105,6 @@ enum FeedProfileService {
         
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
             action: "execute_feed_profile",
             parameters: ["profileId": profileId]
         )
@@ -121,9 +118,9 @@ enum FeedProfileService {
         
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
             action: "delete_feed_profile",
-            parameters: ["profileId": profileId]
+            parameters: [:],
+            getParameters: [FeedProfileApiParameter.profileId.rawValue: String(profileId)]
         )
     }
 }

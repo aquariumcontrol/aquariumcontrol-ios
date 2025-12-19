@@ -26,6 +26,6 @@ class FeedProfilesMockData: ObservableObject, FeedProfileDataProvider {
     
     private func createMockPhases() -> [FeedProfilePhase] {
         // Returns a single phase as a sample; in real use, you'd provide 10
-        return [FeedProfilePhase(pauseDuration: 500, pauseSkimmer: true, pauseMPmp1: true, pauseMPmp2: true, pauseAPmp1: true, pauseAPmp2: true, feedDuration: 2500, feedSkimmer: true, feedMPmp1: true, feedMPmp2: true, feedAPmp1: true, feedAPmp2: true)]
+        return [FeedProfilePhase(pauseDuration: 500, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true)]
     }
 }

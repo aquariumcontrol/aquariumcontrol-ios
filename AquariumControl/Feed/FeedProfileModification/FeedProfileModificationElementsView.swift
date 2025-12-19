@@ -28,8 +28,8 @@ struct FeedProfileModificationElementsView: View {
                             title: "Pause",
                             duration: $phase.pauseDuration,
                             skimmer: $phase.pauseSkimmer,
-                            mp1: $phase.pauseMPmp1, mp2: $phase.pauseMPmp2,
-                            ap1: $phase.pauseAPmp1, ap2: $phase.pauseAPmp2,
+                            mp1: $phase.pauseMainPump1, mp2: $phase.pauseMainPump2,
+                            ap1: $phase.pauseAuxPump1, ap2: $phase.pauseAuxPump2,
                             onUpdate: { feedProfileDisplayData.update(feedProfile: feedProfile) }
                         )
                         
@@ -40,8 +40,8 @@ struct FeedProfileModificationElementsView: View {
                             title: "Feed",
                             duration: $phase.feedDuration,
                             skimmer: $phase.feedSkimmer,
-                            mp1: $phase.feedMPmp1, mp2: $phase.feedMPmp2,
-                            ap1: $phase.feedAPmp1, ap2: $phase.feedAPmp2,
+                            mp1: $phase.feedMainPump1, mp2: $phase.feedMainPump2,
+                            ap1: $phase.feedAuxPump1, ap2: $phase.feedAuxPump2,
                             onUpdate: { feedProfileDisplayData.update(feedProfile: feedProfile) }
                         )
                     }

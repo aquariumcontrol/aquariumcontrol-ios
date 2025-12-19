@@ -14,16 +14,16 @@ struct FeedProfilePhase: Identifiable, Codable, Hashable {
     // Properties (Using Int for duration to match the Decoder logic)
     var pauseDuration: Int
     var pauseSkimmer: Bool
-    var pauseMPmp1: Bool
-    var pauseMPmp2: Bool
-    var pauseAPmp1: Bool
-    var pauseAPmp2: Bool
+    var pauseMainPump1: Bool
+    var pauseMainPump2: Bool
+    var pauseAuxPump1: Bool
+    var pauseAuxPump2: Bool
     
     var feedDuration: Int
     var feedSkimmer: Bool
-    var feedMPmp1: Bool
-    var feedMPmp2: Bool
-    var feedAPmp1: Bool
-    var feedAPmp2: Bool
+    var feedMainPump1: Bool
+    var feedMainPump2: Bool
+    var feedAuxPump1: Bool
+    var feedAuxPump2: Bool
    
 }

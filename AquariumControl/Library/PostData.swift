@@ -19,32 +19,35 @@ enum PostData {
         case noResponse
     }
 
-    /// Sends a POST request compatible with the new api.php (JSON Body + Basic Auth)
+    /// Sends a POST request compatible with the API (JSON Body + Basic Auth + GET parameters)
     /// - Parameters:
     ///   - serverProfile: The server configuration (host, port, user, pass)
     ///   - subPage: The API file (default "api.php")
     ///   - action: The value for the `?action=` query parameter (e.g. "update_balling_set_vals")
     ///   - parameters: Dictionary of values to be sent as the JSON body
+    ///   - getParameters: Dictionary of values to be sent as GET parameters
+    
     static func send(
         serverProfile: ServerProfile,
         subPage: String = "api.php",
         action: String,
-        parameters: [String: Any]
+        parameters: [String: Any],
+        getParameters: [String: String]? = nil,
     ) async throws {
         
-        // 1. Validate Profile
+        // Validate Profile
         guard let address = serverProfile.serverAddress, !address.isEmpty else {
             print("PostData: Invalid server profile.")
             throw PostError.invalidProfile
         }
         
-        // 2. Build URL with Query Parameter for Action
+        // Build URL with Query Parameter for Action
         // The API routes requests based on ?action=...
         var components = URLComponents()
         components.scheme = "http"
         components.host = address
         components.port = Int(serverProfile.port)
-        components.queryItems = [URLQueryItem(name: "action", value: action)]
+
         // Ensure subPage starts with a "/"
         if subPage.hasPrefix("/") {
             components.path = subPage
@@ -52,18 +55,29 @@ enum PostData {
             components.path = "/" + subPage
         }
 
+        // Initialize query items with the mandatory action
+        var queryItems = [URLQueryItem(name: "action", value: action)]
+        // Append additional GET parameters if provided
+        if let getParams = getParameters {
+            for (key, value) in getParams {
+                print ("PostData: Encording \(key) : \(value) as GET parameter")
+                queryItems.append(URLQueryItem(name: key, value: value))
+            }
+        }
+        components.queryItems = queryItems
+
         guard let url = components.url else {
             print("PostData: Failed to create URL")
             throw PostError.invalidURL
         }
-        
-        // 3. Configure Request Headers
+
+        // Configure Request Headers
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type") //
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         
-        // 4. Add Basic Authentication
+        // Add Basic Authentication
         // The API checks PHP_AUTH_USER which requires the Authorization header
         let userName = serverProfile.userName ?? "anonymous"
         let passWord = serverProfile.passWord ?? "password"
@@ -74,7 +88,7 @@ enum PostData {
             request.setValue("Basic \(base64LoginString)", forHTTPHeaderField: "Authorization")
         }
         
-        // 5. Serialize Parameters to JSON Body
+        // Serialize Parameters to JSON Body
         // The API reads parameters via json_decode(file_get_contents('php://input'))
         do {
             let jsonData = try JSONSerialization.data(withJSONObject: parameters, options: [])
@@ -84,10 +98,10 @@ enum PostData {
             throw PostError.encodingError
         }
         
-        // 6. Execute Request
+        // Execute Request
         let (_, response) = try await URLSession.shared.data(for: request)
         
-        // 7. Validate HTTP Status
+        // Validate HTTP Status
         guard let httpResponse = response as? HTTPURLResponse else {
             throw PostError.noResponse
         }
@@ -96,7 +110,5 @@ enum PostData {
             print("PostData: HTTP Error \(httpResponse.statusCode)")
             throw PostError.httpError(statusCode: httpResponse.statusCode)
         }
-        
-        // Success
     }
 }

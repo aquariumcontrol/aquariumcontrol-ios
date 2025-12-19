@@ -117,8 +117,10 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
             }
             .navigationTitle("Feed Control")
             // Load data when view appears
-            .task {
-                await loadAllData()
+            .onAppear {
+                Task {
+                    await loadAllData()
+                }
             }
             // Native Pull-to-Refresh
             .refreshable {
