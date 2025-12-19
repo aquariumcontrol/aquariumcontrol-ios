@@ -16,35 +16,34 @@ struct ScheduleData: Codable, Identifiable {
     
     // Map JSON keys (camelCase from API)
     enum CodingKeys: String, CodingKey {
-        case scheduleType
-        case startTime
-        case stopTime
-        case isActive
+        case scheduleType = "scheduleType"
+        case startTime = "startTime"
+        case stopTime = "stopTime"
+        case isActive = "isActive"
     }
-    
+
+    static let timeFormatter: DateFormatter = {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "HH:mm:ss"
+            formatter.locale = Locale(identifier: "en_US_POSIX") // Ensures 24h format regardless of user settings
+            formatter.timeZone = TimeZone(abbreviation: "UTC")
+            return formatter
+        }()
+
     // Custom Decoder to handle Time Strings and Boolean Strings
     init(from decoder: Decoder) throws {
+        
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         // 1. Decode Type
         self.scheduleType = try container.decode(ScheduleType.self, forKey: .scheduleType)
         
         // 2. Decode Time (HH:mm:ss)
-        let timeFormatter = DateFormatter.defaultDisplayFormatter
+        let startStr = try container.decode(String.self, forKey: .startTime)
+        self.startTime = ScheduleData.timeFormatter.date(from: startStr) ?? ScheduleData.timeFormatter.date(from: "00:00:00")!
         
-        if let startStr = try? container.decode(String.self, forKey: .startTime),
-           let date = timeFormatter.date(from: startStr) {
-            self.startTime = date
-        } else {
-            self.startTime = timeFormatter.date(from: "00:00:00")!
-        }
-        
-        if let stopStr = try? container.decode(String.self, forKey: .stopTime),
-           let date = timeFormatter.date(from: stopStr) {
-            self.stopTime = date
-        } else {
-            self.stopTime = timeFormatter.date(from: "00:00:00")!
-        }
+        let stopStr = try container.decode(String.self, forKey: .stopTime)
+        self.stopTime = ScheduleData.timeFormatter.date(from: stopStr) ?? ScheduleData.timeFormatter.date(from: "23:59:59")!
         
         // 3. Decode Active (Handle String "1"/"0", Int 1/0, or Bool)
         if let boolVal = try? container.decode(Bool.self, forKey: .isActive) {
@@ -66,9 +65,22 @@ struct ScheduleData: Codable, Identifiable {
         self.isActive = isActive
     }
     
-    // Helper for default empty state
     static func unknown() -> ScheduleData {
-        let date = DateFormatter.defaultDisplayFormatter.date(from: "00:00:00")!
-        return ScheduleData(scheduleType: .unknown, startTime: date, stopTime: date, isActive: false)
+        return ScheduleData(
+            scheduleType: .unknown,
+            startTime: referenceDate(hour: 0, minute: 0),
+            stopTime: referenceDate(hour: 23, minute: 59),
+            isActive: false
+        )
+    }
+
+    /// Internal helper to create a date for a specific time in UTC without using a string formatter
+    private static func referenceDate(hour: Int, minute: Int) -> Date {
+        var components = DateComponents()
+        components.hour = hour
+        components.minute = minute
+        components.second = 0
+        components.timeZone = TimeZone(abbreviation: "UTC")
+        return Calendar.current.date(from: components) ?? Date()
     }
 }

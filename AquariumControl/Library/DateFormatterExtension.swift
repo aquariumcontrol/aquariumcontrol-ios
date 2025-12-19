@@ -11,6 +11,7 @@ extension DateFormatter {
     static let defaultDisplayFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        formatter.timeZone = TimeZone(abbreviation: "UTC")
         return formatter
     }()
 }

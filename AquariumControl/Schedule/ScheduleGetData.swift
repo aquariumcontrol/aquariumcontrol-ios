@@ -36,7 +36,7 @@ import Foundation
             let fetchedData = try await GetData().decodedAsync(
                 [ScheduleData].self,
                 serverProfile: serverProfile,
-                action: "load_schedule"
+                action: "load_actuator_schedule"
             )
             
             self.scheduleData = fetchedData

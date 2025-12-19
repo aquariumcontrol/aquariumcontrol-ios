@@ -29,8 +29,13 @@ struct RangedTimeSliderView: View {
     public init(sliderStartTime: Binding<Date>, sliderStopTime: Binding<Date>) {
         self._sliderStartTime = sliderStartTime
         self._sliderStopTime = sliderStopTime
-               
-        referenceDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: sliderStartTime.wrappedValue)!
+        
+        // 1. Force UTC Calendar for calculations
+        var utcCalendar = Calendar.current
+        utcCalendar.timeZone = TimeZone(abbreviation: "UTC")!
+        
+        // 2. Create the reference date in UTC
+        referenceDate = utcCalendar.date(bySettingHour: 0, minute: 0, second: 0, of: sliderStartTime.wrappedValue)!
 
         let timeIntervalStartTime = sliderStartTime.wrappedValue - referenceDate
         let timeIntervalStopTime = sliderStopTime.wrappedValue - referenceDate
@@ -38,9 +43,9 @@ struct RangedTimeSliderView: View {
         _sliderLowVal = State(initialValue: Int(timeIntervalStartTime.rounded()))
         _sliderHighVal = State(initialValue: Int(timeIntervalStopTime.rounded()))
         
+        // 3. Force the Display Formatter to UTC
         dateFormatter.dateFormat = "HH:mm:ss"
-        
-        //print("RangedTimeSliderView: init received sliderStartTime=\(dateFormatter.string(from: sliderStartTime.wrappedValue)), sliderStopTime=\(dateFormatter.string(from: sliderStopTime.wrappedValue))")
+        dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
     }
     
     var body: some View {

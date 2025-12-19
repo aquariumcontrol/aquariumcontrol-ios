@@ -82,8 +82,10 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
                 return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
             }
         }
-        .task {
-            await scheduleGetData.loadData()
+        .onAppear() {
+            Task {
+                await scheduleGetData.loadData()
+            }
         }
         .refreshable {
             await scheduleGetData.loadData()

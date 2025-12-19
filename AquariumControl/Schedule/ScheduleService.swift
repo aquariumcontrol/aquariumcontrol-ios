@@ -32,28 +32,27 @@ enum ScheduleService {
         // Construct the flat parameter list expected by updateSchedule.php (or 'update_schedule' action)
         // Matching keys from original SchedulePostLabel
         let parameters: [String: Any] = [
-            "BallingRangeStartTime": df.string(from: balling.startTime),
-            "BallingRangeFinishTime": df.string(from: balling.stopTime),
-            "BallingRangeIsActive": balling.isActive ? "1" : "0",
+            ScheduleApiParameter.ballingRangeStartTime.rawValue: df.string(from: balling.startTime),
+            ScheduleApiParameter.ballingRangeFinishTime.rawValue: df.string(from: balling.stopTime),
+            ScheduleApiParameter.ballingRangeIsActive.rawValue: balling.isActive ? "1" : "0",
             
-            "RefillRangeStartTime": df.string(from: refill.startTime),
-            "RefillRangeFinishTime": df.string(from: refill.stopTime),
-            "RefillRangeIsActive": refill.isActive ? "1" : "0",
+            ScheduleApiParameter.refillRangeStartTime.rawValue: df.string(from: refill.startTime),
+            ScheduleApiParameter.refillRangeFinishTime.rawValue: df.string(from: refill.stopTime),
+            ScheduleApiParameter.refillRangeIsActive.rawValue: refill.isActive ? "1" : "0",
             
-            "VentilationRangeStartTime": df.string(from: ventilation.startTime),
-            "VentilationRangeFinishTime": df.string(from: ventilation.stopTime),
-            "VentilationRangeIsActive": ventilation.isActive ? "1" : "0",
+            ScheduleApiParameter.ventilationRangeStartTime.rawValue: df.string(from: ventilation.startTime),
+            ScheduleApiParameter.ventilationRangeFinishTime.rawValue: df.string(from: ventilation.stopTime),
+            ScheduleApiParameter.ventilationRangeIsActive.rawValue: ventilation.isActive ? "1" : "0",
             
-            "HeatingRangeStartTime": df.string(from: heating.startTime),
-            "HeatingRangeFinishTime": df.string(from: heating.stopTime),
-            "HeatingRangeIsActive": heating.isActive ? "1" : "0"
+            ScheduleApiParameter.heatingRangeStartTime.rawValue: df.string(from: heating.startTime),
+            ScheduleApiParameter.heatingRangeFinishTime.rawValue: df.string(from: heating.stopTime),
+            ScheduleApiParameter.heatingRangeIsActive.rawValue: heating.isActive ? "1" : "0"
         ]
         
         // Send request
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
-            action: "update_schedule", //
+            action: "update_actuator_schedule",
             parameters: parameters
         )
     }
