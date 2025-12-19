@@ -27,15 +27,14 @@ enum HeatingControlService {
         
         // Prepare JSON body parameters matching api.php requirements
         let parameters: [String: Any] = [
-            "heatingSwitchOnTemp": switchOnTemp,
-            "heatingSwitchOffTemp": switchOffTemp
+            HeatingApiParameter.heatingSwitchOnTemperature.rawValue: switchOnTemp,
+            HeatingApiParameter.heatingSwitchOffTemperature.rawValue: switchOffTemp
         ]
         
         // Send request
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
-            action: "update_heating_set_vals", //
+            action: "update_heating_set_vals",
             parameters: parameters
         )
     }

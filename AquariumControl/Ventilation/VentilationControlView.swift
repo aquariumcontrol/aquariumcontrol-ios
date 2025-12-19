@@ -39,13 +39,13 @@ struct VentilationControlView<ViewModel>: View where ViewModel: VentilationContr
                     .foregroundColor(.secondary)
             } else {
                 VStack(spacing: 5) {
-                    Text("Switch off temperature = \(ventilationGetControlData.ventilationSwitchOffTemp, specifier: "%.1f")°C")
-                    Text("Switch on temperature = \(ventilationGetControlData.ventilationSwitchOnTemp, specifier: "%.1f")°C")
+                    Text("Switch off temperature = \(ventilationGetControlData.ventilationSwitchOffTemperature, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(ventilationGetControlData.ventilationSwitchOnTemperature, specifier: "%.1f")°C")
                 }
                 
                 RangedValueSliderView(
-                    sliderLowVal: $ventilationGetControlData.ventilationSwitchOnTemp,
-                    sliderHighVal: $ventilationGetControlData.ventilationSwitchOffTemp,
+                    sliderLowVal: $ventilationGetControlData.ventilationSwitchOffTemperature,
+                    sliderHighVal: $ventilationGetControlData.ventilationSwitchOnTemperature,
                     sliderMinVal: sliderMinVal,
                     sliderMaxVal: sliderMaxVal
                 )
@@ -82,8 +82,8 @@ struct VentilationControlView<ViewModel>: View where ViewModel: VentilationContr
             do {
                 try await VentilationControlService.updateVentilationParameters(
                     serverProfile: serverProfileData.serverProfileSelection,
-                    switchOnTemp: ventilationGetControlData.ventilationSwitchOnTemp,
-                    switchOffTemp: ventilationGetControlData.ventilationSwitchOffTemp
+                    switchOnTemp: ventilationGetControlData.ventilationSwitchOnTemperature,
+                    switchOffTemp: ventilationGetControlData.ventilationSwitchOffTemperature
                 )
                 activeAlert = .success
                 // Refresh data to confirm

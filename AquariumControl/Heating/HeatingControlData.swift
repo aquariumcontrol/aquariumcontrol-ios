@@ -8,32 +8,26 @@
 import Foundation
 
 struct HeatingControlData: Codable {
-    var heatingSwitchOnTemp: Double
-    var heatingSwitchOffTemp: Double
-    
-    // Map JSON keys (camelCase from api.php)
-    enum CodingKeys: String, CodingKey {
-        case heatingSwitchOnTemp
-        case heatingSwitchOffTemp
-    }
-    
+    var heatingSwitchOnTemperature: Double
+    var heatingSwitchOffTemperature: Double
+       
     init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let container = try decoder.container(keyedBy: HeatingApiParameter.self)
         
         // Helper to safely decode Double or String -> Double
-        func decodeDouble(forKey key: CodingKeys) -> Double {
+        func decodeDouble(forKey key: HeatingApiParameter) -> Double {
             if let val = try? container.decode(Double.self, forKey: key) { return val }
             if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
             return 0.0
         }
         
-        self.heatingSwitchOnTemp = decodeDouble(forKey: .heatingSwitchOnTemp)
-        self.heatingSwitchOffTemp = decodeDouble(forKey: .heatingSwitchOffTemp)
+        self.heatingSwitchOnTemperature = decodeDouble(forKey: .heatingSwitchOnTemperature)
+        self.heatingSwitchOffTemperature = decodeDouble(forKey: .heatingSwitchOffTemperature)
     }
     
     // Init for Mocks/Preview
-    init(heatingSwitchOnTemp: Double, heatingSwitchOffTemp: Double) {
-        self.heatingSwitchOnTemp = heatingSwitchOnTemp
-        self.heatingSwitchOffTemp = heatingSwitchOffTemp
+    init(heatingSwitchOnTemperature: Double, heatingSwitchOffTemperature: Double) {
+        self.heatingSwitchOnTemperature = heatingSwitchOnTemperature
+        self.heatingSwitchOffTemperature = heatingSwitchOffTemperature
     }
 }

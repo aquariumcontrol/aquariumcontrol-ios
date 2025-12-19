@@ -12,11 +12,11 @@ import Foundation
     @Published var heatingControlData: [HeatingControlData] = []
     
     // Computed properties mapped to the first element (or defaults)
-    var heatingSwitchOnTemp: Double {
-        get { heatingControlData.first?.heatingSwitchOnTemp ?? -10.0 }
+    var heatingSwitchOnTemperature: Double {
+        get { heatingControlData.first?.heatingSwitchOnTemperature ?? -10.0 }
         set {
             if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSwitchOnTemp = newValue
+                heatingControlData[0].heatingSwitchOnTemperature = newValue
             } else {
                 // If empty, creating a placeholder to allow UI binding is optional but tricky.
                 // Usually we wait for data load.
@@ -24,11 +24,11 @@ import Foundation
         }
     }
     
-    var heatingSwitchOffTemp: Double {
-        get { heatingControlData.first?.heatingSwitchOffTemp ?? 10.0 }
+    var heatingSwitchOffTemperature: Double {
+        get { heatingControlData.first?.heatingSwitchOffTemperature ?? 10.0 }
         set {
             if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSwitchOffTemp = newValue
+                heatingControlData[0].heatingSwitchOffTemperature = newValue
             }
         }
     }

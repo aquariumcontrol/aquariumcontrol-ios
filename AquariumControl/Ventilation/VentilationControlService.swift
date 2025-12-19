@@ -27,15 +27,14 @@ enum VentilationControlService {
         
         // JSON parameters matching api.php
         let parameters: [String: Any] = [
-            "ventilationSwitchOnTemp": switchOnTemp,
-            "ventilationSwitchOffTemp": switchOffTemp
+            VentilationApiParameter.ventilationSwitchOnTemperature.rawValue: switchOnTemp,
+            VentilationApiParameter.ventilationSwitchOffTemperature.rawValue: switchOffTemp
         ]
         
         // Send request
         try await PostData.send(
             serverProfile: serverProfile,
-            subPage: "api.php",
-            action: "update_ventilation_set_vals", //
+            action: "update_ventilation_set_vals",
             parameters: parameters
         )
     }

@@ -48,13 +48,13 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
                     .foregroundColor(.secondary)
             } else {
                 VStack(spacing: 5) {
-                    Text("Switch off temperature = \(heatingGetControlData.heatingSwitchOffTemp, specifier: "%.1f")°C")
-                    Text("Switch on temperature = \(heatingGetControlData.heatingSwitchOnTemp, specifier: "%.1f")°C")
+                    Text("Switch off temperature = \(heatingGetControlData.heatingSwitchOffTemperature, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(heatingGetControlData.heatingSwitchOnTemperature, specifier: "%.1f")°C")
                 }
                 
                 RangedValueSliderView(
-                    sliderLowVal: $heatingGetControlData.heatingSwitchOnTemp,
-                    sliderHighVal: $heatingGetControlData.heatingSwitchOffTemp,
+                    sliderLowVal: $heatingGetControlData.heatingSwitchOnTemperature,
+                    sliderHighVal: $heatingGetControlData.heatingSwitchOffTemperature,
                     sliderMinVal: sliderMinVal,
                     sliderMaxVal: sliderMaxVal
                 )
@@ -91,8 +91,8 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
             do {
                 try await HeatingControlService.updateHeatingParameters(
                     serverProfile: serverProfileData.serverProfileSelection,
-                    switchOnTemp: heatingGetControlData.heatingSwitchOnTemp,
-                    switchOffTemp: heatingGetControlData.heatingSwitchOffTemp
+                    switchOnTemp: heatingGetControlData.heatingSwitchOnTemperature,
+                    switchOffTemp: heatingGetControlData.heatingSwitchOffTemperature
                 )
                 activeAlert = .success
                 

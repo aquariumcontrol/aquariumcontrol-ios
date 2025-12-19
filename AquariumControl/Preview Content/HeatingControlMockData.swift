@@ -11,15 +11,15 @@ import Foundation
 @MainActor
 class HeatingControlMockData: ObservableObject, HeatingControlDataProvider {
     // MARK: - Protocol Conformance
-    @Published var heatingSwitchOnTemp: Double = 24.0
-    @Published var heatingSwitchOffTemp: Double = 25.5
+    @Published var heatingSwitchOnTemperature: Double = 24.0
+    @Published var heatingSwitchOffTemperature: Double = 25.5
     @Published var heatingControlData: [HeatingControlData] = []
     
     init() {
         // Initialize with default mock content for Previews
         let initialData = HeatingControlData(
-            heatingSwitchOnTemp: heatingSwitchOnTemp,
-            heatingSwitchOffTemp: heatingSwitchOffTemp
+            heatingSwitchOnTemperature: heatingSwitchOnTemperature,
+            heatingSwitchOffTemperature: heatingSwitchOffTemperature
         )
         self.heatingControlData = [initialData]
     }
@@ -32,8 +32,8 @@ class HeatingControlMockData: ObservableObject, HeatingControlDataProvider {
         // Ensure data is populated if it was cleared
         if heatingControlData.isEmpty {
             let mockEntry = HeatingControlData(
-                heatingSwitchOnTemp: heatingSwitchOnTemp,
-                heatingSwitchOffTemp: heatingSwitchOffTemp
+                heatingSwitchOnTemperature: heatingSwitchOnTemperature,
+                heatingSwitchOffTemperature: heatingSwitchOffTemperature
             )
             self.heatingControlData = [mockEntry]
         }

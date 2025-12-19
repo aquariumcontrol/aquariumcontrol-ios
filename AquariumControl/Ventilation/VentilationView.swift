@@ -18,8 +18,10 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
             }
             .padding()
         }
-        .task {
-            await ventilationGetControlData.loadData()
+        .onAppear {
+            Task {
+                await ventilationGetControlData.loadData()
+            }
         }
         .refreshable {
             await ventilationGetControlData.loadData()

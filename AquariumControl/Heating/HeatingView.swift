@@ -23,12 +23,12 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
             }
             .padding()
         }
-        .task {
-            // Load data automatically when view appears
-            await loadAllData()
+        .onAppear {
+            Task {
+                await loadAllData()
+            }
         }
         .refreshable {
-            // Native pull-to-refresh
             await loadAllData()
         }
     }
@@ -36,7 +36,7 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
     private func loadAllData() async {
         await withTaskGroup(of: Void.self) { group in
             group.addTask { await heatingGetControlData.loadData() }
-            // group.addTask { await heatingGetDailyStatsData.loadData() } // Uncomment if Stats provider is updated
+            group.addTask { await heatingGetDailyStatsData.loadData() }
         }
     }
 }

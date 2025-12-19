@@ -12,11 +12,11 @@ import Foundation
     @Published var ventilationControlData: [VentilationControlData] = []
     
     // Computed properties mapped to the first element (or defaults)
-    var ventilationSwitchOnTemp: Double {
-        get { ventilationControlData.first?.ventilationSwitchOnTemp ?? -10.0 }
+    var ventilationSwitchOnTemperature: Double {
+        get { ventilationControlData.first?.ventilationSwitchOnTemperature ?? -10.0 }
         set {
             if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSwitchOnTemp = newValue
+                ventilationControlData[0].ventilationSwitchOnTemperature = newValue
             } else {
                 // If empty, creating a placeholder to allow UI binding is optional but tricky.
                 // Usually we wait for data load.
@@ -24,11 +24,11 @@ import Foundation
         }
     }
     
-    var ventilationSwitchOffTemp: Double {
-        get { ventilationControlData.first?.ventilationSwitchOffTemp ?? 10.0 }
+    var ventilationSwitchOffTemperature: Double {
+        get { ventilationControlData.first?.ventilationSwitchOffTemperature ?? 10.0 }
         set {
             if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSwitchOffTemp = newValue
+                ventilationControlData[0].ventilationSwitchOffTemperature = newValue
             }
         }
     }

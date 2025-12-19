@@ -9,17 +9,17 @@
 import Foundation
 
 @MainActor
-class VentilationControlMockData: ObservableObject, VentilationControlDataProvider {
+class VentilationControlMockData: ObservableObject, VentilationControlDataProvider {   
     // Conformance to VentilationControlDataProvider
-    @Published var ventilationSwitchOnTemp: Double = 28.0
-    @Published var ventilationSwitchOffTemp: Double = 27.5
+    @Published var ventilationSwitchOnTemperature: Double = 28.0
+    @Published var ventilationSwitchOffTemperature: Double = 27.5
     @Published var ventilationControlData: [VentilationControlData] = []
     
     init() {
         // Initialize with default mock content for Previews
         let initialData = VentilationControlData(
-            ventilationSwitchOnTemp: ventilationSwitchOnTemp,
-            ventilationSwitchOffTemp: ventilationSwitchOffTemp
+            ventilationSwitchOnTemperature: ventilationSwitchOnTemperature,
+            ventilationSwitchOffTemperature: ventilationSwitchOffTemperature
         )
         self.ventilationControlData = [initialData]
     }
@@ -29,8 +29,8 @@ class VentilationControlMockData: ObservableObject, VentilationControlDataProvid
         // In a mock, we can simply ensure the data array is populated
         if ventilationControlData.isEmpty {
             let mockEntry = VentilationControlData(
-                ventilationSwitchOnTemp: ventilationSwitchOnTemp,
-                ventilationSwitchOffTemp: ventilationSwitchOffTemp
+                ventilationSwitchOnTemperature: ventilationSwitchOnTemperature,
+                ventilationSwitchOffTemperature: ventilationSwitchOffTemperature
             )
             self.ventilationControlData = [mockEntry]
         }
