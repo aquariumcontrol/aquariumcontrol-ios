@@ -119,6 +119,7 @@ struct FeedProfileChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct FeedProfileChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -127,7 +128,10 @@ struct FeedProfileChart_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<FeedProfileDisplayData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "FeedProfileChart - standard", state: FeedProfileDisplayData(feedProfile: FeedProfileMockData()))
+                .init(
+                    name: "FeedProfileChart - standard",
+                    state: FeedProfileDisplayData(feedProfile: FeedProfilesMockData.mock.feedProfileData[0])
+                )
             ],
             configure: { state in
                 FeedProfileChartView(displayData: state)

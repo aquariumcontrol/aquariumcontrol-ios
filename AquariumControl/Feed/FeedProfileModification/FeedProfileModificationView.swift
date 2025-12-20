@@ -148,6 +148,7 @@ where ViewModelServer: ServerProfileDataProvider {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct FeedProfileModification_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -159,7 +160,7 @@ struct FeedProfileModification_Previews: PreviewProvider {
                 .init(name: "FeedProfileModification - standard", state: FeedProfileModificationPreviewState())
             ],
             configure: { state in
-                FeedProfileModificationView<FeedProfileMockData, ServerProfileMockData>(
+                FeedProfileModificationView<ServerProfileMockData>(
                     feedProfile: state.feedProfile,
                     feedProfileGetData: state.feedProfileGetData
                 ).environmentObject(state.serverProfileMockData)
@@ -167,11 +168,11 @@ struct FeedProfileModification_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct FeedProfileModificationPreviewState {
-        var feedProfile = FeedProfileMockData()
-        var feedProfileGetData = FeedProfilesMockData()
+        var feedProfile = FeedProfilesMockData.mock.feedProfileData[0]
+        var feedProfileGetData = FeedProfilesMockData.mock
         var serverProfileMockData = ServerProfileMockData()
     }
 }
 #endif
-

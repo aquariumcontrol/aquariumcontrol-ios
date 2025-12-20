@@ -165,6 +165,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct Feed_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -181,8 +182,9 @@ struct Feed_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct FeedPreviewState {
-        var feedProfilesMockData = FeedProfilesMockData()
+        var feedProfilesMockData = FeedProfilesMockData.mock
         var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
         var serverProfileMockData = ServerProfileMockData()
     }

@@ -31,9 +31,13 @@ import Foundation
 
 class SummaryMockData: SummaryDataProvider {
     @Published var tableData: SummaryData
+        
+    init(data: SummaryData = SummaryData()) {
+        self.tableData = data
+    }
     
-    init() {
-        tableData = SummaryData(
+    static var mock: SummaryMockData {
+        SummaryMockData(data: SummaryData(
             timestamp: Date(),
             tempWater: 25.0,
             tempWaterFiltered: 25.1,
@@ -46,11 +50,10 @@ class SummaryMockData: SummaryDataProvider {
             tempAmbient: 23.0,
             humidityAmbient: 70.0,
             heating: true
-        )
+        ))
     }
     
     func loadData() async {
-        // Mock delay
-        try? await Task.sleep(nanoseconds: 500_000_000)
+        // Previews should not perform async work
     }
 }

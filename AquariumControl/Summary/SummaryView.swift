@@ -36,16 +36,16 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
         VStack(spacing: 8) {
             // Group 1: Environment & Water
             VStack(spacing: 4) {
-                CompactSignalRow(label: "Water", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
+                CompactSignalRow(label: "Water Temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
                 CompactSignalRow(label: "pH", value: String(format: "%.2f", overviewGetData.tableData.pH))
-                CompactSignalRow(label: "Cond.", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
+                CompactSignalRow(label: "Conductivity", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
             }
             
             Divider()
             
             // Group 2: Ambient & Tank
             VStack(spacing: 4) {
-                CompactSignalRow(label: "Ambient", value: String(format: "%.1f°C / %.0f%%", overviewGetData.tableData.tempAmbient, overviewGetData.tableData.humidityAmbient))
+                CompactSignalRow(label: "Ambient temperature / humidity", value: String(format: "%.1f°C / %.0f%%", overviewGetData.tableData.tempAmbient, overviewGetData.tableData.humidityAmbient))
                 CompactSignalRow(label: "Level", value: overviewGetData.tableData.tankLevelSwitch)
             }
             
@@ -53,8 +53,8 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
             
             // Group 3: Actuators (State)
             VStack(spacing: 4) {
-                CompactSignalRow(label: "Vent.", value: overviewGetData.tableData.ventilationStateString)
-                CompactSignalRow(label: "Heat", value: overviewGetData.tableData.heatingStateString)
+                CompactSignalRow(label: "Ventilation", value: overviewGetData.tableData.ventilationStateString)
+                CompactSignalRow(label: "Heating", value: overviewGetData.tableData.heatingStateString)
             }
             
             Text("Updated: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
@@ -65,7 +65,11 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
         .padding(10)
         .background(Color(UIColor.secondarySystemBackground))
         .cornerRadius(8)
-        .task { await overviewGetData.loadData() }
+        .onAppear {
+            Task {
+                await overviewGetData.loadData()
+            }
+        }
         .refreshable { await overviewGetData.loadData() }
     }
 }
@@ -81,7 +85,8 @@ struct Summary_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<SummaryMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "SummaryView - standard", state: SummaryMockData())
+                // Access the mock via the static property
+                .init(name: "SummaryView - standard", state: SummaryMockData.mock)
             ],
             configure: { state in
                 SummaryView(overviewGetData: state)

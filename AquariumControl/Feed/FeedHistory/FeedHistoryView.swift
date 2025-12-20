@@ -75,6 +75,7 @@ struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct FeedHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -91,6 +92,7 @@ struct FeedHistory_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct FeedHistoryPreviewState {
         var feedHistoryGetData = FeedHistoryMockData()
         var historyScope = HistoryScope.Day

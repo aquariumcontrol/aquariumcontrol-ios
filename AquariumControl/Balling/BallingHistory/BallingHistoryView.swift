@@ -72,3 +72,38 @@ struct BallingHistoryView<ViewModel>: View where ViewModel: BallingHistoryDataPr
         self.scope = scope
     }
 }
+
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+@MainActor
+struct BallingHistory_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<PreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "BallingHistory - Day View", state: PreviewState(scope: .Day)),
+                .init(name: "BallingHistory - Week View", state: PreviewState(scope: .Week))
+            ],
+            configure: { state in
+                BallingHistoryView(
+                    ballingHistoryGetData: state.mockData,
+                    scope: state.scope
+                )
+                .environmentObject(state.serverProfile)
+            }
+        )
+    }
+    
+    @MainActor
+    struct PreviewState {
+        // Initializes on the Main Actor to avoid isolation errors
+        let mockData = BallingHistoryMockData()
+        let serverProfile = ServerProfileData()
+        let scope: HistoryScope
+    }
+}
+#endif

@@ -52,7 +52,7 @@ final class HeatingTests: XCTestCase {
         HeatingControl_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 
-    func testHeatingViewSnapshot() throws {
+    @MainActor func testHeatingViewSnapshot() throws {
         Heating_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 }

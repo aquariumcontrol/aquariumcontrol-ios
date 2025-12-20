@@ -48,7 +48,7 @@ final class BallingTests: XCTestCase {
         BallingAdjustDosing_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     
-    func testBallingHistoryViewSnapshot() throws {
+    @MainActor func testBallingHistoryViewSnapshot() throws {
         BallingHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     

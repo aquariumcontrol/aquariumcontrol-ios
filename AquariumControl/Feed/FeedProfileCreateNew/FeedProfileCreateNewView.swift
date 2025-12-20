@@ -149,6 +149,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor // Fix: Ensures the preview context is aligned with the MainActor-isolated mock
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -157,7 +158,8 @@ struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<FeedProfilesMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData())
+                // FIX: Use .mock instead of calling FeedProfilesMockData()
+                .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData.mock)
             ],
             configure: { state in
                 FeedProfileCreateNewView<FeedProfilesMockData, ServerProfileMockData>(feedProfileGetData: state)

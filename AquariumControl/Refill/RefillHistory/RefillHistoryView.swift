@@ -72,6 +72,7 @@ struct RefillHistoryView<ViewModel>: View where ViewModel: RefillHistoryDataProv
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct RefillHistory_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -88,6 +89,7 @@ struct RefillHistory_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct RefillHistoryPreviewState {
         var refillHistoryGetData = RefillHistoryMockData()
         var historyScope = HistoryScope.Day

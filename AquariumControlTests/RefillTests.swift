@@ -45,11 +45,11 @@ final class RefillTests: XCTestCase {
     }
        
     func testRefillHistoryViewSnapshot() throws {
-        BallingHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        RefillHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     
     func testRefillViewSnapshot() throws {
-        Balling_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        Refill_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 }
 

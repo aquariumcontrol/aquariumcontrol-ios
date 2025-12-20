@@ -135,3 +135,39 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
         }
     }
 }
+
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+@MainActor
+struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<PreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "FeedScheduleCreateNewEntry - standard", state: PreviewState())
+            ],
+            configure: { state in
+                FeedScheduleCreateNewEntryView<ServerProfileMockData, FeedScheduleEntriesMockData>(
+                    feedProfile: state.mockProfile,
+                    feedScheduleGetEntries: state.feedScheduleEntriesMockData,
+                    startDateRange: .constant(Date()),
+                    selectedExecutionDate: Date()
+                )
+                .environmentObject(state.serverProfileMockData)
+            }
+        )
+    }
+    
+    @MainActor
+    struct PreviewState {
+        // Accessing the first profile from the mock collection
+        var mockProfile = FeedProfilesMockData.mock.feedProfileData[0]
+        var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
+        var serverProfileMockData = ServerProfileMockData()
+    }
+}
+#endif

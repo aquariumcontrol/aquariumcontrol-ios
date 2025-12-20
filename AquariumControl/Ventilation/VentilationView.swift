@@ -54,6 +54,7 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct Ventilation_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -72,6 +73,7 @@ struct Ventilation_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct VentilationPreviewState {
         var ventilationGetControlData = VentilationControlMockData()
     }

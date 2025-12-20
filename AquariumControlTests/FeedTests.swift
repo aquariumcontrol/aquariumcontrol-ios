@@ -44,31 +44,31 @@ final class FeedTests: XCTestCase {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
     
-    func testFeedScheduleRemoveEntryViewSnapshot() throws {
+    @MainActor func testFeedScheduleRemoveEntryViewSnapshot() throws {
         FeedScheduleRemoveEntry_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     
-    func testFeedProfileModificationViewSnapshot() throws {
+    @MainActor func testFeedProfileModificationViewSnapshot() throws {
         FeedProfileModification_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     
-    func testFeedProfileChartViewSnapshot() throws {
+    @MainActor func testFeedProfileChartViewSnapshot() throws {
         FeedProfileChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
     
-    func testFeedScheduleCreateNewEntryViewSnapshot() throws {
+    @MainActor func testFeedScheduleCreateNewEntryViewSnapshot() throws {
         FeedScheduleCreateNewEntry_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 
-    func testFeedProfileCreateNewEntryViewSnapshot() throws {
+    @MainActor func testFeedProfileCreateNewEntryViewSnapshot() throws {
         FeedProfileCreateNew_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 
-    func testFeedViewSnapshot() throws {
+    @MainActor func testFeedViewSnapshot() throws {
         Feed_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 
-    func testFeedHistoryViewSnapshot() throws {
+    @MainActor func testFeedHistoryViewSnapshot() throws {
         FeedHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
     }
 }

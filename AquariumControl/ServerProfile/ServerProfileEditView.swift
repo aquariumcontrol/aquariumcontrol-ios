@@ -120,7 +120,7 @@ struct ServerProfileEdit_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, useDefault: true).environmentObject(state.serverProfileMockData)
+                ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, isDefault: true).environmentObject(state.serverProfileMockData)
             }
         )
     }

@@ -118,6 +118,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -137,6 +138,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
         )
     }
     
+    @MainActor
     struct FeedScheduleRemoveEntryPreviewState {
         var feedScheduleEntry: FeedScheduleEntry
         var feedScheduleGetEntries: FeedScheduleEntriesMockData
@@ -144,14 +146,24 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
         
         init() {
             let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "YYYY-MM-dd HH:mm:ss"
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
             
-            let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00")
-            feedScheduleEntry = FeedScheduleEntry(timestamp: mockDate!, profileName: "PreviewRemoveEntry", repeatDaily: false, dateFormatter: dateFormatter)
-            feedScheduleGetEntries = FeedScheduleEntriesMockData()
-            serverProfileMockData = ServerProfileMockData()
+            let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00") ?? Date()
+            
+            // FIX: Updated to match the required signature:
+            // init(timestamp:profileName:profileId:isDaily:isWeekly:)
+            feedScheduleEntry = FeedScheduleEntry(
+                timestamp: mockDate,
+                profileName: "PreviewRemoveEntry",
+                profileId: 999,
+                isDaily: true,
+                isWeekly: false
+            )
+            
+            // Initializing MainActor-isolated mocks within a @MainActor context
+            self.feedScheduleGetEntries = FeedScheduleEntriesMockData()
+            self.serverProfileMockData = ServerProfileMockData()
         }
-
     }
 }
 #endif
