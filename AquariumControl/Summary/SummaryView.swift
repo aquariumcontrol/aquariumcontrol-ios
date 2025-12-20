@@ -5,38 +5,68 @@
 //  Created by Uwe Martin on 22.07.23.
 //
 
+/*
+ * Copyright 2025 Uwe Martin
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 import SwiftUI
 
 struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
     @ObservedObject var overviewGetData: ViewModel
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Group {
-                Text("Timestamp: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
-                
-                Text("Temperature [°C]:")
-                Text("  Water: \(overviewGetData.tableData.tempWater, specifier: "%.1f")")
-                Text("  Ambient: \(overviewGetData.tableData.tempAmbient, specifier: "%.1f")")
-                
-                Text("pH: \(overviewGetData.tableData.pH, specifier: "%.2f")")
-                Text("Conductivity [µS/cm]: \(overviewGetData.tableData.conductivity, specifier: "%.0f")")
-                
-                Text("Humidity [%]: \(overviewGetData.tableData.humidityAmbient, specifier: "%.1f")")
-                Text("Tank level: \(overviewGetData.tableData.tankLevelSwitch)")
-                
-                Text("Surface ventilation: \(overviewGetData.tableData.ventilationStateString)")
-                Text("Heating: \(overviewGetData.tableData.heatingStateString)")
+        VStack(spacing: 8) {
+            // Group 1: Environment & Water
+            VStack(spacing: 4) {
+                CompactSignalRow(label: "Water", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
+                CompactSignalRow(label: "pH", value: String(format: "%.2f", overviewGetData.tableData.pH))
+                CompactSignalRow(label: "Cond.", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
             }
-            .font(.system(size: 14))
+            
+            Divider()
+            
+            // Group 2: Ambient & Tank
+            VStack(spacing: 4) {
+                CompactSignalRow(label: "Ambient", value: String(format: "%.1f°C / %.0f%%", overviewGetData.tableData.tempAmbient, overviewGetData.tableData.humidityAmbient))
+                CompactSignalRow(label: "Level", value: overviewGetData.tableData.tankLevelSwitch)
+            }
+            
+            Divider()
+            
+            // Group 3: Actuators (State)
+            VStack(spacing: 4) {
+                CompactSignalRow(label: "Vent.", value: overviewGetData.tableData.ventilationStateString)
+                CompactSignalRow(label: "Heat", value: overviewGetData.tableData.heatingStateString)
+            }
+            
+            Text("Updated: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
+                .font(.system(size: 10))
+                .foregroundColor(.gray)
+                .padding(.top, 4)
         }
-        .padding()
-        .task {
-            await overviewGetData.loadData()
-        }
-        .refreshable {
-            await overviewGetData.loadData()
-        }
+        .padding(10)
+        .background(Color(UIColor.secondarySystemBackground))
+        .cornerRadius(8)
+        .task { await overviewGetData.loadData() }
+        .refreshable { await overviewGetData.loadData() }
     }
 }
 
