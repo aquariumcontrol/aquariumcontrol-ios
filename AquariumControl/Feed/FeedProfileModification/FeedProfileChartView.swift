@@ -35,22 +35,7 @@ struct FeedProfileChartView: View {
     
     // Helper to identify the exact moments phases change
     private var phaseChangeDates: [Date] {
-        guard let firstSample = displayData.timeSampleData.first,
-              let lastSample = displayData.timeSampleData.last else { return [] }
-        
-        // Feeding phase starts when the feeder (Red line) turns ON
-        // Odd values represent 'ON'
-        let feedingStartSample = displayData.timeSampleData.first { sample in
-            (Int(sample.feederYVal) % 2) != 0
-        }
-        
-        // Return Start of Pause, Start of Feeding, and the end of the profile
-        var dates = [firstSample.timestamp, lastSample.timestamp]
-        if let feedingDate = feedingStartSample?.timestamp {
-            dates.append(feedingDate)
-        }
-        
-        return dates.sorted()
+        displayData.timeSampleData.map { $0.timestamp }
     }
     
     // Helper to name the points on the X-axis
@@ -127,14 +112,13 @@ struct FeedProfileChartView: View {
                 AxisMarks(values: phaseChangeDates) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [2]))
                     if let date = value.as(Date.self) {
+                        // anchor: .top ensures the label aligns correctly under the grid line after rotation
                         AxisValueLabel(anchor: .top, collisionResolution: .disabled) {
-                            VStack(alignment: .leading) {
-                                Text(date, format: .dateTime.minute().second())
-                                    .fontWeight(.bold)
-                                Text(getPhaseLabel(for: date))
-                                    .font(.caption2)
-                                    .foregroundColor(.secondary)
-                            }
+                            Text(date, format: .dateTime.minute().second())
+                                .fontWeight(.bold)
+                                .fixedSize() // Prevents text clipping during rotation
+                                .rotationEffect(.degrees(-90)) // Anti-clockwise rotation
+                                .padding(.top, 15) // Adds space between the label and the axis
                         }
                     }
                 }
@@ -151,7 +135,7 @@ struct FeedProfileChartView: View {
             }
             .chartYAxisLabel("Switch state")
             .chartForegroundStyleScale([FeedDevLabel.Skimmer.rawValue: Color.green, FeedDevLabel.MainPump1.rawValue: Color.orange, FeedDevLabel.MainPump2.rawValue: Color.blue, FeedDevLabel.AuxPump1.rawValue: Color.cyan, FeedDevLabel.AuxPump2.rawValue: Color.gray, FeedDevLabel.Feeder.rawValue: Color.red])
-            .chartLegend(.visible)
+            .chartLegend(position: .bottom, alignment: .center, spacing: 40)
             .frame(height: 300)
             .padding()
         }

@@ -46,7 +46,7 @@ struct FeedProfileModificationElementsView: View {
                     VStack(spacing: 20) {
                         
                         // Sub-section: PAUSE
-                        FeedProfileElementsPhaseSubSuectionPhaseSubSection(
+                        FeedProfileElementsPhaseSubSectionPhaseSubSection(
                             title: "Pause",
                             duration: $phase.pauseDuration,
                             skimmer: $phase.pauseSkimmer,
@@ -58,7 +58,7 @@ struct FeedProfileModificationElementsView: View {
                         Divider()
                         
                         // Sub-section: FEED
-                        FeedProfileElementsPhaseSubSuectionPhaseSubSection(
+                        FeedProfileElementsPhaseSubSectionPhaseSubSection(
                             title: "Feed",
                             duration: $phase.feedDuration,
                             skimmer: $phase.feedSkimmer,

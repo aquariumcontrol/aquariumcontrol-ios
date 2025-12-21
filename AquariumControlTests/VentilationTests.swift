@@ -35,20 +35,24 @@ import XCTest
 @testable import AquariumControl
 
 final class VentilationTests: XCTestCase {
+    // Set this to true temporarily to renew references
+    let recordMode = false
     
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-        
+    @MainActor
     func testVentilationControlViewSnapshot() throws {
-        VentilationControl_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: VentilationControl_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
+    @MainActor
     func testVentilationViewSnapshot() throws {
-        Ventilation_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: Ventilation_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }

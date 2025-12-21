@@ -35,41 +35,87 @@ import XCTest
 @testable import AquariumControl
 
 final class FeedTests: XCTestCase {
-    
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-    
-    @MainActor func testFeedScheduleRemoveEntryViewSnapshot() throws {
-        FeedScheduleRemoveEntry_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
-    }
-    
-    @MainActor func testFeedProfileModificationViewSnapshot() throws {
-        FeedProfileModification_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
-    }
-    
-    @MainActor func testFeedProfileChartViewSnapshot() throws {
-        FeedProfileChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
-    }
-    
-    @MainActor func testFeedScheduleCreateNewEntryViewSnapshot() throws {
-        FeedScheduleCreateNewEntry_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    // Set this to true temporarily to renew references
+    let recordMode = false
+
+    @MainActor
+    func testFeedProfileElementsPhaseSubSectionViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedProfileElementsPhaseSubSection_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    @MainActor func testFeedProfileCreateNewEntryViewSnapshot() throws {
-        FeedProfileCreateNew_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testFeedProfileModificationElementsViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedProfileModificationElements_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    @MainActor func testFeedViewSnapshot() throws {
-        Feed_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testFeedScheduleRemoveEntryViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedScheduleRemoveEntry_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+    
+    @MainActor
+    func testFeedProfileModificationViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedProfileModification_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+    
+    @MainActor
+    func testFeedProfileChartViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedProfileChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+    
+    @MainActor
+    func testFeedScheduleCreateNewEntryViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedScheduleCreateNewEntry_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    @MainActor func testFeedHistoryViewSnapshot() throws {
-        FeedHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testFeedProfileCreateNewEntryViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedProfileCreateNew_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testFeedViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: Feed_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testFeedHistoryViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: FeedHistory_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }
-

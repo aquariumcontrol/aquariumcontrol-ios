@@ -50,36 +50,52 @@ class TimeDataSeriesMockData: ObservableObject, TimeDataSeriesDataProvider {
     
     /// Conformance to TimeDataSeriesDataProvider protocol
     func loadData() async {
-        // Mocking a slight delay to simulate network latency
-        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
         generateMockData()
     }
     
     private func generateMockData() {
         var rawSamples = [TimeDataSeriesRawSample]()
-        let now = Date()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)! // UTC
+        
+        var components = DateComponents()
+        components.year = 2025
+        components.month = 12
+        components.day = 31
+        components.hour = 12
+        
+        let fixedTime = calendar.date(from: components) ?? Date()
         
         // Generate 24 mock samples (one per hour)
         for i in 0..<24 {
-            let timestamp = Calendar.current.date(byAdding: .hour, value: -i, to: now) ?? now
+            // Calculate timestamps backwards from the fixed reference
+            let timestamp = calendar.date(byAdding: .hour, value: -i, to: fixedTime) ?? fixedTime
             
-            // Create raw samples that mimic the API output
+            // Deterministic "Randomness" using sine waves and index modulo
+            // 'Double(i)' to ensure the value depends only on the loop index
+            let wave = sin(Double(i) * 0.5)
+            
             let sample = TimeDataSeriesRawSample(
                 timestamp: timestamp,
-                temperature: 25.0 + Double.random(in: -0.5...0.5),
+                // Oscillates predictably between 24.5 and 25.5
+                temperature: 25.0 + (wave * 0.5),
                 temperatureFiltered: 25.1,
-                pH: 8.2 + Double.random(in: -0.1...0.1),
+                // Oscillates predictably between 8.1 and 8.3
+                pH: 8.2 + (wave * 0.1),
                 pHFiltered: 8.2,
-                conductivity: 50000.0 + Double.random(in: -100...100),
+                // Oscillates predictably between 49900 and 50100
+                conductivity: 50000.0 + (wave * 100.0),
                 conductivityFiltered: 50000.0,
-                refillInProgress: Int.random(in: 0...1),
+                // Digital signals use modulo for fixed ON/OFF patterns
+                refillInProgress: i % 6 == 0 ? 1 : 0,
                 tankLevelSwitchPosition: 1,
                 tankLevelSwitchInvalid: 0,
                 tankLevelSwitchPositionStabilized: 1,
                 surfaceVentilation: 0,
                 temperatureAmbient: 22.0,
                 humidityAmbient: 45.0,
-                heater: Int.random(in: 0...1)
+                // Heater toggles every 2 hours
+                heater: i % 2 == 0 ? 1 : 0
             )
             rawSamples.append(sample)
         }

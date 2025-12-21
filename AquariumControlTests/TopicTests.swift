@@ -35,20 +35,24 @@ import XCTest
 @testable import AquariumControl
 
 final class TopicTests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-
+    // Set this to true temporarily to renew references
+    let recordMode = false
+    
+    @MainActor
     func testTopicMenuViewSnapshot() throws {
-        TopicMenu_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TopicMenu_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
+    @MainActor
     func testTopicDetailViewSnapshot() throws {
-        TopicDetail_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TopicDetail_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }

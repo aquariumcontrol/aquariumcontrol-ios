@@ -51,6 +51,7 @@ class FeedScheduleEntriesMockData: ObservableObject, FeedScheduleEntriesProvider
     private func generateMockData() {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        dateFormatter.timeZone = TimeZone(secondsFromGMT: 0)
         
         // Safely parse mock dates
         let date1 = dateFormatter.date(from: "2023-10-15 08:00:00") ?? Date()

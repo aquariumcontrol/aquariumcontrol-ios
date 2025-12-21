@@ -35,25 +35,34 @@ import XCTest
 @testable import AquariumControl
 
 final class BallingTests: XCTestCase {
+    // Set this to true temporarily to renew references
+    let recordMode = false
     
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-    
+    @MainActor
     func testBallingAdjustDosingViewSnapshot() throws {
-        BallingAdjustDosing_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: BallingAdjustDosing_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
-    @MainActor func testBallingHistoryViewSnapshot() throws {
-        BallingHistory_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testBallingHistoryViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: BallingHistory_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testBallingViewSnapshot() throws {
-        Balling_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: Balling_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }
 

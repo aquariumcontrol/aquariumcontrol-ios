@@ -35,41 +35,70 @@ import XCTest
 @testable import AquariumControl
 
 final class TimeDataSeriesTests: XCTestCase {
+    // Set this to true temporarily to renew references
+    let recordMode = false
     
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-    
+    @MainActor
     func testTimeDataSeriesMainTankLevelChartViewSnapshot() throws {
-        TimeDataSeriesMainTankLevelChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriesMainTankLevelChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriesTemperatureChartViewSnapshot() throws {
-        TimeDataSeriesTemperatureChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriesTemperatureChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriesActuatorChartViewSnapshot() throws {
-        TimeDataSeriesActuatorChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriesActuatorChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriespHChartViewSnapshot() throws {
-        TimeDataSeriespHChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriespHChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriesConductivityChartViewSnapshot() throws {
-        TimeDataSeriesConductivityChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriesConductivityChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriesHumidityChartViewSnapshot() throws {
-        TimeDataSeriesHumidityChart_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeriesHumidityChart_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testTimeDataSeriesViewSnapshot() throws {
-        TimeDataSeries_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 2600)), named: platformName)
+        assertThemeSnapshots(
+            for: TimeDataSeries_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }
 

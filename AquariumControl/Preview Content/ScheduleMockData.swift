@@ -41,9 +41,6 @@ class ScheduleMockData: ObservableObject, ScheduleDataProvider {
     @Published var scheduleHeating: ScheduleData
 
     init() {
-        // Use the default formatter defined in your project extensions
-        let df = DateFormatter.defaultDisplayFormatter
-        
         var calendar = Calendar.current
         calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
         let now = Date()

@@ -37,14 +37,18 @@ let platformName = "iOS"
 
 extension Snapshotting where Value: SwiftUI.View, Format == UIImage {
     /// Shared image test strategy
-    static func testStrategy(userInterfaceStyle: UIUserInterfaceStyle = .light) -> Self {
-        let traits = UITraitCollection(traitsFrom: [
-            UITraitCollection(displayScale: 1),
-            UITraitCollection(userInterfaceStyle: userInterfaceStyle),
-        ])
+    static func testStrategy(
+        userInterfaceStyle: UIUserInterfaceStyle = .light,
+        width: CGFloat = 800,
+        height: CGFloat = 1200
+    ) -> Self {
+        let traits = UITraitCollection { mutableTraits in
+                    mutableTraits.displayScale = 1
+                    mutableTraits.userInterfaceStyle = userInterfaceStyle
+                }
         
         return .image(
-            layout: .fixed(width: 800, height: 1200),
+            layout: .fixed(width: width, height: height),
             traits: traits
         )
     }
@@ -54,8 +58,12 @@ let platformName = "macOS"
 
 extension Snapshotting where Value: SwiftUI.View, Format == NSImage {
     /// Shared image test strategy
-    static func testStrategy(userInterfaceStyle: UserInterfaceStyle = .light) -> Self {
-        let snapshotting = Snapshotting<NSView, NSImage>.image(size: .init(width: 800, height: 1200)).pullback { (view: Value) in
+    static func testStrategy(
+        userInterfaceStyle: UserInterfaceStyle = .light,
+        width: CGFloat = 800,
+        height: CGFloat = 1200
+    ) -> Self {
+        let snapshotting = Snapshotting<NSView, NSImage>.image(size: .init(width: width, height: height)).pullback { (view: Value) in
             let view = NSHostingView(rootView: view.environment(\.colorScheme, userInterfaceStyle.colorScheme))
             view.wantsLayer = true
             view.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor

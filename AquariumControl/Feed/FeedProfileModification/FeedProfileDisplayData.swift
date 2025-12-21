@@ -55,7 +55,7 @@ class FeedProfileDisplayData: ObservableObject {
         
         for phase in feedProfile.phases {
             // Helper to append a point
-            func addPoint(duration: Int, skimmer: Bool, mp1: Bool, mp2: Bool, ap1: Bool, ap2: Bool, feeder: Bool) {
+            func addPoint(duration: Double, skimmer: Bool, mp1: Bool, mp2: Bool, ap1: Bool, ap2: Bool, feeder: Bool) {
                 if duration > 0 {
                     let point = FeedProfileDisplayDataSample(
                         date: referenceDate.addingTimeInterval(cumulatedSeconds),

@@ -34,14 +34,14 @@ struct FeedProfilePhase: Identifiable, Codable, Hashable {
     var id: UUID { UUID() }
     
     // Properties (Using Int for duration to match the Decoder logic)
-    var pauseDuration: Int
+    var pauseDuration: Double
     var pauseSkimmer: Bool
     var pauseMainPump1: Bool
     var pauseMainPump2: Bool
     var pauseAuxPump1: Bool
     var pauseAuxPump2: Bool
     
-    var feedDuration: Int
+    var feedDuration: Double
     var feedSkimmer: Bool
     var feedMainPump1: Bool
     var feedMainPump2: Bool

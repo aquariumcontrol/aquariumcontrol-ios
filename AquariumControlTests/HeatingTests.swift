@@ -35,24 +35,33 @@ import XCTest
 @testable import AquariumControl
 
 final class HeatingTests: XCTestCase {
+    // Set this to true temporarily to renew references
+    let recordMode = false
     
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-    
+    @MainActor
     func testHeatingStatsViewSnapshot() throws {
-        HeatingStats_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: HeatingStats_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
     
+    @MainActor
     func testHeatingControlViewSnapshot() throws {
-        HeatingControl_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+        assertThemeSnapshots(
+            for: HeatingControl_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    @MainActor func testHeatingViewSnapshot() throws {
-        Heating_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testHeatingViewSnapshot() throws {
+        assertThemeSnapshots(
+            for: Heating_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }

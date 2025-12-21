@@ -38,9 +38,11 @@ struct AquariumControlApp: App {
     private var watchConnectivityManager = WatchConnectivityManager.shared
     
     var body: some Scene {
-
         WindowGroup {
-            MainView<ServerProfileData>()
+            let summaryGetData = SummaryGetData(
+                serverProfile: serverProfileData.serverProfileSelection ?? ServerProfile()
+            )
+            MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
                 .environment(\.managedObjectContext, ServerProfileData.container.viewContext)
                 .environmentObject(serverProfileData)
         }

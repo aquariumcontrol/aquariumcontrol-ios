@@ -111,7 +111,6 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
         
         Task {
             do {
-                // 1. Call Service
                 try await FeedScheduleService.createEntry(
                     serverProfile: serverProfileData.serverProfileSelection,
                     feedProfile: feedProfile,
@@ -119,11 +118,7 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
                     isDaily: repeatDaily
                 )
                 
-                // 2. Refresh Data
-                // Assuming ViewModelFeedScheduleData has a loadData() method similar to other providers
                 await feedScheduleGetEntries.loadData()
-                
-                // 3. Dismiss on success
                 dismiss()
                 
             } catch {
@@ -154,8 +149,8 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
                 FeedScheduleCreateNewEntryView<ServerProfileMockData, FeedScheduleEntriesMockData>(
                     feedProfile: state.mockProfile,
                     feedScheduleGetEntries: state.feedScheduleEntriesMockData,
-                    startDateRange: .constant(Date()),
-                    selectedExecutionDate: Date()
+                    startDateRange: .constant(state.fixedDate),
+                    selectedExecutionDate: state.fixedDate
                 )
                 .environmentObject(state.serverProfileMockData)
             }
@@ -164,10 +159,27 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
     
     @MainActor
     struct PreviewState {
-        // Accessing the first profile from the mock collection
         var mockProfile = FeedProfilesMockData.mock.feedProfileData[0]
         var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
         var serverProfileMockData = ServerProfileMockData()
+        
+        // FIX: Hardcoded date for snapshot stability
+        let fixedDate: Date
+        
+        init() {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(secondsFromGMT: 0)! // UTC
+            
+            var components = DateComponents()
+            components.year = 2025
+            components.month = 12
+            components.day = 31
+            components.hour = 13 // 1:00 PM
+            components.minute = 0
+            components.second = 0
+            
+            self.fixedDate = calendar.date(from: components) ?? Date()
+        }
     }
 }
 #endif

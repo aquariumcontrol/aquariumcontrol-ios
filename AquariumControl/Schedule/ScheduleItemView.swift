@@ -63,12 +63,20 @@ struct ScheduleItem_Previews: PreviewProvider {
     }
     
     static var snapshots: PreviewSnapshots<ScheduleData> {
-        // Create fixed dates for 12:00:00 and 18:00:00
-        var calendar = Calendar.current
-        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
-        let now = Date()
-        let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: now) ?? now
-        let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
+        var calendar = Calendar(identifier: .gregorian)
+                calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+                
+        var components = DateComponents()
+        components.year = 2025
+        components.month = 12
+        components.day = 31
+        
+        let referenceDay = calendar.date(from: components) ?? Date()
+        
+        // Define fixed start/stop times within that day
+        let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: referenceDay) ?? referenceDay
+        let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: referenceDay) ?? referenceDay
+
         return PreviewSnapshots(
             configurations: [
                 .init(

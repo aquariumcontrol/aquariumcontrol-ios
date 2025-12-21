@@ -8,9 +8,9 @@
 import SwiftUI
 
 // Helper View for a Pause or Feed subsection
-struct FeedProfileElementsPhaseSubSuectionPhaseSubSection: View {
+struct FeedProfileElementsPhaseSubSectionPhaseSubSection: View {
     let title: String
-    @Binding var duration: Int
+    @Binding var duration: Double
     @Binding var skimmer: Bool
     @Binding var mp1: Bool
     @Binding var mp2: Bool
@@ -73,14 +73,14 @@ struct FeedProfileElementsPhaseSubSection_Previews: PreviewProvider {
     
     struct PhaseStateMock {
         let title: String
-        var duration: Int
+        var duration: Double
         var skimmer: Bool = false
         var mp1: Bool = false
         var mp2: Bool = false
         var ap1: Bool = false
         var ap2: Bool = false
         
-        init(title: String, duration: Int, active: Bool = false) {
+        init(title: String, duration: Double, active: Bool = false) {
             self.title = title
             self.duration = duration
             if active {
@@ -93,7 +93,7 @@ struct FeedProfileElementsPhaseSubSection_Previews: PreviewProvider {
         @State var mock: PhaseStateMock
         var body: some View {
             // Note: Using the exact struct name from your file
-            FeedProfileElementsPhaseSubSuectionPhaseSubSection(
+            FeedProfileElementsPhaseSubSectionPhaseSubSection(
                 title: mock.title,
                 duration: $mock.duration,
                 skimmer: $mock.skimmer,

@@ -27,6 +27,7 @@
  * SOFTWARE.
  */
 
+import PreviewSnapshots
 import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
@@ -35,28 +36,51 @@ import XCTest
 @testable import AquariumControl
 
 final class LibTests: XCTestCase {
+    // Set this to true temporarily to renew all reference snapshots in this file
+    let recordMode = false
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    @MainActor
+    func testRangedValueSliderViewSnapshots() throws {
+        assertThemeSnapshots(
+            for: RangedValueSlider_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    @MainActor
+    func testRangedTimeSliderViewSnapshots() throws {
+        assertThemeSnapshots(
+            for: RangedTimeSlider_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    func testRangedValueSliderViewSnapshot() throws {
-        RangedValueSlider_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testDecNumTextFieldViewSnapshots() throws {
+        assertThemeSnapshots(
+            for: DecNumTextField_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 
-    func testRangedTimeSliderViewSnapshot() throws {
-        RangedTimeSlider_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    @MainActor
+    func testSectionHeaderViewSnapshots() throws {
+        assertThemeSnapshots(
+            for: SectionHeader_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
-
-    func testDecNumTextFieldViewSnapshot() throws {
-        DecNumTextField_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
-    }
-
-    func testSectionHeaderViewSnapshot() throws {
-        SectionHeader_Previews.snapshots.assertSnapshots(as: .image(layout: .fixed(width: 400, height: 800)), named: platformName)
+    
+    @MainActor
+    func testCompactSignalRowSnapshots() throws {
+        assertThemeSnapshots(
+            for: CompactSignalRow_Previews.snapshots,
+            layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
     }
 }

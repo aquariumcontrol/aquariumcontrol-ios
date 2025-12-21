@@ -50,7 +50,36 @@ class FeedProfilesMockData: ObservableObject, FeedProfileDataProvider {
     }
     
     static func createMockPhases() -> [FeedProfilePhase] {
-        // Returns a single phase as a sample. Complete profile consists of 10 phases.
-        return [FeedProfilePhase(pauseDuration: 500, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true)]
+        // Returns two phases. Complete profile consists of 10 phases.
+        return [
+            FeedProfilePhase(
+                pauseDuration: 5.50,
+                pauseSkimmer: true,
+                pauseMainPump1: true,
+                pauseMainPump2: true,
+                pauseAuxPump1: true,
+                pauseAuxPump2: true,
+                feedDuration: 2.500,
+                feedSkimmer: true,
+                feedMainPump1: true,
+                feedMainPump2: true,
+                feedAuxPump1: true,
+                feedAuxPump2: true
+            ),
+            FeedProfilePhase(
+                pauseDuration: 7.50,
+                pauseSkimmer: true,
+                pauseMainPump1: false,
+                pauseMainPump2: true,
+                pauseAuxPump1: false,
+                pauseAuxPump2: true,
+                feedDuration: 2.300,
+                feedSkimmer: true,
+                feedMainPump1: true,
+                feedMainPump2: true,
+                feedAuxPump1: true,
+                feedAuxPump2: true
+            ),
+        ]
     }
 }

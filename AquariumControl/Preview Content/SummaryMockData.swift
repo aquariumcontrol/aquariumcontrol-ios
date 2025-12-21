@@ -37,8 +37,24 @@ class SummaryMockData: SummaryDataProvider {
     }
     
     static var mock: SummaryMockData {
-        SummaryMockData(data: SummaryData(
-            timestamp: Date(),
+        // 1. Create a calendar and force it to UTC to prevent timezone shifts
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)! // UTC
+        
+        // 2. Define the fixed date components
+        var components = DateComponents()
+        components.year = 2025
+        components.month = 12
+        components.day = 31
+        components.hour = 12
+        components.minute = 0
+        components.second = 0
+        
+        // 3. Generate the stable date
+        let fixedDate = calendar.date(from: components) ?? Date()
+        
+        return SummaryMockData(data: SummaryData(
+            timestamp: fixedDate,
             tempWater: 25.0,
             tempWaterFiltered: 25.1,
             pH: 7.0,
