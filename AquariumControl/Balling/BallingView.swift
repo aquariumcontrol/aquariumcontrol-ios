@@ -34,41 +34,43 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where 
     @ObservedObject var ballingDosingSetVals: ViewModelDosingData
 
     var body: some View {
-        VStack {
-            NavigationStack() {
-                List() {
-                    Section("Dosing configuration") {
-                        ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
-                            NavigationLink(destination: BallingAdjustDosingView<ViewModelServerProfileData>(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
-                                Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
-                                    print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
+        NavigationView {
+            VStack {
+                NavigationStack() {
+                    List() {
+                        Section("Dosing configuration") {
+                            ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
+                                NavigationLink(destination: BallingAdjustDosingView<ViewModelServerProfileData>(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
+                                    Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
+                                        print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
+                                    }
                                 }
                             }
                         }
-                    }
-                    Section("History") {
-                        NavigationLink(destination: BallingHistoryView(
-                            ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day),
-                            scope: HistoryScope.Day)) {
-                            Button("View Balling events of last 24h") {}
-                        }
-                        NavigationLink(destination: BallingHistoryView(
-                            ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week),
-                            scope: HistoryScope.Week)) {
-                            Button("View Balling events of last 7 days") {}
+                        Section("History") {
+                            NavigationLink(destination: BallingHistoryView(
+                                ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day),
+                                scope: HistoryScope.Day)) {
+                                    Button("View Balling events of last 24h") {}
+                                }
+                            NavigationLink(destination: BallingHistoryView(
+                                ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week),
+                                scope: HistoryScope.Week)) {
+                                    Button("View Balling events of last 7 days") {}
+                                }
                         }
                     }
                 }
             }
-            .navigationTitle("Balling Control")
-        }
-        .onAppear {
-            Task {
+            .navigationTitle("Balling Mineral Dosing")
+            .onAppear {
+                Task {
+                    await ballingDosingSetVals.loadData()
+                }
+            }
+            .refreshable {
                 await ballingDosingSetVals.loadData()
             }
-        }
-        .refreshable {
-            await ballingDosingSetVals.loadData()
         }
     }
     

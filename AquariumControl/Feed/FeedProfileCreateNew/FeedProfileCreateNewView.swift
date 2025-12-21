@@ -47,7 +47,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
     var body: some View {
         VStack(spacing: 20) {
             Text("Create a new feed profile")
-                .font(.largeTitle)
+                .font(.headline)
                 .multilineTextAlignment(.center)
             
             VStack(alignment: .leading, spacing: 8) {
@@ -110,15 +110,13 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
         
         Task {
             do {
-                // 1. Call the new Service
+                // 1. Call the service
                 try await FeedProfileService.createProfile(
                     serverProfile: serverProfileData.serverProfileSelection,
                     newName: newProfileName
                 )
                 
                 // 2. Refresh the data list in the background
-                // Assuming FeedProfileDataProvider protocol requires loadData().
-                // If not, you may need to cast this similarly to previous refactorings.
                 if let dataProvider = feedProfileGetData {
                     await dataProvider.loadData()
                 }

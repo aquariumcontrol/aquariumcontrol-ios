@@ -31,73 +31,146 @@ import SwiftUI
 import Charts
 
 struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
-    // Note: We observe the object to ensure view redraws when data changes
     @ObservedObject var heatingStatsData: ViewModel
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 15) {
             Text("Heating daily statistics")
                 .font(.headline)
             
-            // Legend / Scale Info
-            HStack {
-                Text("\(heatingStatsData.energyYScale[0], specifier: "%.1f")...\(heatingStatsData.energyYScale[1], specifier: "%.1f") kWh")
-                    .font(.caption)
-                    .foregroundColor(.red)
-                Spacer()
-                Text("\(heatingStatsData.temperatureYScale[0], specifier: "%.0f")...\(heatingStatsData.temperatureYScale[1], specifier: "%.0f") °C")
-                    .font(.caption)
-                    .foregroundColor(.blue)
-            }
-            .padding(.horizontal)
-
+            // 1. The Chart
             Chart {
-                // 1. Energy Bars (Left Axis context)
+                // Energy Bars
                 ForEach(heatingStatsData.energyDailyStatsDataSeries, id: \.date) { item in
                     BarMark(
                         x: .value("Date", item.date),
                         y: .value("Energy", item.dailyStatsValue)
                     )
-                    .foregroundStyle(.red.opacity(0.6))
+                    .foregroundStyle(by: .value("Type", "Energy"))
+                    .opacity(0.3)
                 }
-                
-                // 2. Ambient Temp Line (Right Axis context)
-                ForEach(heatingStatsData.ambientTemperatureDailyStatsDataSeries, id: \.date) { item in
-                    LineMark(
-                        x: .value("Date", item.date),
-                        y: .value("Ambient", item.dailyStatsValue)
-                    )
-                    .foregroundStyle(.green)
-                    .interpolationMethod(.catmullRom)
-                }
-                
-                // 3. Water Temp Line (Right Axis context)
+                               
+                // Water Temp Line
                 ForEach(heatingStatsData.waterTemperatureDailyStatsDataSeries, id: \.date) { item in
                     LineMark(
                         x: .value("Date", item.date),
-                        y: .value("Water", item.dailyStatsValue)
+                        y: .value("Water", mapTemperatureToEnergy(item.dailyStatsValue)),
+                        series: .value("Series", "Water")
                     )
-                    .foregroundStyle(.blue)
                     .interpolationMethod(.catmullRom)
+                    .foregroundStyle(by: .value("Type", "Water temperature"))
+                }
+                
+                // Ambient Temp Line
+                ForEach(heatingStatsData.ambientTemperatureDailyStatsDataSeries, id: \.date) { item in
+                    LineMark(
+                        x: .value("Date", item.date),
+                        y: .value("Ambient", mapTemperatureToEnergy(item.dailyStatsValue)),
+                        series: .value("Series", "Ambient")
+                    )
+                    .interpolationMethod(.catmullRom)
+                    .foregroundStyle(by: .value("Type", "Ambient temperature"))
                 }
             }
+            .chartForegroundStyleScale([
+                "Energy": .red,
+                "Ambient temperature": .green,
+                "Water temperature": .blue
+            ])
+            .chartLegend(.hidden) // Hidden because the table acts as a legend
             .chartXAxis {
-                AxisMarks(values: .stride(by: .day, count: 7)) { value in
+                AxisMarks(values: .stride(by: .day, count: 14)) { value in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.day().month())
                 }
             }
-            .frame(height: 300)
-            .padding()
+            // 2. Grid configuration with 10 horizontal lines and NO labels
+            .chartYAxis {
+                AxisMarks(values: .stride(by: 0.1)) { // 0.0 to 1.0 with 0.1 step = 11 lines total
+                    AxisGridLine()
+                }
+            }
+            .chartYScale(domain: heatingStatsData.energyYScale[0]...heatingStatsData.energyYScale[1])
+            .frame(height: 250)
+            
+            // 3. Summary Statistics Table
+            VStack(spacing: 0) {
+                statsRow(label: "Signal", min: "Min", max: "Max", isHeader: true)
+                Divider()
+                statsRow(
+                    label: "Energy (kWh)",
+                    min: String(format: "%.2f", minVal(for: heatingStatsData.energyDailyStatsDataSeries)),
+                    max: String(format: "%.2f", maxVal(for: heatingStatsData.energyDailyStatsDataSeries)),
+                    color: .red
+                )
+                statsRow(
+                    label: "Ambient (°C)",
+                    min: String(format: "%.1f", minVal(for: heatingStatsData.ambientTemperatureDailyStatsDataSeries)),
+                    max: String(format: "%.1f", maxVal(for: heatingStatsData.ambientTemperatureDailyStatsDataSeries)),
+                    color: .green
+                )
+                statsRow(
+                    label: "Water (°C)",
+                    min: String(format: "%.1f", minVal(for: heatingStatsData.waterTemperatureDailyStatsDataSeries)),
+                    max: String(format: "%.1f", maxVal(for: heatingStatsData.waterTemperatureDailyStatsDataSeries)),
+                    color: .blue
+                )
+            }
+            .background(Color(UIColor.tertiarySystemBackground))
+            .cornerRadius(8)
+            .padding(.horizontal)
         }
+        .padding(.vertical)
         .background(Color(UIColor.secondarySystemBackground))
         .cornerRadius(10)
+    }
+
+    // MARK: - Table Helpers
+    
+    @ViewBuilder
+    private func statsRow(label: String, min: String, max: String, isHeader: Bool = false, color: Color? = nil) -> some View {
+        HStack {
+            HStack(spacing: 8) {
+                if let color = color {
+                    Circle().fill(color).frame(width: 8, height: 8)
+                }
+                Text(label)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            
+            Text(min)
+                .frame(width: 60, alignment: .trailing)
+            
+            Text(max)
+                .frame(width: 60, alignment: .trailing)
+        }
+        .font(isHeader ? .caption.bold() : .caption)
+        .foregroundColor(isHeader ? .secondary : .primary)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
+    }
+    
+    private func maxVal(for series: [DailyStatsDataPoint]) -> Double {
+        series.map { $0.dailyStatsValue }.max() ?? 0.0
+    }
+    
+    private func minVal(for series: [DailyStatsDataPoint]) -> Double {
+        series.map { $0.dailyStatsValue }.min() ?? 0.0
+    }
+
+    private func mapTemperatureToEnergy(_ temp: Double) -> Double {
+        let tMin = heatingStatsData.temperatureYScale[0]
+        let tMax = heatingStatsData.temperatureYScale[1]
+        let eMin = heatingStatsData.energyYScale[0]
+        let eMax = heatingStatsData.energyYScale[1]
+        return ((temp - tMin) / (tMax - tMin)) * (eMax - eMin) + eMin
     }
 }
 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct HeatingStats_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -106,10 +179,10 @@ struct HeatingStats_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<HeatingStatsMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "HeatingStatsView - standard", state: HeatingStatsMockData())
+                .init(name: "HeatingStatsView", state: HeatingStatsMockData())
             ],
             configure: { state in
-                HeatingStatsView(heatingStatsData: HeatingStatsMockData())
+                HeatingStatsView(heatingStatsData: state)
             }
         )
     }

@@ -91,7 +91,7 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
                     .disabled(isBusy)
                 }
             }
-            .navigationTitle("Refill Control")
+            .navigationTitle("Refill")
             .disabled(isBusy)
             .alert(item: $activeAlert) { alert in
                 switch alert {

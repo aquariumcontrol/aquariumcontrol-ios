@@ -66,8 +66,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
                 removeEntry()
             } label: {
                 if isRemoving {
-                    ProgressView()
-                        .tint(.white) // Ensure spinner is visible on red button
+                    ProgressView().tint(.white)
                 } else {
                     Text("Remove feed schedule entry")
                 }
@@ -150,8 +149,6 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
             
             let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00") ?? Date()
             
-            // FIX: Updated to match the required signature:
-            // init(timestamp:profileName:profileId:isDaily:isWeekly:)
             feedScheduleEntry = FeedScheduleEntry(
                 timestamp: mockDate,
                 profileName: "PreviewRemoveEntry",

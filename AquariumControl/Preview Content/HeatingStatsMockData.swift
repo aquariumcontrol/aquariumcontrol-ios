@@ -52,22 +52,29 @@ class HeatingStatsMockData: HeatingStatsDataProtocol {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
         
-        let day1 = dateFormatter.date(from: "2023-10-01")!
-        let day2 = dateFormatter.date(from: "2023-10-02")!
-        let day3 = dateFormatter.date(from: "2023-10-03")!
-        let day4 = dateFormatter.date(from: "2023-10-04")!
-               
-        ambientTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day1, dailyStatsValue: 25.0))
-        waterTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day1, dailyStatsValue: 25.5))
-        energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: day1, dailyStatsValue: 1.0))
-        ambientTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day2, dailyStatsValue: 24.0))
-        waterTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day2, dailyStatsValue: 25.6))
-        energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: day2, dailyStatsValue: 0.8))
-        ambientTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day3, dailyStatsValue: 23.0))
-        waterTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day3, dailyStatsValue: 25.7))
-        energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: day3, dailyStatsValue: 0.9))
-        ambientTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day4, dailyStatsValue: 24.0))
-        waterTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: day4, dailyStatsValue: 25.6))
-        energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: day4, dailyStatsValue: 1.0))
+        // Start date: 2023-10-01
+        guard let startDate = dateFormatter.date(from: "2023-10-01") else { return }
+        let calendar = Calendar.current
+
+        for i in 0..<90 {
+            // Precise date for each day
+            guard let date = calendar.date(byAdding: .day, value: i, to: startDate) else { continue }
+            
+            let dayIndex = Double(i)
+            
+            // Reproducible variation using trigonometric functions
+            // Ambient: fluctuates between 21°C and 27°C
+            let ambientValue = 24.0 + 3.0 * sin(dayIndex * 0.2)
+            
+            // Water: very stable, slight oscillation between 25.2°C and 25.8°C
+            let waterValue = 25.5 + 0.3 * cos(dayIndex * 0.15) 
+            
+            // Energy: oscillates between 0.1 and 0.9 kWh
+            let energyValue = 0.5 + 0.4 * sin(dayIndex * 0.25 + 1.5)
+            
+            ambientTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: ambientValue))
+            waterTemperatureDailyStatsDataSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: waterValue))
+            energyDailyStatsDataSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: max(0.0, min(1.0, energyValue))))
+        }
     }
 }

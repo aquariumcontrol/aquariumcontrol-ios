@@ -56,50 +56,52 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
     }
     
     var body: some View {
-        Form {
-            Section("Server Details") {
-                TextField("Profile name", text: $profileName)
-                TextField("Server address", text: $serverAddress)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                TextField("Port", text: $portString)
-                    .keyboardType(.numberPad)
-            }
-            
-            Section("Credentials") {
-                TextField("User name", text: $userName)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                SecureField("Password", text: $passWord)
-            }
-            
-            Section {
-                Toggle("Set as Default", isOn: $isDefault)
-            }
-            
-            Section {
-                Button("Update Profile") {
-                    serverProfileData.updateProfile(
-                        serverProfile,
-                        name: profileName,
-                        address: serverAddress,
-                        port: portString,
-                        user: userName,
-                        pass: passWord,
-                        isDefault: isDefault
-                    )
-                    dismiss()
+        NavigationView {
+            Form {
+                Section("Server Details") {
+                    TextField("Profile name", text: $profileName)
+                    TextField("Server address", text: $serverAddress)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    TextField("Port", text: $portString)
+                        .keyboardType(.numberPad)
                 }
-                .disabled(profileName.isEmpty || serverAddress.isEmpty)
                 
-                Button("Delete Profile", role: .destructive) {
-                    serverProfileData.deleteProfile(serverProfile)
-                    // If we are in a navigation stack, this view will be popped automatically
-                    // as the object is deleted from CoreData.
+                Section("Credentials") {
+                    TextField("User name", text: $userName)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    SecureField("Password", text: $passWord)
+                }
+                
+                Section {
+                    Toggle("Set as Default", isOn: $isDefault)
+                }
+                
+                Section {
+                    Button("Update Profile") {
+                        serverProfileData.updateProfile(
+                            serverProfile,
+                            name: profileName,
+                            address: serverAddress,
+                            port: portString,
+                            user: userName,
+                            pass: passWord,
+                            isDefault: isDefault
+                        )
+                        dismiss()
+                    }
+                    .disabled(profileName.isEmpty || serverAddress.isEmpty)
+                    
+                    Button("Delete Profile", role: .destructive) {
+                        serverProfileData.deleteProfile(serverProfile)
+                        // If we are in a navigation stack, this view will be popped automatically
+                        // as the object is deleted from CoreData.
+                    }
                 }
             }
+            .navigationTitle("Edit Profile")
         }
-        .navigationTitle("Edit Profile")
     }
 }
 

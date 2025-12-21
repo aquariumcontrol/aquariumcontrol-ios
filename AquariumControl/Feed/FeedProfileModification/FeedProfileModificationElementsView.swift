@@ -46,7 +46,7 @@ struct FeedProfileModificationElementsView: View {
                     VStack(spacing: 20) {
                         
                         // Sub-section: PAUSE
-                        PhaseSubSection(
+                        FeedProfileElementsPhaseSubSuectionPhaseSubSection(
                             title: "Pause",
                             duration: $phase.pauseDuration,
                             skimmer: $phase.pauseSkimmer,
@@ -58,7 +58,7 @@ struct FeedProfileModificationElementsView: View {
                         Divider()
                         
                         // Sub-section: FEED
-                        PhaseSubSection(
+                        FeedProfileElementsPhaseSubSuectionPhaseSubSection(
                             title: "Feed",
                             duration: $phase.feedDuration,
                             skimmer: $phase.feedSkimmer,
@@ -75,45 +75,43 @@ struct FeedProfileModificationElementsView: View {
     }
 }
 
-// Helper View for a Pause or Feed subsection
-struct PhaseSubSection: View {
-    let title: String
-    @Binding var duration: Int
-    @Binding var skimmer: Bool
-    @Binding var mp1: Bool
-    @Binding var mp2: Bool
-    @Binding var ap1: Bool
-    @Binding var ap2: Bool
-    var onUpdate: () -> Void
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+@MainActor
+struct FeedProfileModificationElements_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
     
-    var body: some View {
-        VStack(alignment: .leading) {
-            Text(title).font(.headline).padding(.bottom, 5)
-            
-            // Duration Input
-            HStack {
-                Text("Duration (s)")
-                Spacer()
-                TextField("Sec", value: $duration, format: .number)
-                    .keyboardType(.numberPad)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(width: 80)
-                    .onChange(of: duration) { _ in onUpdate() }
+    static var snapshots: PreviewSnapshots<FeedProfile> {
+        PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "ModificationElements - Multi-Phase",
+                    state: FeedProfilesMockData.mock.feedProfileData[0]
+                )
+            ],
+            configure: { profile in
+                PreviewWrapper(profile: profile)
             }
+        )
+    }
+    
+    struct PreviewWrapper: View {
+        @State var profile: FeedProfile
+        
+        var body: some View {
+            // ObservedObject initialized with the current profile state
+            let displayData = FeedProfileDisplayData(feedProfile: profile)
             
-            // Toggles
-            Group {
-                Toggle("Skimmer", isOn: $skimmer)
-                Toggle("Main Pump 1", isOn: $mp1)
-                Toggle("Main Pump 2", isOn: $mp2)
-                Toggle("Aux Pump 1", isOn: $ap1)
-                Toggle("Aux Pump 2", isOn: $ap2)
+            ScrollView {
+                FeedProfileModificationElementsView(
+                    feedProfile: $profile,
+                    feedProfileDisplayData: displayData
+                )
             }
-            .onChange(of: skimmer) { _ in onUpdate() } // Generic update trigger
-            .onChange(of: mp1) { _ in onUpdate() }
-            .onChange(of: mp2) { _ in onUpdate() }
-            .onChange(of: ap1) { _ in onUpdate() }
-            .onChange(of: ap2) { _ in onUpdate() }
         }
     }
 }
+#endif

@@ -44,37 +44,38 @@ class ScheduleMockData: ObservableObject, ScheduleDataProvider {
         // Use the default formatter defined in your project extensions
         let df = DateFormatter.defaultDisplayFormatter
         
-        // Helper to safely create dates for mock data
-        let createTime = { (timeString: String) -> Date in
-            df.date(from: timeString) ?? Date()
-        }
+        var calendar = Calendar.current
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
+        let now = Date()
+        let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: now) ?? now
+        let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
 
         // Initialize concrete ScheduleData objects
         let balling = ScheduleData(
             scheduleType: .balling,
-            startTime: createTime("01:00:00"),
-            stopTime: createTime("23:00:00"),
+            startTime: fixedStartTime,
+            stopTime: fixedStopTime,
             isActive: true
         )
         
         let refill = ScheduleData(
             scheduleType: .refill,
-            startTime: createTime("02:00:00"),
-            stopTime: createTime("22:00:00"),
+            startTime: fixedStartTime,
+            stopTime: fixedStopTime,
             isActive: true
         )
         
         let ventilation = ScheduleData(
             scheduleType: .ventilation,
-            startTime: createTime("03:00:00"),
-            stopTime: createTime("21:00:00"),
+            startTime: fixedStartTime,
+            stopTime: fixedStopTime,
             isActive: false
         )
         
         let heating = ScheduleData(
             scheduleType: .heating,
-            startTime: createTime("04:00:00"),
-            stopTime: createTime("20:00:00"),
+            startTime: fixedStartTime,
+            stopTime: fixedStopTime,
             isActive: true
         )
 

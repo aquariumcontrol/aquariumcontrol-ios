@@ -34,19 +34,22 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
     @EnvironmentObject var serverProfileData: ServerProfileData
 
     var body: some View {
-        ScrollView {
-            VStack {
-                VentilationControlView(ventilationGetControlData: ventilationGetControlData)
+        NavigationView {
+            ScrollView {
+                VStack {
+                    VentilationControlView(ventilationGetControlData: ventilationGetControlData)
+                }
+                .padding()
             }
-            .padding()
-        }
-        .onAppear {
-            Task {
+            .navigationTitle("Ventilation")
+            .onAppear {
+                Task {
+                    await ventilationGetControlData.loadData()
+                }
+            }
+            .refreshable {
                 await ventilationGetControlData.loadData()
             }
-        }
-        .refreshable {
-            await ventilationGetControlData.loadData()
         }
     }
 }

@@ -38,20 +38,23 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
     @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                HeatingControlView(heatingGetControlData: heatingGetControlData)
-                HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
+        NavigationView {
+            ScrollView {
+                VStack(spacing: 20) {
+                    HeatingControlView(heatingGetControlData: heatingGetControlData)
+                    HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
+                }
+                .padding()
             }
-            .padding()
-        }
-        .onAppear {
-            Task {
+            .onAppear {
+                Task {
+                    await loadAllData()
+                }
+            }
+            .refreshable {
                 await loadAllData()
             }
-        }
-        .refreshable {
-            await loadAllData()
+            .navigationTitle("Heating")
         }
     }
     

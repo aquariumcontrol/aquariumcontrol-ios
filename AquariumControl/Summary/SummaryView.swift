@@ -34,29 +34,30 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
     
     var body: some View {
         VStack(spacing: 8) {
-            // Group 1: Environment & Water
-            VStack(spacing: 4) {
-                CompactSignalRow(label: "Water Temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
-                CompactSignalRow(label: "pH", value: String(format: "%.2f", overviewGetData.tableData.pH))
-                CompactSignalRow(label: "Conductivity", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
+            HStack {
+                // Group 1: Environment & Water
+                VStack(spacing: 4) {
+                    CompactSignalRow(label: "Water temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
+                    CompactSignalRow(label: "pH", value: String(format: "%.2f", overviewGetData.tableData.pH))
+                    CompactSignalRow(label: "Conductivity", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
+                }
+                // Group 2: Ambient & Tank
+                VStack(spacing: 4) {
+                    CompactSignalRow(label: "Ambient temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempAmbient))
+                    CompactSignalRow(label: "Ambient humidity", value: String(format: "%.0f%%", overviewGetData.tableData.humidityAmbient))
+                }
             }
             
             Divider()
-            
-            // Group 2: Ambient & Tank
-            VStack(spacing: 4) {
-                CompactSignalRow(label: "Ambient temperature / humidity", value: String(format: "%.1f°C / %.0f%%", overviewGetData.tableData.tempAmbient, overviewGetData.tableData.humidityAmbient))
-                CompactSignalRow(label: "Level", value: overviewGetData.tableData.tankLevelSwitch)
+                       
+            HStack {
+                // Group 3: Actuators (State)
+                VStack(spacing: 4) {
+                    CompactSignalRow(label: "Ventilation", value: overviewGetData.tableData.ventilationStateString)
+                    CompactSignalRow(label: "Heating", value: overviewGetData.tableData.heatingStateString)
+                }
+                CompactSignalRow(label: "Tank level", value: overviewGetData.tableData.tankLevelSwitch)
             }
-            
-            Divider()
-            
-            // Group 3: Actuators (State)
-            VStack(spacing: 4) {
-                CompactSignalRow(label: "Ventilation", value: overviewGetData.tableData.ventilationStateString)
-                CompactSignalRow(label: "Heating", value: overviewGetData.tableData.heatingStateString)
-            }
-            
             Text("Updated: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
                 .font(.system(size: 10))
                 .foregroundColor(.gray)

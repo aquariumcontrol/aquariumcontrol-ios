@@ -42,11 +42,11 @@ struct BallingAdjustDosingView<ViewModel>: View where ViewModel: ServerProfileDa
     var body: some View {
         VStack(spacing: 20) {
             Text("Balling Mineral Dosing Configuration")
-                .font(.title2)
+                .font(.headline)
                 .padding(.top)
 
             Text(ballingSetVal.label)
-                .font(.headline)
+                .font(.subheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
 

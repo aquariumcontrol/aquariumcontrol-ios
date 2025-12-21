@@ -44,3 +44,33 @@ struct CompactSignalRow: View {
         .font(.system(size: 12)) // Reduced size for compactness
     }
 }
+
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+struct CompactSignalRow_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<RowPreviewState> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "CompactRow - standard", state: RowPreviewState(label: "Water Temperature", value: "25.5°C")),
+                .init(name: "CompactRow - long label", state: RowPreviewState(label: "Ambient temperature / humidity", value: "23.0°C / 70%")),
+                .init(name: "CompactRow - status", state: RowPreviewState(label: "Heating", value: "ON"))
+            ],
+            configure: { state in
+                CompactSignalRow(label: state.label, value: state.value)
+                    .padding()
+                    .frame(width: 300) // Constrain width to simulate the SummaryView container
+            }
+        )
+    }
+    
+    struct RowPreviewState {
+        let label: String
+        let value: String
+    }
+}
+#endif

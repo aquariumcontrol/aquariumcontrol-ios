@@ -1,0 +1,109 @@
+//
+//  FeedProfileElementsPhaseSubSectionView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 21.12.25.
+//
+
+import SwiftUI
+
+// Helper View for a Pause or Feed subsection
+struct FeedProfileElementsPhaseSubSuectionPhaseSubSection: View {
+    let title: String
+    @Binding var duration: Int
+    @Binding var skimmer: Bool
+    @Binding var mp1: Bool
+    @Binding var mp2: Bool
+    @Binding var ap1: Bool
+    @Binding var ap2: Bool
+    var onUpdate: () -> Void
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text(title).font(.headline).padding(.bottom, 5)
+            
+            // Duration Input
+            HStack {
+                Text("Duration (s)")
+                Spacer()
+                TextField("Sec", value: $duration, format: .number)
+                    .keyboardType(.numberPad)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 80)
+                    .onChange(of: duration) { _ in onUpdate() }
+            }
+            
+            // Toggles
+            Group {
+                Toggle("Skimmer", isOn: $skimmer)
+                Toggle("Main Pump 1", isOn: $mp1)
+                Toggle("Main Pump 2", isOn: $mp2)
+                Toggle("Aux Pump 1", isOn: $ap1)
+                Toggle("Aux Pump 2", isOn: $ap2)
+            }
+            .onChange(of: skimmer) { _ in onUpdate() } // Generic update trigger
+            .onChange(of: mp1) { _ in onUpdate() }
+            .onChange(of: mp2) { _ in onUpdate() }
+            .onChange(of: ap1) { _ in onUpdate() }
+            .onChange(of: ap2) { _ in onUpdate() }
+        }
+    }
+}
+
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+@MainActor
+struct FeedProfileElementsPhaseSubSection_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<PhaseStateMock> {
+        PreviewSnapshots(
+            configurations: [
+                .init(name: "SubSection - Pause (Initial)", state: PhaseStateMock(title: "Pause", duration: 60)),
+                .init(name: "SubSection - Feed (Active)", state: PhaseStateMock(title: "Feed", duration: 120, active: true))
+            ],
+            configure: { state in
+                PreviewWrapper(mock: state)
+            }
+        )
+    }
+    
+    struct PhaseStateMock {
+        let title: String
+        var duration: Int
+        var skimmer: Bool = false
+        var mp1: Bool = false
+        var mp2: Bool = false
+        var ap1: Bool = false
+        var ap2: Bool = false
+        
+        init(title: String, duration: Int, active: Bool = false) {
+            self.title = title
+            self.duration = duration
+            if active {
+                skimmer = true; mp1 = true; mp2 = true; ap1 = true; ap2 = true
+            }
+        }
+    }
+    
+    struct PreviewWrapper: View {
+        @State var mock: PhaseStateMock
+        var body: some View {
+            // Note: Using the exact struct name from your file
+            FeedProfileElementsPhaseSubSuectionPhaseSubSection(
+                title: mock.title,
+                duration: $mock.duration,
+                skimmer: $mock.skimmer,
+                mp1: $mock.mp1, mp2: $mock.mp2,
+                ap1: $mock.ap1, ap2: $mock.ap2,
+                onUpdate: { print("Update triggered") }
+            )
+            .padding()
+            .background(Color(UIColor.secondarySystemBackground))
+        }
+    }
+}
+#endif

@@ -54,64 +54,65 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     }
     
     var body: some View {
-        VStack(spacing: 15) {
-            Text("Schedule")
-                .font(.headline)
-            Text("Time limitation for device actuation")
-                .font(.caption)
-                .foregroundColor(.secondary)
-            
-            if scheduleGetData.scheduleData.isEmpty {
-                Text("Loading or No Data...")
+        NavigationView {
+            VStack(spacing: 15) {
+                Text("Time limitation for device actuation")
+                    .font(.subheadline)
                     .foregroundColor(.secondary)
-                    .padding()
-            } else {
-                ScrollView {
-                    VStack(spacing: 20) {
-                        // Balling
-                        ScheduleItemView(title: "Balling mineral dosing", data: $scheduleGetData.scheduleBalling)
-                        
-                        // Refill
-                        ScheduleItemView(title: "Refill control", data: $scheduleGetData.scheduleRefill)
-                        
-                        // Ventilation
-                        ScheduleItemView(title: "Ventilation control", data: $scheduleGetData.scheduleVentilation)
-                        
-                        // Heating
-                        ScheduleItemView(title: "Heating control", data: $scheduleGetData.scheduleHeating)
-                    }
-                    .padding()
-                }
-            }
-            
-            Button {
-                updateSchedule()
-            } label: {
-                if isSaving {
-                    ProgressView()
+                
+                if scheduleGetData.scheduleData.isEmpty {
+                    Text("Loading or No Data...")
+                        .foregroundColor(.secondary)
+                        .padding()
                 } else {
-                    Text("Update schedule")
+                    ScrollView {
+                        VStack(spacing: 20) {
+                            // Balling
+                            ScheduleItemView(title: "Balling mineral dosing", data: $scheduleGetData.scheduleBalling)
+                            
+                            // Refill
+                            ScheduleItemView(title: "Refill control", data: $scheduleGetData.scheduleRefill)
+                            
+                            // Ventilation
+                            ScheduleItemView(title: "Ventilation control", data: $scheduleGetData.scheduleVentilation)
+                            
+                            // Heating
+                            ScheduleItemView(title: "Heating control", data: $scheduleGetData.scheduleHeating)
+                        }
+                        .padding()
+                    }
+                }
+                
+                Button {
+                    updateSchedule()
+                } label: {
+                    if isSaving {
+                        ProgressView()
+                    } else {
+                        Text("Update schedule")
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(isSaving || scheduleGetData.scheduleData.isEmpty)
+                .padding(.bottom)
+            }
+            .navigationTitle("Actuator schedule")
+            .alert(item: $activeAlert) { alert in
+                switch alert {
+                case .success:
+                    return Alert(title: Text("Success"), message: Text("Schedule updated successfully."), dismissButton: .default(Text("OK")))
+                case .error(let msg):
+                    return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
                 }
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(isSaving || scheduleGetData.scheduleData.isEmpty)
-            .padding(.bottom)
-        }
-        .alert(item: $activeAlert) { alert in
-            switch alert {
-            case .success:
-                return Alert(title: Text("Success"), message: Text("Schedule updated successfully."), dismissButton: .default(Text("OK")))
-            case .error(let msg):
-                return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
+            .onAppear() {
+                Task {
+                    await scheduleGetData.loadData()
+                }
             }
-        }
-        .onAppear() {
-            Task {
+            .refreshable {
                 await scheduleGetData.loadData()
             }
-        }
-        .refreshable {
-            await scheduleGetData.loadData()
         }
     }
     

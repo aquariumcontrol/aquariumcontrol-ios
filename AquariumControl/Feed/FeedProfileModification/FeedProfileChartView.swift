@@ -33,6 +33,36 @@ import Charts
 struct FeedProfileChartView: View {
     @ObservedObject var displayData: FeedProfileDisplayData
     
+    // Helper to identify the exact moments phases change
+    private var phaseChangeDates: [Date] {
+        guard let firstSample = displayData.timeSampleData.first,
+              let lastSample = displayData.timeSampleData.last else { return [] }
+        
+        // Feeding phase starts when the feeder (Red line) turns ON
+        // Odd values represent 'ON'
+        let feedingStartSample = displayData.timeSampleData.first { sample in
+            (Int(sample.feederYVal) % 2) != 0
+        }
+        
+        // Return Start of Pause, Start of Feeding, and the end of the profile
+        var dates = [firstSample.timestamp, lastSample.timestamp]
+        if let feedingDate = feedingStartSample?.timestamp {
+            dates.append(feedingDate)
+        }
+        
+        return dates.sorted()
+    }
+    
+    // Helper to name the points on the X-axis
+    private func getPhaseLabel(for date: Date) -> String {
+        guard let first = phaseChangeDates.first,
+              let last = phaseChangeDates.last else { return "" }
+        
+        if date == first { return "Pause Start" }
+        if date == last { return "Profile End" }
+        return "Feeding Start"
+    }
+    
     var body: some View {
         VStack {
             Text("Feed profile: \(displayData.profileName)").font(.headline).bold()
@@ -93,9 +123,20 @@ struct FeedProfileChartView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .stride(by: .second, count: 10)) { value in
-                    AxisGridLine()
-                    AxisValueLabel(format: .dateTime.minute().second(), orientation: .verticalReversed)
+                // Only show labels at phase transition dates
+                AxisMarks(values: phaseChangeDates) { value in
+                    AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [2]))
+                    if let date = value.as(Date.self) {
+                        AxisValueLabel(anchor: .top, collisionResolution: .disabled) {
+                            VStack(alignment: .leading) {
+                                Text(date, format: .dateTime.minute().second())
+                                    .fontWeight(.bold)
+                                Text(getPhaseLabel(for: date))
+                                    .font(.caption2)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                    }
                 }
             }
             .chartYAxis {
@@ -103,6 +144,7 @@ struct FeedProfileChartView: View {
                     AxisGridLine()
                     let intValue = value.as(Int.self)!
                     AxisValueLabel {
+                        // Your existing logic for alternating ON/OFF labels
                         Text("\((intValue % 2) > 0 ? FeedDevLabel.On.rawValue : FeedDevLabel.Off.rawValue)")
                      }
                 }

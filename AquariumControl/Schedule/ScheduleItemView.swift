@@ -39,10 +39,69 @@ struct ScheduleItemView: View {
         VStack {
             Text(title).font(.headline)
             RangedTimeSliderView(sliderStartTime: $data.startTime, sliderStopTime: $data.stopTime)
-            Toggle("Activate limitation", isOn: $data.isActive)
+                .frame(height: 60)
+                .padding(.vertical, 10)
+            HStack {
+                Spacer() // Pushes everything inside the HStack to the right
+                Toggle("Activate limitation", isOn: $data.isActive)
+                    .fixedSize() // Ensures the toggle only takes up required space
+            }
         }
         .padding()
         .background(Color(UIColor.secondarySystemBackground))
         .cornerRadius(10)
     }
 }
+
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+import PreviewSnapshots
+
+@MainActor
+struct ScheduleItem_Previews: PreviewProvider {
+    static var previews: some View {
+        snapshots.previews.previewLayout(.sizeThatFits)
+    }
+    
+    static var snapshots: PreviewSnapshots<ScheduleData> {
+        // Create fixed dates for 12:00:00 and 18:00:00
+        var calendar = Calendar.current
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
+        let now = Date()
+        let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: now) ?? now
+        let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
+        return PreviewSnapshots(
+            configurations: [
+                .init(
+                    name: "ScheduleItem - Active",
+                    state: ScheduleData(
+                        scheduleType: ScheduleType.balling,
+                        startTime: fixedStartTime,
+                        stopTime: fixedStopTime,
+                        isActive: true
+                    )
+                ),
+                .init(
+                    name: "ScheduleItem - Inactive",
+                    state: ScheduleData(
+                        scheduleType: ScheduleType.balling,
+                        startTime: fixedStartTime,
+                        stopTime: fixedStopTime,
+                        isActive: false
+                    )
+                )
+            ],
+            configure: { state in
+                PreviewWrapper(data: state)
+            }
+        )
+    }
+    
+    // Internal wrapper to bridge the Snapshot state to a SwiftUI Binding
+    struct PreviewWrapper: View {
+        @State var data: ScheduleData
+        var body: some View {
+            ScheduleItemView(title: "Sample Limitation", data: $data)
+        }
+    }
+}
+#endif

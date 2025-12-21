@@ -38,7 +38,7 @@ struct TimeDataSeriesTemperatureChartView: View {
             Text("Temperature").font(.headline).bold()
             
             Chart {
-                // We split the chart content into a separate function to help the compiler
+                // split the chart content into a separate function to help the compiler
                 temperatureContent
             }
             .chartXAxis {

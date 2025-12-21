@@ -137,7 +137,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                     }
                 }
             }
-            .navigationTitle("Feed Control")
+            .navigationTitle("Feed")
             // Load data when view appears
             .onAppear {
                 Task {

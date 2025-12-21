@@ -38,38 +38,41 @@ where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
-        VStack {
-            Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
-                .font(.subheadline)
-                .padding(.top)
-            
-            ScrollView(.vertical) {
-                // 1. Temperature Chart
-                TimeDataSeriesTemperatureChartView(displayData: displayGetData.displayData)
-                
-                // 2. pH Chart
-                TimeDataSeriespHChartView(displayData: displayGetData.displayData)
-                
-                // 3. Humidity Chart
-                TimeDataSeriesHumidityChartView(displayData: displayGetData.displayData)
-                
-                // 4. Main Tank Level
-                TimeDataSeriesMainTankLevelChartView(displayData: displayGetData.displayData)
-                
-                // 5. Actuators
-                TimeDataSeriesActuatorChartView(displayData: displayGetData.displayData)
-                
-                // 6. Conductivity
-                TimeDataSeriesConductivityChartView(displayData: displayGetData.displayData)
+        NavigationView {
+            VStack {
+                ScrollView(.vertical) {
+                    Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                        .font(.subheadline)
+                        .padding(.top)
+                    
+                    // 1. Temperature Chart
+                    TimeDataSeriesTemperatureChartView(displayData: displayGetData.displayData)
+                    
+                    // 2. pH Chart
+                    TimeDataSeriespHChartView(displayData: displayGetData.displayData)
+                    
+                    // 3. Humidity Chart
+                    TimeDataSeriesHumidityChartView(displayData: displayGetData.displayData)
+                    
+                    // 4. Main Tank Level
+                    TimeDataSeriesMainTankLevelChartView(displayData: displayGetData.displayData)
+                    
+                    // 5. Actuators
+                    TimeDataSeriesActuatorChartView(displayData: displayGetData.displayData)
+                    
+                    // 6. Conductivity
+                    TimeDataSeriesConductivityChartView(displayData: displayGetData.displayData)
+                }
             }
-        }
-        .task {
-            // Load data on appear
-            await displayGetData.loadData()
-        }
-        .refreshable {
-            // Pull to refresh
-            await displayGetData.loadData()
+            .navigationTitle("Time data")
+            .task {
+                // Load data on appear
+                await displayGetData.loadData()
+            }
+            .refreshable {
+                // Pull to refresh
+                await displayGetData.loadData()
+            }
         }
     }
 }
