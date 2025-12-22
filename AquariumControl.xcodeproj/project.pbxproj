@@ -78,7 +78,6 @@
 		C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */; };
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
 		C6524BFE2AF8BE2100AB71E3 /* RefillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6524BFD2AF8BE2100AB71E3 /* RefillTests.swift */; };
-		C65655B52EF6EBA1006AE6A8 /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C65655B42EF6EBA1006AE6A8 /* PreviewSnapshots */; settings = {ATTRIBUTES = (Weak, ); }; };
 		C65655C82EF7DDFC006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */; };
 		C65655DB2EF81423006AE6A8 /* XCTestCaseExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655DA2EF8141A006AE6A8 /* XCTestCaseExtension.swift */; };
 		C66B4E422A8EA94A00D59B45 /* RefillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66B4E412A8EA94A00D59B45 /* RefillView.swift */; };
@@ -176,13 +175,6 @@
 			remoteInfo = "AquariumControl WatchMonitor Watch App";
 		};
 		C6F356582E8484EC00238538 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C6F356402E8484E900238538;
-			remoteInfo = "AquariumControl WatchMonitor Watch App";
-		};
-		C6F3565F2E8484EC00238538 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C6742F682A4885C1002D8688 /* Project object */;
 			proxyType = 1;
@@ -392,7 +384,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C65655B52EF6EBA1006AE6A8 /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -812,11 +803,9 @@
 			buildRules = (
 			);
 			dependencies = (
-				C6F356602E8484EC00238538 /* PBXTargetDependency */,
 			);
 			name = AquariumControl;
 			packageProductDependencies = (
-				C65655B42EF6EBA1006AE6A8 /* PreviewSnapshots */,
 			);
 			productName = AquariumControl;
 			productReference = C6742F702A4885C1002D8688 /* AquariumControl.app */;
@@ -1185,11 +1174,6 @@
 			isa = PBXTargetDependency;
 			target = C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */;
 			targetProxy = C6F356582E8484EC00238538 /* PBXContainerItemProxy */;
-		};
-		C6F356602E8484EC00238538 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C6F356402E8484E900238538 /* AquariumControl WatchMonitor Watch App */;
-			targetProxy = C6F3565F2E8484EC00238538 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1720,11 +1704,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
 			productName = PreviewSnapshotsTesting;
-		};
-		C65655B42EF6EBA1006AE6A8 /* PreviewSnapshots */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
-			productName = PreviewSnapshots;
 		};
 /* End XCSwiftPackageProductDependency section */
 
