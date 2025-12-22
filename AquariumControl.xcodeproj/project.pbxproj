@@ -484,6 +484,7 @@
 				C6982C132AA50C94006B6F22 /* FeedHistoryView.swift */,
 				C6982C0F2AA50018006B6F22 /* FeedHistoryGetData.swift */,
 				C6BF81E92ACBE3B500F326E9 /* FeedHistoryDataProvider.swift */,
+				C6BF81EB2ACBE4F100F326E9 /* FeedHistoryMockData.swift */,
 			);
 			path = FeedHistory;
 			sourceTree = "<group>";
@@ -503,6 +504,7 @@
 				C632164B2A9A848C002A4F71 /* BallingGetEventData.swift */,
 				C63216492A9A844E002A4F71 /* BallingHistoryView.swift */,
 				C623B1DF2ADC36AA002CB9F4 /* BallingHistoryDataProvider.swift */,
+				C623B1E12ADC3734002CB9F4 /* BallingHistoryMockData.swift */,
 			);
 			path = BallingHistory;
 			sourceTree = "<group>";
@@ -514,6 +516,7 @@
 				C6FE542E2A94D90000E74348 /* RefillHistoryGetData.swift */,
 				C6FE542C2A94D46800E74348 /* RefillHistoryView.swift */,
 				C623B1DB2ADC3264002CB9F4 /* RefillHistoryDataProvider.swift */,
+				C623B1DD2ADC33EB002CB9F4 /* RefillHistoryMockData.swift */,
 			);
 			path = RefillHistory;
 			sourceTree = "<group>";
@@ -547,6 +550,7 @@
 				C69B36D42A6C4DA9002DAB9B /* SummaryView.swift */,
 				C62ADED92A7FED5B00083B35 /* SummaryGetData.swift */,
 				C623B1D72ADC2097002CB9F4 /* SummaryDataProvider.swift */,
+				C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */,
 			);
 			path = Summary;
 			sourceTree = "<group>";
@@ -593,6 +597,7 @@
 				C607631F2AC803CE00EAE4F3 /* TimeDataSeriesConductivityChartView.swift */,
 				C60763212AC8047100EAE4F3 /* TimeDataSeriesHumidityChartView.swift */,
 				C6C4B7252AD867FA00B650E0 /* TimeDataSeriesDataProvider.swift */,
+				C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */,
 			);
 			path = TimeDataSeries;
 			sourceTree = "<group>";
@@ -606,6 +611,7 @@
 				C63216532A9A906C002A4F71 /* BallingSetVal.swift */,
 				C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */,
 				C623B1E52ADC4A00002CB9F4 /* BallingDosingDataProvider.swift */,
+				C623B1E72ADC4AEE002CB9F4 /* BallingDosingMockData.swift */,
 			);
 			path = Balling;
 			sourceTree = "<group>";
@@ -676,6 +682,7 @@
 				C62ADEEA2A84213A00083B35 /* TimeDataSeries */,
 				C6CACEEE2ABF2EC10016A076 /* InfoView.swift */,
 				C6E682F32D23C17E00AC39B4 /* Ventilation */,
+				C61564E32AFD7257007E8C88 /* ServerProfileMockData.swift */,
 			);
 			path = AquariumControl;
 			sourceTree = "<group>";
@@ -683,22 +690,7 @@
 		C6742F7A2A4885C2002D8688 /* Preview Content */ = {
 			isa = PBXGroup;
 			children = (
-				C685C72B2ACF5344000AFCD1 /* FeedProfilesMockData.swift */,
-				C6BF81E72ACA93E200F326E9 /* FeedProfileMockData.swift */,
-				C6DC5D222AD2E5A9007813FF /* FeedScheduleEntriesMockData.swift */,
-				C6E683022D23C4A000AC39B4 /* VentilationControlMockData.swift */,
-				C6BF81EB2ACBE4F100F326E9 /* FeedHistoryMockData.swift */,
-				C6BF81DD2AC9BCC300F326E9 /* HeatingDailyStatsMockData.swift */,
-				C60763432AC9644600EAE4F3 /* HeatingStatsMockData.swift */,
-				C607633F2AC8B9BE00EAE4F3 /* HeatingControlMockData.swift */,
-				C60763392AC8A30B00EAE4F3 /* ScheduleMockData.swift */,
-				C6C4B7272AD8724A00B650E0 /* TimeDataSeriesMockData.swift */,
 				C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */,
-				C623B1DD2ADC33EB002CB9F4 /* RefillHistoryMockData.swift */,
-				C623B1E12ADC3734002CB9F4 /* BallingHistoryMockData.swift */,
-				C623B1E72ADC4AEE002CB9F4 /* BallingDosingMockData.swift */,
-				C61564E32AFD7257007E8C88 /* ServerProfileMockData.swift */,
-				C623B1D92ADC2375002CB9F4 /* SummaryMockData.swift */,
 			);
 			path = "Preview Content";
 			sourceTree = "<group>";
@@ -723,6 +715,9 @@
 				C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */,
 				C6AB653B2AB6EDD20047D6B5 /* FeedScheduleService.swift */,
 				C6AB65332AB579B90047D6B5 /* FeedProfileService.swift */,
+				C685C72B2ACF5344000AFCD1 /* FeedProfilesMockData.swift */,
+				C6BF81E72ACA93E200F326E9 /* FeedProfileMockData.swift */,
+				C6DC5D222AD2E5A9007813FF /* FeedScheduleEntriesMockData.swift */,
 			);
 			path = Feed;
 			sourceTree = "<group>";
@@ -743,6 +738,9 @@
 				C6CACEF42AC033E60016A076 /* HeatingGetDailyStatsData.swift */,
 				C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */,
 				C6BF81DF2AC9CA9900F326E9 /* HeatingDailyStatsDataProvider.swift */,
+				C6BF81DD2AC9BCC300F326E9 /* HeatingDailyStatsMockData.swift */,
+				C60763432AC9644600EAE4F3 /* HeatingStatsMockData.swift */,
+				C607633F2AC8B9BE00EAE4F3 /* HeatingControlMockData.swift */,
 			);
 			path = Heating;
 			sourceTree = "<group>";
@@ -758,6 +756,7 @@
 				C6CACEE62ABE26E50016A076 /* ScheduleData.swift */,
 				C6CACEEC2ABF20A10016A076 /* ScheduleService.swift */,
 				C60763372AC86D0400EAE4F3 /* ScheduleDataProvider.swift */,
+				C60763392AC8A30B00EAE4F3 /* ScheduleMockData.swift */,
 			);
 			path = Schedule;
 			sourceTree = "<group>";
@@ -772,6 +771,7 @@
 				C6E682F82D23C26700AC39B4 /* VentilationControlData.swift */,
 				C6E682FA2D23C29B00AC39B4 /* VentilationGetControlData.swift */,
 				C6E682FE2D23C32200AC39B4 /* VentilationControlDataProvider.swift */,
+				C6E683022D23C4A000AC39B4 /* VentilationControlMockData.swift */,
 			);
 			path = Ventilation;
 			sourceTree = "<group>";
