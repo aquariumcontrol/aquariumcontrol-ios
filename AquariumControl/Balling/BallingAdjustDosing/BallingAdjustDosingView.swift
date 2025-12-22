@@ -29,9 +29,9 @@
 
 import SwiftUI
 
-struct BallingAdjustDosingView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
+struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Binding var ballingSetVal: BallingSetVal
-    @EnvironmentObject var serverProfileData: ViewModel
+    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     
     // New state to manage UI feedback
     @State private var isSaving = false
