@@ -150,7 +150,6 @@
 		C6F177FE2AFA094F00F8DCD9 /* SummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F177FD2AFA094F00F8DCD9 /* SummaryTests.swift */; };
 		C6F178002AFA0D2800F8DCD9 /* ServerProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F177FF2AFA0D2800F8DCD9 /* ServerProfileTests.swift */; };
 		C6F178022AFA179B00F8DCD9 /* TopicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F178012AFA179B00F8DCD9 /* TopicTests.swift */; };
-		C6F356612E8484EC00238538 /* AquariumControl WatchMonitor Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C6F356412E8484E900238538 /* AquariumControl WatchMonitor Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
 		C6FE542B2A94D39000E74348 /* RefillEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542A2A94D39000E74348 /* RefillEvent.swift */; };
 		C6FE542D2A94D46800E74348 /* RefillHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE542C2A94D46800E74348 /* RefillHistoryView.swift */; };
@@ -182,20 +181,6 @@
 			remoteInfo = "AquariumControl WatchMonitor Watch App";
 		};
 /* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		C6F356652E8484EC00238538 /* Embed Watch Content */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolderSpec = 16;
-			files = (
-				C6F356612E8484EC00238538 /* AquariumControl WatchMonitor Watch App.app in Embed Watch Content */,
-			);
-			name = "Embed Watch Content";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedValueSliderView.swift; sourceTree = "<group>"; };
@@ -798,7 +783,6 @@
 				C6742F6C2A4885C1002D8688 /* Sources */,
 				C6742F6D2A4885C1002D8688 /* Frameworks */,
 				C6742F6E2A4885C1002D8688 /* Resources */,
-				C6F356652E8484EC00238538 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
