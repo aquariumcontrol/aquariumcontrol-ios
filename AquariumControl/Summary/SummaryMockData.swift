@@ -26,7 +26,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 class SummaryMockData: SummaryDataProvider {
@@ -73,3 +73,4 @@ class SummaryMockData: SummaryDataProvider {
         // Previews should not perform async work
     }
 }
+#endif

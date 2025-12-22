@@ -26,7 +26,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 class FeedProfileMockData: ObservableObject, FeedProfileProvider {
@@ -60,3 +60,4 @@ class FeedProfileMockData: ObservableObject, FeedProfileProvider {
         self.profileName = profileName
     }
 }
+#endif

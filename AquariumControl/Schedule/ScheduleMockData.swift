@@ -27,7 +27,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 @MainActor
@@ -91,3 +91,4 @@ class ScheduleMockData: ObservableObject, ScheduleDataProvider {
         // No-op for mock data: properties are already initialized in init()
     }
 }
+#endif

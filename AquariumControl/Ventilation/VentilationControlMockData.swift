@@ -27,7 +27,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 @MainActor
@@ -61,3 +61,4 @@ class VentilationControlMockData: ObservableObject, VentilationControlDataProvid
         try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
     }
 }
+#endif

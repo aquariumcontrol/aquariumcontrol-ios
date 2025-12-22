@@ -26,7 +26,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 @MainActor
@@ -104,3 +104,4 @@ class TimeDataSeriesMockData: ObservableObject, TimeDataSeriesDataProvider {
         self.displayData = TimeDataSeries(rawSamples: rawSamples)
     }
 }
+#endif

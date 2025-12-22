@@ -26,7 +26,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
+#if DEBUG
 import Foundation
 
 class BallingDosingMockData: BallingDosingDataProvider {
@@ -44,3 +44,4 @@ class BallingDosingMockData: BallingDosingDataProvider {
         ballingDosingData.append(BallingSetVal(pumpId: 3, dosingVolume: 2.2, label: "PvLbl3"))
     }
 }
+#endif
