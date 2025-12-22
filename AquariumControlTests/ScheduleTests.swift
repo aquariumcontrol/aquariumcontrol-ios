@@ -36,7 +36,7 @@ import XCTest
 
 final class ScheduleTests: XCTestCase {
     // Set this to true temporarily to renew references
-    let recordMode = true
+    let recordMode = false
 
     @MainActor
     func testScheduleViewSnapshots() throws {

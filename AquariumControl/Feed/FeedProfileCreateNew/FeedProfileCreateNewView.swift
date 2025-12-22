@@ -156,7 +156,7 @@ struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<FeedProfilesMockData> {
         PreviewSnapshots(
             configurations: [
-                // FIX: Use .mock instead of calling FeedProfilesMockData()
+                // Use .mock instead of calling FeedProfilesMockData()
                 .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData.mock)
             ],
             configure: { state in

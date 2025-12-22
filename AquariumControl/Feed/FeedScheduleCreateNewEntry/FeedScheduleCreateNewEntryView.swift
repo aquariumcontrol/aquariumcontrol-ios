@@ -163,7 +163,7 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
         var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
         var serverProfileMockData = ServerProfileMockData()
         
-        // FIX: Hardcoded date for snapshot stability
+        // Hardcoded date for snapshot stability
         let fixedDate: Date
         
         init() {
