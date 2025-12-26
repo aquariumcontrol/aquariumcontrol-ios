@@ -131,6 +131,8 @@
 		C6CACEF72AC03AB10016A076 /* HeatingStatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */; };
 		C6CACEF92AC048DB0016A076 /* HeatingStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF82AC048DB0016A076 /* HeatingStatsView.swift */; };
 		C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */; };
+		C6CF65A02EFEB243000D6A0D /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C6CF659F2EFEB243000D6A0D /* PreviewSnapshots */; };
+		C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C6CF65A12EFEB281000D6A0D /* PreviewSnapshots */; };
 		C6D03B412AA7B6E5002E6BBE /* FeedProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */; };
 		C6D03B452AA7BB18002E6BBE /* FeedProfilePhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */; };
 		C6D03B472AA8D7A1002E6BBE /* FeedProfileGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B462AA8D7A1002E6BBE /* FeedProfileGetData.swift */; };
@@ -362,6 +364,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C61113932AF6CDFC0044F95A /* PreviewSnapshotsTesting in Frameworks */,
+				C6CF65A02EFEB243000D6A0D /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -369,6 +372,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -771,6 +775,7 @@
 			name = AquariumControlTests;
 			packageProductDependencies = (
 				C61113922AF6CDFC0044F95A /* PreviewSnapshotsTesting */,
+				C6CF659F2EFEB243000D6A0D /* PreviewSnapshots */,
 			);
 			productName = AquariumControlTests;
 			productReference = C61113862AF6C7670044F95A /* AquariumControlTests.xctest */;
@@ -790,6 +795,7 @@
 			);
 			name = AquariumControl;
 			packageProductDependencies = (
+				C6CF65A12EFEB281000D6A0D /* PreviewSnapshots */,
 			);
 			productName = AquariumControl;
 			productReference = C6742F702A4885C1002D8688 /* AquariumControl.app */;
@@ -1688,6 +1694,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
 			productName = PreviewSnapshotsTesting;
+		};
+		C6CF659F2EFEB243000D6A0D /* PreviewSnapshots */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
+			productName = PreviewSnapshots;
+		};
+		C6CF65A12EFEB281000D6A0D /* PreviewSnapshots */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C611138F2AF6C7BF0044F95A /* XCRemoteSwiftPackageReference "swiftui-preview-snapshots" */;
+			productName = PreviewSnapshots;
 		};
 /* End XCSwiftPackageProductDependency section */
 

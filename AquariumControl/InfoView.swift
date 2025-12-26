@@ -30,8 +30,16 @@
 import SwiftUI
 
 struct InfoView: View {
+    // Optional property to override version for testing/snapshots
+    var fixedVersionString: String? = nil
+    
     // Computed property to fetch version from Info.plist
     private var appVersion: String {
+        // If a fixed string is provided (e.g. for snapshots), use it
+        if let fixed = fixedVersionString {
+            return fixed
+        }
+        
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
         return "Version: \(version) (Build \(build))"
@@ -71,7 +79,7 @@ struct Info_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                InfoView()
+                InfoView(fixedVersionString: "Version: 1.1")
             }
         )
     }
