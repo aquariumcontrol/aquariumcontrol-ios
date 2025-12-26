@@ -56,7 +56,7 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section("Server Details") {
                     TextField("Profile name", text: $profileName)

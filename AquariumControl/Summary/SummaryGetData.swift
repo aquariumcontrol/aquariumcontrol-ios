@@ -32,28 +32,35 @@ import Combine
 
 @MainActor class SummaryGetData: SummaryDataProvider {
     @Published var tableData: SummaryData
-    private let serverProfile: ServerProfile?
+    
+    // Hold a reference to the data provider to access the current selection dynamically
+    var serverProfileData: ServerProfileData?
+    
     private var cancellables = Set<AnyCancellable>()
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
+    init() {
         self.tableData = SummaryData()
         
         // Listen for requests coming from the Watch via the Manager
         NotificationCenter.default.publisher(for: .requestSummaryUpdate)
-            .sink { [weak self] _ in
-                Task { await self?.loadData() }
-            }
-            .store(in: &cancellables)
+                    .sink { [weak self] _ in
+                        Task { await self?.loadData() }
+                    }
+                    .store(in: &cancellables)
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-        
+        // Dynamically retrieve the currently selected profile
+        guard let serverProfile = serverProfileData?.serverProfileSelection else {
+            print("SummaryGetData: No server profile selected.")
+            return
+        }
+        print("SummaryGetData: loadData")
+
         do {
             let fetchedData = try await GetData().decodedAsync(
                 SummaryData.self,
-                serverProfile: serverProfile,
+                serverProfile: serverProfile, //
                 action: "load_overview_signals"
             )
             

@@ -32,6 +32,7 @@ import SwiftUI
 @main
 struct AquariumControlApp: App {
     @StateObject private var serverProfileData = ServerProfileData()
+    @StateObject private var summaryGetData = SummaryGetData()
     
     // WatchConnectivityManager is instantiated here to activate the session
     // as soon as the app launches.
@@ -39,12 +40,12 @@ struct AquariumControlApp: App {
     
     var body: some Scene {
         WindowGroup {
-            let summaryGetData = SummaryGetData(
-                serverProfile: serverProfileData.serverProfileSelection ?? ServerProfile()
-            )
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
                 .environment(\.managedObjectContext, ServerProfileData.container.viewContext)
                 .environmentObject(serverProfileData)
+                .onAppear {
+                    summaryGetData.serverProfileData = serverProfileData
+                }
         }
     }
 }

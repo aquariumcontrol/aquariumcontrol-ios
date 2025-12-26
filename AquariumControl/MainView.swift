@@ -46,9 +46,11 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
                 
                 if (serverProfileData.serverProfileSelection != nil) {
-                    // 2. Use the passed-in summaryGetData property
-                    SummaryView(overviewGetData: summaryGetData).onAppear {
-                        // Maintain WatchOS singleton compatibility if possible
+                    SummaryView(overviewGetData: summaryGetData)
+                        .task(id: serverProfileData.serverProfileSelection?.id) {
+                        await summaryGetData.loadData()
+                    }
+                    .onAppear {
                         WatchConnectivityManager.shared.summaryGetData = summaryGetData as? SummaryGetData
                     }
                 }
@@ -58,11 +60,9 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                     .environmentObject(serverProfileData)
             }
             .onTapGesture(count: 2) {
-                // 3. Trigger direct data refresh
                 Task { await summaryGetData.loadData() }
             }
             .refreshable {
-                // 4. Use the protocol-defined loadData() for pull-to-refresh
                 await summaryGetData.loadData()
             }
         }
@@ -138,7 +138,6 @@ struct Main_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                // 5. Pass both mock types and the mock summary instance
                 MainView<ServerProfileMockData, SummaryMockData>(summaryGetData: state.summaryMockData)
                     .environmentObject(state.serverProfileMockData)
             }
@@ -152,7 +151,6 @@ struct Main_Previews: PreviewProvider {
         
         init(isEmpty: Bool) {
             self.serverProfileMockData = ServerProfileMockData()
-            // 7. Initialize with the fixed-date mock data
             self.summaryMockData = SummaryMockData.mock
             
             if !isEmpty {
