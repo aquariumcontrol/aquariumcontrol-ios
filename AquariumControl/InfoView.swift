@@ -30,10 +30,17 @@
 import SwiftUI
 
 struct InfoView: View {
+    // Computed property to fetch version from Info.plist
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
+        return "Version: \(version) (Build \(build))"
+    }
+    
     var body: some View {
         VStack {
             Text("Aquarium Controller").font(.headline)
-            Text("Version: 1.1")
+            Text(appVersion)
             Text("This software comes with no warranty.")
             Text("Usage at your own risk.")
             Spacer()

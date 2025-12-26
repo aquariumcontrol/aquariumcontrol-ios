@@ -38,7 +38,7 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
     @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
                     HeatingControlView(heatingGetControlData: heatingGetControlData)

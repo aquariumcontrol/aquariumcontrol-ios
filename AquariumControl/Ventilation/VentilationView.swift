@@ -34,7 +34,7 @@ struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentila
     @EnvironmentObject var serverProfileData: ServerProfileData
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack {
                     VentilationControlView(ventilationGetControlData: ventilationGetControlData)

@@ -67,13 +67,41 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
         }
         detail: {
-            // ... (rest of the detail view logic remains unchanged)
             if (topicNavigationModel.selectedTopic?.name == SetupTopic.SelectController.rawValue) {
                 ServerProfileSelectionMenuView<ViewModelServerProfileData>()
             }
-            // ... (logic continues as before)
+            else if (topicNavigationModel.selectedTopic?.name == SetupTopic.Info.rawValue) {
+                InfoView()
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
+                TimeDataSeriesView<TimeDataSeriesGetData, ViewModelServerProfileData>(
+                    displayGetData: TimeDataSeriesGetData(serverProfile: serverProfileData.serverProfileSelection)
+                )
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Balling.rawValue) {
+                BallingView<BallingGetDosingData, ViewModelServerProfileData>(
+                    ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection)
+                )
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
+                FeedView<FeedProfileGetData, FeedScheduleGetEntries, ViewModelServerProfileData>(
+                    feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection),
+                    feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection)
+                )
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
+                RefillView<ViewModelServerProfileData>()
+            }
+            else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
+                VentilationView<VentilationGetControlData>(
+                    ventilationGetControlData: VentilationGetControlData(serverProfile: serverProfileData.serverProfileSelection)
+                )
+            }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
-                HeatingView(heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection), heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection))
+                HeatingView(
+                    heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection),
+                    heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection)
+                )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
                 ScheduleView(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))

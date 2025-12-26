@@ -54,7 +54,7 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 15) {
                 Text("Time limitation for device actuation")
                     .font(.subheadline)

@@ -38,7 +38,7 @@ where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 ScrollView(.vertical) {
                     Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
