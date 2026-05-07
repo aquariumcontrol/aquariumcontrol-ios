@@ -36,17 +36,8 @@ import Combine
     // Hold a reference to the data provider to access the current selection dynamically
     var serverProfileData: ServerProfileData?
     
-    private var cancellables = Set<AnyCancellable>()
-    
     init() {
         self.tableData = SummaryData()
-        
-        // Listen for requests coming from the Watch via the Manager
-        NotificationCenter.default.publisher(for: .requestSummaryUpdate)
-                    .sink { [weak self] _ in
-                        Task { await self?.loadData() }
-                    }
-                    .store(in: &cancellables)
     }
     
     func loadData() async {
@@ -65,9 +56,6 @@ import Combine
             )
             
             self.tableData = fetchedData
-            
-            // Sync with Watch automatically on every successful fetch
-            WatchConnectivityManager.shared.pushSummaryToWatch(data: fetchedData)
             
         } catch {
             print("SummaryGetData: Error: \(error)")

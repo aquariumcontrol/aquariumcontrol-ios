@@ -34,10 +34,6 @@ struct AquariumControlApp: App {
     @StateObject private var serverProfileData = ServerProfileData()
     @StateObject private var summaryGetData = SummaryGetData()
     
-    // WatchConnectivityManager is instantiated here to activate the session
-    // as soon as the app launches.
-    private var watchConnectivityManager = WatchConnectivityManager.shared
-    
     var body: some Scene {
         WindowGroup {
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)

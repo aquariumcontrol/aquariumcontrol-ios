@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "B29E9ABE-E8B4-444B-910D-85B00B85CB1B",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:AquariumControl.xcodeproj",
+        "identifier" : "C61113852AF6C7670044F95A",
+        "name" : "AquariumControlTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -50,9 +50,6 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                         .task(id: serverProfileData.serverProfileSelection?.id) {
                         await summaryGetData.loadData()
                     }
-                    .onAppear {
-                        WatchConnectivityManager.shared.summaryGetData = summaryGetData as? SummaryGetData
-                    }
                 }
                 
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
