@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol HeatingControlDataProvider: ObservableObject {
+protocol HeatingControlDataProvider: Observable, AnyObject {
     var heatingSwitchOnTemperature: Double { get set }
     var heatingSwitchOffTemperature: Double { get set }
     var heatingControlData: [HeatingControlData] { get }

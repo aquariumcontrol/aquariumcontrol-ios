@@ -28,8 +28,9 @@
  */
 
 import Foundation
+import Observation
 
-protocol HeatingStatsDataProtocol: ObservableObject {
+protocol HeatingStatsDataProtocol: Observable, AnyObject {
     @MainActor var ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint] { get set }
     @MainActor var ambientTemperatureDailyStatsDataSeriesName: String { get }
     @MainActor var ambientTemperatureDailyStatsDataSeriesXUnit: String { get }

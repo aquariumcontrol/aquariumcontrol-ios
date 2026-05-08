@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol HeatingDailyStatsDataProvider: ObservableObject {
+protocol HeatingDailyStatsDataProvider: AnyObject, Observable {
     var heatingStatsData: HeatingStatsData { get set }
     func loadData() async
 }

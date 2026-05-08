@@ -31,7 +31,7 @@ import SwiftUI
 
 struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var heatingGetControlData: ViewModel
+    var heatingGetControlData: ViewModel
     
     // UI State
     @State private var isSaving = false
@@ -52,6 +52,9 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
     }
     
     var body: some View {
+        @Bindable
+        var heatingGetControlData = heatingGetControlData
+        
         VStack(spacing: 20) {
             Text("Heating control")
                 .font(.headline)

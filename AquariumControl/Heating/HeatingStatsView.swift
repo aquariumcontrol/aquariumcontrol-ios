@@ -31,9 +31,12 @@ import SwiftUI
 import Charts
 
 struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
-    @ObservedObject var heatingStatsData: ViewModel
+    var heatingStatsData: ViewModel
 
     var body: some View {
+        @Bindable
+        var heatingStatsData = heatingStatsData
+        
         VStack(spacing: 15) {
             Text("Heating daily statistics")
                 .font(.headline)

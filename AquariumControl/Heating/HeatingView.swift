@@ -34,10 +34,16 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
           ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider
 {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var heatingGetControlData: ViewModelHeatingControl
-    @ObservedObject var heatingGetDailyStatsData: ViewModelHeatingDailyStats
+    var heatingGetControlData: ViewModelHeatingControl
+    var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
+        @Bindable
+        var heatingGetControlData = heatingGetControlData
+        
+        @Bindable
+        var heatingGetDailyStatsData = heatingGetDailyStatsData
+        
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
