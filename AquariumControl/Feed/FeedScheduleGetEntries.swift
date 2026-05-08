@@ -28,10 +28,12 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-class FeedScheduleGetEntries: ObservableObject, FeedScheduleEntriesProvider {
-    @Published var feedScheduleEntries: [FeedScheduleEntry] = []
+@Observable
+class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
+    var feedScheduleEntries: [FeedScheduleEntry] = []
     
     private let serverProfile: ServerProfile?
     

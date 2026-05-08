@@ -35,8 +35,8 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
           ViewModelServerProfileData: ServerProfileDataProvider
 {
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @ObservedObject var feedProfileGetData: ViewModelFeedProfileData
-    @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
+    var feedProfileGetData: ViewModelFeedProfileData
+    var feedScheduleGetEntries: ViewModelFeedScheduleData
     
     // State for scheduling dates
     @State private var startDateRange = Date()
@@ -49,6 +49,10 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     }
     
     var body: some View {
+        
+        @Bindable
+        var feedScheduleGetEntries = feedScheduleGetEntries
+        
         NavigationStack {
             List {
                 // MARK: - 1. Modification

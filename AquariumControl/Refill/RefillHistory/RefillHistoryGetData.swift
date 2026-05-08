@@ -28,9 +28,12 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class RefillHistoryGetData: RefillHistoryDataProvider {
-    @Published var refillHistoryData: [RefillEvent] = []
+@Observable
+@MainActor
+class RefillHistoryGetData: RefillHistoryDataProvider {
+    var refillHistoryData: [RefillEvent] = []
     
     private let serverProfile: ServerProfile?
     private let scope: HistoryScope

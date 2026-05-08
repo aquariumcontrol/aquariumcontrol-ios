@@ -38,11 +38,6 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
     var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
-        @Bindable
-        var heatingGetControlData = heatingGetControlData
-        
-        @Bindable
-        var heatingGetDailyStatsData = heatingGetDailyStatsData
         
         NavigationStack {
             ScrollView {

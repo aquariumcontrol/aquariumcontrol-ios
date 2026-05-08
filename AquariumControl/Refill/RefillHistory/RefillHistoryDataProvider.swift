@@ -30,7 +30,7 @@
 import Foundation
 
 @MainActor
-protocol RefillHistoryDataProvider: ObservableObject {
+protocol RefillHistoryDataProvider: Observable, AnyObject {
     var refillHistoryData: [RefillEvent] { get set }
     func loadData() async
 }

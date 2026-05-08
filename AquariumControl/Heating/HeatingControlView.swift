@@ -54,7 +54,7 @@ struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataPr
     var body: some View {
         @Bindable
         var heatingGetControlData = heatingGetControlData
-        
+
         VStack(spacing: 20) {
             Text("Heating control")
                 .font(.headline)

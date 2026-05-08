@@ -38,7 +38,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     @StateObject var setupTopicData = SetupTopicData()
     
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @ObservedObject var summaryGetData: ViewModelSummaryGetData
+    var summaryGetData: ViewModelSummaryGetData
     
     var body: some View {
         NavigationSplitView {

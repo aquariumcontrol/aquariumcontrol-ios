@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol FeedHistoryDataProvider: ObservableObject {
+protocol FeedHistoryDataProvider: AnyObject, Observable {
     var feedHistoryData: [FeedEvent] { get set }
     func loadData() async
 }

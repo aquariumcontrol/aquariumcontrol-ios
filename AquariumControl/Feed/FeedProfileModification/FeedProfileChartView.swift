@@ -31,7 +31,7 @@ import SwiftUI
 import Charts
 
 struct FeedProfileChartView: View {
-    @ObservedObject var displayData: FeedProfileDisplayData
+    var displayData: FeedProfileDisplayData
     
     // Helper to identify the exact moments phases change
     private var phaseChangeDates: [Date] {
@@ -49,6 +49,9 @@ struct FeedProfileChartView: View {
     }
     
     var body: some View {
+        @Bindable
+        var displayData = displayData
+        
         VStack {
             Text("Feed profile: \(displayData.profileName)").font(.headline).bold()
             Chart {

@@ -39,7 +39,7 @@ where ViewModelServer: ServerProfileDataProvider {
     // The previous screen's data provider, so we can reload it after delete
     var feedProfileGetData: any FeedProfileDataProvider
     
-    @StateObject private var displayData: FeedProfileDisplayData
+    @State private var displayData: FeedProfileDisplayData
     
     // Action States
     @State private var isBusy = false
@@ -60,7 +60,7 @@ where ViewModelServer: ServerProfileDataProvider {
         self.feedProfile = feedProfile
         self.feedProfileGetData = feedProfileGetData
         // Initialize the chart data
-        self._displayData = StateObject(wrappedValue: FeedProfileDisplayData(feedProfile: feedProfile))
+        self._displayData = State(initialValue: FeedProfileDisplayData(feedProfile: feedProfile))
     }
 
     var body: some View {

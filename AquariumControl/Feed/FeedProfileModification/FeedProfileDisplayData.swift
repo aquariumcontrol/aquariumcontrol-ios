@@ -28,9 +28,11 @@
  */
 
 import Foundation
+import Observation
 
-class FeedProfileDisplayData: ObservableObject {
-    @Published var timeSampleData: [FeedProfileDisplayDataSample] = []
+@Observable
+class FeedProfileDisplayData {
+    var timeSampleData: [FeedProfileDisplayDataSample] = []
     let profileName: String
     
     // Cache formatter

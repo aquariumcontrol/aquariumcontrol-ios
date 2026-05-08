@@ -30,7 +30,7 @@
 import Foundation
 
 @MainActor
-protocol SummaryDataProvider: ObservableObject {
+protocol SummaryDataProvider: Observable, AnyObject {
     var tableData: SummaryData { get set }
     func loadData() async
 }

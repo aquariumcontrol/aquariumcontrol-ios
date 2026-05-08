@@ -29,9 +29,11 @@
 
 import Foundation
 
-@MainActor class HeatingGetControlData: HeatingControlDataProvider {
+@Observable
+@MainActor
+class HeatingGetControlData: HeatingControlDataProvider {
     // Store the list directly
-    @Published var heatingControlData: [HeatingControlData] = []
+    var heatingControlData: [HeatingControlData] = []
     
     // Computed properties mapped to the first element (or defaults)
     var heatingSwitchOnTemperature: Double {

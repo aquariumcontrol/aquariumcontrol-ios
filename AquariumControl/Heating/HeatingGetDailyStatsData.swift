@@ -29,9 +29,10 @@
 
 import Foundation
 
+@Observable
 @MainActor
 class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
-    @Published var heatingStatsData: HeatingStatsData
+    var heatingStatsData: HeatingStatsData
     
     private let serverProfile: ServerProfile?
     

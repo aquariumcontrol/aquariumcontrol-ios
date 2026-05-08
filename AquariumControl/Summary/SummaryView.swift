@@ -30,7 +30,7 @@
 import SwiftUI
 
 struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
-    @ObservedObject var overviewGetData: ViewModel
+    var overviewGetData: ViewModel
     
     var body: some View {
         VStack(spacing: 8) {

@@ -28,9 +28,12 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class FeedHistoryGetData: FeedHistoryDataProvider {
-    @Published var feedHistoryData: [FeedEvent] = []
+@Observable
+@MainActor
+class FeedHistoryGetData: FeedHistoryDataProvider {
+    var feedHistoryData: [FeedEvent] = []
     
     private let serverProfile: ServerProfile?
     private let scope: HistoryScope

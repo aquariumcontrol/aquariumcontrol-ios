@@ -28,11 +28,12 @@
  */
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
 class FeedProfileGetData: FeedProfileDataProvider {
-    
-    @Published var feedProfileData: [FeedProfile] = []
+    var feedProfileData: [FeedProfile] = []
     
     private let serverProfile: ServerProfile?
     

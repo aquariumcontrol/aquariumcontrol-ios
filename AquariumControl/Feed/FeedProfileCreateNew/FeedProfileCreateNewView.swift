@@ -55,7 +55,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
-                    .onChange(of: newProfileName) { newValue in
+                    .onChange(of: newProfileName) { newValue, _ in
                         validateName(newValue)
                     }
                 

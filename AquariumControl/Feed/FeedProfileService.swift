@@ -30,7 +30,6 @@
 import Foundation
 
 enum FeedProfileService {
-    
     // Allowed characters: a-z, A-Z, 0-9
     static let allowedCharacterSet = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
     

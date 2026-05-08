@@ -30,7 +30,7 @@ struct FeedProfileElementsPhaseSubSectionPhaseSubSection: View {
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 80)
-                    .onChange(of: duration) { _ in onUpdate() }
+                    .onChange(of: duration) { onUpdate() }
             }
             
             // Toggles
@@ -41,11 +41,11 @@ struct FeedProfileElementsPhaseSubSectionPhaseSubSection: View {
                 Toggle("Aux Pump 1", isOn: $ap1)
                 Toggle("Aux Pump 2", isOn: $ap2)
             }
-            .onChange(of: skimmer) { _ in onUpdate() } // Generic update trigger
-            .onChange(of: mp1) { _ in onUpdate() }
-            .onChange(of: mp2) { _ in onUpdate() }
-            .onChange(of: ap1) { _ in onUpdate() }
-            .onChange(of: ap2) { _ in onUpdate() }
+            .onChange(of: skimmer) { onUpdate() } // Generic update trigger
+            .onChange(of: mp1) { onUpdate() }
+            .onChange(of: mp2) { onUpdate() }
+            .onChange(of: ap1) { onUpdate() }
+            .onChange(of: ap2) { onUpdate() }
         }
     }
 }

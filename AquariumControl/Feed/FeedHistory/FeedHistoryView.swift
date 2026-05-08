@@ -31,7 +31,7 @@ import SwiftUI
 
 struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var feedHistoryGetData: ViewModel
+    var feedHistoryGetData: ViewModel
     private let scope: HistoryScope
     private let dateFormatter: DateFormatter
     
@@ -42,7 +42,7 @@ struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider
         }
     }
     
-    var body: some View {
+    var body: some View {        
         VStack {
             Text("Feed Events of last \(getScopeText(scope: scope))").font(.headline)
             List {

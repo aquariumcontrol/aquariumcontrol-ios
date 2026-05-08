@@ -31,7 +31,7 @@ import SwiftUI
 
 struct RefillHistoryView<ViewModel>: View where ViewModel: RefillHistoryDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var refillHistoryGetData: ViewModel
+    var refillHistoryGetData: ViewModel
     let scope: HistoryScope
       
     var scopeText: String {

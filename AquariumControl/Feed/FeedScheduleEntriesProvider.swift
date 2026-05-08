@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol FeedScheduleEntriesProvider: ObservableObject {
+protocol FeedScheduleEntriesProvider: AnyObject, Observable {
 
     var feedScheduleEntries: [FeedScheduleEntry] { get set }
     

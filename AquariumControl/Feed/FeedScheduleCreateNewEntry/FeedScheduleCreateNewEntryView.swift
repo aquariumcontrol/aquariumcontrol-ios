@@ -38,7 +38,7 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
     
     // Data Dependencies
     var feedProfile: any FeedProfileProvider
-    @ObservedObject var feedScheduleGetEntries: ViewModelFeedScheduleData
+    var feedScheduleGetEntries: ViewModelFeedScheduleData
     
     // Bindings & State
     @Binding var startDateRange: Date

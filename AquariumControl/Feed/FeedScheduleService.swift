@@ -31,7 +31,6 @@
 import Foundation
 
 enum FeedScheduleService {
-    
     enum FeedScheduleError: Error {
         case invalidProfile
         case serverError(String)

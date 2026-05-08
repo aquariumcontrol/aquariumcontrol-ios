@@ -32,7 +32,7 @@ import SwiftUI
 struct FeedProfileModificationElementsView: View {
     @Binding var feedProfile: FeedProfile
     // We pass the display data so we can trigger chart updates on change
-    @ObservedObject var feedProfileDisplayData: FeedProfileDisplayData
+    var feedProfileDisplayData: FeedProfileDisplayData
     
     // UI state for expanding sections (track 10 booleans)
     @State private var expandedPhases: [Bool] = Array(repeating: false, count: 10)

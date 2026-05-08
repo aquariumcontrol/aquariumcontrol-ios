@@ -32,7 +32,7 @@ import SwiftUI
 @main
 struct AquariumControlApp: App {
     @StateObject private var serverProfileData = ServerProfileData()
-    @StateObject private var summaryGetData = SummaryGetData()
+    @State private var summaryGetData = SummaryGetData()
     
     var body: some Scene {
         WindowGroup {
