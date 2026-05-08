@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol ScheduleDataProvider: ObservableObject {
+protocol ScheduleDataProvider: AnyObject, Observable {
     var scheduleData: [ScheduleData] { get }
     var scheduleBalling: ScheduleData { get set }
     var scheduleRefill: ScheduleData { get set }

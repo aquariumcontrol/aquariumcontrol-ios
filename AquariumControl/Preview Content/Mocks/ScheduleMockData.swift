@@ -30,15 +30,16 @@
 #if DEBUG
 import Foundation
 
+@Observable
 @MainActor
-class ScheduleMockData: ObservableObject, ScheduleDataProvider {
-    @Published var scheduleData: [ScheduleData] = []
+class ScheduleMockData: ScheduleDataProvider {
+    var scheduleData: [ScheduleData] = []
     
     // Individual properties for UI binding as required by the protocol
-    @Published var scheduleBalling: ScheduleData
-    @Published var scheduleRefill: ScheduleData
-    @Published var scheduleVentilation: ScheduleData
-    @Published var scheduleHeating: ScheduleData
+    var scheduleBalling: ScheduleData
+    var scheduleRefill: ScheduleData
+    var scheduleVentilation: ScheduleData
+    var scheduleHeating: ScheduleData
 
     init() {
         var calendar = Calendar.current

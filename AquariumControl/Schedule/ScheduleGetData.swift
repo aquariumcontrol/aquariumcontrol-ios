@@ -28,15 +28,18 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class ScheduleGetData: ScheduleDataProvider {
-    @Published var scheduleData: [ScheduleData] = []
+@Observable
+@MainActor
+class ScheduleGetData: ScheduleDataProvider {
+    var scheduleData: [ScheduleData] = []
     
     // Individual properties for UI binding
-    @Published var scheduleBalling: ScheduleData
-    @Published var scheduleRefill: ScheduleData
-    @Published var scheduleVentilation: ScheduleData
-    @Published var scheduleHeating: ScheduleData
+    var scheduleBalling: ScheduleData
+    var scheduleRefill: ScheduleData
+    var scheduleVentilation: ScheduleData
+    var scheduleHeating: ScheduleData
     
     private let serverProfile: ServerProfile?
     

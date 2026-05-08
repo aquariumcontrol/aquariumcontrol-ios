@@ -29,7 +29,10 @@
 
 import SwiftUI
 
-struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where ViewModelDosingData: BallingDosingDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
+    ViewModelDosingData: BallingDosingDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
     var ballingDosingSetVals: ViewModelDosingData
 

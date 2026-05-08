@@ -32,7 +32,7 @@ import SwiftUI
 
 struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var scheduleGetData: ViewModel
+    var scheduleGetData: ViewModel
     
     // UI State
     @State private var isSaving = false
@@ -54,6 +54,7 @@ struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
     }
     
     var body: some View {
+        @Bindable var scheduleGetData = scheduleGetData
         NavigationStack {
             VStack(spacing: 15) {
                 Text("Time limitation for device actuation")
