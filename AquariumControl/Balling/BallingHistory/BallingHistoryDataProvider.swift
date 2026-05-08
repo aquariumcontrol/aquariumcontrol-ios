@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import Observation
 
 @MainActor
-protocol BallingHistoryDataProvider: ObservableObject {
+protocol BallingHistoryDataProvider: AnyObject, Observable {
     var ballingHistoryData: [BallingEvent] { get set }
     func loadData() async
 }

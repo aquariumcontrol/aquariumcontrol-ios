@@ -28,8 +28,9 @@
  */
 
 import Foundation
+import Observation
 
-protocol BallingDosingDataProvider: ObservableObject {
+protocol BallingDosingDataProvider: AnyObject, Observable {
     @MainActor var ballingDosingData: [BallingSetVal] { get set }
     func loadData() async
 }

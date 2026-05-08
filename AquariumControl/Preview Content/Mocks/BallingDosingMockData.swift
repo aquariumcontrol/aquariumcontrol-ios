@@ -28,13 +28,16 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
+@MainActor
 class BallingDosingMockData: BallingDosingDataProvider {
+    var ballingDosingData: [BallingSetVal]
+    
     func loadData() async {
         // do nothing
     }
-    
-    var ballingDosingData: [BallingSetVal]
     
     init() {
         ballingDosingData = [BallingSetVal]()

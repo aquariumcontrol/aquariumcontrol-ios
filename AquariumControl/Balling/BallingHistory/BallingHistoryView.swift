@@ -31,7 +31,7 @@ import SwiftUI
 
 struct BallingHistoryView<ViewModel>: View where ViewModel: BallingHistoryDataProvider {
     @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var ballingHistoryGetData: ViewModel
+    var ballingHistoryGetData: ViewModel
     let scope: HistoryScope
        
     var scopeText: String {

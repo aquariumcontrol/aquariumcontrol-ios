@@ -28,9 +28,11 @@
  */
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor class BallingGetDosingData: BallingDosingDataProvider {
-    @Published var ballingDosingData: [BallingSetVal] = []
+    var ballingDosingData: [BallingSetVal] = []
     
     private let serverProfile: ServerProfile?
        

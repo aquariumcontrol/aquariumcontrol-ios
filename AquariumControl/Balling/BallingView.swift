@@ -31,9 +31,10 @@ import SwiftUI
 
 struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where ViewModelDosingData: BallingDosingDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @EnvironmentObject var serverProfileData: ViewModelServerProfileData
-    @ObservedObject var ballingDosingSetVals: ViewModelDosingData
+    var ballingDosingSetVals: ViewModelDosingData
 
     var body: some View {
+        @Bindable var ballingDosingSetVals = ballingDosingSetVals
         NavigationStack() {
             List() {
                 Section("Dosing configuration") {

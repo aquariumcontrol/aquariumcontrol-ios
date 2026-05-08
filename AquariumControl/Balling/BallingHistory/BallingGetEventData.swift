@@ -28,10 +28,12 @@
  */
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
 class BallingGetEventData: BallingHistoryDataProvider {
-    @Published var ballingHistoryData: [BallingEvent] = []
+    var ballingHistoryData: [BallingEvent] = []
       
     private let serverProfile: ServerProfile?
     private let scope: HistoryScope

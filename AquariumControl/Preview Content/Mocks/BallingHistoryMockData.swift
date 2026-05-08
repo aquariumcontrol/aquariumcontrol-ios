@@ -28,10 +28,12 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class BallingHistoryMockData: ObservableObject, BallingHistoryDataProvider {
-    @Published var ballingHistoryData: [BallingEvent] = []
+class BallingHistoryMockData: BallingHistoryDataProvider {
+    var ballingHistoryData: [BallingEvent] = []
     
     init() {
         // Data can be pre-populated or loaded via loadData()
