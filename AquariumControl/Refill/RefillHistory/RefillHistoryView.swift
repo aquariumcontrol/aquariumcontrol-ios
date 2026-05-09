@@ -30,48 +30,21 @@
 import SwiftUI
 
 struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where 
-    ViewModel: RefillHistoryDataProvider,
+    ViewModel: HistoryDataProvider,
+    ViewModel.Event == RefillEvent,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var refillHistoryGetData: ViewModel
       
     var body: some View {
-        VStack {
-            Text("Refill History")
-                .font(.headline)
-            
-            List {
-                ForEach(refillHistoryGetData.refillHistoryData) { refillEvent in
-                    HStack {
-                        Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                        Text("\(refillEvent.volume, specifier: "%.2f")L")
-                    }
-                    .onAppear {
-                        if refillEvent == refillHistoryGetData.refillHistoryData.last {
-                            Task {
-                                await refillHistoryGetData.loadMoreData()
-                            }
-                        }
-                    }
-                }
-                
-                if refillHistoryGetData.isFetching {
-                    HStack {
-                        Spacer()
-                        ProgressView()
-                        Spacer()
-                    }
-                }
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack>(
+            historyGetData: refillHistoryGetData,
+            title: "Refill History"
+        ) { refillEvent in
+            HStack {
+                Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                Text("\(refillEvent.volume, specifier: "%.2f")L")
             }
-        }
-        .onAppear {
-            Task {
-                await refillHistoryGetData.loadData()
-            }
-        }
-        .refreshable {
-            await refillHistoryGetData.loadData()
         }
     }
     

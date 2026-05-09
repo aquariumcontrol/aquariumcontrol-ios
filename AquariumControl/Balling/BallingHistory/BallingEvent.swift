@@ -29,7 +29,7 @@
 
 import Foundation
 
-struct BallingEvent: Codable, Identifiable, Equatable {
+struct BallingEvent: Codable, HistoryEvent {
     let id: UUID
     let timestamp: Date
     let pumpId: Int

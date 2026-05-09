@@ -29,7 +29,7 @@
 
 import Foundation
 
-struct FeedEvent: Codable, Identifiable, Equatable {
+struct FeedEvent: Codable, HistoryEvent {
     let id: UUID
     let timestamp: Date
     let profileName: String

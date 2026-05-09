@@ -120,10 +120,12 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                 // MARK: - 5. History
                 Section("Feed history") {
                     NavigationLink(
-                        destination: FeedHistoryView<FeedHistoryGetData, ViewModelServerProfileData>(
-                            feedHistoryGetData: FeedHistoryGetData(
+                        destination: FeedHistoryView<PagedHistoryGetData<FeedEvent>, ViewModelServerProfileData>(
+                            feedHistoryGetData: PagedHistoryGetData<FeedEvent>(
                                 serverProfile: serverProfileData.serverProfileSelection,
-                                initialDate: initialDate
+                                initialDate: initialDate,
+                                action: "load_feed_log",
+                                startAction: "load_feed_log_start"
                             )
                         )
                     ) {

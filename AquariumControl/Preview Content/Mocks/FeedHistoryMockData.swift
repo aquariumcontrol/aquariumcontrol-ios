@@ -32,13 +32,14 @@ import Observation
 
 @Observable
 @MainActor
-class FeedHistoryMockData: FeedHistoryDataProvider {
-    var feedHistoryData: [FeedEvent] = []
+class FeedHistoryMockData: HistoryDataProvider {
+    typealias Event = FeedEvent
+    
+    var historyData: [FeedEvent] = []
     var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
     var isFetching: Bool = false
     
     init() {
-        // Populate with initial mock data
         generateMockData()
     }
     
@@ -47,33 +48,27 @@ class FeedHistoryMockData: FeedHistoryDataProvider {
     }
     
     func loadMoreData() async {
-        // Mock loading more data
         let mockEvents = [
             FeedEvent(timestamp: Date().addingTimeInterval(-86400), profileName: "Mock Feed 4", feederOnTime: 15.0, profileId: 4),
             FeedEvent(timestamp: Date().addingTimeInterval(-86400 * 2), profileName: "Mock Feed 5", feederOnTime: 10.0, profileId: 5)
         ]
-        self.feedHistoryData.append(contentsOf: mockEvents)
+        self.historyData.append(contentsOf: mockEvents)
     }
     
-    /// Conformance to FeedHistoryDataProvider protocol
     func loadData() async {
         generateMockData()
-        
-        // Optional: Simulate network latency for UI testing
-        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+        try? await Task.sleep(nanoseconds: 500_000_000)
     }
     
     private func generateMockData() {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         
-        // Safely parse mock dates
         let date1 = dateFormatter.date(from: "2023-10-03 07:00:00") ?? Date()
         let date2 = dateFormatter.date(from: "2023-10-03 08:30:00") ?? Date()
         let date3 = dateFormatter.date(from: "2023-10-03 09:00:20") ?? Date()
         
-        // Create concrete FeedEvent objects
-        self.feedHistoryData = [
+        self.historyData = [
             FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1),
             FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2),
             FeedEvent(timestamp: date3, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1)

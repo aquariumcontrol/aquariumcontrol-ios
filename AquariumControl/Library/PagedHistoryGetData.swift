@@ -1,72 +1,52 @@
 //
-//  FeedHistoryGetData.swift
+//  PagedHistoryGetData.swift
 //  AquariumControl
 //
-//  Created by Uwe Martin on 03.09.23.
-//
-
-/*
- * Copyright 2025 Uwe Martin
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- * SOFTWARE.
- */
 
 import Foundation
 import Observation
 
-struct FeedLogStartResponse: Codable {
+struct LogStartResponse: Codable {
     let timestamp: String
 }
 
 @Observable
 @MainActor
-class FeedHistoryGetData: FeedHistoryDataProvider {
-    var feedHistoryData: [FeedEvent] = []
+class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
+    var historyData: [Event] = []
     var historyStartDate: Date?
     var isFetching: Bool = false
     
     private let serverProfile: ServerProfile?
     private var lastLoadedDate: Date?
     private let initialDate: Date
+    private let action: String
+    private let startAction: String
     
-    init(serverProfile: ServerProfile?, initialDate: Date) {
+    init(serverProfile: ServerProfile?, initialDate: Date, action: String, startAction: String) {
         self.serverProfile = serverProfile
         self.initialDate = initialDate
         self.lastLoadedDate = initialDate
+        self.action = action
+        self.startAction = startAction
     }
     
     func loadStartDate() async {
         guard let serverProfile = serverProfile else { return }
         do {
             let response = try await GetData().decodedAsync(
-                FeedLogStartResponse.self,
+                LogStartResponse.self,
                 serverProfile: serverProfile,
-                action: "load_feed_log_start"
+                action: startAction
             )
             self.historyStartDate = DateFormatter.defaultDisplayFormatter.date(from: response.timestamp)
         } catch {
-            print("FeedHistoryGetData: Error loading start date: \(error)")
+            print("PagedHistoryGetData: Error loading start date for \(startAction): \(error)")
         }
     }
     
     func loadData() async {
-        feedHistoryData = []
+        historyData = []
         lastLoadedDate = initialDate
         await loadStartDate()
         await loadMoreData()
@@ -80,12 +60,11 @@ class FeedHistoryGetData: FeedHistoryDataProvider {
         
         var foundData = false
         var daysSearched = 0
-        let maxDaysToSearch = 180 // Search up to ~6 months at a time if gaps are huge
+        let maxDaysToSearch = 180
         
         while !foundData && daysSearched < maxDaysToSearch {
             guard let dateToLoad = lastLoadedDate else { break }
             
-            // 1. Check if we already reached or passed the start date
             if let start = historyStartDate {
                 let calendar = Calendar.current
                 let dayToLoad = calendar.startOfDay(for: dateToLoad)
@@ -99,23 +78,22 @@ class FeedHistoryGetData: FeedHistoryDataProvider {
             
             do {
                 let fetchedData = try await GetData().decodedAsync(
-                    [FeedEvent].self,
+                    [Event].self,
                     serverProfile: serverProfile,
-                    action: "load_feed_log",
+                    action: action,
                     parameters: ["date": dateString]
                 )
                 
                 if !fetchedData.isEmpty {
-                    self.feedHistoryData.append(contentsOf: fetchedData)
-                    self.feedHistoryData.sort { $0.timestamp > $1.timestamp }
+                    self.historyData.append(contentsOf: fetchedData)
+                    self.historyData.sort { $0.timestamp > $1.timestamp }
                     foundData = true
                 }
             } catch {
-                print("FeedHistoryGetData: Error loading data for \(dateString): \(error)")
-                break // Stop on error
+                print("PagedHistoryGetData: Error loading data for \(dateString) (\(action)): \(error)")
+                break
             }
             
-            // Move to previous day
             lastLoadedDate = Calendar.current.date(byAdding: .day, value: -1, to: dateToLoad)
             daysSearched += 1
         }

@@ -30,50 +30,22 @@
 import SwiftUI
 
 struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where 
-    ViewModel: BallingHistoryDataProvider, 
+    ViewModel: HistoryDataProvider, 
+    ViewModel.Event == BallingEvent,
     ViewModelServerProfileData: ServerProfileDataProvider 
 {
-    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var ballingHistoryGetData: ViewModel
     
     var body: some View {
-        VStack {
-            Text("Balling History")
-                .font(.headline)
-            
-            List {
-                ForEach(ballingHistoryGetData.ballingHistoryData) { ballingEvent in
-                    HStack {
-                        Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                        Text("\(ballingEvent.dosingVolume, specifier: "%.2f")ml")
-                        Text(ballingEvent.label)
-                    }
-                    .onAppear {
-                        if ballingEvent == ballingHistoryGetData.ballingHistoryData.last {
-                            Task {
-                                await ballingHistoryGetData.loadMoreData()
-                            }
-                        }
-                    }
-                }
-                
-                if ballingHistoryGetData.isFetching {
-                    HStack {
-                        Spacer()
-                        ProgressView()
-                        Spacer()
-                    }
-                }
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack>(
+            historyGetData: ballingHistoryGetData,
+            title: "Balling History"
+        ) { ballingEvent in
+            HStack {
+                Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                Text("\(ballingEvent.dosingVolume, specifier: "%.2f")ml")
+                Text(ballingEvent.label)
             }
-        }
-        .onAppear {
-            Task {
-                await ballingHistoryGetData.loadData()
-            }
-        }
-        .refreshable {
-            // Pull to refresh
-            await ballingHistoryGetData.loadData()
         }
     }
     
@@ -107,7 +79,6 @@ struct BallingHistory_Previews: PreviewProvider {
     
     @MainActor
     struct PreviewState {
-        // Initializes on the Main Actor to avoid isolation errors
         let mockData = BallingHistoryMockData()
     }
 }

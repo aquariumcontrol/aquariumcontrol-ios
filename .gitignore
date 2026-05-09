@@ -1,5 +1,7 @@
 .gitignore
 *.xcuserstate
+UserInterfaceState
+Breakpoints_v2
 project.xcworkspace/xcuserdata/
 .DS_Store
 */.DS_Store

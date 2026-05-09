@@ -71,8 +71,13 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
                 // Note: Instantiating ViewModels here works but ideally they should be StateObjects or passed in.
                 // Kept as-is to match your architecture.
                 NavigationLink(
-                    destination: RefillHistoryView<RefillHistoryGetData, ViewModelServerProfileData>(
-                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, initialDate: initialDate)
+                    destination: RefillHistoryView<PagedHistoryGetData<RefillEvent>, ViewModelServerProfileData>(
+                        refillHistoryGetData: PagedHistoryGetData<RefillEvent>(
+                            serverProfile: serverProfileData.serverProfileSelection, 
+                            initialDate: initialDate,
+                            action: "load_refill_log",
+                            startAction: "load_refill_log_start"
+                        )
                     )
                 ) {
                     Text("View refill events history")

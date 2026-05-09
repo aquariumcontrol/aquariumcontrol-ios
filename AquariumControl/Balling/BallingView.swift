@@ -51,8 +51,13 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
                     }
                 }
                 Section("History") {
-                    NavigationLink(destination: BallingHistoryView<BallingGetEventData, ViewModelServerProfileData>(
-                        ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, initialDate: initialDate))) {
+                    NavigationLink(destination: BallingHistoryView<PagedHistoryGetData<BallingEvent>, ViewModelServerProfileData>(
+                        ballingHistoryGetData: PagedHistoryGetData<BallingEvent>(
+                            serverProfile: serverProfileData.serverProfileSelection, 
+                            initialDate: initialDate,
+                            action: "load_balling_log",
+                            startAction: "load_balling_log_start"
+                        ))) {
                             Button("View Balling events history") {}
                         }
                 }

@@ -30,43 +30,18 @@
 import SwiftUI
 
 struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where 
-    ViewModel: FeedHistoryDataProvider,
+    ViewModel: HistoryDataProvider,
+    ViewModel.Event == FeedEvent,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var feedHistoryGetData: ViewModel
     
     var body: some View {        
-        VStack {
-            Text("Feed History").font(.headline)
-            List {
-                ForEach(feedHistoryGetData.feedHistoryData) { feedEvent in
-                    Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.profileName)")
-                        .onAppear {
-                            if feedEvent == feedHistoryGetData.feedHistoryData.last {
-                                Task {
-                                    await feedHistoryGetData.loadMoreData()
-                                }
-                            }
-                        }
-                }
-                
-                if feedHistoryGetData.isFetching {
-                    HStack {
-                        Spacer()
-                        ProgressView()
-                        Spacer()
-                    }
-                }
-            }
-        }
-        .onAppear {
-            Task {
-                await feedHistoryGetData.loadData()
-            }
-        }
-        .refreshable {
-            await feedHistoryGetData.loadData()
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, Text>(
+            historyGetData: feedHistoryGetData,
+            title: "Feed History"
+        ) { feedEvent in
+            Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.profileName)")
         }
     }
     

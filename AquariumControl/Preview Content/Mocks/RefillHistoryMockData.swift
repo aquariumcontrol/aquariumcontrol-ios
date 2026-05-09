@@ -32,13 +32,14 @@ import Observation
 
 @Observable
 @MainActor
-class RefillHistoryMockData: RefillHistoryDataProvider {
-    var refillHistoryData: [RefillEvent] = []
+class RefillHistoryMockData: HistoryDataProvider {
+    typealias Event = RefillEvent
+    
+    var historyData: [RefillEvent] = []
     var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
     var isFetching: Bool = false
     
     init() {
-        // Initial setup for the mock
         generateMockData()
     }
     
@@ -47,19 +48,15 @@ class RefillHistoryMockData: RefillHistoryDataProvider {
     }
     
     func loadMoreData() async {
-        // Mock loading more data
         let mockEvents = [
             RefillEvent(timestamp: Date().addingTimeInterval(-86400 * 3), duration: 10, volume: 1.2),
             RefillEvent(timestamp: Date().addingTimeInterval(-86400 * 4), duration: 12, volume: 1.5)
         ]
-        self.refillHistoryData.append(contentsOf: mockEvents)
+        self.historyData.append(contentsOf: mockEvents)
     }
     
-    /// Conformance to RefillHistoryDataProvider protocol
     func loadData() async {
         generateMockData()
-        
-        // Optional: Simulate network latency for UI testing
         try? await Task.sleep(nanoseconds: 500_000_000)
     }
     
@@ -67,13 +64,11 @@ class RefillHistoryMockData: RefillHistoryDataProvider {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         
-        // Mock timestamps
         let date1 = dateFormatter.date(from: "2023-10-15 08:00:00") ?? Date()
         let date2 = dateFormatter.date(from: "2023-10-15 08:10:00") ?? Date()
         let date3 = dateFormatter.date(from: "2023-10-15 08:20:00") ?? Date()
         
-        // Populate the data series
-        self.refillHistoryData = [
+        self.historyData = [
             RefillEvent(timestamp: date1, duration: 5, volume: 0.4),
             RefillEvent(timestamp: date2, duration: 6, volume: 0.5),
             RefillEvent(timestamp: date3, duration: 7, volume: 0.6)

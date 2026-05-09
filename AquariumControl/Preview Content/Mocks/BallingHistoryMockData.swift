@@ -32,8 +32,10 @@ import Observation
 
 @Observable
 @MainActor
-class BallingHistoryMockData: BallingHistoryDataProvider {
-    var ballingHistoryData: [BallingEvent] = []
+class BallingHistoryMockData: HistoryDataProvider {
+    typealias Event = BallingEvent
+    
+    var historyData: [BallingEvent] = []
     var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
     var isFetching: Bool = false
     
@@ -47,35 +49,26 @@ class BallingHistoryMockData: BallingHistoryDataProvider {
     
     func loadMoreData() async {
         // Mock loading more data
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        
         let mockEvents = [
             BallingEvent(timestamp: Date().addingTimeInterval(-86400), pumpId: 1, dosingVolume: 0.5, label: "Calcium"),
             BallingEvent(timestamp: Date().addingTimeInterval(-86400 * 2), pumpId: 2, dosingVolume: 0.6, label: "Magnesium")
         ]
-        self.ballingHistoryData.append(contentsOf: mockEvents)
+        self.historyData.append(contentsOf: mockEvents)
     }
     
-    /// Simulates loading data from the API
     func loadData() async {
         generateMockData()
-
-        // Optional: Simulate network latency for UI testing
-        try? await Task.sleep(nanoseconds: 500_000_000)
     }
     
     private func generateMockData() {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         
-        // Mock timestamps
         let date1 = dateFormatter.date(from: "2023-10-15 08:00:00") ?? Date()
         let date2 = dateFormatter.date(from: "2023-10-15 08:10:00") ?? Date()
         let date3 = dateFormatter.date(from: "2023-10-15 08:20:00") ?? Date()
 
-        // Populate mock data with realistic labels for Balling dosing
-        self.ballingHistoryData = [
+        self.historyData = [
             BallingEvent(timestamp: date1, pumpId: 1, dosingVolume: 0.5, label: "Calcium"),
             BallingEvent(timestamp: date2, pumpId: 2, dosingVolume: 0.6, label: "Magnesium"),
             BallingEvent(timestamp: date3, pumpId: 3, dosingVolume: 0.7, label: "KH")
