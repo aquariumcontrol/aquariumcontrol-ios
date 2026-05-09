@@ -29,10 +29,13 @@
 
 import SwiftUI
 
-struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: RefillStateDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    @Environment(\.colorScheme) var colorScheme
+    var refillStateGetData: ViewModel
     
     // UI State
+    @State private var controllerStatus: String = "ACTIVE"
     @State private var isBusy = false
     @State private var activeAlert: ActiveAlert?
     
@@ -47,9 +50,21 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
         }
     }
 
+    init(refillStateGetData: ViewModel) {
+        self.refillStateGetData = refillStateGetData
+    }
+    
     var body: some View {
+        @Bindable var refillStateGetData = refillStateGetData
         NavigationStack {
             List {
+                // MARK: - Status Label Section
+                Section {
+                    statusLabel
+                }
+                .listRowBackground(Color.clear) // Removes the white row box
+                .listRowInsets(EdgeInsets())    // Allows the label to take full width
+                
                 // MARK: - History Links
                 // Note: Instantiating ViewModels here works but ideally they should be StateObjects or passed in.
                 // Kept as-is to match your architecture.
@@ -101,6 +116,14 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
                     return Alert(title: Text("Error"), message: Text(msg), dismissButton: .cancel())
                 }
             }
+            .onAppear() {
+                Task {
+                    await refillStateGetData.loadData()
+                }
+            }
+            .refreshable {
+                await refillStateGetData.loadData()
+            }
         }
     }
     
@@ -120,6 +143,30 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
             isBusy = false
         }
     }
+    
+    // MARK: - Status Label Component
+    private var statusLabel: some View {
+        Text(refillStateGetData.refillState.rawValue)
+            .font(.system(size: 55, weight: .heavy, design: .default))
+            .kerning(2)
+            .foregroundColor(colorScheme == .dark ? .white : Color(white: 0.13))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 20)
+            .background(labelBackgroundColor)
+            .cornerRadius(12)
+            .padding(.horizontal) // Adds spacing from screen edges
+    }
+    
+    // Helper to calculate background color based on appearance
+    private var labelBackgroundColor: Color {
+        if colorScheme == .dark {
+            // Dark Mode: Muted Dark Purple/Grey
+            return Color(red: 0.28, green: 0.28, blue: 0.35)
+        } else {
+            // Light Mode: Very Light Lavender/Purple
+            return Color(red: 0.90, green: 0.88, blue: 0.98)
+        }
+    }    
 }
 
 // Previews
@@ -131,20 +178,19 @@ struct Refill_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<RefillPreviewState> {
+    static var snapshots: PreviewSnapshots<RefillStateMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "Refill - standard", state: RefillPreviewState())
+                .init(name: "Refill - active", state: RefillStateMockData(mockRefillState: RefillState.active)),
+                .init(name: "Refill - error", state: RefillStateMockData(mockRefillState: RefillState.error)),
+                .init(name: "Refill - stopped", state: RefillStateMockData(mockRefillState: RefillState.stopped)),
+                .init(name: "Refill - unknown", state: RefillStateMockData(mockRefillState: RefillState.unknown))
             ],
             configure: { state in
-                RefillView<ServerProfileMockData>()
+                RefillView<RefillStateMockData, ServerProfileMockData>(refillStateGetData: state)
                     .environment(ServerProfileMockData())
             }
         )
-    }
-    
-    struct RefillPreviewState {
-        var dummy = Int(0)
     }
 }
 #endif

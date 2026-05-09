@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C60254E62FAF1D5300D426F6 /* RefillState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E52FAF1D4A00D426F6 /* RefillState.swift */; };
+		C60254E82FAF1F1700D426F6 /* RefillStateGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */; };
+		C60254EA2FAF205600D426F6 /* RefillStateDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */; };
 		C60256812AB8B91000A0C451 /* RangedValueSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */; };
 		C60763182AC7FF7200EAE4F3 /* TimeDataSeriesMainTankLevelChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60763172AC7FF7200EAE4F3 /* TimeDataSeriesMainTankLevelChartView.swift */; };
 		C607631A2AC7FFFC00EAE4F3 /* TimeDataSeriesTemperatureChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60763192AC7FFFC00EAE4F3 /* TimeDataSeriesTemperatureChartView.swift */; };
@@ -108,6 +111,7 @@
 		C6CACEF72AC03AB10016A076 /* HeatingStatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */; };
 		C6CACEF92AC048DB0016A076 /* HeatingStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEF82AC048DB0016A076 /* HeatingStatsView.swift */; };
 		C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */; };
+		C6CB59A82FAF3A0E00D59FF1 /* RefillStateResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6CB59A72FAF3A0700D59FF1 /* RefillStateResponse.swift */; };
 		C6CF65A02EFEB243000D6A0D /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C6CF659F2EFEB243000D6A0D /* PreviewSnapshots */; };
 		C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */ = {isa = PBXBuildFile; productRef = C6CF65A12EFEB281000D6A0D /* PreviewSnapshots */; };
 		C6D03B412AA7B6E5002E6BBE /* FeedProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */; };
@@ -142,6 +146,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C60254E52FAF1D4A00D426F6 /* RefillState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillState.swift; sourceTree = "<group>"; };
+		C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateGetData.swift; sourceTree = "<group>"; };
+		C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateDataProvider.swift; sourceTree = "<group>"; };
 		C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedValueSliderView.swift; sourceTree = "<group>"; };
 		C60763172AC7FF7200EAE4F3 /* TimeDataSeriesMainTankLevelChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesMainTankLevelChartView.swift; sourceTree = "<group>"; };
 		C60763192AC7FFFC00EAE4F3 /* TimeDataSeriesTemperatureChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesTemperatureChartView.swift; sourceTree = "<group>"; };
@@ -247,6 +254,7 @@
 		C6CACEF62AC03AB10016A076 /* HeatingStatsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingStatsData.swift; sourceTree = "<group>"; };
 		C6CACEF82AC048DB0016A076 /* HeatingStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatingStatsView.swift; sourceTree = "<group>"; };
 		C6CACEFA2AC04D0B0016A076 /* DailyStatsDataPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStatsDataPoint.swift; sourceTree = "<group>"; };
+		C6CB59A72FAF3A0700D59FF1 /* RefillStateResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateResponse.swift; sourceTree = "<group>"; };
 		C6CFBC102A92C859006CB549 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6D03B402AA7B6E5002E6BBE /* FeedProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfile.swift; sourceTree = "<group>"; };
 		C6D03B442AA7BB18002E6BBE /* FeedProfilePhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfilePhase.swift; sourceTree = "<group>"; };
@@ -506,6 +514,10 @@
 		C66B4E402A8EA93100D59B45 /* Refill */ = {
 			isa = PBXGroup;
 			children = (
+				C6CB59A72FAF3A0700D59FF1 /* RefillStateResponse.swift */,
+				C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */,
+				C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */,
+				C60254E52FAF1D4A00D426F6 /* RefillState.swift */,
 				C60816F92AC7FBC60024A3B5 /* RefillHistory */,
 				C66B4E412A8EA94A00D59B45 /* RefillView.swift */,
 				C63216432A9A729F002A4F71 /* RefillService.swift */,
@@ -807,8 +819,10 @@
 				C607631C2AC800AF00EAE4F3 /* TimeDataSeriesActuatorChartView.swift in Sources */,
 				C623B1E62ADC4A00002CB9F4 /* BallingDosingDataProvider.swift in Sources */,
 				C63216482A9A83B3002A4F71 /* BallingView.swift in Sources */,
+				C60254EA2FAF205600D426F6 /* RefillStateDataProvider.swift in Sources */,
 				C632164C2A9A848C002A4F71 /* BallingGetEventData.swift in Sources */,
 				C6CACEF72AC03AB10016A076 /* HeatingStatsData.swift in Sources */,
+				C60254E82FAF1F1700D426F6 /* RefillStateGetData.swift in Sources */,
 				C6AB654D2AB78A690047D6B5 /* HeatingGetControlData.swift in Sources */,
 				C63E55A92EF1C81D00F85579 /* DateFormatterExtension.swift in Sources */,
 				C63E55B72EF54CD500F85579 /* FeedApiParameter.swift in Sources */,
@@ -865,6 +879,7 @@
 				C63E55B92EF5722B00F85579 /* HeatingApiParameter.swift in Sources */,
 				C63216582A9B2681002A4F71 /* BallingAdjustDosingView.swift in Sources */,
 				C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */,
+				C6CB59A82FAF3A0E00D59FF1 /* RefillStateResponse.swift in Sources */,
 				C6BF81E22AC9D5B400F326E9 /* FeedScheduleEntriesProvider.swift in Sources */,
 				C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */,
 				C63E55B52EF4695100F85579 /* BallingDosingApiParameter.swift in Sources */,
@@ -891,6 +906,7 @@
 				C60816F62AC7FA090024A3B5 /* FeedDevLabel.swift in Sources */,
 				C6AD62882A54AE150047DA5B /* TopicDetailView.swift in Sources */,
 				C60763322AC845A800EAE4F3 /* SectionHeaderView.swift in Sources */,
+				C60254E62FAF1D5300D426F6 /* RefillState.swift in Sources */,
 				C6AB65342AB579B90047D6B5 /* FeedProfileService.swift in Sources */,
 				C62ADEDD2A84006B00083B35 /* SetupTopicData.swift in Sources */,
 			);

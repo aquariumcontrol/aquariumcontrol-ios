@@ -86,7 +86,9 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
-                RefillView<ViewModelServerProfileData>()
+                RefillView<RefillStateGetData, ViewModelServerProfileData>(
+                    refillStateGetData: RefillStateGetData(serverProfile: serverProfileData.serverProfileSelection)
+                )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
                 VentilationView<VentilationGetControlData, ViewModelServerProfileData>(
