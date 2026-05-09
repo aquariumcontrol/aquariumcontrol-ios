@@ -30,7 +30,9 @@
 import CoreData
 import Foundation
 import SwiftUI
+import Observation
 
+@Observable
 class ServerProfileData: ServerProfileDataProvider {
     
     // Singleton Container
@@ -52,7 +54,7 @@ class ServerProfileData: ServerProfileDataProvider {
     private let userDefaultsKey = "defaultServerProfileUUID"
     var defaultServerProfileUUID: UUID?
     
-    @Published var serverProfileSelection: ServerProfile?
+    var serverProfileSelection: ServerProfile?
     
     init() {
         // Load default selection on startup

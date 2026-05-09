@@ -28,9 +28,11 @@
  */
 
 import Foundation
+import Observation
 
-class SetupTopicData: ObservableObject {
-    @Published var topics: [Topic] = [
+@Observable
+class SetupTopicData {
+    var topics: [Topic] = [
         Topic(name: SetupTopic.SelectController.rawValue, image: "gamecontroller"),
         Topic(name: SetupTopic.Info.rawValue, image: "info.bubble"),
     ]

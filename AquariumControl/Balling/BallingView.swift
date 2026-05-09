@@ -33,7 +33,7 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
     ViewModelDosingData: BallingDosingDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var ballingDosingSetVals: ViewModelDosingData
 
     var body: some View {
@@ -50,12 +50,12 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
                     }
                 }
                 Section("History") {
-                    NavigationLink(destination: BallingHistoryView(
+                    NavigationLink(destination: BallingHistoryView<BallingGetEventData, ViewModelServerProfileData>(
                         ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day),
                         scope: HistoryScope.Day)) {
                             Button("View Balling events of last 24h") {}
                         }
-                    NavigationLink(destination: BallingHistoryView(
+                    NavigationLink(destination: BallingHistoryView<BallingGetEventData, ViewModelServerProfileData>(
                         ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week),
                         scope: HistoryScope.Week)) {
                             Button("View Balling events of last 7 days") {}
@@ -98,7 +98,7 @@ struct Balling_Previews: PreviewProvider {
             configure: { state in
                 BallingView<BallingDosingMockData, ServerProfileMockData>(
                     ballingDosingSetVals: state
-                ).environmentObject(ServerProfileMockData())
+                ).environment(ServerProfileMockData())
             }
         )
     }

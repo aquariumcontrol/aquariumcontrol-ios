@@ -30,12 +30,15 @@
 import SwiftUI
 
 struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
-    @ObservedObject var actionTopicData: ActionTopicData
-    @ObservedObject var setupTopicData: SetupTopicData
-    @EnvironmentObject var topicNavigationModel: TopicNavigationModel
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    var actionTopicData: ActionTopicData
+    var setupTopicData: SetupTopicData
+    @Environment(TopicNavigationModel.self) var topicNavigationModel
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     var body: some View {
+        @Bindable
+        var topicNavigationModel = topicNavigationModel
+        
         let flgDisableMenuEntries = !(serverProfileData.serverProfileSelection != nil)
 
         List(selection: $topicNavigationModel.selectedTopic) {
@@ -86,8 +89,8 @@ struct TopicMenu_Previews: PreviewProvider {
                 TopicMenuView<ServerProfileMockData>(
                     actionTopicData: state.actionTopicDataPreview,
                     setupTopicData: state.setupTopicDataPreview)
-                .environmentObject(state.topicNavigationModelPreview)
-                .environmentObject(state.serverProfileMockData)
+                .environment(state.topicNavigationModelPreview)
+                .environment(state.serverProfileMockData)
             }
         )
     }

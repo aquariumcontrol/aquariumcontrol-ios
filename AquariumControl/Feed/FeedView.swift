@@ -34,7 +34,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
           ViewModelFeedScheduleData: FeedScheduleEntriesProvider,
           ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var feedProfileGetData: ViewModelFeedProfileData
     var feedScheduleGetEntries: ViewModelFeedScheduleData
     
@@ -117,7 +117,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                 // MARK: - 5. History
                 Section("Feed history") {
                     NavigationLink(
-                        destination: FeedHistoryView(
+                        destination: FeedHistoryView<FeedHistoryGetData, ViewModelServerProfileData>(
                             feedHistoryGetData: FeedHistoryGetData(
                                 serverProfile: serverProfileData.serverProfileSelection,
                                 scope: .Day
@@ -129,7 +129,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                     }
                     
                     NavigationLink(
-                        destination: FeedHistoryView(
+                        destination: FeedHistoryView<FeedHistoryGetData, ViewModelServerProfileData>(
                             feedHistoryGetData: FeedHistoryGetData(
                                 serverProfile: serverProfileData.serverProfileSelection,
                                 scope: .Week
@@ -181,7 +181,7 @@ struct Feed_Previews: PreviewProvider {
                 .init(name: "Feed - standard", state: FeedPreviewState())
             ],
             configure: { state in
-                FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(feedProfileGetData: state.feedProfilesMockData, feedScheduleGetEntries: state.feedScheduleEntriesMockData).environmentObject(state.serverProfileMockData)
+                FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(feedProfileGetData: state.feedProfilesMockData, feedScheduleGetEntries: state.feedScheduleEntriesMockData).environment(state.serverProfileMockData)
             }
         )
     }

@@ -29,9 +29,12 @@
 
 import SwiftUI
 
-struct VentilationControlView<ViewModel>: View where ViewModel: VentilationControlDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
-    @ObservedObject var ventilationGetControlData: ViewModel
+struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: VentilationControlDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
+    var ventilationGetControlData: ViewModel
 
     // UI State
     @State private var isSaving = false
@@ -52,6 +55,9 @@ struct VentilationControlView<ViewModel>: View where ViewModel: VentilationContr
     }
     
     var body: some View {
+        @Bindable
+        var ventilationGetControlData = ventilationGetControlData
+        
         VStack(spacing: 20) {
             Text("Ventilation control")
                 .font(.headline)
@@ -132,7 +138,8 @@ struct VentilationControl_Previews: PreviewProvider {
                 .init(name: "VentilationControlView - standard", state: VentilationControlMockData())
             ],
             configure: { state in
-                VentilationControlView(ventilationGetControlData: VentilationControlMockData())
+                VentilationControlView<VentilationControlMockData, ServerProfileMockData>(ventilationGetControlData: state)
+                    .environment(ServerProfileMockData())
             }
         )
     }

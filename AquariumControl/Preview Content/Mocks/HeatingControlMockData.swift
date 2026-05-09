@@ -29,13 +29,15 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class HeatingControlMockData: ObservableObject, HeatingControlDataProvider {
+class HeatingControlMockData: HeatingControlDataProvider {
     // MARK: - Protocol Conformance
-    @Published var heatingSwitchOnTemperature: Double = 24.0
-    @Published var heatingSwitchOffTemperature: Double = 25.5
-    @Published var heatingControlData: [HeatingControlData] = []
+    var heatingSwitchOnTemperature: Double = 24.0
+    var heatingSwitchOffTemperature: Double = 25.5
+    var heatingControlData: [HeatingControlData] = []
     
     init() {
         // Initialize with default mock content for Previews

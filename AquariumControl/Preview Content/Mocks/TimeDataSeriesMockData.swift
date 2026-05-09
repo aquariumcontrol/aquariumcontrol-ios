@@ -28,11 +28,13 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class TimeDataSeriesMockData: ObservableObject, TimeDataSeriesDataProvider {
+class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
     // MARK: - Protocol Conformance
-    @Published var displayData: TimeDataSeries
+    var displayData: TimeDataSeries
     
     private let dateFormatter: DateFormatter = {
         let df = DateFormatter()

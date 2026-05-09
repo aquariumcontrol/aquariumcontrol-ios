@@ -28,9 +28,11 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class GetData: ObservableObject {
-          
+@Observable
+@MainActor
+class GetData {
     enum APIError: Error {
         case invalidProfile
         case invalidURL

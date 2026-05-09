@@ -28,11 +28,13 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class FeedScheduleEntriesMockData: ObservableObject, FeedScheduleEntriesProvider {
+class FeedScheduleEntriesMockData: FeedScheduleEntriesProvider {
     // MARK: - Protocol Conformance
-    @Published var feedScheduleEntries: [FeedScheduleEntry] = []
+    var feedScheduleEntries: [FeedScheduleEntry] = []
     
     init() {
         // Populate with initial data for previews

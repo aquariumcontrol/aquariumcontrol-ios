@@ -28,11 +28,13 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class FeedHistoryMockData: ObservableObject, FeedHistoryDataProvider {
+class FeedHistoryMockData: FeedHistoryDataProvider {
     // Conformance to FeedHistoryDataProvider
-    @Published var feedHistoryData: [FeedEvent] = []
+    var feedHistoryData: [FeedEvent] = []
     
     init() {
         // Populate with initial mock data

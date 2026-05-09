@@ -31,7 +31,7 @@ import SwiftUI
 import CoreData
 
 struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
-    @EnvironmentObject var serverProfileData: ViewModel
+    @Environment(ViewModel.self) var serverProfileData
     
     // Fetch directly from Core Data to list available profiles
     @FetchRequest(
@@ -120,7 +120,7 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
             configure: { state in
                 ServerProfileSelectionMenuView<ServerProfileMockData>()
                     .environment(\.managedObjectContext, state.context)
-                    .environmentObject(state.serverProfileMockData)
+                    .environment(state.serverProfileMockData)
             }
         )
     }

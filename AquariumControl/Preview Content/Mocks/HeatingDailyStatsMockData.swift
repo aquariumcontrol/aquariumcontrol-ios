@@ -28,11 +28,13 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class HeatingDailyStatsMockData: ObservableObject, HeatingDailyStatsDataProvider {
+class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
     // Conformance to HeatingDailyStatsDataProvider
-    @Published var heatingStatsData: HeatingStatsData //
+    var heatingStatsData: HeatingStatsData //
     
     init() {
         // Initialize with empty data container first

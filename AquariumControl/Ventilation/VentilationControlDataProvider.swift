@@ -30,7 +30,7 @@
 import Foundation
 
 @MainActor
-protocol VentilationControlDataProvider: ObservableObject {
+protocol VentilationControlDataProvider: AnyObject, Observable {
     var ventilationSwitchOnTemperature: Double { get set }
     var ventilationSwitchOffTemperature: Double { get set }
     var ventilationControlData: [VentilationControlData] { get }

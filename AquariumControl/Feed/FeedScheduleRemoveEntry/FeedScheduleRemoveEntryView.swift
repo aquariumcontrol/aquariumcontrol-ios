@@ -34,7 +34,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
       ViewModelServerProfileData: ServerProfileDataProvider {
     
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // Bindings & Data
     @Binding var feedScheduleEntry: FeedScheduleEntry
@@ -132,7 +132,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
                 FeedScheduleRemoveEntryView<FeedScheduleEntriesMockData, ServerProfileMockData>(
                     feedScheduleEntry: .constant(state.feedScheduleEntry),
                     feedScheduleGetEntries: state.feedScheduleGetEntries
-                ).environmentObject(state.serverProfileMockData)
+                ).environment(state.serverProfileMockData)
             }
         )
     }

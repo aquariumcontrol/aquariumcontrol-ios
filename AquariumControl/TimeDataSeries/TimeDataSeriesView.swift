@@ -34,8 +34,8 @@ struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfil
 where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
       ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @ObservedObject var displayGetData: ViewModelTimeDataSeriesProvider
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    var displayGetData: ViewModelTimeDataSeriesProvider
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
 
     var body: some View {
         NavigationStack {
@@ -91,7 +91,7 @@ struct TimeDataSeries_Previews: PreviewProvider {
                 .init(name: "TimeDataSeriesView - standard", state: TimeDataSeriesMockData())
             ],
             configure: { state in
-                TimeDataSeriesView<TimeDataSeriesMockData, ServerProfileMockData>(displayGetData: state).environmentObject(ServerProfileMockData())
+                TimeDataSeriesView<TimeDataSeriesMockData, ServerProfileMockData>(displayGetData: state).environment(ServerProfileMockData())
             }
         )
     }

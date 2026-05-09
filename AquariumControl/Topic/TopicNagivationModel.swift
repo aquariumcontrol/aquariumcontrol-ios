@@ -28,7 +28,9 @@
  */
 
 import Foundation
+import Observation
 
-class TopicNavigationModel : ObservableObject {
-    @Published var selectedTopic: Topic?
+@Observable
+class TopicNavigationModel {
+    var selectedTopic: Topic?
 }

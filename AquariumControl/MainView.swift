@@ -33,11 +33,11 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     ViewModelServerProfileData: ServerProfileDataProvider,
     ViewModelSummaryGetData: SummaryDataProvider {
     
-    @StateObject var topicNavigationModel = TopicNavigationModel()
-    @StateObject var actionTopicData = ActionTopicData()
-    @StateObject var setupTopicData = SetupTopicData()
+    @State var topicNavigationModel = TopicNavigationModel()
+    @State var actionTopicData = ActionTopicData()
+    @State var setupTopicData = SetupTopicData()
     
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+        @Environment(ViewModelServerProfileData.self) var serverProfileData
     var summaryGetData: ViewModelSummaryGetData
     
     var body: some View {
@@ -53,8 +53,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 }
                 
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
-                    .environmentObject(topicNavigationModel)
-                    .environmentObject(serverProfileData)
+                    .environment(serverProfileData)
             }
             .onTapGesture(count: 2) {
                 Task { await summaryGetData.loadData() }
@@ -90,18 +89,18 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 RefillView<ViewModelServerProfileData>()
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
-                VentilationView<VentilationGetControlData>(
+                VentilationView<VentilationGetControlData, ViewModelServerProfileData>(
                     ventilationGetControlData: VentilationGetControlData(serverProfile: serverProfileData.serverProfileSelection)
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
-                HeatingView(
+                HeatingView<HeatingGetControlData, HeatingGetDailyStatsData, ViewModelServerProfileData>(
                     heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection),
                     heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection)
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
-                ScheduleView(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))
+                ScheduleView<ScheduleGetData, ViewModelServerProfileData>(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))
             }
             else {
                 VStack {
@@ -110,6 +109,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 .padding()
             }
         }
+        .environment(topicNavigationModel)
     }
 }
 
@@ -136,7 +136,7 @@ struct Main_Previews: PreviewProvider {
             ],
             configure: { state in
                 MainView<ServerProfileMockData, SummaryMockData>(summaryGetData: state.summaryMockData)
-                    .environmentObject(state.serverProfileMockData)
+                    .environment(state.serverProfileMockData)
             }
         )
     }

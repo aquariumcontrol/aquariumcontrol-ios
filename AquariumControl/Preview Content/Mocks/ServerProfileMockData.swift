@@ -29,9 +29,11 @@
 #if DEBUG
 import CoreData
 import Foundation
+import Observation
 
+@Observable
 class ServerProfileMockData: ServerProfileDataProvider {
-    @Published var serverProfileSelection: ServerProfile?
+    var serverProfileSelection: ServerProfile?
     private var defaultServerProfileUUID: UUID?
 
     // MARK: - Core Data Setup for Mocks

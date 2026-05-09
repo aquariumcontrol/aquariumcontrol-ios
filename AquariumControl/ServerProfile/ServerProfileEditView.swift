@@ -31,10 +31,10 @@ import SwiftUI
 
 struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ViewModel
+    @Environment(ViewModel.self) var serverProfileData
     
     // The profile being edited
-    @ObservedObject var serverProfile: ServerProfile
+    var serverProfile: ServerProfile
     
     @State private var profileName: String
     @State private var serverAddress: String
@@ -122,7 +122,7 @@ struct ServerProfileEdit_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, isDefault: true).environmentObject(state.serverProfileMockData)
+                ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, isDefault: true).environment(state.serverProfileMockData)
             }
         )
     }

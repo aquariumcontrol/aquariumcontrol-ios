@@ -29,8 +29,11 @@
 
 import SwiftUI
 
-struct BallingHistoryView<ViewModel>: View where ViewModel: BallingHistoryDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: BallingHistoryDataProvider, 
+    ViewModelServerProfileData: ServerProfileDataProvider 
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var ballingHistoryGetData: ViewModel
     let scope: HistoryScope
        
@@ -89,11 +92,11 @@ struct BallingHistory_Previews: PreviewProvider {
                 .init(name: "BallingHistory - Week View", state: PreviewState(scope: .Week))
             ],
             configure: { state in
-                BallingHistoryView(
+                BallingHistoryView<BallingHistoryMockData, ServerProfileMockData>(
                     ballingHistoryGetData: state.mockData,
                     scope: state.scope
                 )
-                .environmentObject(state.serverProfile)
+                .environment(state.serverProfile)
             }
         )
     }
@@ -102,7 +105,7 @@ struct BallingHistory_Previews: PreviewProvider {
     struct PreviewState {
         // Initializes on the Main Actor to avoid isolation errors
         let mockData = BallingHistoryMockData()
-        let serverProfile = ServerProfileData()
+        let serverProfile = ServerProfileMockData()
         let scope: HistoryScope
     }
 }

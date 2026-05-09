@@ -34,7 +34,7 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
           ViewModelFeedScheduleData: FeedScheduleEntriesProvider
 {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // Data Dependencies
     var feedProfile: any FeedProfileProvider
@@ -152,7 +152,7 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
                     startDateRange: .constant(state.fixedDate),
                     selectedExecutionDate: state.fixedDate
                 )
-                .environmentObject(state.serverProfileMockData)
+                .environment(state.serverProfileMockData)
             }
         )
     }

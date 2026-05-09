@@ -30,8 +30,11 @@
 
 import SwiftUI
 
-struct ScheduleView<ViewModel>: View where ViewModel: ScheduleDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: ScheduleDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var scheduleGetData: ViewModel
     
     // UI State
@@ -155,7 +158,8 @@ struct Schedule_Previews: PreviewProvider {
                 .init(name: "ScheduleView - standard", state: ScheduleMockData())
             ],
             configure: { state in
-                ScheduleView(scheduleGetData: state)
+                ScheduleView<ScheduleMockData, ServerProfileMockData>(scheduleGetData: state)
+                    .environment(ServerProfileMockData())
             }
         )
     }

@@ -31,7 +31,7 @@ import SwiftUI
 
 struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     @Binding var ballingSetVal: BallingSetVal
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // New state to manage UI feedback
     @State private var isSaving = false
@@ -124,7 +124,7 @@ struct BallingAdjustDosing_Previews: PreviewProvider {
             configure: { state in
                 BallingAdjustDosingView<ServerProfileMockData>(
                     ballingSetVal: .constant(state)
-                ).environmentObject(ServerProfileMockData())
+                ).environment(ServerProfileMockData())
             }
         )
     }

@@ -29,13 +29,15 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class VentilationControlMockData: ObservableObject, VentilationControlDataProvider {   
+class VentilationControlMockData: VentilationControlDataProvider {
     // Conformance to VentilationControlDataProvider
-    @Published var ventilationSwitchOnTemperature: Double = 28.0
-    @Published var ventilationSwitchOffTemperature: Double = 27.5
-    @Published var ventilationControlData: [VentilationControlData] = []
+    var ventilationSwitchOnTemperature: Double = 28.0
+    var ventilationSwitchOffTemperature: Double = 27.5
+    var ventilationControlData: [VentilationControlData] = []
     
     init() {
         // Initialize with default mock content for Previews

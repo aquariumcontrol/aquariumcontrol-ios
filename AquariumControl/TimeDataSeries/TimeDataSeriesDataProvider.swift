@@ -30,7 +30,7 @@
 import Foundation
 
 @MainActor
-protocol TimeDataSeriesDataProvider: ObservableObject {
+protocol TimeDataSeriesDataProvider: AnyObject, Observable {
     var displayData: TimeDataSeries { get set }
     func loadData() async
 }

@@ -29,8 +29,11 @@
 
 import SwiftUI
 
-struct RefillHistoryView<ViewModel>: View where ViewModel: RefillHistoryDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: RefillHistoryDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var refillHistoryGetData: ViewModel
     let scope: HistoryScope
       
@@ -84,7 +87,11 @@ struct RefillHistory_Previews: PreviewProvider {
                 .init(name: "RefillHistory - standard", state: RefillHistoryPreviewState())
             ],
             configure: { state in
-                RefillHistoryView(refillHistoryGetData: state.refillHistoryGetData, scope: state.historyScope)
+                RefillHistoryView<RefillHistoryMockData, ServerProfileMockData>(
+                    refillHistoryGetData: state.refillHistoryGetData, 
+                    scope: state.historyScope
+                )
+                .environment(ServerProfileMockData())
             }
         )
     }

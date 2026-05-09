@@ -28,9 +28,12 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
-    @Published var displayData: TimeDataSeries
+@Observable
+@MainActor
+class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
+    var displayData: TimeDataSeries
     
     private let serverProfile: ServerProfile?
     

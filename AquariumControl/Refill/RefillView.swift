@@ -30,7 +30,7 @@
 import SwiftUI
 
 struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // UI State
     @State private var isBusy = false
@@ -54,7 +54,7 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
                 // Note: Instantiating ViewModels here works but ideally they should be StateObjects or passed in.
                 // Kept as-is to match your architecture.
                 NavigationLink(
-                    destination: RefillHistoryView(
+                    destination: RefillHistoryView<RefillHistoryGetData, ViewModelServerProfileData>(
                         refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Day),
                         scope: .Day
                     )
@@ -64,7 +64,7 @@ struct RefillView<ViewModelServerProfileData>: View where ViewModelServerProfile
                 }
                 
                 NavigationLink(
-                    destination: RefillHistoryView(
+                    destination: RefillHistoryView<RefillHistoryGetData, ViewModelServerProfileData>(
                         refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Week),
                         scope: .Week
                     )
@@ -138,7 +138,7 @@ struct Refill_Previews: PreviewProvider {
             ],
             configure: { state in
                 RefillView<ServerProfileMockData>()
-                    .environmentObject(ServerProfileMockData())
+                    .environment(ServerProfileMockData())
             }
         )
     }

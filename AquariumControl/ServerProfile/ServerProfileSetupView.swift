@@ -31,7 +31,7 @@ import SwiftUI
 
 struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var serverProfileData: ViewModel
+    @Environment(ViewModel.self) var serverProfileData
     
     @State private var profileName = ""
     @State private var serverAddress = ""
@@ -104,7 +104,7 @@ struct ServerProfileSetup_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileSetupView<ServerProfileMockData>().environmentObject(ServerProfileMockData())
+                ServerProfileSetupView<ServerProfileMockData>().environment(ServerProfileMockData())
             }
         )
     }

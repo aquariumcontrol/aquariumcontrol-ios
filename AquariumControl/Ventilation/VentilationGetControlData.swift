@@ -28,10 +28,13 @@
  */
 
 import Foundation
+import Observation
 
-@MainActor class VentilationGetControlData: VentilationControlDataProvider {
+@Observable
+@MainActor
+class VentilationGetControlData: VentilationControlDataProvider {
     // Store the list directly
-    @Published var ventilationControlData: [VentilationControlData] = []
+    var ventilationControlData: [VentilationControlData] = []
     
     // Computed properties mapped to the first element (or defaults)
     var ventilationSwitchOnTemperature: Double {

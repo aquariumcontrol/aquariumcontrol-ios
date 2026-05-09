@@ -29,8 +29,11 @@
 
 import SwiftUI
 
-struct FeedHistoryView<ViewModel>: View where ViewModel: FeedHistoryDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: FeedHistoryDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var feedHistoryGetData: ViewModel
     private let scope: HistoryScope
     private let dateFormatter: DateFormatter
@@ -87,7 +90,11 @@ struct FeedHistory_Previews: PreviewProvider {
                 .init(name: "FeedHistory - standard", state: FeedHistoryPreviewState())
             ],
             configure: { state in
-                FeedHistoryView(feedHistoryGetData: state.feedHistoryGetData, scope: state.historyScope)
+                FeedHistoryView<FeedHistoryMockData, ServerProfileMockData>(
+                    feedHistoryGetData: state.feedHistoryGetData, 
+                    scope: state.historyScope
+                )
+                .environment(ServerProfileMockData())
             }
         )
     }

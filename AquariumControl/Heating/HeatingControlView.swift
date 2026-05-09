@@ -29,8 +29,11 @@
 
 import SwiftUI
 
-struct HeatingControlView<ViewModel>: View where ViewModel: HeatingControlDataProvider {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: HeatingControlDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider
+{
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var heatingGetControlData: ViewModel
     
     // UI State
@@ -137,7 +140,8 @@ struct HeatingControl_Previews: PreviewProvider {
                 .init(name: "HeatingControlView - standard", state: HeatingControlMockData())
             ],
             configure: { state in
-                HeatingControlView(heatingGetControlData: HeatingControlMockData())
+                HeatingControlView<HeatingControlMockData, ServerProfileMockData>(heatingGetControlData: state)
+                    .environment(ServerProfileMockData())
             }
         )
     }

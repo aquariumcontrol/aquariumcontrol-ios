@@ -32,7 +32,7 @@ import SwiftUI
 struct FeedProfileModificationView<ViewModelServer>: View
 where ViewModelServer: ServerProfileDataProvider {
     
-    @EnvironmentObject var serverProfileData: ViewModelServer
+    @Environment(ViewModelServer.self) var serverProfileData
     @Environment(\.dismiss) var dismiss
     
     @State var feedProfile: FeedProfile
@@ -163,7 +163,7 @@ struct FeedProfileModification_Previews: PreviewProvider {
                 FeedProfileModificationView<ServerProfileMockData>(
                     feedProfile: state.feedProfile,
                     feedProfileGetData: state.feedProfileGetData
-                ).environmentObject(state.serverProfileMockData)
+                ).environment(state.serverProfileMockData)
             }
         )
     }

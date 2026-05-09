@@ -28,11 +28,13 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class RefillHistoryMockData: ObservableObject, RefillHistoryDataProvider {
+class RefillHistoryMockData: RefillHistoryDataProvider {
     // Conforming to RefillHistoryDataProvider protocol
-    @Published var refillHistoryData: [RefillEvent] = []
+    var refillHistoryData: [RefillEvent] = []
     
     init() {
         // Initial setup for the mock

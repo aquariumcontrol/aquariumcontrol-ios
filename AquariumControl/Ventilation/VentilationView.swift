@@ -29,15 +29,18 @@
 
 import SwiftUI
 
-struct VentilationView<ViewModelVentilationControl>: View where ViewModelVentilationControl: VentilationControlDataProvider {
-    @ObservedObject var ventilationGetControlData: ViewModelVentilationControl
-    @EnvironmentObject var serverProfileData: ServerProfileData
+struct VentilationView<ViewModelVentilationControl, ViewModelServerProfileData>: View where 
+    ViewModelVentilationControl: VentilationControlDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider 
+{
+    var ventilationGetControlData: ViewModelVentilationControl
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack {
-                    VentilationControlView(ventilationGetControlData: ventilationGetControlData)
+                    VentilationControlView<ViewModelVentilationControl, ViewModelServerProfileData>(ventilationGetControlData: ventilationGetControlData)
                 }
                 .padding()
             }
@@ -69,9 +72,10 @@ struct Ventilation_Previews: PreviewProvider {
                 .init(name: "VentilationView - standard", state: VentilationPreviewState()),
             ],
             configure: { state in
-                VentilationView(
+                VentilationView<VentilationControlMockData, ServerProfileMockData>(
                     ventilationGetControlData: state.ventilationGetControlData
                 )
+                .environment(ServerProfileMockData())
             }
         )
     }

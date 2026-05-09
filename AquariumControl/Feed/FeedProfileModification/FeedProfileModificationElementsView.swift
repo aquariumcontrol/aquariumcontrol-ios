@@ -102,7 +102,7 @@ struct FeedProfileModificationElements_Previews: PreviewProvider {
         @State var profile: FeedProfile
         
         var body: some View {
-            // ObservedObject initialized with the current profile state
+            // initialized with the current profile state
             let displayData = FeedProfileDisplayData(feedProfile: profile)
             
             ScrollView {

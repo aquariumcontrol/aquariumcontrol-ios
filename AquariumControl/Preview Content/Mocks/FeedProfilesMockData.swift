@@ -28,10 +28,12 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class FeedProfilesMockData: ObservableObject, FeedProfileDataProvider {
-    @Published var feedProfileData: [FeedProfile] = []
+class FeedProfilesMockData: FeedProfileDataProvider {
+    var feedProfileData: [FeedProfile] = []
     
     init(feedProfileData: [FeedProfile]) {
         self.feedProfileData = feedProfileData

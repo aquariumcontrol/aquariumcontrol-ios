@@ -29,11 +29,12 @@
 
 import SwiftUI
 
-struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
+struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats, ViewModelServerProfileData>: View
     where ViewModelHeatingControl: HeatingControlDataProvider,
-          ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider
+          ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider,
+          ViewModelServerProfileData: ServerProfileDataProvider
 {
-    @EnvironmentObject var serverProfileData: ServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var heatingGetControlData: ViewModelHeatingControl
     var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
@@ -42,7 +43,7 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats>: View
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    HeatingControlView(heatingGetControlData: heatingGetControlData)
+                    HeatingControlView<ViewModelHeatingControl, ViewModelServerProfileData>(heatingGetControlData: heatingGetControlData)
                     HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
                 }
                 .padding()
@@ -82,10 +83,11 @@ struct Heating_Previews: PreviewProvider {
                 .init(name: "HeatingView - standard", state: HeatingPreviewState()),
             ],
             configure: { state in
-                HeatingView(
+                HeatingView<HeatingControlMockData, HeatingDailyStatsMockData, ServerProfileMockData>(
                     heatingGetControlData: state.heatingGetControlData,
                     heatingGetDailyStatsData: state.heatingGetDailyStatsData
                 )
+                .environment(ServerProfileMockData())
             }
         )
     }

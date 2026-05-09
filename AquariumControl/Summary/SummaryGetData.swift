@@ -29,9 +29,12 @@
 
 import Foundation
 import Combine
+import Observation
 
-@MainActor class SummaryGetData: SummaryDataProvider {
-    @Published var tableData: SummaryData
+@Observable
+@MainActor
+class SummaryGetData: SummaryDataProvider {
+    var tableData: SummaryData
     
     // Hold a reference to the data provider to access the current selection dynamically
     var serverProfileData: ServerProfileData?

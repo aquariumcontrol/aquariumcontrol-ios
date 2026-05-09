@@ -31,14 +31,14 @@ import SwiftUI
 
 @main
 struct AquariumControlApp: App {
-    @StateObject private var serverProfileData = ServerProfileData()
+    @State private var serverProfileData = ServerProfileData()
     @State private var summaryGetData = SummaryGetData()
     
     var body: some Scene {
         WindowGroup {
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
                 .environment(\.managedObjectContext, ServerProfileData.container.viewContext)
-                .environmentObject(serverProfileData)
+                .environment(serverProfileData)
                 .onAppear {
                     summaryGetData.serverProfileData = serverProfileData
                 }

@@ -28,9 +28,11 @@
  */
 
 import Foundation
+import Observation
 
-class ActionTopicData: ObservableObject {
-    @Published var topics: [Topic] = [
+@Observable
+class ActionTopicData {
+    var topics: [Topic] = [
         Topic(name: ActionTopic.DisplayData.rawValue, image: "chart.line.uptrend.xyaxis"),
         Topic(name: ActionTopic.Refill.rawValue, image: "sink"),
         Topic(name: ActionTopic.Balling.rawValue, image: "syringe"),

@@ -28,10 +28,11 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
-class FeedProfileMockData: ObservableObject, FeedProfileProvider {
+class FeedProfileMockData: FeedProfileProvider {
     let id = UUID()
-    @Published var phases = [FeedProfilePhase]()
+    var phases = [FeedProfilePhase]()
     let profileName: String
     let profileId: Int
     

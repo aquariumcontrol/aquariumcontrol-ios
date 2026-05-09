@@ -32,7 +32,7 @@ import SwiftUI
 struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>: View
 where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     
-    @EnvironmentObject var serverProfileData: ViewModelServerProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     @Environment(\.dismiss) var dismiss
     
     let feedProfileGetData: ViewModelFeedProfileData?
@@ -161,7 +161,7 @@ struct FeedProfileCreateNew_Previews: PreviewProvider {
             ],
             configure: { state in
                 FeedProfileCreateNewView<FeedProfilesMockData, ServerProfileMockData>(feedProfileGetData: state)
-                    .environmentObject(ServerProfileMockData())
+                    .environment(ServerProfileMockData())
             }
         )
     }

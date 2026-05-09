@@ -31,7 +31,7 @@ import SwiftUI
 
 struct TopicDetailView: View {
     let topic: Topic
-    @EnvironmentObject var topicNavigationModel : TopicNavigationModel
+    @Environment(TopicNavigationModel.self) var topicNavigationModel
 
     var body : some View {
         Text(topic.name)
@@ -53,6 +53,7 @@ struct TopicDetail_Previews: PreviewProvider {
             ],
             configure: { state in
                 TopicDetailView(topic: state)
+                    .environment(TopicNavigationModel())
             }
         )
     }

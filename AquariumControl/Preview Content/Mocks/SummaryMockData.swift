@@ -28,9 +28,11 @@
  */
 #if DEBUG
 import Foundation
+import Observation
 
+@Observable
 class SummaryMockData: SummaryDataProvider {
-    @Published var tableData: SummaryData
+    var tableData: SummaryData
         
     init(data: SummaryData = SummaryData()) {
         self.tableData = data
