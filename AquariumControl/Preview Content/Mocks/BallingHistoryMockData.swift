@@ -38,7 +38,7 @@ class BallingHistoryMockData: BallingHistoryDataProvider {
     var isFetching: Bool = false
     
     init() {
-        // Data can be pre-populated or loaded via loadData()
+        generateMockData()
     }
     
     func loadStartDate() async {
@@ -59,6 +59,13 @@ class BallingHistoryMockData: BallingHistoryDataProvider {
     
     /// Simulates loading data from the API
     func loadData() async {
+        generateMockData()
+
+        // Optional: Simulate network latency for UI testing
+        try? await Task.sleep(nanoseconds: 500_000_000)
+    }
+    
+    private func generateMockData() {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         

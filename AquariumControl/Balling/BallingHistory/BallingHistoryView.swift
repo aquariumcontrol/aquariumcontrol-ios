@@ -100,7 +100,7 @@ struct BallingHistory_Previews: PreviewProvider {
                 BallingHistoryView<BallingHistoryMockData, ServerProfileMockData>(
                     ballingHistoryGetData: state.mockData
                 )
-                .environment(state.serverProfile)
+                .environment(ServerProfileMockData())
             }
         )
     }
@@ -109,7 +109,6 @@ struct BallingHistory_Previews: PreviewProvider {
     struct PreviewState {
         // Initializes on the Main Actor to avoid isolation errors
         let mockData = BallingHistoryMockData()
-        let serverProfile = ServerProfileMockData()
     }
 }
 #endif
