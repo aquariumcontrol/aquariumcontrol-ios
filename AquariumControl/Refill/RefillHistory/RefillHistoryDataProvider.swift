@@ -32,5 +32,10 @@ import Foundation
 @MainActor
 protocol RefillHistoryDataProvider: Observable, AnyObject {
     var refillHistoryData: [RefillEvent] { get set }
+    var historyStartDate: Date? { get set }
+    var isFetching: Bool { get set }
+    
     func loadData() async
+    func loadStartDate() async
+    func loadMoreData() async
 }

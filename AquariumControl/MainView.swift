@@ -89,7 +89,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
                 RefillView<RefillStateGetData, ViewModelServerProfileData>(
-                    refillStateGetData: RefillStateGetData(serverProfile: serverProfileData.serverProfileSelection)
+                    refillStateGetData: RefillStateGetData(serverProfile: serverProfileData.serverProfileSelection),
+                    initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {

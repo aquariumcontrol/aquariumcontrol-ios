@@ -35,18 +35,10 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
 {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var refillHistoryGetData: ViewModel
-    let scope: HistoryScope
       
-    var scopeText: String {
-        switch scope {
-        case .Day: return " last 24h"
-        case .Week: return " last 7d"
-        }
-    }
-    
     var body: some View {
         VStack {
-            Text("Refill Events of last \(scopeText)")
+            Text("Refill History")
                 .font(.headline)
             
             List {
@@ -55,20 +47,36 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
                         Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
                         Text("\(refillEvent.volume, specifier: "%.2f")L")
                     }
+                    .onAppear {
+                        if refillEvent == refillHistoryGetData.refillHistoryData.last {
+                            Task {
+                                await refillHistoryGetData.loadMoreData()
+                            }
+                        }
+                    }
+                }
+                
+                if refillHistoryGetData.isFetching {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                        Spacer()
+                    }
                 }
             }
         }
-        .task {
-            await refillHistoryGetData.loadData()
+        .onAppear {
+            Task {
+                await refillHistoryGetData.loadData()
+            }
         }
         .refreshable {
             await refillHistoryGetData.loadData()
         }
     }
     
-    init(refillHistoryGetData: ViewModel, scope: HistoryScope) {
+    init(refillHistoryGetData: ViewModel) {
         self.refillHistoryGetData = refillHistoryGetData
-        self.scope = scope
     }
 }
 
@@ -84,12 +92,11 @@ struct RefillHistory_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<RefillHistoryPreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "RefillHistory - standard", state: RefillHistoryPreviewState())
+                .init(name: "RefillHistory - Paged View", state: RefillHistoryPreviewState())
             ],
             configure: { state in
                 RefillHistoryView<RefillHistoryMockData, ServerProfileMockData>(
-                    refillHistoryGetData: state.refillHistoryGetData, 
-                    scope: state.historyScope
+                    refillHistoryGetData: state.refillHistoryGetData
                 )
                 .environment(ServerProfileMockData())
             }
@@ -99,7 +106,6 @@ struct RefillHistory_Previews: PreviewProvider {
     @MainActor
     struct RefillHistoryPreviewState {
         var refillHistoryGetData = RefillHistoryMockData()
-        var historyScope = HistoryScope.Day
     }
 }
 #endif

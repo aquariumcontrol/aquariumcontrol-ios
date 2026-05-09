@@ -29,7 +29,7 @@
 
 import Foundation
 
-struct RefillEvent: Codable, Identifiable {
+struct RefillEvent: Codable, Identifiable, Equatable {
     let id: UUID
     let timestamp: Date
     let duration: Int

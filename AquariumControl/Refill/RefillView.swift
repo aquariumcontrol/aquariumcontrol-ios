@@ -33,6 +33,7 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     @Environment(\.colorScheme) var colorScheme
     var refillStateGetData: ViewModel
+    var initialDate: Date
     
     // UI State
     @State private var controllerStatus: String = "ACTIVE"
@@ -50,8 +51,9 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
         }
     }
 
-    init(refillStateGetData: ViewModel) {
+    init(refillStateGetData: ViewModel, initialDate: Date) {
         self.refillStateGetData = refillStateGetData
+        self.initialDate = initialDate
     }
     
     var body: some View {
@@ -70,21 +72,10 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
                 // Kept as-is to match your architecture.
                 NavigationLink(
                     destination: RefillHistoryView<RefillHistoryGetData, ViewModelServerProfileData>(
-                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Day),
-                        scope: .Day
+                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, initialDate: initialDate)
                     )
                 ) {
-                    Text("View refill events of last 24h")
-                        .foregroundColor(.blue)
-                }
-                
-                NavigationLink(
-                    destination: RefillHistoryView<RefillHistoryGetData, ViewModelServerProfileData>(
-                        refillHistoryGetData: RefillHistoryGetData(serverProfile: serverProfileData.serverProfileSelection, scope: .Week),
-                        scope: .Week
-                    )
-                ) {
-                    Text("View refill events of last 7 days")
+                    Text("View refill events history")
                         .foregroundColor(.blue)
                 }
                 
@@ -178,19 +169,29 @@ struct Refill_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<RefillStateMockData> {
+    static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "Refill - active", state: RefillStateMockData(mockRefillState: RefillState.active)),
-                .init(name: "Refill - error", state: RefillStateMockData(mockRefillState: RefillState.error)),
-                .init(name: "Refill - stopped", state: RefillStateMockData(mockRefillState: RefillState.stopped)),
-                .init(name: "Refill - unknown", state: RefillStateMockData(mockRefillState: RefillState.unknown))
+                .init(name: "Refill - active", state: PreviewState(refillState: .active)),
+                .init(name: "Refill - error", state: PreviewState(refillState: .error)),
+                .init(name: "Refill - stopped", state: PreviewState(refillState: .stopped)),
+                .init(name: "Refill - unknown", state: PreviewState(refillState: .unknown))
             ],
             configure: { state in
-                RefillView<RefillStateMockData, ServerProfileMockData>(refillStateGetData: state)
-                    .environment(ServerProfileMockData())
+                RefillView<RefillStateMockData, ServerProfileMockData>(
+                    refillStateGetData: state.mockData,
+                    initialDate: Date()
+                ).environment(ServerProfileMockData())
             }
         )
+    }
+    
+    @MainActor
+    struct PreviewState {
+        let mockData: RefillStateMockData
+        init(refillState: RefillState) {
+            self.mockData = RefillStateMockData(mockRefillState: refillState)
+        }
     }
 }
 #endif

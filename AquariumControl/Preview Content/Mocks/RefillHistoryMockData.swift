@@ -33,17 +33,30 @@ import Observation
 @Observable
 @MainActor
 class RefillHistoryMockData: RefillHistoryDataProvider {
-    // Conforming to RefillHistoryDataProvider protocol
     var refillHistoryData: [RefillEvent] = []
+    var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
+    var isFetching: Bool = false
     
     init() {
         // Initial setup for the mock
         generateMockData()
     }
     
+    func loadStartDate() async {
+        // Mock start date
+    }
+    
+    func loadMoreData() async {
+        // Mock loading more data
+        let mockEvents = [
+            RefillEvent(timestamp: Date().addingTimeInterval(-86400 * 3), duration: 10, volume: 1.2),
+            RefillEvent(timestamp: Date().addingTimeInterval(-86400 * 4), duration: 12, volume: 1.5)
+        ]
+        self.refillHistoryData.append(contentsOf: mockEvents)
+    }
+    
     /// Conformance to RefillHistoryDataProvider protocol
     func loadData() async {
-        // Refresh or re-generate mock data
         generateMockData()
         
         // Optional: Simulate network latency for UI testing
