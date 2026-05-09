@@ -34,9 +34,27 @@ import Observation
 @MainActor
 class BallingHistoryMockData: BallingHistoryDataProvider {
     var ballingHistoryData: [BallingEvent] = []
+    var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
+    var isFetching: Bool = false
     
     init() {
         // Data can be pre-populated or loaded via loadData()
+    }
+    
+    func loadStartDate() async {
+        // Mock start date
+    }
+    
+    func loadMoreData() async {
+        // Mock loading more data
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        let mockEvents = [
+            BallingEvent(timestamp: Date().addingTimeInterval(-86400), pumpId: 1, dosingVolume: 0.5, label: "Calcium"),
+            BallingEvent(timestamp: Date().addingTimeInterval(-86400 * 2), pumpId: 2, dosingVolume: 0.6, label: "Magnesium")
+        ]
+        self.ballingHistoryData.append(contentsOf: mockEvents)
     }
     
     /// Simulates loading data from the API

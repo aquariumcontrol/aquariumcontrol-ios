@@ -35,6 +35,7 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
 {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var ballingDosingSetVals: ViewModelDosingData
+    var initialDate: Date
 
     var body: some View {
         @Bindable var ballingDosingSetVals = ballingDosingSetVals
@@ -51,14 +52,8 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
                 }
                 Section("History") {
                     NavigationLink(destination: BallingHistoryView<BallingGetEventData, ViewModelServerProfileData>(
-                        ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Day),
-                        scope: HistoryScope.Day)) {
-                            Button("View Balling events of last 24h") {}
-                        }
-                    NavigationLink(destination: BallingHistoryView<BallingGetEventData, ViewModelServerProfileData>(
-                        ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, scope: HistoryScope.Week),
-                        scope: HistoryScope.Week)) {
-                            Button("View Balling events of last 7 days") {}
+                        ballingHistoryGetData: BallingGetEventData(serverProfile: serverProfileData.serverProfileSelection, initialDate: initialDate))) {
+                            Button("View Balling events history") {}
                         }
                 }
             }
@@ -74,8 +69,9 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
         }
     }
     
-    init(ballingDosingSetVals: ViewModelDosingData) {
+    init(ballingDosingSetVals: ViewModelDosingData, initialDate: Date) {
         self.ballingDosingSetVals = ballingDosingSetVals
+        self.initialDate = initialDate
     }
 }
 
@@ -87,20 +83,26 @@ struct Balling_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<BallingDosingMockData> {
+    static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
                 .init(
                     name: "Balling - standard",
-                    state: BallingDosingMockData()
+                    state: PreviewState()
                 )
             ],
             configure: { state in
                 BallingView<BallingDosingMockData, ServerProfileMockData>(
-                    ballingDosingSetVals: state
+                    ballingDosingSetVals: state.dosingMockData,
+                    initialDate: Date()
                 ).environment(ServerProfileMockData())
             }
         )
+    }
+    
+    @MainActor
+    struct PreviewState {
+        let dosingMockData = BallingDosingMockData()
     }
 }
 #endif

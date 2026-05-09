@@ -30,37 +30,82 @@
 import Foundation
 import Observation
 
+struct BallingLogStartResponse: Codable {
+    let timestamp: String
+}
+
 @Observable
 @MainActor
 class BallingGetEventData: BallingHistoryDataProvider {
     var ballingHistoryData: [BallingEvent] = []
+    var historyStartDate: Date?
+    var isFetching: Bool = false
       
     private let serverProfile: ServerProfile?
-    private let scope: HistoryScope
+    private var lastLoadedDate: Date?
+    private let initialDate: Date
     
-    init(serverProfile: ServerProfile?, scope: HistoryScope) {
+    init(serverProfile: ServerProfile?, initialDate: Date) {
         self.serverProfile = serverProfile
-        self.scope = scope
+        self.initialDate = initialDate
+        self.lastLoadedDate = initialDate
+    }
+    
+    func loadStartDate() async {
+        guard let serverProfile = serverProfile else { return }
+        do {
+            let response = try await GetData().decodedAsync(
+                BallingLogStartResponse.self,
+                serverProfile: serverProfile,
+                action: "load_balling_log_start"
+            )
+            self.historyStartDate = DateFormatter.defaultDisplayFormatter.date(from: response.timestamp)
+        } catch {
+            print("BallingGetEventData: Error loading start date: \(error)")
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
+        ballingHistoryData = []
+        lastLoadedDate = initialDate
+        await loadStartDate()
+        await loadMoreData()
+    }
+    
+    func loadMoreData() async {
+        guard let serverProfile = serverProfile, !isFetching else { return }
+        guard let dateToLoad = lastLoadedDate else { return }
         
-        // 1. Define Parameters
-        let period = (scope == .Week) ? "7d" : "24h"
+        // Check if we already reached or passed the start date
+        if let start = historyStartDate {
+            let calendar = Calendar.current
+            let dayToLoad = calendar.startOfDay(for: dateToLoad)
+            let startDay = calendar.startOfDay(for: start)
+            if dayToLoad < startDay {
+                return 
+            }
+        }
+
+        isFetching = true
+        let dateString = DateFormatter.apiDateFormatter.string(from: dateToLoad)
         
         do {
-            // 2. Fetch using Action and Parameters
-            // This replaces the manual "api.php?action=..." string construction
             let fetchedData = try await GetData().decodedAsync(
                 [BallingEvent].self,
                 serverProfile: serverProfile,
                 action: "load_balling_log",
-                parameters: ["period": period]
+                parameters: ["date": dateString]
             )
-            self.ballingHistoryData = fetchedData
+            
+            // Append and sort
+            self.ballingHistoryData.append(contentsOf: fetchedData)
+            self.ballingHistoryData.sort { $0.timestamp > $1.timestamp }
+            
+            // Move to previous day
+            lastLoadedDate = Calendar.current.date(byAdding: .day, value: -1, to: dateToLoad)
         } catch {
-            print("BallingGetEventData: Error loading data: \(error)")
+            print("BallingGetEventData: Error loading data for \(dateString): \(error)")
         }
+        isFetching = false
     }
 }

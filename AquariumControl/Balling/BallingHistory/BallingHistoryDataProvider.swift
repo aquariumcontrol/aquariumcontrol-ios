@@ -33,5 +33,10 @@ import Observation
 @MainActor
 protocol BallingHistoryDataProvider: AnyObject, Observable {
     var ballingHistoryData: [BallingEvent] { get set }
+    var historyStartDate: Date? { get set }
+    var isFetching: Bool { get set }
+    
     func loadData() async
+    func loadStartDate() async
+    func loadMoreData() async
 }

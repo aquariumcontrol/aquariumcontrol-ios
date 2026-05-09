@@ -35,18 +35,10 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
 {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var ballingHistoryGetData: ViewModel
-    let scope: HistoryScope
-       
-    var scopeText: String {
-        switch scope {
-        case .Day: return " last 24h"
-        case .Week: return " last 7d"
-        }
-    }
     
     var body: some View {
         VStack {
-            Text("Balling Events of last \(scopeText)")
+            Text("Balling History")
                 .font(.headline)
             
             List {
@@ -55,6 +47,21 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
                         Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
                         Text("\(ballingEvent.dosingVolume, specifier: "%.2f")ml")
                         Text(ballingEvent.label)
+                    }
+                    .onAppear {
+                        if ballingEvent == ballingHistoryGetData.ballingHistoryData.last {
+                            Task {
+                                await ballingHistoryGetData.loadMoreData()
+                            }
+                        }
+                    }
+                }
+                
+                if ballingHistoryGetData.isFetching {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                        Spacer()
                     }
                 }
             }
@@ -70,9 +77,8 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
-    init(ballingHistoryGetData: ViewModel, scope: HistoryScope) {
+    init(ballingHistoryGetData: ViewModel) {
         self.ballingHistoryGetData = ballingHistoryGetData
-        self.scope = scope
     }
 }
 
@@ -88,13 +94,11 @@ struct BallingHistory_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "BallingHistory - Day View", state: PreviewState(scope: .Day)),
-                .init(name: "BallingHistory - Week View", state: PreviewState(scope: .Week))
+                .init(name: "BallingHistory - Paged View", state: PreviewState()),
             ],
             configure: { state in
                 BallingHistoryView<BallingHistoryMockData, ServerProfileMockData>(
-                    ballingHistoryGetData: state.mockData,
-                    scope: state.scope
+                    ballingHistoryGetData: state.mockData
                 )
                 .environment(state.serverProfile)
             }
@@ -106,7 +110,6 @@ struct BallingHistory_Previews: PreviewProvider {
         // Initializes on the Main Actor to avoid isolation errors
         let mockData = BallingHistoryMockData()
         let serverProfile = ServerProfileMockData()
-        let scope: HistoryScope
     }
 }
 #endif

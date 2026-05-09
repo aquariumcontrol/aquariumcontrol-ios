@@ -76,7 +76,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Balling.rawValue) {
                 BallingView<BallingGetDosingData, ViewModelServerProfileData>(
-                    ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection)
+                    ballingDosingSetVals: BallingGetDosingData(serverProfile: serverProfileData.serverProfileSelection),
+                    initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
