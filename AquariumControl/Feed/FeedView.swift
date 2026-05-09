@@ -37,15 +37,18 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var feedProfileGetData: ViewModelFeedProfileData
     var feedScheduleGetEntries: ViewModelFeedScheduleData
+    var initialDate: Date
     
     // State for scheduling dates
     @State private var startDateRange = Date()
     @State private var selectedExecutionDate = Date()
     
     init(feedProfileGetData: ViewModelFeedProfileData,
-         feedScheduleGetEntries: ViewModelFeedScheduleData) {
+         feedScheduleGetEntries: ViewModelFeedScheduleData,
+         initialDate: Date) {
         self.feedProfileGetData = feedProfileGetData
         self.feedScheduleGetEntries = feedScheduleGetEntries
+        self.initialDate = initialDate
     }
     
     var body: some View {
@@ -120,24 +123,11 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                         destination: FeedHistoryView<FeedHistoryGetData, ViewModelServerProfileData>(
                             feedHistoryGetData: FeedHistoryGetData(
                                 serverProfile: serverProfileData.serverProfileSelection,
-                                scope: .Day
-                            ),
-                            scope: .Day
+                                initialDate: initialDate
+                            )
                         )
                     ) {
-                        Text("View feed events of last 24h")
-                    }
-                    
-                    NavigationLink(
-                        destination: FeedHistoryView<FeedHistoryGetData, ViewModelServerProfileData>(
-                            feedHistoryGetData: FeedHistoryGetData(
-                                serverProfile: serverProfileData.serverProfileSelection,
-                                scope: .Week
-                            ),
-                            scope: .Week
-                        )
-                    ) {
-                        Text("View feed events of last 7 days")
+                        Text("View feed events history")
                     }
                 }
             }
@@ -181,7 +171,11 @@ struct Feed_Previews: PreviewProvider {
                 .init(name: "Feed - standard", state: FeedPreviewState())
             ],
             configure: { state in
-                FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(feedProfileGetData: state.feedProfilesMockData, feedScheduleGetEntries: state.feedScheduleEntriesMockData).environment(state.serverProfileMockData)
+                FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(
+                    feedProfileGetData: state.feedProfilesMockData, 
+                    feedScheduleGetEntries: state.feedScheduleEntriesMockData,
+                    initialDate: Date()
+                ).environment(state.serverProfileMockData)
             }
         )
     }

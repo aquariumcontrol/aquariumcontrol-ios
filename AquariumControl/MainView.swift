@@ -83,7 +83,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
                 FeedView<FeedProfileGetData, FeedScheduleGetEntries, ViewModelServerProfileData>(
                     feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection),
-                    feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection)
+                    feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection),
+                    initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {

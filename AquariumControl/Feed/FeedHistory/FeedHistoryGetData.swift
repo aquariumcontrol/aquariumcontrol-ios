@@ -30,36 +30,94 @@
 import Foundation
 import Observation
 
+struct FeedLogStartResponse: Codable {
+    let timestamp: String
+}
+
 @Observable
 @MainActor
 class FeedHistoryGetData: FeedHistoryDataProvider {
     var feedHistoryData: [FeedEvent] = []
+    var historyStartDate: Date?
+    var isFetching: Bool = false
     
     private let serverProfile: ServerProfile?
-    private let scope: HistoryScope
+    private var lastLoadedDate: Date?
+    private let initialDate: Date
     
-    init(serverProfile: ServerProfile?, scope: HistoryScope) {
+    init(serverProfile: ServerProfile?, initialDate: Date) {
         self.serverProfile = serverProfile
-        self.scope = scope
+        self.initialDate = initialDate
+        self.lastLoadedDate = initialDate
+    }
+    
+    func loadStartDate() async {
+        guard let serverProfile = serverProfile else { return }
+        do {
+            let response = try await GetData().decodedAsync(
+                FeedLogStartResponse.self,
+                serverProfile: serverProfile,
+                action: "load_feed_log_start"
+            )
+            self.historyStartDate = DateFormatter.defaultDisplayFormatter.date(from: response.timestamp)
+        } catch {
+            print("FeedHistoryGetData: Error loading start date: \(error)")
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
+        feedHistoryData = []
+        lastLoadedDate = initialDate
+        await loadStartDate()
+        await loadMoreData()
+    }
+    
+    func loadMoreData() async {
+        guard let serverProfile = serverProfile, !isFetching else { return }
         
-        // Determine parameters based on scope
-        let period = (scope == .Week) ? "7d" : "24h"
+        isFetching = true
+        defer { isFetching = false }
         
-        do {
-            // Fetch directly into [FeedEvent]
-            let fetchedData = try await GetData().decodedAsync(
-                [FeedEvent].self,
-                serverProfile: serverProfile,
-                action: "load_feed_log",
-                parameters: ["period": period]
-            )
-            self.feedHistoryData = fetchedData
-        } catch {
-            print("FeedHistoryGetData: Error loading data: \(error)")
+        var foundData = false
+        var daysSearched = 0
+        let maxDaysToSearch = 180 // Search up to ~6 months at a time if gaps are huge
+        
+        while !foundData && daysSearched < maxDaysToSearch {
+            guard let dateToLoad = lastLoadedDate else { break }
+            
+            // 1. Check if we already reached or passed the start date
+            if let start = historyStartDate {
+                let calendar = Calendar.current
+                let dayToLoad = calendar.startOfDay(for: dateToLoad)
+                let startDay = calendar.startOfDay(for: start)
+                if dayToLoad < startDay {
+                    break 
+                }
+            }
+
+            let dateString = DateFormatter.apiDateFormatter.string(from: dateToLoad)
+            
+            do {
+                let fetchedData = try await GetData().decodedAsync(
+                    [FeedEvent].self,
+                    serverProfile: serverProfile,
+                    action: "load_feed_log",
+                    parameters: ["date": dateString]
+                )
+                
+                if !fetchedData.isEmpty {
+                    self.feedHistoryData.append(contentsOf: fetchedData)
+                    self.feedHistoryData.sort { $0.timestamp > $1.timestamp }
+                    foundData = true
+                }
+            } catch {
+                print("FeedHistoryGetData: Error loading data for \(dateString): \(error)")
+                break // Stop on error
+            }
+            
+            // Move to previous day
+            lastLoadedDate = Calendar.current.date(byAdding: .day, value: -1, to: dateToLoad)
+            daysSearched += 1
         }
     }
 }

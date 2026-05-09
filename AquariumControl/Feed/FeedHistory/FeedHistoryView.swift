@@ -35,22 +35,28 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
 {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var feedHistoryGetData: ViewModel
-    private let scope: HistoryScope
-    private let dateFormatter: DateFormatter
-    
-    func getScopeText(scope: HistoryScope)->String {
-        switch (scope) {
-        case HistoryScope.Day: return " last 24h"
-        case HistoryScope.Week: return " last 7d"
-        }
-    }
     
     var body: some View {        
         VStack {
-            Text("Feed Events of last \(getScopeText(scope: scope))").font(.headline)
+            Text("Feed History").font(.headline)
             List {
                 ForEach(feedHistoryGetData.feedHistoryData) { feedEvent in
-                    Text("\(dateFormatter.string(from: feedEvent.timestamp)): \(feedEvent.profileName)")
+                    Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.profileName)")
+                        .onAppear {
+                            if feedEvent == feedHistoryGetData.feedHistoryData.last {
+                                Task {
+                                    await feedHistoryGetData.loadMoreData()
+                                }
+                            }
+                        }
+                }
+                
+                if feedHistoryGetData.isFetching {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                        Spacer()
+                    }
                 }
             }
         }
@@ -60,18 +66,12 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
             }
         }
         .refreshable {
-            if let serverProfile = serverProfileData.serverProfileSelection {
-                serverProfileData.serverProfileSelection = nil
-                serverProfileData.serverProfileSelection = serverProfile
-            }
             await feedHistoryGetData.loadData()
         }
     }
     
-    init(feedHistoryGetData: ViewModel, scope: HistoryScope) {
-        dateFormatter = DateFormatter.defaultDisplayFormatter
+    init(feedHistoryGetData: ViewModel) {
         self.feedHistoryGetData = feedHistoryGetData
-        self.scope = scope
     }
 }
 
@@ -87,12 +87,11 @@ struct FeedHistory_Previews: PreviewProvider {
     static var snapshots: PreviewSnapshots<FeedHistoryPreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "FeedHistory - standard", state: FeedHistoryPreviewState())
+                .init(name: "FeedHistory - Paged View", state: FeedHistoryPreviewState())
             ],
             configure: { state in
                 FeedHistoryView<FeedHistoryMockData, ServerProfileMockData>(
-                    feedHistoryGetData: state.feedHistoryGetData, 
-                    scope: state.historyScope
+                    feedHistoryGetData: state.feedHistoryGetData
                 )
                 .environment(ServerProfileMockData())
             }
@@ -102,7 +101,6 @@ struct FeedHistory_Previews: PreviewProvider {
     @MainActor
     struct FeedHistoryPreviewState {
         var feedHistoryGetData = FeedHistoryMockData()
-        var historyScope = HistoryScope.Day
     }
 }
 #endif

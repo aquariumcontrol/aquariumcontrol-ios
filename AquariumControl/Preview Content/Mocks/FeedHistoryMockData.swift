@@ -33,17 +33,30 @@ import Observation
 @Observable
 @MainActor
 class FeedHistoryMockData: FeedHistoryDataProvider {
-    // Conformance to FeedHistoryDataProvider
     var feedHistoryData: [FeedEvent] = []
+    var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
+    var isFetching: Bool = false
     
     init() {
         // Populate with initial mock data
         generateMockData()
     }
     
+    func loadStartDate() async {
+        // Mock start date
+    }
+    
+    func loadMoreData() async {
+        // Mock loading more data
+        let mockEvents = [
+            FeedEvent(timestamp: Date().addingTimeInterval(-86400), profileName: "Mock Feed 4", feederOnTime: 15.0, profileId: 4),
+            FeedEvent(timestamp: Date().addingTimeInterval(-86400 * 2), profileName: "Mock Feed 5", feederOnTime: 10.0, profileId: 5)
+        ]
+        self.feedHistoryData.append(contentsOf: mockEvents)
+    }
+    
     /// Conformance to FeedHistoryDataProvider protocol
     func loadData() async {
-        // Simulates refreshing data from the provider
         generateMockData()
         
         // Optional: Simulate network latency for UI testing
@@ -60,7 +73,6 @@ class FeedHistoryMockData: FeedHistoryDataProvider {
         let date3 = dateFormatter.date(from: "2023-10-03 09:00:20") ?? Date()
         
         // Create concrete FeedEvent objects
-        // Note: 'profileId' is used to match the refactored FeedEvent model
         self.feedHistoryData = [
             FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1),
             FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2),

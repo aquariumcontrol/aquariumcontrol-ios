@@ -74,38 +74,50 @@ class BallingGetEventData: BallingHistoryDataProvider {
     
     func loadMoreData() async {
         guard let serverProfile = serverProfile, !isFetching else { return }
-        guard let dateToLoad = lastLoadedDate else { return }
         
-        // Check if we already reached or passed the start date
-        if let start = historyStartDate {
-            let calendar = Calendar.current
-            let dayToLoad = calendar.startOfDay(for: dateToLoad)
-            let startDay = calendar.startOfDay(for: start)
-            if dayToLoad < startDay {
-                return 
-            }
-        }
-
         isFetching = true
-        let dateString = DateFormatter.apiDateFormatter.string(from: dateToLoad)
+        defer { isFetching = false }
         
-        do {
-            let fetchedData = try await GetData().decodedAsync(
-                [BallingEvent].self,
-                serverProfile: serverProfile,
-                action: "load_balling_log",
-                parameters: ["date": dateString]
-            )
+        var foundData = false
+        var daysSearched = 0
+        let maxDaysToSearch = 180 // Search up to ~6 months at a time if gaps are huge
+        
+        while !foundData && daysSearched < maxDaysToSearch {
+            guard let dateToLoad = lastLoadedDate else { break }
             
-            // Append and sort
-            self.ballingHistoryData.append(contentsOf: fetchedData)
-            self.ballingHistoryData.sort { $0.timestamp > $1.timestamp }
+            // 1. Check if we already reached or passed the start date
+            if let start = historyStartDate {
+                let calendar = Calendar.current
+                let dayToLoad = calendar.startOfDay(for: dateToLoad)
+                let startDay = calendar.startOfDay(for: start)
+                if dayToLoad < startDay {
+                    break 
+                }
+            }
+
+            let dateString = DateFormatter.apiDateFormatter.string(from: dateToLoad)
+            
+            do {
+                let fetchedData = try await GetData().decodedAsync(
+                    [BallingEvent].self,
+                    serverProfile: serverProfile,
+                    action: "load_balling_log",
+                    parameters: ["date": dateString]
+                )
+                
+                if !fetchedData.isEmpty {
+                    self.ballingHistoryData.append(contentsOf: fetchedData)
+                    self.ballingHistoryData.sort { $0.timestamp > $1.timestamp }
+                    foundData = true
+                }
+            } catch {
+                print("BallingGetEventData: Error loading data for \(dateString): \(error)")
+                break // Stop on error
+            }
             
             // Move to previous day
             lastLoadedDate = Calendar.current.date(byAdding: .day, value: -1, to: dateToLoad)
-        } catch {
-            print("BallingGetEventData: Error loading data for \(dateString): \(error)")
+            daysSearched += 1
         }
-        isFetching = false
     }
 }

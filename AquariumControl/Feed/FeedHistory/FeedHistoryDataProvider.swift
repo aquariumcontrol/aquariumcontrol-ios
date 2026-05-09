@@ -33,5 +33,10 @@ import Observation
 @MainActor
 protocol FeedHistoryDataProvider: AnyObject, Observable {
     var feedHistoryData: [FeedEvent] { get set }
+    var historyStartDate: Date? { get set }
+    var isFetching: Bool { get set }
+    
     func loadData() async
+    func loadStartDate() async
+    func loadMoreData() async
 }
