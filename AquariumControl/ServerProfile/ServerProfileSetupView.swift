@@ -104,13 +104,15 @@ struct ServerProfileSetup_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                ServerProfileSetupView<ServerProfileMockData>().environment(ServerProfileMockData())
+                ServerProfileSetupView<ServerProfileMockData>()
+                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
+                    .environment(state.serverProfileMockData)
             }
         )
     }
     
     struct ServerProfileSetupPreviewState {
-        var dummy = Int(0)
+        var serverProfileMockData = ServerProfileMockData()
     }
 }
 #endif

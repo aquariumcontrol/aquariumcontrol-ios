@@ -127,9 +127,7 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
     
     struct ServerProfileSelectionMenuPreviewState {
         var serverProfileMockData = ServerProfileMockData()
-        //var context = ServerProfileMockData.managedObjectContext
-        //var context = ServerProfileMockData.container.viewContext
-        var context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+        var context = ServerProfileMockData.container.viewContext
     }
 }
 #endif

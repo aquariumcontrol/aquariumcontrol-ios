@@ -141,6 +141,7 @@ struct Main_Previews: PreviewProvider {
             ],
             configure: { state in
                 MainView<ServerProfileMockData, SummaryMockData>(summaryGetData: state.summaryMockData)
+                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
                     .environment(state.serverProfileMockData)
             }
         )
