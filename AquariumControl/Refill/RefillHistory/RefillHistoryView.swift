@@ -43,7 +43,7 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
         ) { refillEvent in
             HStack {
                 Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                Text("\(refillEvent.volume, specifier: "%.2f")L")
+                Text("\(refillEvent.event.volume, specifier: "%.2f")L")
             }
         }
     }

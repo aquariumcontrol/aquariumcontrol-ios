@@ -28,17 +28,22 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct RefillEvent: Codable, HistoryEvent {
-    let timestamp: Date
-    let duration: Int
-    let volume: Double
+    var event: RefillHistoryLogEntry
+    let dateFormatter = DateFormatter()
 
     // Computed property satisfies Identifiable without taking up memory
     var id: String {
-        "\(timestamp.timeIntervalSince1970)"
+        "\(event.timestamp)"
     }
-
+    
+    // Computed property satisfies HistoryEvent protocol without taking up memory
+    var timestamp: Date {
+        dateFormatter.date(from: event.timestamp) ?? Date()
+    }
+    
     // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -47,39 +52,50 @@ struct RefillEvent: Codable, HistoryEvent {
     }
     
     init(from decoder: Decoder) throws {
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         // Decode Volume
-        if let val = try? container.decode(Double.self, forKey: .volume) {
-            self.volume = val
+        let volume = if let val = try? container.decode(Double.self, forKey: .volume) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .volume) {
-            self.volume = Double(valStr) ?? 0.0
+            Double(valStr) ?? 0.0
         } else {
-            self.volume = 0.0
+            0.0
         }
         
         // Decode Duration
-        if let val = try? container.decode(Int.self, forKey: .duration) {
-            self.duration = val
+        let duration = if let val = try? container.decode(Int.self, forKey: .duration) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .duration) {
-            self.duration = Int(valStr) ?? 0
+            Int(valStr) ?? 0
         } else {
-            self.duration = 0
+            0
         }
         
         // Decode Date
         let dateString = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            self.timestamp = date
-        } else {
-            self.timestamp = Date()
-        }
+        
+        event = RefillHistoryLogEntry(timestamp: dateString, duration: Double(duration), volume: volume)
     }
     
-    // Mock Init
+    // Preview Init
     init(timestamp: Date, duration: Int, volume: Double) {
-        self.timestamp = timestamp
-        self.duration = duration
-        self.volume = volume
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        let dateString = dateFormatter.string(from: timestamp)
+        
+        event = RefillHistoryLogEntry(timestamp: dateString, duration: Double(duration), volume: volume)
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(event.duration, forKey: .duration)
+        try container.encode(event.volume, forKey: .volume)
     }
 }

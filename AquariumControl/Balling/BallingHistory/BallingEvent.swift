@@ -97,8 +97,6 @@ struct BallingEvent: Codable, HistoryEvent {
     
     // Custom encoder to extract values from the KMP profile back into JSON
     func encode(to encoder: Encoder) throws {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         var container = encoder.container(keyedBy: CodingKeys.self)
         
         // Convert KMP Int32 back to Swift Int for standard JSON encoding
