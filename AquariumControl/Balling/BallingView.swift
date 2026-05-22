@@ -44,8 +44,8 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
                 Section("Dosing configuration") {
                     ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
                         NavigationLink(destination: BallingAdjustDosingView<ViewModelServerProfileData>(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
-                            Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].label)") {
-                                print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].label) selected")
+                            Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].profile.label)") {
+                                print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].profile.label) selected")
                             }
                         }
                     }

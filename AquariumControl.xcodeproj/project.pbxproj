@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+                F7C02CAA022D86C59DF30CC4 /* SharedAquariumControl.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */; };
 		C60254E62FAF1D5300D426F6 /* RefillState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E52FAF1D4A00D426F6 /* RefillState.swift */; };
 		C60254E82FAF1F1700D426F6 /* RefillStateGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */; };
 		C60254EA2FAF205600D426F6 /* RefillStateDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */; };
@@ -143,6 +144,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+                3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SharedAquariumControl.framework; path = SharedAquariumControl.framework; sourceTree = "<group>"; };
 		C60254E52FAF1D4A00D426F6 /* RefillState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillState.swift; sourceTree = "<group>"; };
 		C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateGetData.swift; sourceTree = "<group>"; };
 		C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateDataProvider.swift; sourceTree = "<group>"; };
@@ -301,6 +303,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+                                F7C02CAA022D86C59DF30CC4 /* SharedAquariumControl.framework in Frameworks */,
 				C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -498,6 +501,7 @@
 		C65655AF2EF6D713006AE6A8 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+                                3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -688,6 +692,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C6742F7F2A4885C2002D8688 /* Build configuration list for PBXNativeTarget "AquariumControl" */;
 			buildPhases = (
+				C60F5D0D2FBF8B2800CED0D2 /* ShellScript */,
 				C6742F6C2A4885C1002D8688 /* Sources */,
 				C6742F6D2A4885C1002D8688 /* Frameworks */,
 				C6742F6E2A4885C1002D8688 /* Resources */,
@@ -766,6 +771,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C60F5D0D2FBF8B2800CED0D2 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = " cd /Users/uwe/AndroidStudioProjects/AquariumControl\n ./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C61113822AF6C7670044F95A /* Sources */ = {
@@ -996,7 +1021,7 @@
 				DEVELOPMENT_TEAM = PMUNH7L354;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1062,7 +1087,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -1099,6 +1124,11 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				"EXCLUDED_ARCHS[sdk=*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/bin/iosSimulatorArm64/debugFramework",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AquariumControl/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = AquariumControl;
@@ -1150,6 +1180,11 @@
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/bin/iosSimulatorArm64/releaseFramework",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AquariumControl/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = AquariumControl;

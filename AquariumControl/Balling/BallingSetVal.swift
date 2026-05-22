@@ -28,13 +28,12 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct BallingSetVal: Codable, Identifiable {
-    let id: UUID
-    let pumpId: Int
-    var dosingVolume: Double
-    let label: String
-    
+    let id: Int
+    var profile: BallingProfile
+
     enum CodingKeys: String, CodingKey {
         case pumpId = "pumpId"
         case dosingVolume = "dosingVolume"
@@ -42,34 +41,46 @@ struct BallingSetVal: Codable, Identifiable {
     }
 
     // Standard initializer
-    init(pumpId: Int, dosingVolume: Double, label: String) {
-        self.id = UUID()
-        self.pumpId = pumpId
-        self.dosingVolume = dosingVolume
-        self.label = label
+    init(pumpId: Int, volume: Double, label: String) {
+        self.id = pumpId
+        self.profile = BallingProfile(pumpId: Int32(pumpId), volume: volume, label: label)
     }
 
     // Custom decoder to handle the absence of UUID in the JSON response
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = UUID() // Generate local ID for SwiftUI lists
+        
         // Decode Pump ID (safely)
-        if let val = try? container.decode(Int.self, forKey: .pumpId) {
-            self.pumpId = val
+        let id: Int = if let val = try? container.decode(Int.self, forKey: .pumpId) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .pumpId) {
-            self.pumpId = Int(valStr) ?? 0
+            Int(valStr) ?? 0
         } else {
-            self.pumpId = 0
+            0
         }
+        self.id = id
         
         // Decode Volume (safely)
-        if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
-            self.dosingVolume = val
+        let volume: Double = if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .dosingVolume) {
-            self.dosingVolume = Double(valStr) ?? 0.0
+            Double(valStr) ?? 0.0
         } else {
-            self.dosingVolume = 0.0
+            0.0
         }
-        self.label = try container.decode(String.self, forKey: .label)
+        
+        let label = try container.decode(String.self, forKey: .label)
+        
+        self.profile = BallingProfile(pumpId: Int32(id), volume: volume, label: label)
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(Int(profile.pumpId), forKey: .pumpId)
+        try container.encode(profile.volume, forKey: .dosingVolume)
+        try container.encode(profile.label, forKey: .label)
     }
 }

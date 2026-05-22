@@ -45,15 +45,15 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
                 .font(.headline)
                 .padding(.top)
 
-            Text(ballingSetVal.label)
+            Text(ballingSetVal.profile.label)
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Dosing Volume: \(ballingSetVal.dosingVolume, specifier: "%.2f") ml/h")
+                Text("Dosing Volume: \(ballingSetVal.profile.volume, specifier: "%.2f") ml/h")
                 
-                Slider(value: $ballingSetVal.dosingVolume, in: 0.0...5.0) {
+                Slider(value: $ballingSetVal.profile.volume, in: 0.0...5.0) {
                     Text("Dosing Volume") // Accessibility label
                 }
             }
@@ -118,7 +118,7 @@ struct BallingAdjustDosing_Previews: PreviewProvider {
             configurations: [
                 .init(
                     name: "BallingAdjustDosing - standard",
-                    state: BallingSetVal(pumpId: 1, dosingVolume: 0.5, label: "PvLbl")
+                    state: BallingSetVal(pumpId: 1, volume: 0.5, label: "PvLbl")
                 )
             ],
             configure: { state in
