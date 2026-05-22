@@ -28,19 +28,23 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
-struct BallingEvent: Codable, HistoryEvent {
-    let timestamp: Date
-    let pumpId: Int
-    let dosingVolume: Double
-    let label: String
+struct BallingEvent: Codable, HistoryEvent {   
+    var event: BallingHistoryLogEntry
+    let dateFormatter = DateFormatter()
 
     // Computed property satisfies Identifiable without taking up memory
     // Combines the exact second with the pump ID (e.g., "1693051200.0-1")
     var id: String {
-        "\(timestamp.timeIntervalSince1970)-\(pumpId)"
+        "\(event.timestamp)-\(event.pumpId)"
     }
-    
+
+    // Computed property satisfies HistoryEvent protocol without taking up memory
+    var timestamp: Date {
+        dateFormatter.date(from: event.timestamp) ?? Date()
+    }
+
     // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -51,43 +55,56 @@ struct BallingEvent: Codable, HistoryEvent {
     
     // Custom decoding to safely handle String/Number mismatches from PHP
     init(from decoder: Decoder) throws {
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         // Decode Label
-        self.label = try container.decode(String.self, forKey: .label)
+        let label = try container.decode(String.self, forKey: .label)
         
         // Decode Pump ID (safely)
-        if let val = try? container.decode(Int.self, forKey: .pumpId) {
-            self.pumpId = val
+        let pumpId = if let val = try? container.decode(Int.self, forKey: .pumpId) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .pumpId) {
-            self.pumpId = Int(valStr) ?? 0
+            Int(valStr) ?? 0
         } else {
-            self.pumpId = 0
+            0
         }
         
         // Decode Volume (safely)
-        if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
-            self.dosingVolume = val
+        let dosingVolume = if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .dosingVolume) {
-            self.dosingVolume = Double(valStr) ?? 0.0
+            Double(valStr) ?? 0.0
         } else {
-            self.dosingVolume = 0.0
+            0.0
         }
         
         // Decode Date
         let dateString = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            self.timestamp = date
-        } else {
-            self.timestamp = Date()
-        }
+               
+        event = BallingHistoryLogEntry(timestamp: dateString, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
     }
     
     // Preview Init
     init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
-        self.timestamp = timestamp
-        self.pumpId = pumpId
-        self.dosingVolume = dosingVolume
-        self.label = label
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        let dateString = dateFormatter.string(from: timestamp)
+        
+        event = BallingHistoryLogEntry(timestamp: dateString, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(Int(event.pumpId), forKey: .pumpId)
+        try container.encode(event.volume, forKey: .dosingVolume)
+        try container.encode(event.label, forKey: .label)
     }
 }

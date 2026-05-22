@@ -37,14 +37,14 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
     var ballingHistoryGetData: ViewModel
     
     var body: some View {
-        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack>(
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack> (
             historyGetData: ballingHistoryGetData,
             title: "Balling History"
         ) { ballingEvent in
             HStack {
                 Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                Text("\(ballingEvent.dosingVolume, specifier: "%.2f")ml")
-                Text(ballingEvent.label)
+                Text("\(ballingEvent.event.volume, specifier: "%.2f")ml")
+                Text(ballingEvent.event.label)
             }
         }
     }
