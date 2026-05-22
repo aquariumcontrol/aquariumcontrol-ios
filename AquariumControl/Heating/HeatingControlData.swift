@@ -49,14 +49,16 @@ struct HeatingControlData: Codable {
             return 0.0
         }
         self.heatingSetVals = HeatingSetVals(
-            heatingSwitchOnTemp: decodeDouble(forKey: .heatingSwitchOnTemperature), heatingSwitchOffTemp: decodeDouble(forKey: .heatingSwitchOffTemperature)
+            heatingSwitchOnTemp: decodeDouble(forKey: .heatingSwitchOnTemperature),
+            heatingSwitchOffTemp: decodeDouble(forKey: .heatingSwitchOffTemperature)
         )
     }
     
     // Init for Mocks/Preview
     init(heatingSwitchOnTemperature: Double, heatingSwitchOffTemperature: Double) {
         self.heatingSetVals = HeatingSetVals(
-            heatingSwitchOnTemp: heatingSwitchOnTemperature, heatingSwitchOffTemp: heatingSwitchOffTemperature
+            heatingSwitchOnTemp: heatingSwitchOnTemperature,
+            heatingSwitchOffTemp: heatingSwitchOffTemperature
         )
     }
     

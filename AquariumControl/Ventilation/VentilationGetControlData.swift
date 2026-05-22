@@ -38,10 +38,10 @@ class VentilationGetControlData: VentilationControlDataProvider {
     
     // Computed properties mapped to the first element (or defaults)
     var ventilationSwitchOnTemperature: Double {
-        get { ventilationControlData.first?.ventilationSwitchOnTemperature ?? -10.0 }
+        get { ventilationControlData.first?.ventilationSetVals.ventilationSwitchOnTemp ?? -10.0 }
         set {
             if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSwitchOnTemperature = newValue
+                ventilationControlData[0].ventilationSetVals.ventilationSwitchOnTemp = newValue
             } else {
                 // If empty, creating a placeholder to allow UI binding is optional but tricky.
                 // Usually we wait for data load.
@@ -50,10 +50,10 @@ class VentilationGetControlData: VentilationControlDataProvider {
     }
     
     var ventilationSwitchOffTemperature: Double {
-        get { ventilationControlData.first?.ventilationSwitchOffTemperature ?? 10.0 }
+        get { ventilationControlData.first?.ventilationSetVals.ventilationSwitchOffTemp ?? 10.0 }
         set {
             if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSwitchOffTemperature = newValue
+                ventilationControlData[0].ventilationSetVals.ventilationSwitchOffTemp = newValue
             }
         }
     }

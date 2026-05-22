@@ -28,11 +28,17 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct VentilationControlData: Codable {
-    var ventilationSwitchOnTemperature: Double
-    var ventilationSwitchOffTemperature: Double
+    var ventilationSetVals: VentilationSetVals
        
+    // Map JSON keys (camelCase from api.php) to Swift properties
+    enum CodingKeys: String, CodingKey {
+        case ventilationSwitchOffTemp
+        case ventilationSwitchOnTemp
+    }
+
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: VentilationApiParameter.self)
         
@@ -42,14 +48,25 @@ struct VentilationControlData: Codable {
             if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
             return 0.0
         }
-        
-        self.ventilationSwitchOnTemperature = decodeDouble(forKey: .ventilationSwitchOnTemperature)
-        self.ventilationSwitchOffTemperature = decodeDouble(forKey: .ventilationSwitchOffTemperature)
+        self.ventilationSetVals = VentilationSetVals(
+            ventilationSwitchOffTemp: decodeDouble(forKey: .ventilationSwitchOffTemperature), ventilationSwitchOnTemp: decodeDouble(forKey: .ventilationSwitchOnTemperature)
+        )
     }
     
     // Init for Mocks/Preview
     init(ventilationSwitchOnTemperature: Double, ventilationSwitchOffTemperature: Double) {
-        self.ventilationSwitchOnTemperature = ventilationSwitchOnTemperature
-        self.ventilationSwitchOffTemperature = ventilationSwitchOffTemperature
+        self.ventilationSetVals = VentilationSetVals(
+            ventilationSwitchOffTemp: ventilationSwitchOffTemperature,
+            ventilationSwitchOnTemp: ventilationSwitchOnTemperature
+        )
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(ventilationSetVals.ventilationSwitchOnTemp, forKey: .ventilationSwitchOnTemp)
+        try container.encode(ventilationSetVals.ventilationSwitchOffTemp, forKey: .ventilationSwitchOffTemp)
     }
 }
