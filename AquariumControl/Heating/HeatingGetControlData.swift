@@ -37,10 +37,10 @@ class HeatingGetControlData: HeatingControlDataProvider {
     
     // Computed properties mapped to the first element (or defaults)
     var heatingSwitchOnTemperature: Double {
-        get { heatingControlData.first?.heatingSwitchOnTemperature ?? -10.0 }
+        get { heatingControlData.first?.heatingSetVals.heatingSwitchOnTemp ?? -10.0 }
         set {
             if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSwitchOnTemperature = newValue
+                heatingControlData[0].heatingSetVals.heatingSwitchOnTemp = newValue
             } else {
                 // If empty, creating a placeholder to allow UI binding is optional but tricky.
                 // Usually we wait for data load.
@@ -49,10 +49,10 @@ class HeatingGetControlData: HeatingControlDataProvider {
     }
     
     var heatingSwitchOffTemperature: Double {
-        get { heatingControlData.first?.heatingSwitchOffTemperature ?? 10.0 }
+        get { heatingControlData.first?.heatingSetVals.heatingSwitchOffTemp ?? 10.0 }
         set {
             if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSwitchOffTemperature = newValue
+                heatingControlData[0].heatingSetVals.heatingSwitchOffTemp = newValue
             }
         }
     }

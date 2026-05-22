@@ -28,19 +28,23 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct FeedEvent: Codable, HistoryEvent {
-    let timestamp: Date
-    let profileName: String
-    let feederOnTime: Double
-    let profileId: Int
-    
+    var event: FeedHistoryLogEntry
+    let dateFormatter = DateFormatter()
+
     // Computed property satisfies Identifiable without taking up memory
     // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
     var id: String {
-        "\(timestamp.timeIntervalSince1970)-\(profileId)"
+        "\(event.timestamp)-\(event.idx)"
     }
-
+    
+    // Computed property satisfies HistoryEvent protocol without taking up memory
+    var timestamp: Date {
+        dateFormatter.date(from: event.timestamp) ?? Date()
+    }
+    
     // Map JSON keys (camelCase from api.php) to Swift properties
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -50,42 +54,52 @@ struct FeedEvent: Codable, HistoryEvent {
     }
     
     init(from decoder: Decoder) throws {
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         // 1. Decode basic types (handling String/Int mismatches safely)
-        self.profileName = try container.decode(String.self, forKey: .profileName)
+        let profileName = try container.decode(String.self, forKey: .profileName)
         
-        if let val = try? container.decode(Int.self, forKey: .profileId) {
-            self.profileId = val
+        let profileId = if let val = try? container.decode(Int.self, forKey: .profileId) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .profileId) {
-            self.profileId = Int(valStr) ?? 0
+            Int(valStr) ?? 0
         } else {
-            self.profileId = 0
+            0
         }
         
-        if let val = try? container.decode(Double.self, forKey: .feederOnTime) {
-            self.feederOnTime = val
+        let feederOnTime = if let val = try? container.decode(Double.self, forKey: .feederOnTime) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .feederOnTime) {
-            self.feederOnTime = Double(valStr) ?? 0.0
+            Double(valStr) ?? 0.0
         } else {
-            self.feederOnTime = 0.0
+            0.0
         }
         
-        // 2. Decode Date
-        // Helper formatter for MySQL Date strings
+        // Decode Date
         let dateString = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            self.timestamp = date
-        } else {
-            self.timestamp = Date()
-        }
+        
+        event = FeedHistoryLogEntry(timestamp: dateString, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
     }
     
     // Preview/Mock Init
     init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int) {
-        self.timestamp = timestamp
-        self.profileName = profileName
-        self.feederOnTime = feederOnTime
-        self.profileId = profileId
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        let dateString = dateFormatter.string(from: timestamp)
+        
+        event = FeedHistoryLogEntry(timestamp: dateString, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(Int(event.profileName), forKey: .profileName)
+        try container.encode(event.feederOnTime, forKey: .feederOnTime)
+        try container.encode(event.idx, forKey: .profileId)
     }
 }

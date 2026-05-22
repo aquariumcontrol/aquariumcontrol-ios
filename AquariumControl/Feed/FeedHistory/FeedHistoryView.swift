@@ -41,7 +41,7 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
             historyGetData: feedHistoryGetData,
             title: "Feed History"
         ) { feedEvent in
-            Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.profileName)")
+            Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.event.profileName)")
         }
     }
     

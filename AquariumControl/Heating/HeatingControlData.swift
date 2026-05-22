@@ -28,11 +28,17 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct HeatingControlData: Codable {
-    var heatingSwitchOnTemperature: Double
-    var heatingSwitchOffTemperature: Double
-       
+    var heatingSetVals: HeatingSetVals
+    
+    // Map JSON keys (camelCase from api.php) to Swift properties
+    enum CodingKeys: String, CodingKey {
+        case heatingSwitchOffTemp
+        case heatingSwitchOnTemp
+    }
+    
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: HeatingApiParameter.self)
         
@@ -42,14 +48,24 @@ struct HeatingControlData: Codable {
             if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
             return 0.0
         }
-        
-        self.heatingSwitchOnTemperature = decodeDouble(forKey: .heatingSwitchOnTemperature)
-        self.heatingSwitchOffTemperature = decodeDouble(forKey: .heatingSwitchOffTemperature)
+        self.heatingSetVals = HeatingSetVals(
+            heatingSwitchOnTemp: decodeDouble(forKey: .heatingSwitchOnTemperature), heatingSwitchOffTemp: decodeDouble(forKey: .heatingSwitchOffTemperature)
+        )
     }
     
     // Init for Mocks/Preview
     init(heatingSwitchOnTemperature: Double, heatingSwitchOffTemperature: Double) {
-        self.heatingSwitchOnTemperature = heatingSwitchOnTemperature
-        self.heatingSwitchOffTemperature = heatingSwitchOffTemperature
+        self.heatingSetVals = HeatingSetVals(
+            heatingSwitchOnTemp: heatingSwitchOnTemperature, heatingSwitchOffTemp: heatingSwitchOffTemperature
+        )
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(heatingSetVals.heatingSwitchOnTemp, forKey: .heatingSwitchOnTemp)
+        try container.encode(heatingSetVals.heatingSwitchOffTemp, forKey: .heatingSwitchOffTemp)
     }
 }
