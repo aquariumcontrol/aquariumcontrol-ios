@@ -30,12 +30,17 @@
 import Foundation
 
 struct FeedEvent: Codable, HistoryEvent {
-    let id: UUID
     let timestamp: Date
     let profileName: String
     let feederOnTime: Double
     let profileId: Int
     
+    // Computed property satisfies Identifiable without taking up memory
+    // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
+    var id: String {
+        "\(timestamp.timeIntervalSince1970)-\(profileId)"
+    }
+
     // Map JSON keys (camelCase from api.php) to Swift properties
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -46,7 +51,6 @@ struct FeedEvent: Codable, HistoryEvent {
     
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = UUID()
         
         // 1. Decode basic types (handling String/Int mismatches safely)
         self.profileName = try container.decode(String.self, forKey: .profileName)
@@ -79,7 +83,6 @@ struct FeedEvent: Codable, HistoryEvent {
     
     // Preview/Mock Init
     init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int) {
-        self.id = UUID()
         self.timestamp = timestamp
         self.profileName = profileName
         self.feederOnTime = feederOnTime

@@ -30,11 +30,16 @@
 import Foundation
 
 struct BallingEvent: Codable, HistoryEvent {
-    let id: UUID
     let timestamp: Date
     let pumpId: Int
     let dosingVolume: Double
     let label: String
+
+    // Computed property satisfies Identifiable without taking up memory
+    // Combines the exact second with the pump ID (e.g., "1693051200.0-1")
+    var id: String {
+        "\(timestamp.timeIntervalSince1970)-\(pumpId)"
+    }
     
     // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
@@ -47,7 +52,6 @@ struct BallingEvent: Codable, HistoryEvent {
     // Custom decoding to safely handle String/Number mismatches from PHP
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = UUID()
         
         // Decode Label
         self.label = try container.decode(String.self, forKey: .label)
@@ -81,7 +85,6 @@ struct BallingEvent: Codable, HistoryEvent {
     
     // Preview Init
     init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
-        self.id = UUID()
         self.timestamp = timestamp
         self.pumpId = pumpId
         self.dosingVolume = dosingVolume

@@ -30,12 +30,15 @@
 import Foundation
 
 struct RefillEvent: Codable, HistoryEvent {
-    let id: UUID
     let timestamp: Date
     let duration: Int
     let volume: Double
-    // Note: 'errorCode' is available in API but not used in UI currently
-    
+
+    // Computed property satisfies Identifiable without taking up memory
+    var id: String {
+        "\(timestamp.timeIntervalSince1970)"
+    }
+
     // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -45,7 +48,6 @@ struct RefillEvent: Codable, HistoryEvent {
     
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = UUID()
         
         // Decode Volume
         if let val = try? container.decode(Double.self, forKey: .volume) {
@@ -76,7 +78,6 @@ struct RefillEvent: Codable, HistoryEvent {
     
     // Mock Init
     init(timestamp: Date, duration: Int, volume: Double) {
-        self.id = UUID()
         self.timestamp = timestamp
         self.duration = duration
         self.volume = volume

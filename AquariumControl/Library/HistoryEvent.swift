@@ -6,6 +6,6 @@
 import Foundation
 
 protocol HistoryEvent: Identifiable, Equatable {
-    var id: UUID { get }
+    var id: String { get }
     var timestamp: Date { get }
 }
