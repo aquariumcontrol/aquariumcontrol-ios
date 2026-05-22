@@ -34,7 +34,7 @@ import Observation
 @MainActor
 class FeedScheduleEntriesMockData: FeedScheduleEntriesProvider {
     // MARK: - Protocol Conformance
-    var feedScheduleEntries: [FeedScheduleEntry] = []
+    var feedScheduleEntries: [FeedScheduleEntryContainer] = []
     
     init() {
         // Populate with initial data for previews
@@ -62,21 +62,21 @@ class FeedScheduleEntriesMockData: FeedScheduleEntriesProvider {
 
         // Initialize using the refactored FeedScheduleEntry model
         self.feedScheduleEntries = [
-            FeedScheduleEntry(
+            FeedScheduleEntryContainer(
                 timestamp: date1,
                 profileName: "Morning Flakes",
                 profileId: 1,
                 isDaily: true,
                 isWeekly: false
             ),
-            FeedScheduleEntry(
+            FeedScheduleEntryContainer(
                 timestamp: date2,
                 profileName: "Afternoon Pellets",
                 profileId: 2,
                 isDaily: false,
                 isWeekly: true
             ),
-            FeedScheduleEntry(
+            FeedScheduleEntryContainer(
                 timestamp: date3,
                 profileName: "Evening Mix",
                 profileId: 3,

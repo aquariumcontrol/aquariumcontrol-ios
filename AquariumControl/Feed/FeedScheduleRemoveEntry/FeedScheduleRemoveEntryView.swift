@@ -37,7 +37,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // Bindings & Data
-    @Binding var feedScheduleEntry: FeedScheduleEntry
+    @Binding var feedScheduleEntry: FeedScheduleEntryContainer
     var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
     
     // UI State
@@ -55,7 +55,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
                 .foregroundColor(.secondary)
             
             VStack(alignment: .leading, spacing: 8) {
-                Text("Profile: \(feedScheduleEntry.profileName)") // Assuming entry has this property
+                Text("Profile: \(feedScheduleEntry.feedScheduleEntry.profileName)") // Assuming entry has this property
                 Text("Time: \(feedScheduleEntry.stringRepresentation)")
             }
             .padding()
@@ -139,7 +139,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
     
     @MainActor
     struct FeedScheduleRemoveEntryPreviewState {
-        var feedScheduleEntry: FeedScheduleEntry
+        var feedScheduleEntry: FeedScheduleEntryContainer
         var feedScheduleGetEntries: FeedScheduleEntriesMockData
         var serverProfileMockData: ServerProfileMockData
         
@@ -149,7 +149,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
             
             let mockDate = dateFormatter.date(from: "2023-10-16 23:36:00") ?? Date()
             
-            feedScheduleEntry = FeedScheduleEntry(
+            feedScheduleEntry = FeedScheduleEntryContainer(
                 timestamp: mockDate,
                 profileName: "PreviewRemoveEntry",
                 profileId: 999,

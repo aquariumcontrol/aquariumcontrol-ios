@@ -28,27 +28,32 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
-struct FeedScheduleEntry: Identifiable, Codable {
-    let id: UUID
-    let timestamp: Date
-    let profileId: Int
-    let profileName: String
-    let isWeekly: Bool
-    let isDaily: Bool
+struct FeedScheduleEntryContainer: Identifiable, Codable {
+    var feedScheduleEntry: FeedScheduleEntry
+    let dateFormatter = DateFormatter()
+
+    // Computed property satisfies Identifiable without taking up memory
+    // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
+    var id: String {
+        "\(feedScheduleEntry.timestamp)-\(feedScheduleEntry.profileId)"
+    }
+    
+    // Computed property satisfies HistoryEvent protocol without taking up memory
+    var timestamp: Date {
+        Date(timeIntervalSince1970: TimeInterval(feedScheduleEntry.timestamp) / 1000.0)
+    }
     
     // Computed property for display
     var stringRepresentation: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        let timeString = formatter.string(from: timestamp)
+        let timeString = self.dateFormatter.string(from: timestamp)
         
         var repeats = [String]()
-        if isDaily { repeats.append("Daily") }
-        if isWeekly { repeats.append("Weekly") }
+        if feedScheduleEntry.isDaily { repeats.append("Daily") }
         let repeatString = repeats.isEmpty ? "Once" : repeats.joined(separator: ", ")
         
-        return "\(timeString): \(profileName) [\(repeatString)]"
+        return "\(timeString): \(self.feedScheduleEntry.profileName) [\(repeatString)]"
     }
     
     // Map JSON keys (camelCase from api.php)
@@ -61,18 +66,17 @@ struct FeedScheduleEntry: Identifiable, Codable {
     }
     
     init(from decoder: Decoder) throws {
+        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = UUID() // Generate local ID for SwiftUI
-        
-        self.profileName = try container.decode(String.self, forKey: .profileName)
-        
+               
         // Handle ID (Int or String)
-        if let val = try? container.decode(Int.self, forKey: .profileId) {
-            self.profileId = val
+        let profileId = if let val = try? container.decode(Int.self, forKey: .profileId) {
+            val
         } else if let valStr = try? container.decode(String.self, forKey: .profileId) {
-            self.profileId = Int(valStr) ?? 0
+            Int(valStr) ?? 0
         } else {
-            self.profileId = 0
+            0
         }
         
         // Handle Booleans (API might return Int 0/1 or String "0"/"1")
@@ -83,25 +87,45 @@ struct FeedScheduleEntry: Identifiable, Codable {
             return false
         }
         
-        self.isWeekly = decodeBool(forKey: .isWeekly)
-        self.isDaily = decodeBool(forKey: .isDaily)
+        let isDaily = decodeBool(forKey: .isDaily)
         
         // Handle Date
         let dateString = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            self.timestamp = date
+        let timestampValue = if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
+            date
         } else {
-            self.timestamp = Date()
+            Date()
         }
+        
+        // Decode profile name
+        let profileName = try container.decode(String.self, forKey: .profileName)
+        
+        self.feedScheduleEntry = FeedScheduleEntry(
+            timestamp: Int64(timestampValue.timeIntervalSince1970),
+            profileId: Int32(profileId),
+            profileName: profileName,
+            isDaily: isDaily
+        )
     }
     
     // Init for Preview/Mock
     init(timestamp: Date, profileName: String, profileId: Int, isDaily: Bool, isWeekly: Bool) {
-        self.id = UUID()
-        self.timestamp = timestamp
-        self.profileName = profileName
-        self.profileId = profileId
-        self.isDaily = isDaily
-        self.isWeekly = isWeekly
+        self.feedScheduleEntry = FeedScheduleEntry(
+            timestamp: Int64(timestamp.timeIntervalSince1970),
+            profileId: Int32(profileId),
+            profileName: profileName,
+            isDaily: isDaily
+        )
+    }
+    
+    // Custom encoder to extract values from the KMP profile back into JSON
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        // Convert KMP Int32 back to Swift Int for standard JSON encoding
+        try container.encode(timestamp, forKey: .timestamp)
+        try container.encode(feedScheduleEntry.profileId, forKey: .profileId)
+        try container.encode(feedScheduleEntry.profileName, forKey: .profileName)
+        try container.encode(feedScheduleEntry.isDaily, forKey: .isDaily)
     }
 }

@@ -33,7 +33,7 @@ import Observation
 @MainActor
 @Observable
 class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
-    var feedScheduleEntries: [FeedScheduleEntry] = []
+    var feedScheduleEntries: [FeedScheduleEntryContainer] = []
     
     private let serverProfile: ServerProfile?
     
@@ -54,7 +54,7 @@ class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
             // Updated to use the centralized api.php with the specific action.
             // This handles the basic auth and JSON decoding automatically.
             let fetchedData = try await GetData().decodedAsync(
-                [FeedScheduleEntry].self,
+                [FeedScheduleEntryContainer].self,
                 serverProfile: serverProfile,
                 action: "load_feed_schedule"
             )

@@ -74,7 +74,7 @@ enum FeedScheduleService {
     // MARK: - Remove Entry
     static func removeEntry(
         serverProfile: ServerProfile?,
-        entry: FeedScheduleEntry
+        entry: FeedScheduleEntryContainer
     ) async throws {
         guard let serverProfile = serverProfile else { throw FeedScheduleError.invalidProfile }
         

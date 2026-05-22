@@ -33,7 +33,7 @@ import Observation
 @MainActor
 protocol FeedScheduleEntriesProvider: AnyObject, Observable {
 
-    var feedScheduleEntries: [FeedScheduleEntry] { get set }
+    var feedScheduleEntries: [FeedScheduleEntryContainer] { get set }
     
     func loadData() async
 }
