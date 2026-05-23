@@ -49,8 +49,6 @@ struct TimeDataSeriesRawSample: Codable {
     var heater: Int { Int(sample.heater) }
     
     // Additional fields not in KMP yet
-    var tankLevelSwitchInvalid: Int = 0
-    var tankLevelSwitchPositionStabilized: Int = 0
     
     // Map PascalCase JSON keys to camelCase Swift properties
     enum CodingKeys: String, CodingKey {
@@ -63,8 +61,6 @@ struct TimeDataSeriesRawSample: Codable {
         case conductivityFiltered = "conductivityFiltered"
         case refillInProgress = "refillInProgress"
         case tankLevelSwitchPosition = "tankLevelSwitchPosition"
-        case tankLevelSwitchInvalid = "tankLevelSwitchInvalid"
-        case tankLevelSwitchPositionStabilized = "tankLevelSwitchPositionStabilized"
         case surfaceVentilation = "surfaceVentilationStatus"
         case temperatureAmbient = "ambientTemperature"
         case humidityAmbient = "ambientHumidity"
@@ -75,7 +71,7 @@ struct TimeDataSeriesRawSample: Codable {
     init(timestamp: Date, temperature: Double, temperatureFiltered: Double, pH: Double,
          pHFiltered: Double, conductivity: Double, conductivityFiltered: Double,
          refillInProgress: Int,
-         tankLevelSwitchPosition: Int, tankLevelSwitchInvalid: Int, tankLevelSwitchPositionStabilized: Int,
+         tankLevelSwitchPosition: Int,
          surfaceVentilation: Int, temperatureAmbient: Double,
          humidityAmbient: Double, heater: Int) {
         self.sample = TimeDataSample(
@@ -93,8 +89,6 @@ struct TimeDataSeriesRawSample: Codable {
             ambientHumidity: humidityAmbient,
             heater: Int32(heater)
         )
-        self.tankLevelSwitchInvalid = tankLevelSwitchInvalid
-        self.tankLevelSwitchPositionStabilized = tankLevelSwitchPositionStabilized
     }
     
     init(from decoder: Decoder) throws {
@@ -130,8 +124,6 @@ struct TimeDataSeriesRawSample: Codable {
             ambientHumidity: decodeDouble(.humidityAmbient),
             heater: Int32(decodeInt(.heater))
         )
-        self.tankLevelSwitchInvalid = decodeInt(.tankLevelSwitchInvalid)
-        self.tankLevelSwitchPositionStabilized = decodeInt(.tankLevelSwitchPositionStabilized)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -146,8 +138,6 @@ struct TimeDataSeriesRawSample: Codable {
         try container.encode(sample.conductivityFiltered, forKey: .conductivityFiltered)
         try container.encode(Int(sample.refillInProgress), forKey: .refillInProgress)
         try container.encode(Int(sample.mainTankLevelSwitchStatus), forKey: .tankLevelSwitchPosition)
-        try container.encode(tankLevelSwitchInvalid, forKey: .tankLevelSwitchInvalid)
-        try container.encode(tankLevelSwitchPositionStabilized, forKey: .tankLevelSwitchPositionStabilized)
         try container.encode(Int(sample.surfaceVentilation), forKey: .surfaceVentilation)
         try container.encode(sample.ambientTemperature, forKey: .temperatureAmbient)
         try container.encode(sample.ambientHumidity, forKey: .humidityAmbient)

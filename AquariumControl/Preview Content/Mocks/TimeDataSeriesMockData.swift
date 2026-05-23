@@ -91,8 +91,6 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
                 // Digital signals use modulo for fixed ON/OFF patterns
                 refillInProgress: i % 6 == 0 ? 1 : 0,
                 tankLevelSwitchPosition: 1,
-                tankLevelSwitchInvalid: 0,
-                tankLevelSwitchPositionStabilized: 1,
                 surfaceVentilation: 0,
                 temperatureAmbient: 22.0,
                 humidityAmbient: 45.0,
