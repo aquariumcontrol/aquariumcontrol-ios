@@ -108,6 +108,7 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct ServerProfileEdit_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -123,18 +124,22 @@ struct ServerProfileEdit_Previews: PreviewProvider {
             ],
             configure: { state in
                 ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, isDefault: true)
-                    .environment(\.managedObjectContext, ServerProfileMockData.container.viewContext)
+                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
                     .environment(state.serverProfileMockData)
             }
         )
     }
     
+        @MainActor
     struct ServerProfileEditPreviewState {
-        var serverProfileMockData = ServerProfileMockData()
-        var serverProfilePreview = ServerProfile(context: ServerProfileMockData.container.viewContext)
-        // @todo: change ServerProfileData to ServerProfileMockData
+        var serverProfileMockData: ServerProfileMockData
+        var serverProfilePreview: ServerProfile
         
         init() {
+            let mockData = ServerProfileMockData()
+            self.serverProfileMockData = mockData
+            self.serverProfilePreview = ServerProfile(context: mockData.viewContext)
+            
             // initialize the mock data
             serverProfilePreview.id = UUID()
             serverProfilePreview.profileName = "PreviewName"

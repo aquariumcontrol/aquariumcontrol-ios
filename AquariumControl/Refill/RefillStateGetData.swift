@@ -28,12 +28,13 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 @Observable
 @MainActor
 class RefillStateGetData: RefillStateDataProvider {
-    var refillState: RefillState = RefillState.unknown
+    var refillState: SharedAquariumControl.RefillState = .unknown
     
     private let serverProfile: ServerProfile?
     
@@ -47,12 +48,12 @@ class RefillStateGetData: RefillStateDataProvider {
         do {
             // Action: load_refill_state
             let fetchedData = try await GetData().decodedAsync(
-                RefillStateResponse.self,
+                RefillStateApiData.self,
                 serverProfile: serverProfile,
                 action: "load_refill_state"
             )
             
-            self.refillState = fetchedData.refillControlState
+            self.refillState = fetchedData.state
                        
         } catch {
             print("RefillStateGetData: Error loading data: \(error)")

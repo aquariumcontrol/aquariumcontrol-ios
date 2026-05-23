@@ -80,6 +80,7 @@ where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct TimeDataSeries_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

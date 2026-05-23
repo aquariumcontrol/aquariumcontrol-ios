@@ -98,7 +98,7 @@ struct FeedEvent: Codable, HistoryEvent {
         
         // Convert KMP Int32 back to Swift Int for standard JSON encoding
         try container.encode(event.timestamp, forKey: .timestamp)
-        try container.encode(Int(event.profileName), forKey: .profileName)
+        try container.encode(event.profileName, forKey: .profileName)
         try container.encode(event.feederOnTime, forKey: .feederOnTime)
         try container.encode(event.idx, forKey: .profileId)
     }

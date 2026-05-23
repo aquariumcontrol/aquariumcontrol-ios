@@ -92,7 +92,7 @@ struct Heating_Previews: PreviewProvider {
         )
     }
     
-    @MainActor
+        @MainActor
     struct HeatingPreviewState {
         var heatingGetControlData = HeatingControlMockData()
         var heatingGetDailyStatsData = HeatingDailyStatsMockData()

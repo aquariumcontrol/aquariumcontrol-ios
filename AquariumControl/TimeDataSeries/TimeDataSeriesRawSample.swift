@@ -28,24 +28,29 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 /// Represents a single row of raw data from the API
 struct TimeDataSeriesRawSample: Codable {
-    let timestamp: Date
-    let temperature: Double
-    let temperatureFiltered: Double
-    let pH: Double
-    let pHFiltered: Double
-    let conductivity: Double
-    let conductivityFiltered: Double
-    let refillInProgress: Int
-    let tankLevelSwitchPosition: Int
-    let tankLevelSwitchInvalid: Int
-    let tankLevelSwitchPositionStabilized: Int
-    let surfaceVentilation: Int
-    let temperatureAmbient: Double
-    let humidityAmbient: Double
-    let heater: Int
+    var sample: TimeDataSample
+    
+    var timestamp: Date { Date(timeIntervalSince1970: Double(sample.timestamp) / 1000.0) }
+    var temperature: Double { sample.temperature }
+    var temperatureFiltered: Double { sample.temperatureFiltered }
+    var pH: Double { sample.pH }
+    var pHFiltered: Double { sample.pHFiltered }
+    var conductivity: Double { sample.conductivity }
+    var conductivityFiltered: Double { sample.conductivityFiltered }
+    var refillInProgress: Int { Int(sample.refillInProgress) }
+    var tankLevelSwitchPosition: Int { Int(sample.mainTankLevelSwitchStatus) }
+    var surfaceVentilation: Int { Int(sample.surfaceVentilation) }
+    var temperatureAmbient: Double { sample.ambientTemperature }
+    var humidityAmbient: Double { sample.ambientHumidity }
+    var heater: Int { Int(sample.heater) }
+    
+    // Additional fields not in KMP yet
+    var tankLevelSwitchInvalid: Int = 0
+    var tankLevelSwitchPositionStabilized: Int = 0
     
     // Map PascalCase JSON keys to camelCase Swift properties
     enum CodingKeys: String, CodingKey {
@@ -73,27 +78,28 @@ struct TimeDataSeriesRawSample: Codable {
          tankLevelSwitchPosition: Int, tankLevelSwitchInvalid: Int, tankLevelSwitchPositionStabilized: Int,
          surfaceVentilation: Int, temperatureAmbient: Double,
          humidityAmbient: Double, heater: Int) {
-        self.timestamp = timestamp
-        self.temperature = temperature
-        self.temperatureFiltered = temperatureFiltered
-        self.pH = pH
-        self.pHFiltered = pHFiltered
-        self.conductivity = conductivity
-        self.conductivityFiltered = conductivityFiltered
-        self.refillInProgress = refillInProgress
-        self.tankLevelSwitchPosition = tankLevelSwitchPosition
+        self.sample = TimeDataSample(
+            timestamp: Int64(timestamp.timeIntervalSince1970 * 1000),
+            temperature: temperature,
+            temperatureFiltered: temperatureFiltered,
+            pH: pH,
+            pHFiltered: pHFiltered,
+            conductivity: conductivity,
+            conductivityFiltered: conductivityFiltered,
+            refillInProgress: Int32(refillInProgress),
+            mainTankLevelSwitchStatus: Int32(tankLevelSwitchPosition),
+            surfaceVentilation: Int32(surfaceVentilation),
+            ambientTemperature: temperatureAmbient,
+            ambientHumidity: humidityAmbient,
+            heater: Int32(heater)
+        )
         self.tankLevelSwitchInvalid = tankLevelSwitchInvalid
         self.tankLevelSwitchPositionStabilized = tankLevelSwitchPositionStabilized
-        self.surfaceVentilation = surfaceVentilation
-        self.temperatureAmbient = temperatureAmbient
-        self.humidityAmbient = humidityAmbient
-        self.heater = heater
     }
     
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
-        // Helper to safely decode String/Double/Int
         func decodeDouble(_ key: CodingKeys) -> Double {
             if let val = try? container.decode(Double.self, forKey: key) { return val }
             if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
@@ -106,27 +112,45 @@ struct TimeDataSeriesRawSample: Codable {
             return 0
         }
 
-        // Decode Date
-        let dateStr = try container.decode(String.self, forKey: .timestamp)
-        if let date = DateFormatter.defaultDisplayFormatter.date(from: dateStr) {
-            self.timestamp = date
-        } else {
-            self.timestamp = Date()
-        }
+        let dateStr = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let date = DateFormatter.defaultDisplayFormatter.date(from: dateStr) ?? Date()
         
-        self.temperature = decodeDouble(.temperature)
-        self.temperatureFiltered = decodeDouble(.temperatureFiltered)
-        self.pH = decodeDouble(.pH)
-        self.pHFiltered = decodeDouble(.pHFiltered)
-        self.conductivity = decodeDouble(.conductivity)
-        self.conductivityFiltered = decodeDouble(.conductivityFiltered)
-        self.temperatureAmbient = decodeDouble(.temperatureAmbient)
-        self.humidityAmbient = decodeDouble(.humidityAmbient)
-        self.refillInProgress = decodeInt(.refillInProgress)
-        self.tankLevelSwitchPosition = decodeInt(.tankLevelSwitchPosition)
+        self.sample = TimeDataSample(
+            timestamp: Int64(date.timeIntervalSince1970 * 1000),
+            temperature: decodeDouble(.temperature),
+            temperatureFiltered: decodeDouble(.temperatureFiltered),
+            pH: decodeDouble(.pH),
+            pHFiltered: decodeDouble(.pHFiltered),
+            conductivity: decodeDouble(.conductivity),
+            conductivityFiltered: decodeDouble(.conductivityFiltered),
+            refillInProgress: Int32(decodeInt(.refillInProgress)),
+            mainTankLevelSwitchStatus: Int32(decodeInt(.tankLevelSwitchPosition)),
+            surfaceVentilation: Int32(decodeInt(.surfaceVentilation)),
+            ambientTemperature: decodeDouble(.temperatureAmbient),
+            ambientHumidity: decodeDouble(.humidityAmbient),
+            heater: Int32(decodeInt(.heater))
+        )
         self.tankLevelSwitchInvalid = decodeInt(.tankLevelSwitchInvalid)
         self.tankLevelSwitchPositionStabilized = decodeInt(.tankLevelSwitchPositionStabilized)
-        self.surfaceVentilation = decodeInt(.surfaceVentilation)
-        self.heater = decodeInt(.heater)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        let dateString = DateFormatter.defaultDisplayFormatter.string(from: timestamp)
+        try container.encode(dateString, forKey: .timestamp)
+        try container.encode(sample.temperature, forKey: .temperature)
+        try container.encode(sample.temperatureFiltered, forKey: .temperatureFiltered)
+        try container.encode(sample.pH, forKey: .pH)
+        try container.encode(sample.pHFiltered, forKey: .pHFiltered)
+        try container.encode(sample.conductivity, forKey: .conductivity)
+        try container.encode(sample.conductivityFiltered, forKey: .conductivityFiltered)
+        try container.encode(Int(sample.refillInProgress), forKey: .refillInProgress)
+        try container.encode(Int(sample.mainTankLevelSwitchStatus), forKey: .tankLevelSwitchPosition)
+        try container.encode(tankLevelSwitchInvalid, forKey: .tankLevelSwitchInvalid)
+        try container.encode(tankLevelSwitchPositionStabilized, forKey: .tankLevelSwitchPositionStabilized)
+        try container.encode(Int(sample.surfaceVentilation), forKey: .surfaceVentilation)
+        try container.encode(sample.ambientTemperature, forKey: .temperatureAmbient)
+        try container.encode(sample.ambientHumidity, forKey: .humidityAmbient)
+        try container.encode(Int(sample.heater), forKey: .heater)
     }
 }

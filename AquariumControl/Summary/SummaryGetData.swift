@@ -34,13 +34,13 @@ import Observation
 @Observable
 @MainActor
 class SummaryGetData: SummaryDataProvider {
-    var tableData: SummaryData
+    var tableData: SummaryDataContainer
     
     // Hold a reference to the data provider to access the current selection dynamically
     var serverProfileData: ServerProfileData?
     
     init() {
-        self.tableData = SummaryData()
+        self.tableData = SummaryDataContainer()
     }
     
     func loadData() async {
@@ -53,7 +53,7 @@ class SummaryGetData: SummaryDataProvider {
 
         do {
             let fetchedData = try await GetData().decodedAsync(
-                SummaryData.self,
+                SummaryDataContainer.self,
                 serverProfile: serverProfile, //
                 action: "load_overview_signals"
             )

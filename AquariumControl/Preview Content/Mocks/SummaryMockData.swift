@@ -32,9 +32,9 @@ import Observation
 
 @Observable
 class SummaryMockData: SummaryDataProvider {
-    var tableData: SummaryData
+    var tableData: SummaryDataContainer
         
-    init(data: SummaryData = SummaryData()) {
+    init(data: SummaryDataContainer = SummaryDataContainer()) {
         self.tableData = data
     }
     
@@ -55,7 +55,7 @@ class SummaryMockData: SummaryDataProvider {
         // 3. Generate the stable date
         let fixedDate = calendar.date(from: components) ?? Date()
         
-        return SummaryMockData(data: SummaryData(
+        return SummaryMockData(data: SummaryDataContainer(
             timestamp: fixedDate,
             tempWater: 25.0,
             tempWaterFiltered: 25.1,

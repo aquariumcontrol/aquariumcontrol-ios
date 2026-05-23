@@ -127,6 +127,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct VentilationControl_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

@@ -80,7 +80,7 @@ struct Ventilation_Previews: PreviewProvider {
         )
     }
     
-    @MainActor
+        @MainActor
     struct VentilationPreviewState {
         var ventilationGetControlData = VentilationControlMockData()
     }

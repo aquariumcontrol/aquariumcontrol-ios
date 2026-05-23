@@ -32,29 +32,39 @@ import Foundation
 import Observation
 
 @Observable
-class ServerProfileMockData: ServerProfileDataProvider {
+@MainActor
+final class ServerProfileMockData: ServerProfileDataProvider {
     var serverProfileSelection: ServerProfile?
     private var defaultServerProfileUUID: UUID?
 
     // MARK: - Core Data Setup for Mocks
     
-    /// In-memory container to allow FetchRequests in Previews to work without disk persistence
-    static let container: NSPersistentContainer = {
+    /// Static model to avoid re-parsing during multiple initializations
+    private static let managedObjectModel: NSManagedObjectModel = {
         let container = NSPersistentContainer(name: "ServerProfileModel")
+        return container.managedObjectModel
+    }()
+
+    /// Isolated in-memory container for this instance
+    @ObservationIgnored
+    let container: NSPersistentContainer
+
+    init() {
+        self.container = NSPersistentContainer(name: "ServerProfileModel", managedObjectModel: Self.managedObjectModel)
         let description = NSPersistentStoreDescription()
         description.type = NSInMemoryStoreType
-        container.persistentStoreDescriptions = [description]
+        description.shouldAddStoreAsynchronously = false
+        self.container.persistentStoreDescriptions = [description]
         
-        container.loadPersistentStores { _, error in
+        self.container.loadPersistentStores { _, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         }
-        return container
-    }()
+    }
 
     var viewContext: NSManagedObjectContext {
-        return Self.container.viewContext
+        return container.viewContext
     }
 
     // MARK: - Protocol Implementation

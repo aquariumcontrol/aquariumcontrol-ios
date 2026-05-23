@@ -42,10 +42,10 @@ extension Snapshotting where Value: SwiftUI.View, Format == UIImage {
         width: CGFloat = 800,
         height: CGFloat = 1200
     ) -> Self {
-        let traits = UITraitCollection { mutableTraits in
-                    mutableTraits.displayScale = 1
-                    mutableTraits.userInterfaceStyle = userInterfaceStyle
-                }
+        let traits = UITraitCollection(traitsFrom: [
+            .init(displayScale: 1.0),
+            .init(userInterfaceStyle: userInterfaceStyle)
+        ])
         
         return .image(
             layout: .fixed(width: width, height: height),

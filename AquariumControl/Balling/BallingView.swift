@@ -83,6 +83,7 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct Balling_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -105,7 +106,7 @@ struct Balling_Previews: PreviewProvider {
         )
     }
     
-    @MainActor
+        @MainActor
     struct PreviewState {
         let dosingMockData = BallingDosingMockData()
     }

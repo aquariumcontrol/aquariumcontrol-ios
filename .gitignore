@@ -1,6 +1,7 @@
 .gitignore
+.gitignore~
 *.xcuserstate
-UserInterfaceState
+AquariumControl.xcodeproj/project.xcworkspace/xcuserdata/uwe.xcuserdatad/UserInterfaceState
 Breakpoints_v2
 project.xcworkspace/xcuserdata/
 .DS_Store

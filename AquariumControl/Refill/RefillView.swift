@@ -28,6 +28,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: RefillStateDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     @Environment(ViewModelServerProfileData.self) var serverProfileData
@@ -142,7 +143,7 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
     
     // MARK: - Status Label Component
     private var statusLabel: some View {
-        Text(refillStateGetData.refillState.rawValue)
+        Text(refillStateGetData.refillState.name)
             .font(.system(size: 55, weight: .heavy, design: .default))
             .kerning(2)
             .foregroundColor(colorScheme == .dark ? .white : Color(white: 0.13))
@@ -169,6 +170,7 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct Refill_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
@@ -191,10 +193,10 @@ struct Refill_Previews: PreviewProvider {
         )
     }
     
-    @MainActor
+        @MainActor
     struct PreviewState {
         let mockData: RefillStateMockData
-        init(refillState: RefillState) {
+        init(refillState: SharedAquariumControl.RefillState) {
             self.mockData = RefillStateMockData(mockRefillState: refillState)
         }
     }

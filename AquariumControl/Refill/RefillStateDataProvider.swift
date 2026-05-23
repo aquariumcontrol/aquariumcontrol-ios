@@ -28,9 +28,10 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 protocol RefillStateDataProvider: AnyObject, Observable {
-    @MainActor var refillState: RefillState { get set }
+    @MainActor var refillState: SharedAquariumControl.RefillState { get set }
     func loadData() async
 }

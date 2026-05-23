@@ -103,6 +103,7 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -125,9 +126,10 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
         )
     }
     
+        @MainActor
     struct ServerProfileSelectionMenuPreviewState {
         var serverProfileMockData = ServerProfileMockData()
-        var context = ServerProfileMockData.container.viewContext
+        var context: NSManagedObjectContext { serverProfileMockData.viewContext }
     }
 }
 #endif

@@ -1,5 +1,5 @@
 //
-//  RefillState.swift
+//  RefillStateResponse.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 09.05.26.
@@ -27,12 +27,32 @@
  * SOFTWARE.
  */
 
+import Foundation
+import SharedAquariumControl
 
 import Foundation
 
-enum RefillState: String, Codable {
-    case active = "ACTIVE"
-    case stopped = "STOPPED"
-    case error = "ERROR"
-    case unknown = "UNKNOWN"
+struct RefillStateApiData: Decodable, Encodable {
+    var state: SharedAquariumControl.RefillState
+
+    enum CodingKeys: String, CodingKey {
+        case state = "refillControlState"
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let stateStr = try container.decode(String.self, forKey: .state)
+        // Manual mapping from String to KMP Enum
+        switch stateStr.uppercased() {
+        case "ACTIVE": self.state = .active
+        case "STOPPED": self.state = .stopped
+        case "ERROR": self.state = .error
+        default: self.state = .unknown
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(state.name, forKey: .state)
+    }
 }

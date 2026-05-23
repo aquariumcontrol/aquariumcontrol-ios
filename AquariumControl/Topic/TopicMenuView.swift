@@ -74,6 +74,7 @@ struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProf
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+@MainActor
 struct TopicMenu_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -94,7 +95,7 @@ struct TopicMenu_Previews: PreviewProvider {
             }
         )
     }
-    
+    @MainActor
     struct TopicMenuPreviewState {
         var actionTopicDataPreview = ActionTopicData()
         var setupTopicDataPreview = SetupTopicData()

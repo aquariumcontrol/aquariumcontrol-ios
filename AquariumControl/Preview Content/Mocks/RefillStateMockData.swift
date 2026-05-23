@@ -29,14 +29,15 @@
  */
 #if DEBUG
 import Foundation
+import SharedAquariumControl
 
 @Observable
 @MainActor
 class RefillStateMockData: RefillStateDataProvider {
-    var refillState: RefillState
+    var refillState: SharedAquariumControl.RefillState
     
 
-    init(mockRefillState: RefillState) {
+    init(mockRefillState: SharedAquariumControl.RefillState) {
         refillState = mockRefillState
     }
     

@@ -28,14 +28,19 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 struct HeatingDailyStatsData: Codable, Identifiable {
     let id = UUID()
-    let date: Date
-    let energy: Double
-    let ambientTempAverage: Double
-    let waterTempAverage: Double
-    let heatingControlRuntime: Int
+    var entry: HeatingStatsEntry
+
+    var date: Date {
+        DateFormatter.defaultDisplayFormatter.date(from: entry.date) ?? Date()
+    }
+    var energy: Double { entry.energy }
+    var ambientTempAverage: Double { entry.ambientTemperatureAverage }
+    var waterTempAverage: Double { entry.waterTemperatureAverage }
+    var heatingControlRuntime: Int { Int(entry.heatingControlRuntime) }
     
     // Map camelCase keys from api.php output
     enum CodingKeys: String, CodingKey {
@@ -51,11 +56,6 @@ struct HeatingDailyStatsData: Codable, Identifiable {
         
         // 1. Decode Date (YYYY-MM-DD)
         let dateString = try container.decode(String.self, forKey: .date)
-        if let parsedDate = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            self.date = parsedDate
-        } else {
-            self.date = Date()
-        }
         
         // 2. Decode Doubles (Handle String/Double mismatch safely)
         func decodeDouble(_ key: CodingKeys) -> Double {
@@ -64,26 +64,44 @@ struct HeatingDailyStatsData: Codable, Identifiable {
             return 0.0
         }
         
-        self.energy = decodeDouble(.energy)
-        self.ambientTempAverage = decodeDouble(.ambientTempAverage)
-        self.waterTempAverage = decodeDouble(.waterTempAverage)
+        let energy = decodeDouble(.energy)
+        let ambientTempAverage = decodeDouble(.ambientTempAverage)
+        let waterTempAverage = decodeDouble(.waterTempAverage)
         
-        // 3. Decode Int
-        if let val = try? container.decode(Int.self, forKey: .heatingControlRuntime) {
-            self.heatingControlRuntime = val
+        let heatingControlRuntime = if let val = try? container.decode(Int.self, forKey: .heatingControlRuntime) {
+            val
         } else if let str = try? container.decode(String.self, forKey: .heatingControlRuntime) {
-            self.heatingControlRuntime = Int(str) ?? 0
+            Int(str) ?? 0
         } else {
-            self.heatingControlRuntime = 0
+            0
         }
+        self.entry = HeatingStatsEntry(
+            date: dateString,
+            energy: energy,
+            ambientTemperatureAverage: ambientTempAverage,
+            waterTemperatureAverage: waterTempAverage,
+            heatingControlRuntime: Int32(heatingControlRuntime)
+        )
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(entry.date, forKey: .date)
+        try container.encode(entry.energy, forKey: .energy)
+        try container.encode(entry.ambientTemperatureAverage, forKey: .ambientTempAverage)
+        try container.encode(entry.waterTemperatureAverage, forKey: .waterTempAverage)
+        try container.encode(Int(entry.heatingControlRuntime), forKey: .heatingControlRuntime)
     }
     
     // Mock Init
     init(date: Date, energy: Double, ambient: Double, water: Double) {
-        self.date = date
-        self.energy = energy
-        self.ambientTempAverage = ambient
-        self.waterTempAverage = water
-        self.heatingControlRuntime = 0
+        let dateString = DateFormatter.defaultDisplayFormatter.string(from: date)
+        self.entry = HeatingStatsEntry(
+            date: dateString,
+            energy: energy,
+            ambientTemperatureAverage: ambient,
+            waterTemperatureAverage: water,
+            heatingControlRuntime: 0
+        )
     }
 }

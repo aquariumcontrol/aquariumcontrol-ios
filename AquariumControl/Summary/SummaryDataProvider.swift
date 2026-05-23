@@ -31,6 +31,6 @@ import Foundation
 
 @MainActor
 protocol SummaryDataProvider: Observable, AnyObject {
-    var tableData: SummaryData { get set }
+    var tableData: SummaryDataContainer { get set }
     func loadData() async
 }

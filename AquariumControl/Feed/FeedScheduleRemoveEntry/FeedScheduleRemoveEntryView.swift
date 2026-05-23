@@ -56,7 +56,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
             
             VStack(alignment: .leading, spacing: 8) {
                 Text("Profile: \(feedScheduleEntry.feedScheduleEntry.profileName)") // Assuming entry has this property
-                Text("Time: \(feedScheduleEntry.stringRepresentation)")
+                Text("Time: \(feedScheduleEntry.feedScheduleEntry.timestamp)")
             }
             .padding()
             .background(Color(UIColor.secondarySystemBackground))

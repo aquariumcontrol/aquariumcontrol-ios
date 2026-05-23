@@ -111,7 +111,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     feedScheduleGetEntries: feedScheduleGetEntries
                                 )
                             ) {
-                                Text(entry.stringRepresentation)
+                                Text("\(entry.stringRepresentation)")
                             }
                         }
                     }
@@ -182,7 +182,7 @@ struct Feed_Previews: PreviewProvider {
         )
     }
     
-    @MainActor
+        @MainActor
     struct FeedPreviewState {
         var feedProfilesMockData = FeedProfilesMockData.mock
         var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()

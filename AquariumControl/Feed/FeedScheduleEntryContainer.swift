@@ -32,7 +32,7 @@ import SharedAquariumControl
 
 struct FeedScheduleEntryContainer: Identifiable, Codable {
     var feedScheduleEntry: FeedScheduleEntry
-    let dateFormatter = DateFormatter()
+
 
     // Computed property satisfies Identifiable without taking up memory
     // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
@@ -47,7 +47,7 @@ struct FeedScheduleEntryContainer: Identifiable, Codable {
     
     // Computed property for display
     var stringRepresentation: String {
-        let timeString = self.dateFormatter.string(from: timestamp)
+        let timeString = DateFormatter.defaultDisplayFormatter.string(from: timestamp)
         
         var repeats = [String]()
         if feedScheduleEntry.isDaily { repeats.append("Daily") }
@@ -66,8 +66,6 @@ struct FeedScheduleEntryContainer: Identifiable, Codable {
     }
     
     init(from decoder: Decoder) throws {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
                
         // Handle ID (Int or String)
@@ -101,7 +99,7 @@ struct FeedScheduleEntryContainer: Identifiable, Codable {
         let profileName = try container.decode(String.self, forKey: .profileName)
         
         self.feedScheduleEntry = FeedScheduleEntry(
-            timestamp: Int64(timestampValue.timeIntervalSince1970),
+            timestamp: Int64(timestampValue.timeIntervalSince1970 * 1000),
             profileId: Int32(profileId),
             profileName: profileName,
             isDaily: isDaily
@@ -111,7 +109,7 @@ struct FeedScheduleEntryContainer: Identifiable, Codable {
     // Init for Preview/Mock
     init(timestamp: Date, profileName: String, profileId: Int, isDaily: Bool, isWeekly: Bool) {
         self.feedScheduleEntry = FeedScheduleEntry(
-            timestamp: Int64(timestamp.timeIntervalSince1970),
+            timestamp: Int64(timestamp.timeIntervalSince1970 * 1000),
             profileId: Int32(profileId),
             profileName: profileName,
             isDaily: isDaily
