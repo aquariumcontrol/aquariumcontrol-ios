@@ -35,7 +35,7 @@ struct HeatingDailyStatsData: Codable, Identifiable {
     var entry: HeatingStatsEntry
 
     var date: Date {
-        DateFormatter.defaultDisplayFormatter.date(from: entry.date) ?? Date()
+        Date(timeIntervalSince1970: Double(entry.timestamp) / 1000.0)
     }
     var energy: Double { entry.energy }
     var ambientTempAverage: Double { entry.ambientTemperatureAverage }
@@ -55,7 +55,8 @@ struct HeatingDailyStatsData: Codable, Identifiable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         // 1. Decode Date (YYYY-MM-DD)
-        let dateString = try container.decode(String.self, forKey: .date)
+        let dateString = (try? container.decode(String.self, forKey: .date)) ?? ""
+        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
         
         // 2. Decode Doubles (Handle String/Double mismatch safely)
         func decodeDouble(_ key: CodingKeys) -> Double {
@@ -76,7 +77,7 @@ struct HeatingDailyStatsData: Codable, Identifiable {
             0
         }
         self.entry = HeatingStatsEntry(
-            date: dateString,
+            timestamp: timestampMs,
             energy: energy,
             ambientTemperatureAverage: ambientTempAverage,
             waterTemperatureAverage: waterTempAverage,
@@ -86,7 +87,7 @@ struct HeatingDailyStatsData: Codable, Identifiable {
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(entry.date, forKey: .date)
+        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: date), forKey: .date)
         try container.encode(entry.energy, forKey: .energy)
         try container.encode(entry.ambientTemperatureAverage, forKey: .ambientTempAverage)
         try container.encode(entry.waterTemperatureAverage, forKey: .waterTempAverage)
@@ -95,9 +96,9 @@ struct HeatingDailyStatsData: Codable, Identifiable {
     
     // Mock Init
     init(date: Date, energy: Double, ambient: Double, water: Double) {
-        let dateString = DateFormatter.defaultDisplayFormatter.string(from: date)
+        let timestampMs = Int64(date.timeIntervalSince1970 * 1000)
         self.entry = HeatingStatsEntry(
-            date: dateString,
+            timestamp: timestampMs,
             energy: energy,
             ambientTemperatureAverage: ambient,
             waterTemperatureAverage: water,

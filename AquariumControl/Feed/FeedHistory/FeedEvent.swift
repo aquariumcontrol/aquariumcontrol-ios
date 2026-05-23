@@ -42,7 +42,7 @@ struct FeedEvent: Codable, HistoryEvent {
     
     // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
-        dateFormatter.date(from: event.timestamp) ?? Date()
+        Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
     
     // Map JSON keys (camelCase from api.php) to Swift properties
@@ -78,18 +78,19 @@ struct FeedEvent: Codable, HistoryEvent {
         }
         
         // Decode Date
-        let dateString = try container.decode(String.self, forKey: .timestamp)
+        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
         
-        event = FeedHistoryLogEntry(timestamp: dateString, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+        event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
     }
     
     // Preview/Mock Init
     init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int) {
         self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        let dateString = dateFormatter.string(from: timestamp)
+        let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         
-        event = FeedHistoryLogEntry(timestamp: dateString, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+        event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
     }
     
     // Custom encoder to extract values from the KMP profile back into JSON
@@ -97,7 +98,7 @@ struct FeedEvent: Codable, HistoryEvent {
         var container = encoder.container(keyedBy: CodingKeys.self)
         
         // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
         try container.encode(event.profileName, forKey: .profileName)
         try container.encode(event.feederOnTime, forKey: .feederOnTime)
         try container.encode(event.idx, forKey: .profileId)

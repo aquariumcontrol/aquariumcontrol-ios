@@ -41,7 +41,7 @@ struct RefillEvent: Codable, HistoryEvent {
     
     // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
-        dateFormatter.date(from: event.timestamp) ?? Date()
+        Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
     
     // Map JSON keys (camelCase from api.php)
@@ -75,18 +75,19 @@ struct RefillEvent: Codable, HistoryEvent {
         }
         
         // Decode Date
-        let dateString = try container.decode(String.self, forKey: .timestamp)
+        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
         
-        event = RefillHistoryLogEntry(timestamp: dateString, duration: Double(duration), volume: volume)
+        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: Double(duration), volume: volume)
     }
     
     // Preview Init
     init(timestamp: Date, duration: Int, volume: Double) {
         self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        let dateString = dateFormatter.string(from: timestamp)
+        let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         
-        event = RefillHistoryLogEntry(timestamp: dateString, duration: Double(duration), volume: volume)
+        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: Double(duration), volume: volume)
     }
     
     // Custom encoder to extract values from the KMP profile back into JSON
@@ -94,7 +95,7 @@ struct RefillEvent: Codable, HistoryEvent {
         var container = encoder.container(keyedBy: CodingKeys.self)
         
         // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
         try container.encode(event.duration, forKey: .duration)
         try container.encode(event.volume, forKey: .volume)
     }

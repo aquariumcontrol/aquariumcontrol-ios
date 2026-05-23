@@ -34,7 +34,7 @@ struct SummaryDataContainer: Codable {
     var data: SharedAquariumControl.SummaryData
 
     var timestamp: Date {
-        DateFormatter.defaultDisplayFormatter.date(from: data.timestamp) ?? Date()
+        Date(timeIntervalSince1970: Double(data.timestamp) / 1000.0)
     }
     var tempWater: Double { data.waterTemperature }
     var tempWaterFiltered: Double { data.filteredWaterTemperature }
@@ -89,9 +89,10 @@ struct SummaryDataContainer: Codable {
         }
         
         let timestampStr = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let timestamp = Int64((DateFormatter.defaultDisplayFormatter.date(from: timestampStr) ?? Date()).timeIntervalSince1970 * 1000)
         
         self.data = SharedAquariumControl.SummaryData(
-            timestamp: timestampStr,
+            timestamp: timestamp,
             waterTemperature: decodeDouble(.tempWater),
             filteredWaterTemperature: decodeDouble(.tempWaterFiltered),
             phValue: decodeDouble(.pH),
@@ -108,9 +109,9 @@ struct SummaryDataContainer: Codable {
     
     // Default / Mock Init
     init(timestamp: Date = Date(), tempWater: Double = 0, tempWaterFiltered: Double = 0, pH: Double = 0, pHFiltered: Double = 0, conductivity: Double = 0, conductivityFiltered: Double = 0, tankLevelSwitch: String = "NA", surfaceVentilation: Bool = false, tempAmbient: Double = 0, humidityAmbient: Double = 0, heating: Bool = false) {
-        let timestampStr = DateFormatter.defaultDisplayFormatter.string(from: timestamp)
+        let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         self.data = SharedAquariumControl.SummaryData(
-            timestamp: timestampStr,
+            timestamp: timestampMs,
             waterTemperature: tempWater,
             filteredWaterTemperature: tempWaterFiltered,
             phValue: pH,
@@ -127,7 +128,7 @@ struct SummaryDataContainer: Codable {
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(data.timestamp, forKey: .timestamp)
+        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
         try container.encode(data.waterTemperature, forKey: .tempWater)
         try container.encode(data.filteredWaterTemperature, forKey: .tempWaterFiltered)
         try container.encode(data.phValue, forKey: .pH)

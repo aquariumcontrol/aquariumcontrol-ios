@@ -42,7 +42,7 @@ struct BallingEvent: Codable, HistoryEvent {
 
     // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
-        dateFormatter.date(from: event.timestamp) ?? Date()
+        Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
 
     // Map JSON keys (camelCase from api.php)
@@ -81,18 +81,19 @@ struct BallingEvent: Codable, HistoryEvent {
         }
         
         // Decode Date
-        let dateString = try container.decode(String.self, forKey: .timestamp)
+        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
                
-        event = BallingHistoryLogEntry(timestamp: dateString, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
+        event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
     }
     
     // Preview Init
     init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
         self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        let dateString = dateFormatter.string(from: timestamp)
+        let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         
-        event = BallingHistoryLogEntry(timestamp: dateString, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
+        event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
     }
     
     // Custom encoder to extract values from the KMP profile back into JSON
@@ -100,7 +101,7 @@ struct BallingEvent: Codable, HistoryEvent {
         var container = encoder.container(keyedBy: CodingKeys.self)
         
         // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(event.timestamp, forKey: .timestamp)
+        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
         try container.encode(Int(event.pumpId), forKey: .pumpId)
         try container.encode(event.volume, forKey: .dosingVolume)
         try container.encode(event.label, forKey: .label)
