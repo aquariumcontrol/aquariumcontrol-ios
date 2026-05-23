@@ -77,7 +77,7 @@ enum FeedProfileService {
     /// Updates the entire profile configuration
     static func updateProfile(
         serverProfile: ServerProfile?,
-        feedProfile: FeedProfile
+        feedProfile: FeedProfileContainer
     ) async throws {
         guard let serverProfile = serverProfile else { throw FeedError.invalidProfile }
         

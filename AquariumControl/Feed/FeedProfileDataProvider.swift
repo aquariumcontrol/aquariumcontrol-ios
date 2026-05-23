@@ -32,7 +32,7 @@ import Observation
 
 @MainActor
 protocol FeedProfileDataProvider: AnyObject, Observable {
-    var feedProfileData: [FeedProfile] { get set }
+    var feedProfileData: [FeedProfileContainer] { get set }
     
     func loadData() async
 }

@@ -33,7 +33,7 @@ import Observation
 @Observable
 @MainActor
 class FeedProfileGetData: FeedProfileDataProvider {
-    var feedProfileData: [FeedProfile] = []
+    var feedProfileData: [FeedProfileContainer] = []
     
     private let serverProfile: ServerProfile?
     
@@ -52,7 +52,7 @@ class FeedProfileGetData: FeedProfileDataProvider {
             // 1. subPage defaults to "api.php" inside GetData
             // 2. We pass the specific action "load_feed_profiles"
             let fetchedData = try await GetData().decodedAsync(
-                [FeedProfile].self,
+                [FeedProfileContainer].self,
                 serverProfile: serverProfile,
                 action: "load_feed_profiles"
             )

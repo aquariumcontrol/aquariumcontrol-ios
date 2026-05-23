@@ -35,7 +35,7 @@ where ViewModelServer: ServerProfileDataProvider {
     @Environment(ViewModelServer.self) var serverProfileData
     @Environment(\.dismiss) var dismiss
     
-    @State var feedProfile: FeedProfile
+    @State var feedProfile: FeedProfileContainer
     // The previous screen's data provider, so we can reload it after delete
     var feedProfileGetData: any FeedProfileDataProvider
     
@@ -56,7 +56,7 @@ where ViewModelServer: ServerProfileDataProvider {
         }
     }
 
-    init(feedProfile: FeedProfile, feedProfileGetData: any FeedProfileDataProvider) {
+    init(feedProfile: FeedProfileContainer, feedProfileGetData: any FeedProfileDataProvider) {
         self.feedProfile = feedProfile
         self.feedProfileGetData = feedProfileGetData
         // Initialize the chart data

@@ -30,7 +30,7 @@
 import SwiftUI
 
 struct FeedProfileModificationElementsView: View {
-    @Binding var feedProfile: FeedProfile
+    @Binding var feedProfile: FeedProfileContainer
     // We pass the display data so we can trigger chart updates on change
     var feedProfileDisplayData: FeedProfileDisplayData
     
@@ -84,7 +84,7 @@ struct FeedProfileModificationElements_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<FeedProfile> {
+    static var snapshots: PreviewSnapshots<FeedProfileContainer> {
         PreviewSnapshots(
             configurations: [
                 .init(
@@ -99,7 +99,7 @@ struct FeedProfileModificationElements_Previews: PreviewProvider {
     }
     
     struct PreviewWrapper: View {
-        @State var profile: FeedProfile
+        @State var profile: FeedProfileContainer
         
         var body: some View {
             // initialized with the current profile state

@@ -33,17 +33,17 @@ import Observation
 @Observable
 @MainActor
 class FeedProfilesMockData: FeedProfileDataProvider {
-    var feedProfileData: [FeedProfile] = []
+    var feedProfileData: [FeedProfileContainer] = []
     
-    init(feedProfileData: [FeedProfile]) {
+    init(feedProfileData: [FeedProfileContainer]) {
         self.feedProfileData = feedProfileData
     }
 
     static var mock: FeedProfilesMockData {
         FeedProfilesMockData(feedProfileData : [
-            FeedProfile(profileId: 199, profileName: "Preview199", phases: createMockPhases()),
-            FeedProfile(profileId: 299, profileName: "Preview299", phases: createMockPhases()),
-            FeedProfile(profileId: 399, profileName: "Preview399", phases: createMockPhases())
+            FeedProfileContainer(profileId: 199, profileName: "Preview199", phases: createMockPhases(idx: 0)),
+            FeedProfileContainer(profileId: 299, profileName: "Preview299", phases: createMockPhases(idx: 1)),
+            FeedProfileContainer(profileId: 399, profileName: "Preview399", phases: createMockPhases(idx: 2))
         ])
     }
 
@@ -51,10 +51,11 @@ class FeedProfilesMockData: FeedProfileDataProvider {
         // No-op for mock data
     }
     
-    static func createMockPhases() -> [FeedProfilePhase] {
+    static func createMockPhases(idx: Int) -> [FeedProfilePhaseContainer] {
         // Returns two phases. Complete profile consists of 10 phases.
         return [
-            FeedProfilePhase(
+            FeedProfilePhaseContainer(
+                idx: idx,
                 pauseDuration: 5.50,
                 pauseSkimmer: true,
                 pauseMainPump1: true,
@@ -68,7 +69,8 @@ class FeedProfilesMockData: FeedProfileDataProvider {
                 feedAuxPump1: true,
                 feedAuxPump2: true
             ),
-            FeedProfilePhase(
+            FeedProfilePhaseContainer(
+                idx: idx,
                 pauseDuration: 7.50,
                 pauseSkimmer: true,
                 pauseMainPump1: false,

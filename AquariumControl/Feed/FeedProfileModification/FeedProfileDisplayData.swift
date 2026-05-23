@@ -45,13 +45,13 @@ class FeedProfileDisplayData {
     // Reference date 01/01/2000
     private let referenceDate: Date
     
-    init(feedProfile: FeedProfile) {
+    init(feedProfile: FeedProfileContainer) {
         self.profileName = feedProfile.profileName
         self.referenceDate = Self.referenceDateFormatter.date(from: "01/01/2000 0:00:00") ?? Date()
         update(feedProfile: feedProfile)
     }
     
-    func update(feedProfile: FeedProfile) {
+    func update(feedProfile: FeedProfileContainer) {
         var samples: [FeedProfileDisplayDataSample] = []
         var cumulatedSeconds: Double = 0.0
         

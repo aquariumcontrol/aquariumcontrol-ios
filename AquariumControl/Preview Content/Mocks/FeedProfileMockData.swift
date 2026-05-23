@@ -32,21 +32,61 @@ import Observation
 
 class FeedProfileMockData: FeedProfileProvider {
     let id = UUID()
-    var phases = [FeedProfilePhase]()
+    var phases = [FeedProfilePhaseContainer]()
     let profileName: String
     let profileId: Int
     
     func appendPhases() {
-        phases.append(FeedProfilePhase(pauseDuration: 500, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: false))
-        phases.append(FeedProfilePhase(pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: false, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 5500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: false, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 6500, feedSkimmer: true, feedMainPump1: false, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 1000, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 5500, feedSkimmer: false, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: false, feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: false, pauseAuxPump2: true, feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: false, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
-        phases.append(FeedProfilePhase(pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: false, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true, feedDuration: 1500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 0,
+            pauseDuration: 500, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true,
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 1,
+            pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: false
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 2,
+            pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: false, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 3,
+            pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 5500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: false, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 4,
+           pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 6500, feedSkimmer: true, feedMainPump1: false, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 5,
+            pauseDuration: 1000, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 5500, feedSkimmer: false, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 6,
+            pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: false,
+            feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 7,
+            pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: false, pauseAuxPump2: true,
+            feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 8,
+            pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: false, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 9,
+            pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: false, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 1500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
     }
     
     init() {

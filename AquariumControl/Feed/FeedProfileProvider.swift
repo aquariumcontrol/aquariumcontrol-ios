@@ -28,10 +28,11 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 protocol FeedProfileProvider: Identifiable {
     var id: UUID { get }
-    var phases: [FeedProfilePhase] { get set }
+    var phases: [FeedProfilePhaseContainer] { get set }
     var profileName: String { get }
     var profileId: Int { get }
 }
