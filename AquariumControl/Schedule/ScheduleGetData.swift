@@ -170,11 +170,23 @@ class ScheduleMockData: ScheduleDataProvider {
     var scheduleHeating: ScheduleUiData
     
     init() {
-        let now = Date()
-        self.scheduleBalling = ScheduleUiData(scheduleType: .balling, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
-        self.scheduleRefill = ScheduleUiData(scheduleType: .refill, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: false)
-        self.scheduleVentilation = ScheduleUiData(scheduleType: .ventilation, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
-        self.scheduleHeating = ScheduleUiData(scheduleType: .heating, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(abbreviation: "UTC")!
+        let baseDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1))!
+        
+        let t8 = calendar.date(bySettingHour: 8, minute: 0, second: 0, of: baseDate)!
+        let t9 = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: baseDate)!
+        let t10 = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: baseDate)!
+        let t11 = calendar.date(bySettingHour: 11, minute: 0, second: 0, of: baseDate)!
+        let t20 = calendar.date(bySettingHour: 20, minute: 0, second: 0, of: baseDate)!
+        let t21 = calendar.date(bySettingHour: 21, minute: 0, second: 0, of: baseDate)!
+        let t22 = calendar.date(bySettingHour: 22, minute: 0, second: 0, of: baseDate)!
+        let t23 = calendar.date(bySettingHour: 23, minute: 0, second: 0, of: baseDate)!
+
+        self.scheduleBalling = ScheduleUiData(scheduleType: .balling, startTime: t8, stopTime: t20, isActive: true)
+        self.scheduleRefill = ScheduleUiData(scheduleType: .refill, startTime: t9, stopTime: t21, isActive: false)
+        self.scheduleVentilation = ScheduleUiData(scheduleType: .ventilation, startTime: t10, stopTime: t22, isActive: true)
+        self.scheduleHeating = ScheduleUiData(scheduleType: .heating, startTime: t11, stopTime: t23, isActive: true)
         self.scheduleData = [scheduleBalling, scheduleRefill, scheduleVentilation, scheduleHeating]
     }
     

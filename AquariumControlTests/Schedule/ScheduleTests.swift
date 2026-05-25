@@ -50,7 +50,7 @@ final class ScheduleTests: XCTestCase {
             record: recordMode
         )
     }
-    #imageLiteral(resourceName: "testScheduleViewSnapshots.iOS-dark-ScheduleView-standard.png")
+
     @MainActor
     func testScheduleItemViewSnapshots() throws {
         let snapshots: PreviewSnapshots<AquariumControl.ScheduleUiData> = ScheduleItem_Previews.snapshots
