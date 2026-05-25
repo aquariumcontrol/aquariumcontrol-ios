@@ -42,6 +42,7 @@ final class RefillTests: XCTestCase {
     func testRefillHistoryViewSnapshot() throws {
         assertThemeSnapshots(
             for: RefillHistory_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class RefillTests: XCTestCase {
     func testRefillViewSnapshot() throws {
         assertThemeSnapshots(
             for: Refill_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

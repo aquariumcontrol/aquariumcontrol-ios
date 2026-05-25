@@ -42,6 +42,7 @@ final class ServerProfileTests: XCTestCase {
     func testServerProfileSetupViewSnapshot() throws {
         assertThemeSnapshots(
             for: ServerProfileSetup_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class ServerProfileTests: XCTestCase {
     func testServerProfileSelectionMenuViewSnapshot() throws {
         assertThemeSnapshots(
             for: ServerProfileSelectionMenu_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -60,6 +62,7 @@ final class ServerProfileTests: XCTestCase {
     func testServerProfileEditViewSnapshot() throws {
         assertThemeSnapshots(
             for: ServerProfileEdit_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

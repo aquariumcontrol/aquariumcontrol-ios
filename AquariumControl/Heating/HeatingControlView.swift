@@ -28,8 +28,9 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
-struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where 
+struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
     ViewModel: HeatingControlDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {

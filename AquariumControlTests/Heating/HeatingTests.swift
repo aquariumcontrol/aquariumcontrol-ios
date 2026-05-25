@@ -42,6 +42,7 @@ final class HeatingTests: XCTestCase {
     func testHeatingStatsViewSnapshot() throws {
         assertThemeSnapshots(
             for: HeatingStats_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class HeatingTests: XCTestCase {
     func testHeatingControlViewSnapshot() throws {
         assertThemeSnapshots(
             for: HeatingControl_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -60,6 +62,7 @@ final class HeatingTests: XCTestCase {
     func testHeatingViewSnapshot() throws {
         assertThemeSnapshots(
             for: Heating_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

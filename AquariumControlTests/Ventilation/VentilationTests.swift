@@ -42,6 +42,7 @@ final class VentilationTests: XCTestCase {
     func testVentilationControlViewSnapshot() throws {
         assertThemeSnapshots(
             for: VentilationControl_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class VentilationTests: XCTestCase {
     func testVentilationViewSnapshot() throws {
         assertThemeSnapshots(
             for: Ventilation_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

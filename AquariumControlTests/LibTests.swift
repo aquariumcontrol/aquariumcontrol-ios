@@ -43,6 +43,7 @@ final class LibTests: XCTestCase {
     func testRangedValueSliderViewSnapshots() throws {
         assertThemeSnapshots(
             for: RangedValueSlider_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -52,6 +53,7 @@ final class LibTests: XCTestCase {
     func testRangedTimeSliderViewSnapshots() throws {
         assertThemeSnapshots(
             for: RangedTimeSlider_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -61,6 +63,7 @@ final class LibTests: XCTestCase {
     func testDecNumTextFieldViewSnapshots() throws {
         assertThemeSnapshots(
             for: DecNumTextField_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -70,6 +73,7 @@ final class LibTests: XCTestCase {
     func testSectionHeaderViewSnapshots() throws {
         assertThemeSnapshots(
             for: SectionHeader_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -79,6 +83,7 @@ final class LibTests: XCTestCase {
     func testCompactSignalRowSnapshots() throws {
         assertThemeSnapshots(
             for: CompactSignalRow_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

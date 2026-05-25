@@ -1,10 +1,3 @@
-//
-//  Schedule.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 22.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -27,8 +20,8 @@
  * SOFTWARE.
  */
 
-
 import SwiftUI
+import SharedAquariumControl
 
 struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: ScheduleDataProvider,
@@ -57,7 +50,6 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
     }
     
     var body: some View {
-        @Bindable var scheduleGetData = scheduleGetData
         NavigationStack {
             VStack(spacing: 15) {
                 Text("Time limitation for device actuation")
@@ -65,23 +57,22 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
                     .foregroundColor(.secondary)
                 
                 if scheduleGetData.scheduleData.isEmpty {
-                    Text("Loading or No Data...")
-                        .foregroundColor(.secondary)
+                    ProgressView("Loading...")
                         .padding()
                 } else {
                     ScrollView {
                         VStack(spacing: 20) {
                             // Balling
-                            ScheduleItemView(title: "Balling mineral dosing", data: $scheduleGetData.scheduleBalling)
+                            ScheduleItemView(title: "Balling mineral dosing", data: binding(for: \.scheduleBalling))
                             
                             // Refill
-                            ScheduleItemView(title: "Refill control", data: $scheduleGetData.scheduleRefill)
+                            ScheduleItemView(title: "Refill control", data: binding(for: \.scheduleRefill))
                             
                             // Ventilation
-                            ScheduleItemView(title: "Ventilation control", data: $scheduleGetData.scheduleVentilation)
+                            ScheduleItemView(title: "Ventilation control", data: binding(for: \.scheduleVentilation))
                             
                             // Heating
-                            ScheduleItemView(title: "Heating control", data: $scheduleGetData.scheduleHeating)
+                            ScheduleItemView(title: "Heating control", data: binding(for: \.scheduleHeating))
                         }
                         .padding()
                     }
@@ -124,16 +115,14 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
         isSaving = true
         Task {
             do {
-                try await ScheduleService.updateSchedule(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    balling: scheduleGetData.scheduleBalling,
-                    refill: scheduleGetData.scheduleRefill,
-                    ventilation: scheduleGetData.scheduleVentilation,
-                    heating: scheduleGetData.scheduleHeating
-                )
-                activeAlert = .success
-                // Refresh to confirm changes
-                await scheduleGetData.loadData()
+                // If the ViewModel is our new ScheduleGetData, use its save() method
+                if let concreteViewModel = scheduleGetData as? ScheduleGetData {
+                    try await concreteViewModel.save()
+                    activeAlert = .success
+                } else {
+                    // This fallback would be for mock/other providers if they don't implement save
+                    activeAlert = .error("Save not supported for this provider.")
+                }
             } catch {
                 activeAlert = .error(error.localizedDescription)
             }
@@ -142,9 +131,17 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
     }
 }
 
+extension ScheduleView {
+    // Helper to create a binding for the provider's properties
+    private func binding(for keyPath: ReferenceWritableKeyPath<ViewModel, ScheduleUiData>) -> Binding<ScheduleUiData> {
+        Binding(
+            get: { scheduleGetData[keyPath: keyPath] },
+            set: { scheduleGetData[keyPath: keyPath] = $0 }
+        )
+    }
+}
 
-
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -153,13 +150,18 @@ struct Schedule_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<ScheduleMockData> {
+    struct PreviewState {
+        var mockData: ScheduleMockData
+    }
+    
+    @MainActor
+    static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "ScheduleView - standard", state: ScheduleMockData())
+                .init(name: "ScheduleView - standard", state: PreviewState(mockData: ScheduleMockData()))
             ],
             configure: { state in
-                ScheduleView<ScheduleMockData, ServerProfileMockData>(scheduleGetData: state)
+                ScheduleView<ScheduleMockData, ServerProfileMockData>(scheduleGetData: state.mockData)
                     .environment(ServerProfileMockData())
             }
         )

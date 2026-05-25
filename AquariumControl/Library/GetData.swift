@@ -29,6 +29,7 @@
 
 import Foundation
 import Observation
+import SharedAquariumControl
 
 @Observable
 @MainActor
@@ -125,5 +126,36 @@ class GetData {
             print("GetData: Decoding error for \(subPage)?action=\(action ?? ""): \(error)")
             throw APIError.decodingError(error)
         }
+    }
+}
+
+@MainActor
+class DependencyInjection {
+    static let shared = DependencyInjection()
+    
+    let iosComponent: IosComponent
+    
+    private init() {
+        self.iosComponent = IosComponentFactoryKt.createIosComponent()
+    }
+    
+    var scheduleRepository: ScheduleRepository {
+        iosComponent.scheduleRepository
+    }
+    
+    var sessionManager: SessionManager {
+        iosComponent.sessionManager
+    }
+}
+
+@MainActor
+class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
+    let callback: (T) -> Void
+    init(callback: @escaping (T) -> Void) { self.callback = callback }
+    func emit(value: Any?, completionHandler: @escaping (Error?) -> Void) {
+        if let v = value as? T {
+            callback(v)
+        }
+        completionHandler(nil)
     }
 }

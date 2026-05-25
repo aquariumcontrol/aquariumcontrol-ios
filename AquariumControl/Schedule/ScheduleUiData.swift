@@ -1,0 +1,58 @@
+/*
+ * Copyright 2025 Uwe Martin
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+import Foundation
+import SharedAquariumControl
+
+struct ScheduleUiData: Identifiable, Equatable {
+    let id = UUID()
+    var scheduleType: SharedAquariumControl.ScheduleType
+    var startTime: Date
+    var stopTime: Date
+    var isActive: Bool
+
+    // Init for Mocks/Defaults
+    init(scheduleType: SharedAquariumControl.ScheduleType, startTime: Date, stopTime: Date, isActive: Bool) {
+        self.scheduleType = scheduleType
+        self.startTime = startTime
+        self.stopTime = stopTime
+        self.isActive = isActive
+    }
+    
+    static func unknown() -> ScheduleUiData {
+        return ScheduleUiData(
+            scheduleType: .balling,
+            startTime: referenceDate(hour: 0, minute: 0),
+            stopTime: referenceDate(hour: 23, minute: 59),
+            isActive: false
+        )
+    }
+
+    private static func referenceDate(hour: Int, minute: Int) -> Date {
+        var components = DateComponents()
+        components.hour = hour
+        components.minute = minute
+        components.second = 0
+        components.timeZone = TimeZone(abbreviation: "UTC")
+        return Calendar.current.date(from: components) ?? Date()
+    }
+}

@@ -31,12 +31,12 @@ import Foundation
 import Observation
 
 @MainActor
-protocol ScheduleDataProvider: AnyObject, Observable {
-    var scheduleData: [ScheduleData] { get }
-    var scheduleBalling: ScheduleData { get set }
-    var scheduleRefill: ScheduleData { get set }
-    var scheduleVentilation: ScheduleData { get set }
-    var scheduleHeating: ScheduleData { get set }
+protocol ScheduleDataProvider: AnyObject {
+    var scheduleData: [ScheduleUiData] { get }
+    var scheduleBalling: ScheduleUiData { get set }
+    var scheduleRefill: ScheduleUiData { get set }
+    var scheduleVentilation: ScheduleUiData { get set }
+    var scheduleHeating: ScheduleUiData { get set }
     
     func loadData() async
 }

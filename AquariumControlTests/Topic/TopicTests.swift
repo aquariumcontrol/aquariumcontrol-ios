@@ -42,6 +42,7 @@ final class TopicTests: XCTestCase {
     func testTopicMenuViewSnapshot() throws {
         assertThemeSnapshots(
             for: TopicMenu_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class TopicTests: XCTestCase {
     func testTopicDetailViewSnapshot() throws {
         assertThemeSnapshots(
             for: TopicDetail_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

@@ -1,10 +1,3 @@
-//
-//  ScheduleItemView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.12.25.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -14,9 +7,6 @@
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -29,11 +19,12 @@
 
 
 import SwiftUI
+import SharedAquariumControl
 
 // Helper View to reduce duplication
 struct ScheduleItemView: View {
     let title: String
-    @Binding var data: ScheduleData
+    @Binding var data: ScheduleUiData
     
     var body: some View {
         VStack {
@@ -53,7 +44,7 @@ struct ScheduleItemView: View {
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -62,9 +53,9 @@ struct ScheduleItem_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<ScheduleData> {
+    @MainActor static var snapshots: PreviewSnapshots<ScheduleUiData> {
         var calendar = Calendar(identifier: .gregorian)
-                calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
                 
         var components = DateComponents()
         components.year = 2025
@@ -73,7 +64,6 @@ struct ScheduleItem_Previews: PreviewProvider {
         
         let referenceDay = calendar.date(from: components) ?? Date()
         
-        // Define fixed start/stop times within that day
         let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: referenceDay) ?? referenceDay
         let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: referenceDay) ?? referenceDay
 
@@ -81,8 +71,8 @@ struct ScheduleItem_Previews: PreviewProvider {
             configurations: [
                 .init(
                     name: "ScheduleItem - Active",
-                    state: ScheduleData(
-                        scheduleType: ScheduleType.balling,
+                    state: ScheduleUiData(
+                        scheduleType: SharedAquariumControl.ScheduleType.balling,
                         startTime: fixedStartTime,
                         stopTime: fixedStopTime,
                         isActive: true
@@ -90,8 +80,8 @@ struct ScheduleItem_Previews: PreviewProvider {
                 ),
                 .init(
                     name: "ScheduleItem - Inactive",
-                    state: ScheduleData(
-                        scheduleType: ScheduleType.balling,
+                    state: ScheduleUiData(
+                        scheduleType: SharedAquariumControl.ScheduleType.balling,
                         startTime: fixedStartTime,
                         stopTime: fixedStopTime,
                         isActive: false
@@ -104,9 +94,13 @@ struct ScheduleItem_Previews: PreviewProvider {
         )
     }
     
-    // Internal wrapper to bridge the Snapshot state to a SwiftUI Binding
     struct PreviewWrapper: View {
-        @State var data: ScheduleData
+        @State var data: ScheduleUiData
+        
+        init(data: ScheduleUiData) {
+            _data = State(initialValue: data)
+        }
+
         var body: some View {
             ScheduleItemView(title: "Sample Limitation", data: $data)
         }

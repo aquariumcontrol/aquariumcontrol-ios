@@ -43,6 +43,7 @@ final class MainTests: XCTestCase {
     func testMainViewSnapshots() throws {
         assertThemeSnapshots(
             for: Main_Previews.snapshots,
+            platformName: "iOS",
             record: recordMode
         )
     }

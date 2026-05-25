@@ -37,7 +37,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     @State var actionTopicData = ActionTopicData()
     @State var setupTopicData = SetupTopicData()
     
-        @Environment(ViewModelServerProfileData.self) var serverProfileData
+    @Environment(ViewModelServerProfileData.self) var serverProfileData
     var summaryGetData: ViewModelSummaryGetData
     
     var body: some View {
@@ -105,7 +105,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
-                ScheduleView<ScheduleGetData, ViewModelServerProfileData>(scheduleGetData: ScheduleGetData(serverProfile: serverProfileData.serverProfileSelection))
+                ScheduleView<ScheduleGetData, ViewModelServerProfileData>(scheduleGetData: ScheduleGetData())
             }
             else {
                 VStack {

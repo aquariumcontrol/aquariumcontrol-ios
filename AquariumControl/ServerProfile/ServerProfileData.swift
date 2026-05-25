@@ -137,3 +137,89 @@ class ServerProfileData: ServerProfileDataProvider {
         }
     }
 }
+
+
+#if DEBUG
+@MainActor
+@Observable
+class ServerProfileMockData: ServerProfileDataProvider {
+    var serverProfileSelection: ServerProfile?
+    private var defaultServerProfileUUID: UUID?
+
+    // MARK: - Core Data Setup for Mocks
+    
+    /// Static model to avoid re-parsing during multiple initializations
+    private static let managedObjectModel: NSManagedObjectModel = {
+        let container = NSPersistentContainer(name: "ServerProfileModel")
+        return container.managedObjectModel
+    }()
+
+    /// Isolated in-memory container for this instance
+    @ObservationIgnored
+    let container: NSPersistentContainer
+
+    init() {
+        self.container = NSPersistentContainer(name: "ServerProfileModel", managedObjectModel: Self.managedObjectModel)
+        let description = NSPersistentStoreDescription()
+        description.type = NSInMemoryStoreType
+        description.shouldAddStoreAsynchronously = false
+        self.container.persistentStoreDescriptions = [description]
+        
+        self.container.loadPersistentStores { _, error in
+            if let error = error as NSError? {
+                fatalError("Unresolved error \(error), \(error.userInfo)")
+            }
+        }
+    }
+
+    var viewContext: NSManagedObjectContext {
+        return container.viewContext
+    }
+
+    // MARK: - Protocol Implementation
+
+    func isDefaultProfile(serverProfile: ServerProfile) -> Bool {
+        return serverProfile.id == defaultServerProfileUUID
+    }
+    
+    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
+        self.defaultServerProfileUUID = defaultServerProfileUUID
+    }
+
+    // MARK: - CRUD Operations (Mocked)
+
+    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
+        let newProfile = ServerProfile(context: viewContext)
+        newProfile.id = UUID()
+        newProfile.profileName = name
+        newProfile.serverAddress = address
+        newProfile.port = Int32(port) ?? 80
+        newProfile.userName = user
+        newProfile.passWord = pass
+        
+        if isDefault {
+            setDefaultServerProfileUUID(defaultServerProfileUUID: newProfile.id)
+            self.serverProfileSelection = newProfile
+        }
+    }
+
+    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
+        profile.profileName = name
+        profile.serverAddress = address
+        profile.port = Int32(port) ?? 80
+        profile.userName = user
+        profile.passWord = pass
+        
+        if isDefault {
+            setDefaultServerProfileUUID(defaultServerProfileUUID: profile.id)
+        }
+    }
+
+    func deleteProfile(_ profile: ServerProfile) {
+        if serverProfileSelection == profile {
+            serverProfileSelection = nil
+        }
+        viewContext.delete(profile)
+    }
+}
+#endif

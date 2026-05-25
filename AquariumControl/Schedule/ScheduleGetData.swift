@@ -28,57 +28,155 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
+import Combine
 
 @Observable
 @MainActor
 class ScheduleGetData: ScheduleDataProvider {
-    var scheduleData: [ScheduleData] = []
+    var scheduleData: [ScheduleUiData] = []
+    var scheduleBalling = ScheduleUiData.unknown()
+    var scheduleRefill = ScheduleUiData.unknown()
+    var scheduleVentilation = ScheduleUiData.unknown()
+    var scheduleHeating = ScheduleUiData.unknown()
     
-    // Individual properties for UI binding
-    var scheduleBalling: ScheduleData
-    var scheduleRefill: ScheduleData
-    var scheduleVentilation: ScheduleData
-    var scheduleHeating: ScheduleData
+    var isLoading = false
+    var errorMessage: String?
     
-    private let serverProfile: ServerProfile?
+    private let repository: ScheduleRepository
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
+    init(repository: ScheduleRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.scheduleRepository
         
-        // Initialize with default/unknown values
-        self.scheduleBalling = ScheduleData.unknown()
-        self.scheduleRefill = ScheduleData.unknown()
-        self.scheduleVentilation = ScheduleData.unknown()
-        self.scheduleHeating = ScheduleData.unknown()
+        // Start observing the scheduleFlow using our FlowCollector helper
+        self.repository.scheduleFlow.collect(
+            collector: FlowCollector<DataFetchResult<ScheduleEntries>> { [weak self] result in
+                self?.handleResult(result)
+            },
+            completionHandler: { _ in }
+        )
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-        
         do {
-            // Action: load_schedule
-            let fetchedData = try await GetData().decodedAsync(
-                [ScheduleData].self,
-                serverProfile: serverProfile,
-                action: "load_actuator_schedule"
-            )
-            
-            self.scheduleData = fetchedData
-            
-            // Map array to properties
-            for schedule in fetchedData {
-                switch schedule.scheduleType {
-                case .balling: self.scheduleBalling = schedule
-                case .refill: self.scheduleRefill = schedule
-                case .ventilation: self.scheduleVentilation = schedule
-                case .heating: self.scheduleHeating = schedule
-                case .unknown: break
-                }
-            }
-            
+            try await repository.triggerRefresh()
         } catch {
-            print("ScheduleGetData: Error loading data: \(error)")
+            self.errorMessage = error.localizedDescription
         }
     }
+    
+    func save() async throws {
+        let entries = ScheduleEntries(
+            ballingStartTime: scheduleBalling.startTime.toHoursFloat(),
+            ballingStopTime: scheduleBalling.stopTime.toHoursFloat(),
+            ballingLimitationActive: scheduleBalling.isActive,
+            ballingScheduleLoaded: true,
+            refillStartTime: scheduleRefill.startTime.toHoursFloat(),
+            refillStopTime: scheduleRefill.stopTime.toHoursFloat(),
+            refillLimitationActive: scheduleRefill.isActive,
+            refillScheduleLoaded: true,
+            ventilationStartTime: scheduleVentilation.startTime.toHoursFloat(),
+            ventilationStopTime: scheduleVentilation.stopTime.toHoursFloat(),
+            ventilationLimitationActive: scheduleVentilation.isActive,
+            ventilationScheduleLoaded: true,
+            heatingStartTime: scheduleHeating.startTime.toHoursFloat(),
+            heatingStopTime: scheduleHeating.stopTime.toHoursFloat(),
+            heatingLimitationActive: scheduleHeating.isActive,
+            heatingScheduleLoaded: true
+        )
+        
+        repository.updateLocalSchedule(newScheduleEntries: entries)
+        try await repository.updateSchedule()
+    }
+    
+    private func handleResult(_ result: DataFetchResult<ScheduleEntries>) {
+        if result is DataFetchResultLoading {
+            self.isLoading = true
+        } else if let success = result as? DataFetchResultSuccess<ScheduleEntries> {
+            self.isLoading = false
+            if let entries = success.data {
+                self.mapEntries(entries)
+            }
+        } else if let error = result as? DataFetchResultError {
+            self.isLoading = false
+            self.errorMessage = error.errorMessage
+        }
+    }
+    
+    private func mapEntries(_ entries: ScheduleEntries) {
+        self.scheduleBalling = ScheduleUiData(
+            scheduleType: .balling,
+            startTime: entries.ballingStartTime.toDate(),
+            stopTime: entries.ballingStopTime.toDate(),
+            isActive: entries.ballingLimitationActive
+        )
+        self.scheduleRefill = ScheduleUiData(
+            scheduleType: .refill,
+            startTime: entries.refillStartTime.toDate(),
+            stopTime: entries.refillStopTime.toDate(),
+            isActive: entries.refillLimitationActive
+        )
+        self.scheduleVentilation = ScheduleUiData(
+            scheduleType: .ventilation,
+            startTime: entries.ventilationStartTime.toDate(),
+            stopTime: entries.ventilationStopTime.toDate(),
+            isActive: entries.ventilationLimitationActive
+        )
+        self.scheduleHeating = ScheduleUiData(
+            scheduleType: .heating,
+            startTime: entries.heatingStartTime.toDate(),
+            stopTime: entries.heatingStopTime.toDate(),
+            isActive: entries.heatingLimitationActive
+        )
+        self.scheduleData = [scheduleBalling, scheduleRefill, scheduleVentilation, scheduleHeating]
+    }
 }
+
+private extension Float {
+    func toDate() -> Date {
+        let hours = Int(self)
+        let minutes = Int((self - Float(hours)) * 60)
+        var components = DateComponents()
+        components.hour = hours
+        components.minute = minutes
+        components.second = 0
+        components.timeZone = TimeZone(abbreviation: "UTC")
+        return Calendar.current.date(from: components) ?? Date()
+    }
+}
+
+private extension Date {
+    func toHoursFloat() -> Float {
+        let calendar = Calendar.current
+        let components = calendar.dateComponents(in: TimeZone(abbreviation: "UTC")!, from: self)
+        let hours = Float(components.hour ?? 0)
+        let minutes = Float(components.minute ?? 0)
+        return hours + (minutes / 60.0)
+    }
+}
+
+#if DEBUG
+@MainActor
+@Observable
+class ScheduleMockData: ScheduleDataProvider {
+    var scheduleData: [ScheduleUiData] = []
+    var scheduleBalling: ScheduleUiData
+    var scheduleRefill: ScheduleUiData
+    var scheduleVentilation: ScheduleUiData
+    var scheduleHeating: ScheduleUiData
+    
+    init() {
+        let now = Date()
+        self.scheduleBalling = ScheduleUiData(scheduleType: .balling, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
+        self.scheduleRefill = ScheduleUiData(scheduleType: .refill, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: false)
+        self.scheduleVentilation = ScheduleUiData(scheduleType: .ventilation, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
+        self.scheduleHeating = ScheduleUiData(scheduleType: .heating, startTime: now, stopTime: now.addingTimeInterval(3600), isActive: true)
+        self.scheduleData = [scheduleBalling, scheduleRefill, scheduleVentilation, scheduleHeating]
+    }
+    
+    func loadData() async {
+        // No-op for mock
+    }
+}
+#endif

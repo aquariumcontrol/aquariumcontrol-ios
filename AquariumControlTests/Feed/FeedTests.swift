@@ -42,6 +42,7 @@ final class FeedTests: XCTestCase {
     func testFeedProfileElementsPhaseSubSectionViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedProfileElementsPhaseSubSection_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class FeedTests: XCTestCase {
     func testFeedProfileModificationElementsViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedProfileModificationElements_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -60,6 +62,7 @@ final class FeedTests: XCTestCase {
     func testFeedScheduleRemoveEntryViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedScheduleRemoveEntry_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -69,6 +72,7 @@ final class FeedTests: XCTestCase {
     func testFeedProfileModificationViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedProfileModification_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -78,6 +82,7 @@ final class FeedTests: XCTestCase {
     func testFeedProfileChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedProfileChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -87,6 +92,7 @@ final class FeedTests: XCTestCase {
     func testFeedScheduleCreateNewEntryViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedScheduleCreateNewEntry_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -96,6 +102,7 @@ final class FeedTests: XCTestCase {
     func testFeedProfileCreateNewEntryViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedProfileCreateNew_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -105,6 +112,7 @@ final class FeedTests: XCTestCase {
     func testFeedViewSnapshot() throws {
         assertThemeSnapshots(
             for: Feed_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -114,6 +122,7 @@ final class FeedTests: XCTestCase {
     func testFeedHistoryViewSnapshot() throws {
         assertThemeSnapshots(
             for: FeedHistory_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

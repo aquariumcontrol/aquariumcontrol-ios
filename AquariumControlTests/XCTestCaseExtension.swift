@@ -58,11 +58,12 @@ extension XCTestCase {
     @MainActor
     func assertThemeSnapshots<T>(
         for snapshots: PreviewSnapshots<T>,
+        platformName: String,
         layout: SwiftUISnapshotLayout = .fixed(width: 800, height: 1200),
         record: Bool = false,
         file: StaticString = #file,
         testName: String = #function,
-        line: UInt = #line,
+        line: UInt = #line
     ) {
         // 1. Test in Light Mode
         snapshots.assertSnapshots(

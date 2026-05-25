@@ -42,6 +42,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesMainTankLevelChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriesMainTankLevelChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesTemperatureChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriesTemperatureChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -60,6 +62,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesActuatorChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriesActuatorChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -69,6 +72,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriespHChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriespHChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -78,6 +82,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesConductivityChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriesConductivityChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -87,6 +92,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesHumidityChartViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeriesHumidityChart_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -96,6 +102,7 @@ final class TimeDataSeriesTests: XCTestCase {
     func testTimeDataSeriesViewSnapshot() throws {
         assertThemeSnapshots(
             for: TimeDataSeries_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

@@ -27,10 +27,12 @@
  * SOFTWARE.
  */
 
+import PreviewSnapshots
 import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
 
 @testable import AquariumControl
 
@@ -40,8 +42,10 @@ final class ScheduleTests: XCTestCase {
 
     @MainActor
     func testScheduleViewSnapshots() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Schedule_Previews.PreviewState> = Schedule_Previews.snapshots
         assertThemeSnapshots(
-            for: Schedule_Previews.snapshots,
+            for: snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -49,8 +53,10 @@ final class ScheduleTests: XCTestCase {
 
     @MainActor
     func testScheduleItemViewSnapshots() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.ScheduleUiData> = ScheduleItem_Previews.snapshots
         assertThemeSnapshots(
-            for: ScheduleItem_Previews.snapshots,
+            for: snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

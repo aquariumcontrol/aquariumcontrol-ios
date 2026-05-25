@@ -42,6 +42,7 @@ final class InfoTests: XCTestCase {
     func testInfoViewSnapshot() throws {
         assertThemeSnapshots(
             for: Info_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

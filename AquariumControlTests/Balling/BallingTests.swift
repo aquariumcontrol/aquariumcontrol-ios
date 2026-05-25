@@ -42,6 +42,7 @@ final class BallingTests: XCTestCase {
     func testBallingAdjustDosingViewSnapshot() throws {
         assertThemeSnapshots(
             for: BallingAdjustDosing_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -51,6 +52,7 @@ final class BallingTests: XCTestCase {
     func testBallingHistoryViewSnapshot() throws {
         assertThemeSnapshots(
             for: BallingHistory_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
@@ -60,6 +62,7 @@ final class BallingTests: XCTestCase {
     func testBallingViewSnapshot() throws {
         assertThemeSnapshots(
             for: Balling_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )

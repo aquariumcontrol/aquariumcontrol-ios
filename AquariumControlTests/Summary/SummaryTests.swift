@@ -42,6 +42,7 @@ final class SummaryTests: XCTestCase {
     func testSummaryViewSnapshot() throws {
         assertThemeSnapshots(
             for: Summary_Previews.snapshots,
+            platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
         )
