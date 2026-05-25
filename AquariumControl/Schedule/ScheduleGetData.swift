@@ -91,14 +91,17 @@ class ScheduleGetData: ScheduleDataProvider {
     }
     
     private func handleResult(_ result: DataFetchResult<ScheduleEntries>) {
-        if result is DataFetchResultLoading {
+        let baseResult = result as AnyObject
+        
+        if baseResult is DataFetchResultLoading {
             self.isLoading = true
         } else if let success = result as? DataFetchResultSuccess<ScheduleEntries> {
             self.isLoading = false
             if let entries = success.data {
                 self.mapEntries(entries)
             }
-        } else if let error = result as? DataFetchResultError {
+        } else if baseResult is DataFetchResultError {
+            let error = baseResult
             self.isLoading = false
             self.errorMessage = error.errorMessage
         }
