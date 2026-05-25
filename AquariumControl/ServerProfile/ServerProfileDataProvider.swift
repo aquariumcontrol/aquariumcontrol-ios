@@ -30,7 +30,7 @@
 import Foundation
 import CoreData
 
-protocol ServerProfileDataProvider: AnyObject, Observable {
+ @MainActor protocol ServerProfileDataProvider: AnyObject, Observable {
     var serverProfileSelection: ServerProfile? { get set }
     
     // Core Data Management

@@ -29,6 +29,7 @@
 #if DEBUG
 import Foundation
 import Observation
+@testable import AquariumControl
 
 class FeedProfileMockData: FeedProfileProvider {
     let id = UUID()

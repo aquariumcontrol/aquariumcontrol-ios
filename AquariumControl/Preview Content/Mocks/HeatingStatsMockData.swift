@@ -28,6 +28,7 @@
  */
 #if DEBUG
 import Foundation
+@testable import AquariumControl
 
 class HeatingStatsMockData: HeatingStatsDataProtocol {
     var ambientTemperatureDailyStatsDataSeries = [DailyStatsDataPoint]()

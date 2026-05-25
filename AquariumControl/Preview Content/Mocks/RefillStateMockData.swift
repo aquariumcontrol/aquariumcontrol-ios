@@ -30,6 +30,7 @@
 #if DEBUG
 import Foundation
 import SharedAquariumControl
+@testable import AquariumControl
 
 @Observable
 @MainActor

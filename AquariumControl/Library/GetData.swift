@@ -149,7 +149,7 @@ class DependencyInjection {
 }
 
 @MainActor
-class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
+@preconcurrency class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
     let callback: (T) -> Void
     init(callback: @escaping (T) -> Void) { self.callback = callback }
     func emit(value: Any?, completionHandler: @escaping (Error?) -> Void) {
