@@ -136,7 +136,9 @@ class DependencyInjection {
     let iosComponent: IosComponent
     
     private init() {
+        print("DependencyInjection: Creating IosComponent")
         self.iosComponent = IosComponentFactoryKt.createIosComponent()
+        print("DependencyInjection: IosComponent created")
     }
     
     var scheduleRepository: ScheduleRepository {

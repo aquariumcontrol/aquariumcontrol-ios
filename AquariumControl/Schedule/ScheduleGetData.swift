@@ -47,18 +47,22 @@ class ScheduleGetData: ScheduleDataProvider {
     private let repository: ScheduleRepository
     
     init(repository: ScheduleRepository? = nil) {
+        print("ScheduleGetData: init")
         self.repository = repository ?? DependencyInjection.shared.scheduleRepository
         
         // Start observing the scheduleFlow using our FlowCollector helper
-        self.repository.scheduleFlow.collect(
-            collector: FlowCollector<DataFetchResult<ScheduleEntries>> { [weak self] result in
-                self?.handleResult(result)
-            },
-            completionHandler: { _ in }
-        )
+        Task {
+            self.repository.scheduleFlow.collect(
+                collector: FlowCollector<DataFetchResult<ScheduleEntries>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
+        print("ScheduleGetData: loadData")
         do {
             try await repository.triggerRefresh()
         } catch {
@@ -91,17 +95,17 @@ class ScheduleGetData: ScheduleDataProvider {
     }
     
     private func handleResult(_ result: DataFetchResult<ScheduleEntries>) {
-        let baseResult = result as AnyObject
-        
-        if baseResult is DataFetchResultLoading {
+        if result is DataFetchResultLoading {
+            print("ScheduleGetData: State is LOADING")
             self.isLoading = true
         } else if let success = result as? DataFetchResultSuccess<ScheduleEntries> {
+            print("ScheduleGetData: State is SUCCESS")
             self.isLoading = false
             if let entries = success.data {
                 self.mapEntries(entries)
             }
-        } else if baseResult is DataFetchResultError {
-            let error = baseResult
+        } else if let error = result as? DataFetchResultError {
+            print("ScheduleGetData: State is ERROR: \(error.errorMessage)")
             self.isLoading = false
             self.errorMessage = error.errorMessage
         }
@@ -191,6 +195,7 @@ class ScheduleMockData: ScheduleDataProvider {
     }
     
     func loadData() async {
+        print("ScheduleGetData: loadData")
         // No-op for mock
     }
 }

@@ -28,6 +28,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     ViewModelServerProfileData: ServerProfileDataProvider,
@@ -47,9 +48,6 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 
                 if (serverProfileData.serverProfileSelection != nil) {
                     SummaryView(overviewGetData: summaryGetData)
-                        .task(id: serverProfileData.serverProfileSelection?.id) {
-                        await summaryGetData.loadData()
-                    }
                 }
                 
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
@@ -115,6 +113,28 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
         }
         .environment(topicNavigationModel)
+        .task(id: serverProfileData.serverProfileSelection?.id) {
+            syncSelection()
+        }
+    }
+
+    private func syncSelection() {
+        guard let selection = serverProfileData.serverProfileSelection else { 
+            print("MainView: syncSelection - No selection to sync")
+            return 
+        }
+        print("MainView: syncSelection - Profile: \(selection.profileName ?? "nil") Address: \(selection.serverAddress ?? "nil")")
+        let controllerProfile = SharedAquariumControl.ControllerProfile(
+            id: 0,
+            name: selection.profileName ?? "",
+            address: selection.serverAddress ?? "",
+            port: Int32(selection.port),
+            user: selection.userName ?? "",
+            password: selection.passWord ?? ""
+        )
+        print("MainView: syncSelection - Updating SessionManager with \(controllerProfile.address):\(controllerProfile.port)")
+        DependencyInjection.shared.sessionManager.updateSelectedControllerProfile(controllerProfile: controllerProfile)
+        print("MainView: syncSelection - SessionManager update called")
     }
 }
 
