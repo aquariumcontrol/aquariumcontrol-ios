@@ -269,26 +269,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		C6D749B02FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				BallingDosingMockData.swift,
-				BallingHistoryMockData.swift,
-				FeedHistoryMockData.swift,
-				FeedProfileMockData.swift,
-				FeedProfilesMockData.swift,
-				FeedScheduleEntriesMockData.swift,
-				HeatingControlMockData.swift,
-				HeatingDailyStatsMockData.swift,
-				HeatingStatsMockData.swift,
-				RefillHistoryMockData.swift,
-				RefillStateMockData.swift,
-				SummaryMockData.swift,
-				TimeDataSeriesMockData.swift,
-				VentilationControlMockData.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
 		C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -309,106 +289,22 @@
 			);
 			target = C61113852AF6C7670044F95A /* AquariumControlTests */;
 		};
-		C6D749CC2FC43C8C003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				TimeDataSeriesTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749CD2FC43E2F003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				TopicTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749CE2FC43E48003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				MainTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749CF2FC43E50003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				InfoTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D02FC43E58003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				ServerProfileTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D12FC43E5E003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				FeedTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D22FC43E69003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				ScheduleTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D32FC43E6D003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				VentilationTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D42FC43E72003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				HeatingTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D52FC43E78003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				BallingTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D62FC43E80003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				SummaryTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
-		C6D749D72FC43E87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				RefillTests.swift,
-			);
-			target = C6742F6F2A4885C1002D8688 /* AquariumControl */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C654D5332FAD1A3700303078 /* Balling */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D52FC43E78003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Balling; sourceTree = "<group>"; };
-		C654D5342FAD1A4100303078 /* Heating */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D42FC43E72003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Heating; sourceTree = "<group>"; };
-		C654D5352FAD1A4900303078 /* Ventilation */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D32FC43E6D003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Ventilation; sourceTree = "<group>"; };
-		C654D5362FAD1A5400303078 /* Refill */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D72FC43E87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Refill; sourceTree = "<group>"; };
-		C654D5382FAD1A6000303078 /* Summary */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D62FC43E80003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Summary; sourceTree = "<group>"; };
-		C654D5392FAD1A8C00303078 /* TimeData */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749CC2FC43C8C003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = TimeData; sourceTree = "<group>"; };
-		C654D53A2FAD1AAE00303078 /* Schedule */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D22FC43E69003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Schedule; sourceTree = "<group>"; };
-		C654D53B2FAD1ADB00303078 /* Feed */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D12FC43E5E003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Feed; sourceTree = "<group>"; };
-		C654D53C2FAD1AE800303078 /* ServerProfile */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749D02FC43E58003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ServerProfile; sourceTree = "<group>"; };
-		C654D53D2FAD1B1F00303078 /* Info */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749CF2FC43E50003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Info; sourceTree = "<group>"; };
-		C654D53E2FAD1B2A00303078 /* Main */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749CE2FC43E48003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Main; sourceTree = "<group>"; };
-		C654D53F2FAD1B4D00303078 /* Topic */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749CD2FC43E2F003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Topic; sourceTree = "<group>"; };
-		C654D5542FAD1E5700303078 /* Mocks */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749B02FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Mocks; sourceTree = "<group>"; };
+		C654D5332FAD1A3700303078 /* Balling */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Balling; sourceTree = "<group>"; };
+		C654D5342FAD1A4100303078 /* Heating */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Heating; sourceTree = "<group>"; };
+		C654D5352FAD1A4900303078 /* Ventilation */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Ventilation; sourceTree = "<group>"; };
+		C654D5362FAD1A5400303078 /* Refill */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Refill; sourceTree = "<group>"; };
+		C654D5382FAD1A6000303078 /* Summary */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Summary; sourceTree = "<group>"; };
+		C654D5392FAD1A8C00303078 /* TimeData */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = TimeData; sourceTree = "<group>"; };
+		C654D53A2FAD1AAE00303078 /* Schedule */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Schedule; sourceTree = "<group>"; };
+		C654D53B2FAD1ADB00303078 /* Feed */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Feed; sourceTree = "<group>"; };
+		C654D53C2FAD1AE800303078 /* ServerProfile */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = ServerProfile; sourceTree = "<group>"; };
+		C654D53D2FAD1B1F00303078 /* Info */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Info; sourceTree = "<group>"; };
+		C654D53E2FAD1B2A00303078 /* Main */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Main; sourceTree = "<group>"; };
+		C654D53F2FAD1B4D00303078 /* Topic */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( ); explicitFileTypes = {}; explicitFolders = (); path = Topic; sourceTree = "<group>"; };
+		C654D5542FAD1E5700303078 /* Mocks */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Mocks; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -427,7 +323,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				F7C02CAA022D86C59DF30CC4 /* SharedAquariumControl.framework in Frameworks */,
-				C6D749D92FC43F1B003EDC25 /* PreviewSnapshotsTesting in Frameworks */,
 				C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -824,24 +719,13 @@
 			);
 			dependencies = (
 			);
+			
 			fileSystemSynchronizedGroups = (
-				C654D5332FAD1A3700303078 /* Balling */,
-				C654D5342FAD1A4100303078 /* Heating */,
-				C654D5352FAD1A4900303078 /* Ventilation */,
-				C654D5362FAD1A5400303078 /* Refill */,
-				C654D5382FAD1A6000303078 /* Summary */,
-				C654D5392FAD1A8C00303078 /* TimeData */,
-				C654D53A2FAD1AAE00303078 /* Schedule */,
-				C654D53B2FAD1ADB00303078 /* Feed */,
-				C654D53C2FAD1AE800303078 /* ServerProfile */,
-				C654D53D2FAD1B1F00303078 /* Info */,
-				C654D53E2FAD1B2A00303078 /* Main */,
-				C654D53F2FAD1B4D00303078 /* Topic */,
+				C654D5542FAD1E5700303078 /* Mocks */,
 			);
 			name = AquariumControl;
 			packageProductDependencies = (
 				C6CF65A12EFEB281000D6A0D /* PreviewSnapshots */,
-				C6D749D82FC43F1B003EDC25 /* PreviewSnapshotsTesting */,
 			);
 			productName = AquariumControl;
 			productReference = C6742F702A4885C1002D8688 /* AquariumControl.app */;
