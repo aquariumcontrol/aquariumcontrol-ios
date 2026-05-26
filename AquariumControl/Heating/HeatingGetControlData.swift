@@ -34,29 +34,18 @@ import Observation
 @Observable
 @MainActor
 class HeatingGetControlData: HeatingControlDataProvider {
-    // Store the list directly (wrapped in UI model if needed, but here we just need the setvals)
+    // MARK: - Protocol Conformance
+    var heatingSwitchOnTemperature: Double = 23.5 {
+        didSet { syncToRepository() }
+    }
+    var heatingSwitchOffTemperature: Double = 27.5 {
+        didSet { syncToRepository() }
+    }
+    
     var heatingControlData: [HeatingControlData] = []
     
-    // Computed properties mapped to the first element (or defaults)
-    var heatingSwitchOnTemperature: Double {
-        get { heatingControlData.first?.heatingSetVals.heatingSwitchOnTemp ?? 23.5 }
-        set {
-            if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSetVals.heatingSwitchOnTemp = newValue
-            }
-        }
-    }
-    
-    var heatingSwitchOffTemperature: Double {
-        get { heatingControlData.first?.heatingSetVals.heatingSwitchOffTemp ?? 27.5 }
-        set {
-            if !heatingControlData.isEmpty {
-                heatingControlData[0].heatingSetVals.heatingSwitchOffTemp = newValue
-            }
-        }
-    }
-
     private let repository: HeatingSetValsRepository
+    private var isUpdatingFromFlow = false
 
     init(repository: HeatingSetValsRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.heatingSetValsRepository
@@ -80,34 +69,45 @@ class HeatingGetControlData: HeatingControlDataProvider {
     }
     
     func save() async throws {
-        if let setVals = heatingControlData.first?.heatingSetVals {
-            repository.updateLocalValues(heatingSetVals: setVals)
-            try await repository.updateValues()
-        }
+        // Current values are already synced to repository's local state via syncToRepository()
+        try await repository.updateValues()
     }
     
     private func handleResult(_ result: DataFetchResult<HeatingSetVals>) {
         if let success = result as? DataFetchResultSuccess<HeatingSetVals> {
             if let data = success.data {
+                self.isUpdatingFromFlow = true
+                self.heatingSwitchOnTemperature = data.heatingSwitchOnTemp
+                self.heatingSwitchOffTemperature = data.heatingSwitchOffTemp
                 self.heatingControlData = [HeatingControlData(
                     heatingSwitchOnTemperature: data.heatingSwitchOnTemp,
                     heatingSwitchOffTemperature: data.heatingSwitchOffTemp
                 )]
+                self.isUpdatingFromFlow = false
             }
         }
     }
+    
+    private func syncToRepository() {
+        guard !isUpdatingFromFlow else { return }
+        
+        let newSetVals = HeatingSetVals(
+            heatingSwitchOnTemp: heatingSwitchOnTemperature,
+            heatingSwitchOffTemp: heatingSwitchOffTemperature
+        )
+        repository.updateLocalValues(heatingSetVals: newSetVals)
+    }
 }
 
-
 #if DEBUG
+@MainActor
+@Observable
 class HeatingControlMockData: HeatingControlDataProvider {
-    // MARK: - Protocol Conformance
     var heatingSwitchOnTemperature: Double = 24.0
     var heatingSwitchOffTemperature: Double = 25.5
     var heatingControlData: [HeatingControlData] = []
     
     init() {
-        // Initialize with default mock content for Previews
         let initialData = HeatingControlData(
             heatingSwitchOnTemperature: heatingSwitchOnTemperature,
             heatingSwitchOffTemperature: heatingSwitchOffTemperature
@@ -115,12 +115,8 @@ class HeatingControlMockData: HeatingControlDataProvider {
         self.heatingControlData = [initialData]
     }
     
-    /// Simulates the async loading of data from the API
     func loadData() async {
-        // Mocking a slight delay to simulate network activity
-        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
-        
-        // Ensure data is populated if it was cleared
+        try? await Task.sleep(nanoseconds: 500_000_000)
         if heatingControlData.isEmpty {
             let mockEntry = HeatingControlData(
                 heatingSwitchOnTemperature: heatingSwitchOnTemperature,
@@ -130,6 +126,8 @@ class HeatingControlMockData: HeatingControlDataProvider {
         }
     }
 
-    func save() async throws { try? await Task.sleep(nanoseconds: 100_000_000) }
+    func save() async throws { 
+        try? await Task.sleep(nanoseconds: 100_000_000) 
+    }
 }
 #endif
