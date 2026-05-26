@@ -28,6 +28,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 import Charts
 
 struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
@@ -179,7 +180,7 @@ struct HeatingStats_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<HeatingStatsMockData> {
+    @MainActor static var snapshots: PreviewSnapshots<HeatingStatsMockData> {
         PreviewSnapshots(
             configurations: [
                 .init(name: "HeatingStatsView", state: HeatingStatsMockData())

@@ -141,13 +141,20 @@ class DependencyInjection {
         print("DependencyInjection: IosComponent created")
     }
     
-    var scheduleRepository: ScheduleRepository {
-        iosComponent.scheduleRepository
-    }
-    
-    var sessionManager: SessionManager {
-        iosComponent.sessionManager
-    }
+    var sessionManager: SessionManager { iosComponent.sessionManager }
+    var summaryRepository: SummaryRepository { iosComponent.summaryRepository }
+    var refillRepository: RefillRepository { iosComponent.refillRepository }
+    var refillHistoryRepository: RefillHistoryRepository { iosComponent.refillHistoryRepository }
+    var ballingProfilesRepository: BallingProfilesRepository { iosComponent.ballingProfilesRepository }
+    var ballingHistoryRepository: BallingHistoryRepository { iosComponent.ballingHistoryRepository }
+    var feedProfilesRepository: FeedProfilesRepository { iosComponent.feedProfilesRepository }
+    var feedScheduleRepository: FeedScheduleRepository { iosComponent.feedScheduleRepository }
+    var feedHistoryRepository: FeedHistoryRepository { iosComponent.feedHistoryRepository }
+    var heatingSetValsRepository: HeatingSetValsRepository { iosComponent.heatingSetValsRepository }
+    var heatingStatsRepository: HeatingStatsRepository { iosComponent.heatingStatsRepository }
+    var scheduleRepository: ScheduleRepository { iosComponent.scheduleRepository }
+    var timeDataRepository: TimeDataRepository { iosComponent.timeDataRepository }
+    var ventilationSetValsRepository: VentilationSetValsRepository { iosComponent.ventilationSetValsRepository }
 }
 
 @MainActor

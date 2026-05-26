@@ -37,4 +37,5 @@ protocol HeatingControlDataProvider: Observable, AnyObject {
     var heatingControlData: [HeatingControlData] { get }
     
     func loadData() async
+    func save() async throws
 }

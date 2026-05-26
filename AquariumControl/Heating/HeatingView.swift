@@ -28,6 +28,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats, ViewModelServerProfileData>: View
     where ViewModelHeatingControl: HeatingControlDataProvider,
@@ -77,7 +78,7 @@ struct Heating_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<HeatingPreviewState> {
+    @MainActor static var snapshots: PreviewSnapshots<HeatingPreviewState> {
         PreviewSnapshots(
             configurations: [
                 .init(name: "HeatingView - standard", state: HeatingPreviewState()),

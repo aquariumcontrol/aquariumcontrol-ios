@@ -98,8 +98,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingView<HeatingGetControlData, HeatingGetDailyStatsData, ViewModelServerProfileData>(
-                    heatingGetControlData: HeatingGetControlData(serverProfile: serverProfileData.serverProfileSelection),
-                    heatingGetDailyStatsData: HeatingGetDailyStatsData(serverProfile: serverProfileData.serverProfileSelection)
+                    heatingGetControlData: HeatingGetControlData(),
+                    heatingGetDailyStatsData: HeatingGetDailyStatsData()
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {

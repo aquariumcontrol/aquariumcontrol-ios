@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class HeatingTests: XCTestCase {
     
     @MainActor
     func testHeatingStatsViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.HeatingStatsMockData> = HeatingStats_Previews.snapshots
         assertThemeSnapshots(
-            for: HeatingStats_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class HeatingTests: XCTestCase {
     
     @MainActor
     func testHeatingControlViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.HeatingControl_Previews.PreviewState> = HeatingControl_Previews.snapshots
         assertThemeSnapshots(
-            for: HeatingControl_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -60,8 +64,9 @@ final class HeatingTests: XCTestCase {
 
     @MainActor
     func testHeatingViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Heating_Previews.HeatingPreviewState> = Heating_Previews.snapshots
         assertThemeSnapshots(
-            for: Heating_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

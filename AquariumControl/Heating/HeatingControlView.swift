@@ -1,10 +1,3 @@
-//
-//  HeatingControlView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 30.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -56,25 +49,24 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
     }
     
     var body: some View {
-        @Bindable
-        var heatingGetControlData = heatingGetControlData
+        @Bindable var provider = heatingGetControlData
 
         VStack(spacing: 20) {
             Text("Heating control")
                 .font(.headline)
             
-            if heatingGetControlData.heatingControlData.isEmpty {
+            if provider.heatingControlData.isEmpty {
                 Text("Error: Could not retrieve set values.")
                     .foregroundColor(.secondary)
             } else {
                 VStack(spacing: 5) {
-                    Text("Switch off temperature = \(heatingGetControlData.heatingSwitchOffTemperature, specifier: "%.1f")°C")
-                    Text("Switch on temperature = \(heatingGetControlData.heatingSwitchOnTemperature, specifier: "%.1f")°C")
+                    Text("Switch off temperature = \(provider.heatingSwitchOffTemperature, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(provider.heatingSwitchOnTemperature, specifier: "%.1f")°C")
                 }
                 
                 RangedValueSliderView(
-                    sliderLowVal: $heatingGetControlData.heatingSwitchOnTemperature,
-                    sliderHighVal: $heatingGetControlData.heatingSwitchOffTemperature,
+                    sliderLowVal: $provider.heatingSwitchOnTemperature,
+                    sliderHighVal: $provider.heatingSwitchOffTemperature,
                     sliderMinVal: sliderMinVal,
                     sliderMaxVal: sliderMaxVal
                 )
@@ -91,10 +83,10 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(isSaving || heatingGetControlData.heatingControlData.isEmpty)
+            .disabled(isSaving || provider.heatingControlData.isEmpty)
         }
         .padding()
-        .border(.secondary) // Changed from .primary for a softer look
+        .border(.secondary) 
         .alert(item: $activeAlert) { alert in
             switch alert {
             case .success:
@@ -109,16 +101,8 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
         isSaving = true
         Task {
             do {
-                try await HeatingControlService.updateHeatingParameters(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    switchOnTemp: heatingGetControlData.heatingSwitchOnTemperature,
-                    switchOffTemp: heatingGetControlData.heatingSwitchOffTemperature
-                )
+                try await heatingGetControlData.save()
                 activeAlert = .success
-                
-                // Optionally refresh data to confirm
-                await heatingGetControlData.loadData()
-                
             } catch {
                 activeAlert = .error(error.localizedDescription)
             }
@@ -127,7 +111,7 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -136,13 +120,18 @@ struct HeatingControl_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<HeatingControlMockData> {
+    @MainActor
+    struct PreviewState {
+        var mockData = HeatingControlMockData()
+    }
+    
+    @MainActor static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "HeatingControlView - standard", state: HeatingControlMockData())
+                .init(name: "HeatingControlView - standard", state: PreviewState())
             ],
             configure: { state in
-                HeatingControlView<HeatingControlMockData, ServerProfileMockData>(heatingGetControlData: state)
+                HeatingControlView<HeatingControlMockData, ServerProfileMockData>(heatingGetControlData: state.mockData)
                     .environment(ServerProfileMockData())
             }
         )

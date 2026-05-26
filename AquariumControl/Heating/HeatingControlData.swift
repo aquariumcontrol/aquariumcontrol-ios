@@ -1,10 +1,3 @@
-//
-//  HeatingControlData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,44 +23,14 @@
 import Foundation
 import SharedAquariumControl
 
-struct HeatingControlData: Codable {
+struct HeatingControlData {
     var heatingSetVals: HeatingSetVals
     
-    // Map JSON keys (camelCase from api.php) to Swift properties
-    enum CodingKeys: String, CodingKey {
-        case heatingSwitchOffTemp
-        case heatingSwitchOnTemp
-    }
-    
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: HeatingApiParameter.self)
-        
-        // Helper to safely decode Double or String -> Double
-        func decodeDouble(forKey key: HeatingApiParameter) -> Double {
-            if let val = try? container.decode(Double.self, forKey: key) { return val }
-            if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
-            return 0.0
-        }
-        self.heatingSetVals = HeatingSetVals(
-            heatingSwitchOnTemp: decodeDouble(forKey: .heatingSwitchOnTemperature),
-            heatingSwitchOffTemp: decodeDouble(forKey: .heatingSwitchOffTemperature)
-        )
-    }
-    
-    // Init for Mocks/Preview
+    // Init for Mocks/Preview/Mapping
     init(heatingSwitchOnTemperature: Double, heatingSwitchOffTemperature: Double) {
         self.heatingSetVals = HeatingSetVals(
             heatingSwitchOnTemp: heatingSwitchOnTemperature,
             heatingSwitchOffTemp: heatingSwitchOffTemperature
         )
-    }
-    
-    // Custom encoder to extract values from the KMP profile back into JSON
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(heatingSetVals.heatingSwitchOnTemp, forKey: .heatingSwitchOnTemp)
-        try container.encode(heatingSetVals.heatingSwitchOffTemp, forKey: .heatingSwitchOffTemp)
     }
 }

@@ -28,52 +28,125 @@
  */
 
 import Foundation
+import SharedAquariumControl
+import Observation
 
 @Observable
 @MainActor
 class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
     var heatingStatsData: HeatingStatsData
     
-    private let serverProfile: ServerProfile?
+    private let repository: HeatingStatsRepository
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
-        self.heatingStatsData = HeatingStatsData() // Start with empty data
+    init(repository: HeatingStatsRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.heatingStatsRepository
+        self.heatingStatsData = HeatingStatsData()
+        
+        Task {
+            self.repository.heatingStatsFlow.collect(
+                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-        
         do {
-            // 1. Fetch raw data from API
-            // Action: load_heating_stats
-            let rawData = try await GetData().decodedAsync(
-                [HeatingDailyStatsData].self,
-                serverProfile: serverProfile,
-                action: "load_heating_stats"
-            )
-            
-            // 2. Map raw data to Chart Series
-            var ambientSeries = [DailyStatsDataPoint]()
-            var waterSeries = [DailyStatsDataPoint]()
-            var energySeries = [DailyStatsDataPoint]()
-            
-            for item in rawData {
-                ambientSeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.ambientTempAverage))
-                waterSeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.waterTempAverage))
-                energySeries.append(DailyStatsDataPoint(date: item.date, dailyStatsValue: item.energy))
-            }
-            
-            // 3. Update the published object
-            // This triggers the view update
-            self.heatingStatsData = HeatingStatsData(
-                ambientTemperatureDailyStatsDataSeries: ambientSeries,
-                waterTemperatureDailyStatsDataSeries: waterSeries,
-                energyDailyStatsDataSeries: energySeries
-            )
-            
+            try await repository.triggerRefresh()
         } catch {
-            print("HeatingGetDailyStatsData: Error loading stats: \(error)")
+            print("HeatingGetDailyStatsData: Error: \(error)")
         }
     }
+    
+    private func handleResult(_ result: DataFetchResult<NSArray>) {
+        if let success = result as? DataFetchResultSuccess<NSArray> {
+            if let items = success.data as? [HeatingStatsEntry] {
+                self.mapEntries(items)
+            }
+        }
+    }
+    
+    private func mapEntries(_ items: [HeatingStatsEntry]) {
+        var ambientSeries = [DailyStatsDataPoint]()
+        var waterSeries = [DailyStatsDataPoint]()
+        var energySeries = [DailyStatsDataPoint]()
+        
+        for item in items {
+            let date = Date(timeIntervalSince1970: Double(item.timestamp) / 1000.0)
+            ambientSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.ambientTemperatureAverage))
+            waterSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.waterTemperatureAverage))
+            energySeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.energy))
+        }
+        
+        self.heatingStatsData = HeatingStatsData(
+            ambientTemperatureDailyStatsDataSeries: ambientSeries,
+            waterTemperatureDailyStatsDataSeries: waterSeries,
+            energyDailyStatsDataSeries: energySeries
+        )
+    }
 }
+
+
+#if DEBUG
+class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
+    // Conformance to HeatingDailyStatsDataProvider
+    var heatingStatsData: HeatingStatsData //
+    
+    init() {
+        // Initialize with empty data container first
+        self.heatingStatsData = HeatingStatsData()
+        
+        // Populate mock data for previews
+        self.generateMockData()
+    }
+    
+    /// Conformance to HeatingDailyStatsDataProvider protocol
+    func loadData() async {
+        // Mocking a slight delay to simulate network latency
+        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+        generateMockData()
+    }
+    
+    private func generateMockData() {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        
+        // Safely parse mock dates
+        let day1 = dateFormatter.date(from: "2023-10-01") ?? Date()
+        let day2 = dateFormatter.date(from: "2023-10-02") ?? Date()
+        let day3 = dateFormatter.date(from: "2023-10-03") ?? Date()
+        let day4 = dateFormatter.date(from: "2023-10-04") ?? Date()
+        
+        // Create Data Points directly using the refactored model
+        let ambientSeries = [
+            DailyStatsDataPoint(date: day1, dailyStatsValue: 24.0),
+            DailyStatsDataPoint(date: day2, dailyStatsValue: 24.5),
+            DailyStatsDataPoint(date: day3, dailyStatsValue: 24.2),
+            DailyStatsDataPoint(date: day4, dailyStatsValue: 24.4)
+        ]
+        
+        let waterSeries = [
+            DailyStatsDataPoint(date: day1, dailyStatsValue: 26.0),
+            DailyStatsDataPoint(date: day2, dailyStatsValue: 25.1),
+            DailyStatsDataPoint(date: day3, dailyStatsValue: 25.3),
+            DailyStatsDataPoint(date: day4, dailyStatsValue: 25.0)
+        ]
+        
+        let energySeries = [
+            DailyStatsDataPoint(date: day1, dailyStatsValue: 1.0),
+            DailyStatsDataPoint(date: day2, dailyStatsValue: 0.9),
+            DailyStatsDataPoint(date: day3, dailyStatsValue: 1.2),
+            DailyStatsDataPoint(date: day4, dailyStatsValue: 0.0)
+        ]
+        
+        // Update the published object to trigger view refresh
+        self.heatingStatsData = HeatingStatsData(
+            ambientTemperatureDailyStatsDataSeries: ambientSeries,
+            waterTemperatureDailyStatsDataSeries: waterSeries,
+            energyDailyStatsDataSeries: energySeries
+        )
+    }
+}
+#endif
