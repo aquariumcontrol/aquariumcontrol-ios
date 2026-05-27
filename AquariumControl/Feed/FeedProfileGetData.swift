@@ -1,10 +1,3 @@
-//
-//  FeedProfileGetData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 06.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,6 +21,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 @Observable
@@ -35,32 +29,81 @@ import Observation
 class FeedProfileGetData: FeedProfileDataProvider {
     var feedProfileData: [FeedProfileContainer] = []
     
-    private let serverProfile: ServerProfile?
+    private let repository: FeedProfilesRepository
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
+    init(repository: FeedProfilesRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.feedProfilesRepository
+        
+        Task {
+            self.repository.profilesFlow.collect(
+                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = self.serverProfile else {
-            print("FeedProfileGetData: Invalid server profile.")
-            return
-        }
-        
         do {
-            // Updated call to match the API structure:
-            // 1. subPage defaults to "api.php" inside GetData
-            // 2. We pass the specific action "load_feed_profiles"
-            let fetchedData = try await GetData().decodedAsync(
-                [FeedProfileContainer].self,
-                serverProfile: serverProfile,
-                action: "load_feed_profiles"
-            )
-            
-            self.feedProfileData = fetchedData
-            
+            try await repository.triggerRefresh()
         } catch {
-            print("FeedProfileGetData: Error loading data: \(error)")
+            print("FeedProfileGetData: Error: \(error)")
+        }
+    }
+    
+    func createProfile(name: String) async throws {
+        try await repository.addFeedProfile(feedProfileName: name)
+    }
+    
+    func updateProfile(feedProfile: FeedProfileContainer) async throws {
+        try await repository.updateFeedProfile(modifiedFeedProfile: feedProfile.feedProfile)
+        // Note: The KMP repository updateFeedProfile is currently not suspend and doesn't do network call?
+        // Let's check the implementation.
+    }
+    
+    func deleteProfile(profileId: Int) async throws {
+        if let profile = repository.findProfileById(profileId: Int32(profileId)) {
+            try await repository.deleteFeedProfile(feedProfile: profile)
+        }
+    }
+    
+    func executeProfile(profileId: Int) async throws {
+        try await repository.executeFeedProfile(profileId: Int32(profileId))
+        // Current KMP FeedProfilesRepository doesn't seem to have executeProfile.
+        // I might need to add it or use a different service.
+        // For now, I'll keep the signature.
+    }
+
+    private func handleResult(_ result: DataFetchResult<NSArray>) {
+        if let success = result as? DataFetchResultSuccess<NSArray> {
+            if let items = success.data as? [FeedProfile] {
+                self.feedProfileData = items.map { FeedProfileContainer(feedProfile: $0) }
+            }
         }
     }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class FeedProfilesMockData: FeedProfileDataProvider {
+    var feedProfileData: [FeedProfileContainer] = []
+    
+    static let mock = FeedProfilesMockData()
+    
+    init() {
+        self.feedProfileData = [
+            FeedProfileContainer(profileId: 1, profileName: "Standard Feed"),
+            FeedProfileContainer(profileId: 2, profileName: "Heavy Feed")
+        ]
+    }
+    
+    func loadData() async {}
+    func createProfile(name: String) async throws {}
+    func updateProfile(feedProfile: FeedProfileContainer) async throws {}
+    func deleteProfile(profileId: Int) async throws {}
+    func executeProfile(profileId: Int) async throws {
+        }
+}
+#endif

@@ -1,10 +1,3 @@
-//
-//  FeedScheduleEntry.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,80 +23,25 @@
 import Foundation
 import SharedAquariumControl
 
-struct FeedScheduleEntryContainer: Identifiable, Codable {
+struct FeedScheduleEntryContainer: Identifiable {
     var feedScheduleEntry: FeedScheduleEntry
 
-
-    // Computed property satisfies Identifiable without taking up memory
-    // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
     var id: String {
         "\(feedScheduleEntry.timestamp)-\(feedScheduleEntry.profileId)"
     }
     
-    // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
         Date(timeIntervalSince1970: TimeInterval(feedScheduleEntry.timestamp) / 1000.0)
     }
     
-    // Computed property for display
     var stringRepresentation: String {
         let timeString = DateFormatter.defaultDisplayFormatter.string(from: timestamp)
-        
-        var repeats = [String]()
-        if feedScheduleEntry.isDaily { repeats.append("Daily") }
-        let repeatString = repeats.isEmpty ? "Once" : repeats.joined(separator: ", ")
-        
+        let repeatString = feedScheduleEntry.isDaily ? "Daily" : "Once"
         return "\(timeString): \(self.feedScheduleEntry.profileName) [\(repeatString)]"
     }
     
-    // Map JSON keys (camelCase from api.php)
-    enum CodingKeys: String, CodingKey {
-        case timestamp
-        case profileId
-        case profileName
-        case isWeekly
-        case isDaily
-    }
-    
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-               
-        // Handle ID (Int or String)
-        let profileId = if let val = try? container.decode(Int.self, forKey: .profileId) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .profileId) {
-            Int(valStr) ?? 0
-        } else {
-            0
-        }
-        
-        // Handle Booleans (API might return Int 0/1 or String "0"/"1")
-        func decodeBool(forKey key: CodingKeys) -> Bool {
-            if let boolVal = try? container.decode(Bool.self, forKey: key) { return boolVal }
-            if let intVal = try? container.decode(Int.self, forKey: key) { return intVal == 1 }
-            if let strVal = try? container.decode(String.self, forKey: key) { return strVal == "1" }
-            return false
-        }
-        
-        let isDaily = decodeBool(forKey: .isDaily)
-        
-        // Handle Date
-        let dateString = try container.decode(String.self, forKey: .timestamp)
-        let timestampValue = if let date = DateFormatter.defaultDisplayFormatter.date(from: dateString) {
-            date
-        } else {
-            Date()
-        }
-        
-        // Decode profile name
-        let profileName = try container.decode(String.self, forKey: .profileName)
-        
-        self.feedScheduleEntry = FeedScheduleEntry(
-            timestamp: Int64(timestampValue.timeIntervalSince1970 * 1000),
-            profileId: Int32(profileId),
-            profileName: profileName,
-            isDaily: isDaily
-        )
+    init(feedScheduleEntry: FeedScheduleEntry) {
+        self.feedScheduleEntry = feedScheduleEntry
     }
     
     // Init for Preview/Mock
@@ -114,16 +52,5 @@ struct FeedScheduleEntryContainer: Identifiable, Codable {
             profileName: profileName,
             isDaily: isDaily
         )
-    }
-    
-    // Custom encoder to extract values from the KMP profile back into JSON
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(timestamp, forKey: .timestamp)
-        try container.encode(feedScheduleEntry.profileId, forKey: .profileId)
-        try container.encode(feedScheduleEntry.profileName, forKey: .profileName)
-        try container.encode(feedScheduleEntry.isDaily, forKey: .isDaily)
     }
 }

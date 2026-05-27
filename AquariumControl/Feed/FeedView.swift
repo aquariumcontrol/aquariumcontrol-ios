@@ -1,10 +1,3 @@
-//
-//  FeedView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 03.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,6 +21,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelServerProfileData>: View
     where ViewModelFeedProfileData: FeedProfileDataProvider,
@@ -53,8 +47,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     
     var body: some View {
         
-        @Bindable
-        var feedScheduleGetEntries = feedScheduleGetEntries
+        @Bindable var provider = feedScheduleGetEntries
         
         NavigationStack {
             List {
@@ -100,11 +93,11 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
 
                 // MARK: - 4. Scheduled Entries (Removal)
                 Section("Feed schedule entries") {
-                    if feedScheduleGetEntries.feedScheduleEntries.isEmpty {
+                    if provider.feedScheduleEntries.isEmpty {
                         Text("No scheduled entries")
                             .foregroundColor(.secondary)
                     } else {
-                        ForEach($feedScheduleGetEntries.feedScheduleEntries) { $entry in
+                        ForEach($provider.feedScheduleEntries) { $entry in
                             NavigationLink(
                                 destination: FeedScheduleRemoveEntryView<ViewModelFeedScheduleData, ViewModelServerProfileData>(
                                     feedScheduleEntry: $entry,
@@ -158,7 +151,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -167,6 +160,14 @@ struct Feed_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
+    struct FeedPreviewState {
+        var feedProfilesMockData = FeedProfilesMockData.mock
+        var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
+        var serverProfileMockData = ServerProfileMockData()
+    }
+
+    @MainActor
     static var snapshots: PreviewSnapshots<FeedPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -180,13 +181,6 @@ struct Feed_Previews: PreviewProvider {
                 ).environment(state.serverProfileMockData)
             }
         )
-    }
-    
-        @MainActor
-    struct FeedPreviewState {
-        var feedProfilesMockData = FeedProfilesMockData.mock
-        var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
-        var serverProfileMockData = ServerProfileMockData()
     }
 }
 #endif

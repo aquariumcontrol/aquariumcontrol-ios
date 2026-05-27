@@ -1,10 +1,3 @@
-//
-//  FeedProfile.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 05.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,41 +23,39 @@
 import Foundation
 import SharedAquariumControl
 
-struct FeedProfileContainer: Identifiable, Codable, FeedProfileProvider {
+struct FeedProfileContainer: Identifiable, FeedProfileProvider {
     let id: UUID
     var feedProfile: FeedProfile
     var phases: [FeedProfilePhaseContainer]
     
-    // Computed property satisfies protocol without taking up memory
-    var profileId: Int {
-        Int(feedProfile.profileID)
-    }
-
-    // Computed property satisfies protocol without taking up memory
-    var profileName: String {
-        feedProfile.profileName
-    }
+    var profileId: Int { Int(feedProfile.profileID) }
+    var profileName: String { feedProfile.profileName }
     
-    // Computed property satisfies protocol with getter and setter
     var feedProfilePhases: [FeedProfilePhaseContainer] {
-        get {
-            return phases
-        }
-        set {
-            phases = newValue
-        }
+        get { phases }
+        set { phases = newValue }
     }
     
-    enum CodingKeys: String, CodingKey {
-        case profileId
-        case profileName
-    }
-    
-    struct DynamicKey: CodingKey {
-        var stringValue: String
-        init?(stringValue: String) { self.stringValue = stringValue }
-        var intValue: Int?
-        init?(intValue: Int) { return nil }
+    init(feedProfile: FeedProfile) {
+        self.id = UUID()
+        self.feedProfile = feedProfile
+        
+        // KMP phases are alternate Pause/Feed (20 total)
+        // iOS expects 10 containers, each holding one Pause and one Feed
+        var mappedPhases: [FeedProfilePhaseContainer] = []
+        let phases = feedProfile.feedProfilePhases
+        for i in 0..<10 {
+            let pauseIdx = i * 2
+            let feedIdx = i * 2 + 1
+            if feedIdx < phases.count {
+                mappedPhases.append(FeedProfilePhaseContainer(
+                    idx: i + 1,
+                    pause: phases[pauseIdx],
+                    feed: phases[feedIdx]
+                ))
+            }
+        }
+        self.phases = mappedPhases
     }
 
     // Memberwise initializer for Mock Data
@@ -77,111 +68,79 @@ struct FeedProfileContainer: Identifiable, Codable, FeedProfileProvider {
         )
         self.phases = phases
     }
+}
+
+
+#if DEBUG
+class FeedProfileMockData: FeedProfileProvider {
+    let id = UUID()
+    var phases = [FeedProfilePhaseContainer]()
+    let profileName: String
+    let profileId: Int
     
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let dynamicContainer = try decoder.container(keyedBy: DynamicKey.self)
-        
-        self.id = UUID()
-        
-        // Handle String vs Int for profileId
-        let profileId = if let idInt = try? container.decode(Int.self, forKey: .profileId) {
-            idInt
-        } else if let idString = try? container.decode(String.self, forKey: .profileId) {
-            Int(idString) ?? 0
-        } else {
-            0
-        }
-        
-        let profileName = try container.decode(String.self, forKey: .profileName)
-        
-        var tempPhaseContainers: [FeedProfilePhaseContainer] = []
-        var tempPhases: [FeedProfilePhase] = []
-        
-        for i in 1...10 {
-            let index = String(format: "%02d", i)
-            
-            func decodeVal<T: LosslessStringConvertible & Decodable>(_ prefix: String, _ suffix: String, type: T.Type) -> T? {
-                let keyName = "\(prefix)\(index)\(suffix)"
-                guard let key = DynamicKey(stringValue: keyName) else { return nil }
-                
-                if let val = try? dynamicContainer.decode(T.self, forKey: key) { return val }
-                if let strVal = try? dynamicContainer.decode(String.self, forKey: key) {
-                    if type == Bool.self { return (strVal == "1" || strVal.lowercased() == "true") as? T }
-                    return T(strVal)
-                }
-                return nil
-            }
-            
-            let tempPauseDuration = Double(decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.duration.rawValue, type: Int.self) ?? 0)
-            let tempPauseSkimmer = decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.skimmer.rawValue, type: Bool.self) ?? false
-            let tempPauseMainPump1 = decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.mainPump1.rawValue, type: Bool.self) ?? false
-            let tempPauseMainPump2 = decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.mainPump2.rawValue, type: Bool.self) ?? false
-            let tempPauseAuxPump1 = decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false
-            let tempPauseAuxPump2 = decodeVal(FeedApiParameter.pause.rawValue, FeedApiParameter.auxPump2.rawValue, type: Bool.self) ?? false
-            let tempFeedDuration = Double(decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.duration.rawValue, type: Int.self) ?? 0)
-            let tempFeedSkimmer = decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.skimmer.rawValue, type: Bool.self) ?? false
-            let tempFeedMainPump1 = decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.mainPump1.rawValue, type: Bool.self) ?? false
-            let tempFeedMainPump2 = decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.mainPump2.rawValue, type: Bool.self) ?? false
-            let tempFeedAuxPump1 = decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false
-            let tempFeedAuxPump2 = decodeVal(FeedApiParameter.feed.rawValue, FeedApiParameter.auxPump1.rawValue, type: Bool.self) ?? false
-            
-            tempPhaseContainers.append(FeedProfilePhaseContainer(
-                idx: i,
-                pauseDuration: tempPauseDuration,
-                pauseSkimmer: tempPauseSkimmer,
-                pauseMainPump1: tempPauseMainPump1,
-                pauseMainPump2: tempPauseMainPump2,
-                pauseAuxPump1: tempPauseAuxPump1,
-                pauseAuxPump2: tempPauseAuxPump2,
-                feedDuration: tempFeedDuration,
-                feedSkimmer: tempFeedSkimmer,
-                feedMainPump1: tempFeedMainPump1,
-                feedMainPump2: tempFeedMainPump2,
-                feedAuxPump1: tempFeedAuxPump1,
-                feedAuxPump2: tempFeedAuxPump2
-            ))
-
-            // for constructing FeedProfilePhase. The data is not actually used.
-            // This has to be refactored after alignment of data classes.
-            tempPhases.append(
-                FeedProfilePhase(
-                    duration: tempPauseDuration,
-                    skimmer: tempPauseSkimmer,
-                    mainPump1: tempPauseMainPump1,
-                    mainPump2: tempPauseMainPump2,
-                    auxPump1: tempPauseAuxPump1,
-                    auxPump2: tempPauseAuxPump2,
-                    isPause: true,
-                    idx: Int32(i * 2 - 1)
-                )
-            )
-            tempPhases.append(
-                FeedProfilePhase(
-                    duration: tempFeedDuration,
-                    skimmer:tempFeedSkimmer,
-                    mainPump1: tempFeedMainPump1,
-                    mainPump2: tempFeedMainPump2,
-                    auxPump1: tempFeedAuxPump1,
-                    auxPump2: tempFeedAuxPump2,
-                    isPause: false,
-                    idx: Int32(i * 2)
-                )
-            )
-        }
-
-        phases = tempPhaseContainers
-        
-        self.feedProfile = FeedProfile(
-            profileID: Int32(profileId),
-            profileName: profileName,
-            feedProfilePhases: tempPhases
-        )
+    func appendPhases() {
+        phases.append(FeedProfilePhaseContainer(
+            idx: 0,
+            pauseDuration: 500, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true,
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 1,
+            pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: false
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 2,
+            pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: false, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 3,
+            pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 5500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: false, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 4,
+           pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 6500, feedSkimmer: true, feedMainPump1: false, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 5,
+            pauseDuration: 1000, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 5500, feedSkimmer: false, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 6,
+            pauseDuration: 900, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: false,
+            feedDuration: 4500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 7,
+            pauseDuration: 800, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: true, pauseAuxPump1: false, pauseAuxPump2: true,
+            feedDuration: 3500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 8,
+            pauseDuration: 700, pauseSkimmer: true, pauseMainPump1: true, pauseMainPump2: false, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 2500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
+        phases.append(FeedProfilePhaseContainer(
+            idx: 9,
+            pauseDuration: 600, pauseSkimmer: true, pauseMainPump1: false, pauseMainPump2: true, pauseAuxPump1: true, pauseAuxPump2: true,
+            feedDuration: 1500, feedSkimmer: true, feedMainPump1: true, feedMainPump2: true, feedAuxPump1: true, feedAuxPump2: true
+        ))
     }
-
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(profileId, forKey: .profileId)
-        try container.encode(profileName, forKey: .profileName)
+    
+    init() {
+        // mock data for preview
+        profileId = 99
+        profileName = "Preview"
+        appendPhases()
+    }
+    
+    init(profileId: Int, profileName: String) {
+        self.profileId = profileId
+        self.profileName = profileName
     }
 }
+#endif

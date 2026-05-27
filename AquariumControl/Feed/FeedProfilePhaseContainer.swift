@@ -1,10 +1,3 @@
-//
-//  FeedProfilePhase.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 05.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,136 +23,68 @@
 import Foundation
 import SharedAquariumControl
 
-struct FeedProfilePhaseContainer: Identifiable/*, Codable, Hashable*/ {
-    // Unique ID for SwiftUI Lists
+struct FeedProfilePhaseContainer: Identifiable {
     var id: UUID { UUID() }
-
     var idx: Int
-    
     var pause: FeedProfilePhase
-    
     var feed: FeedProfilePhase
     
-    // Computed property satisfies protocol without taking up memory
     var feedDuration: Double {
-        get {
-            return feed.duration
-        }
-        set {
-            feed.duration = newValue
-        }
+        get { feed.duration }
+        set { feed.duration = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var feedSkimmer: Bool {
-        get {
-            return feed.skimmer
-        }
-        set {
-            feed.skimmer = newValue
-        }
+        get { feed.skimmer }
+        set { feed.skimmer = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var feedMainPump1: Bool {
-        get {
-            return feed.mainPump1
-        }
-        set {
-            feed.mainPump1 = newValue
-        }
+        get { feed.mainPump1 }
+        set { feed.mainPump1 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var feedMainPump2: Bool {
-        get {
-            return feed.mainPump2
-        }
-        set {
-            feed.mainPump2 = newValue
-        }
+        get { feed.mainPump2 }
+        set { feed.mainPump2 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var feedAuxPump1: Bool {
-        get {
-            return feed.auxPump1
-        }
-        set {
-            feed.auxPump1 = newValue
-        }
+        get { feed.auxPump1 }
+        set { feed.auxPump1 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var feedAuxPump2: Bool {
-        get {
-            return feed.auxPump2
-        }
-        set {
-            feed.auxPump2 = newValue
-        }
+        get { feed.auxPump2 }
+        set { feed.auxPump2 = newValue }
     }
     
-    // Computed property satisfies protocol without taking up memory
     var pauseDuration: Double {
-        get {
-            return pause.duration
-        }
-        set {
-            pause.duration = newValue
-        }
+        get { pause.duration }
+        set { pause.duration = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var pauseSkimmer: Bool {
-        get {
-            return pause.skimmer
-        }
-        set {
-            pause.skimmer = newValue
-        }
+        get { pause.skimmer }
+        set { pause.skimmer = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var pauseMainPump1: Bool {
-        get {
-            return pause.mainPump1
-        }
-        set {
-            pause.mainPump1 = newValue
-        }
+        get { pause.mainPump1 }
+        set { pause.mainPump1 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var pauseMainPump2: Bool {
-        get {
-            return pause.mainPump2
-        }
-        set {
-            pause.mainPump2 = newValue
-        }
+        get { pause.mainPump2 }
+        set { pause.mainPump2 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var pauseAuxPump1: Bool {
-        get {
-            return pause.auxPump1
-        }
-        set {
-            pause.auxPump1 = newValue
-        }
+        get { pause.auxPump1 }
+        set { pause.auxPump1 = newValue }
     }
-
-    // Computed property satisfies protocol without taking up memory
     var pauseAuxPump2: Bool {
-        get {
-            return pause.auxPump2
-        }
-        set {
-            pause.auxPump2 = newValue
-        }
+        get { pause.auxPump2 }
+        set { pause.auxPump2 = newValue }
     }
     
+    init(idx: Int, pause: FeedProfilePhase, feed: FeedProfilePhase) {
+        self.idx = idx
+        self.pause = pause
+        self.feed = feed
+    }
+
     init(
         idx: Int,
         pauseDuration: Double,

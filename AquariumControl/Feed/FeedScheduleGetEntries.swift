@@ -1,10 +1,3 @@
-//
-//  FeedScheduleGetEntries.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,6 +21,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 @MainActor
@@ -35,34 +29,67 @@ import Observation
 class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
     var feedScheduleEntries: [FeedScheduleEntryContainer] = []
     
-    private let serverProfile: ServerProfile?
+    private let repository: FeedScheduleRepository
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
-        // Initial load is now handled by the View via .task,
-        // but we can keep it here if desired.
+    init(repository: FeedScheduleRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.feedScheduleRepository
+        
+        Task {
+            self.repository.scheduleFlow.collect(
+                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
-    /// Conformance to FeedScheduleEntriesProvider protocol
     func loadData() async {
-        guard let serverProfile = self.serverProfile else {
-            print("FeedScheduleGetEntries: Invalid server profile.")
-            return
-        }
-        
         do {
-            // Updated to use the centralized api.php with the specific action.
-            // This handles the basic auth and JSON decoding automatically.
-            let fetchedData = try await GetData().decodedAsync(
-                [FeedScheduleEntryContainer].self,
-                serverProfile: serverProfile,
-                action: "load_feed_schedule"
-            )
-            
-            self.feedScheduleEntries = fetchedData
-            
+            try await repository.triggerRefresh()
         } catch {
-            print("FeedScheduleGetEntries: Error loading data: \(error)")
+            print("FeedScheduleGetEntries: Error: \(error)")
+        }
+    }
+    
+    func addEntry(profileId: Int, profileName: String, date: Date, isDaily: Bool) async throws {
+        try await repository.addFeedScheduleEntry(
+            feedProfileId: Int32(profileId),
+            feedProfileName: profileName,
+            repeatDaily: isDaily,
+            timestampMillis: Int64(date.timeIntervalSince1970 * 1000)
+        )
+    }
+    
+    func removeEntry(entry: FeedScheduleEntryContainer) async throws {
+        try await repository.deleteFeedScheduleEntry(feedScheduleEntry: entry.feedScheduleEntry)
+    }
+
+    private func handleResult(_ result: DataFetchResult<NSArray>) {
+        if let success = result as? DataFetchResultSuccess<NSArray> {
+            if let items = success.data as? [FeedScheduleEntry] {
+                self.feedScheduleEntries = items.map { FeedScheduleEntryContainer(feedScheduleEntry: $0) }
+            }
         }
     }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class FeedScheduleEntriesMockData: FeedScheduleEntriesProvider {
+    var feedScheduleEntries: [FeedScheduleEntryContainer] = []
+    
+    init() {
+        let now = Date()
+        self.feedScheduleEntries = [
+            FeedScheduleEntryContainer(timestamp: now, profileName: "Standard", profileId: 1, isDaily: true, isWeekly: false),
+            FeedScheduleEntryContainer(timestamp: now.addingTimeInterval(3600), profileName: "Heavy", profileId: 2, isDaily: false, isWeekly: false)
+        ]
+    }
+    
+    func loadData() async {}
+    func addEntry(profileId: Int, profileName: String, date: Date, isDaily: Bool) async throws {}
+    func removeEntry(entry: FeedScheduleEntryContainer) async throws {}
+}
+#endif

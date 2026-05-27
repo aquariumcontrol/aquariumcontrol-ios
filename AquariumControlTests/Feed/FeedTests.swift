@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedProfileElementsPhaseSubSectionViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedProfileElementsPhaseSubSection_Previews.PhaseStateMock> = FeedProfileElementsPhaseSubSection_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedProfileElementsPhaseSubSection_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedProfileModificationElementsViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedProfileContainer> = FeedProfileModificationElements_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedProfileModificationElements_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -60,8 +64,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedScheduleRemoveEntryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedScheduleRemoveEntry_Previews.FeedScheduleRemoveEntryPreviewState> = FeedScheduleRemoveEntry_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedScheduleRemoveEntry_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -70,8 +75,9 @@ final class FeedTests: XCTestCase {
     
     @MainActor
     func testFeedProfileModificationViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedProfileModification_Previews.FeedProfileModificationPreviewState> = FeedProfileModification_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedProfileModification_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -80,8 +86,9 @@ final class FeedTests: XCTestCase {
     
     @MainActor
     func testFeedProfileChartViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedProfileDisplayData> = FeedProfileChart_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedProfileChart_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -90,8 +97,9 @@ final class FeedTests: XCTestCase {
     
     @MainActor
     func testFeedScheduleCreateNewEntryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedScheduleCreateNewEntry_Previews.PreviewState> = FeedScheduleCreateNewEntry_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedScheduleCreateNewEntry_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -100,8 +108,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedProfileCreateNewEntryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedProfilesMockData> = FeedProfileCreateNew_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedProfileCreateNew_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -110,8 +119,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Feed_Previews.FeedPreviewState> = Feed_Previews.snapshots
         assertThemeSnapshots(
-            for: Feed_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -120,8 +130,9 @@ final class FeedTests: XCTestCase {
 
     @MainActor
     func testFeedHistoryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.FeedHistory_Previews.FeedHistoryPreviewState> = FeedHistory_Previews.snapshots
         assertThemeSnapshots(
-            for: FeedHistory_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

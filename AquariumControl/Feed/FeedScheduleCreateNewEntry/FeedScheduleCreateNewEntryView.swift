@@ -111,9 +111,9 @@ struct FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedS
         
         Task {
             do {
-                try await FeedScheduleService.createEntry(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    feedProfile: feedProfile,
+                try await feedScheduleGetEntries.addEntry(
+                    profileId: feedProfile.profileId,
+                    profileName: feedProfile.profileName,
                     date: selectedExecutionDate,
                     isDaily: repeatDaily
                 )
@@ -140,6 +140,7 @@ struct FeedScheduleCreateNewEntry_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [

@@ -1,10 +1,3 @@
-//
-//  FeedScheduleEntriesProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 01.10.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -32,8 +25,9 @@ import Observation
 
 @MainActor
 protocol FeedScheduleEntriesProvider: AnyObject, Observable {
-
     var feedScheduleEntries: [FeedScheduleEntryContainer] { get set }
     
     func loadData() async
+    func addEntry(profileId: Int, profileName: String, date: Date, isDaily: Bool) async throws
+    func removeEntry(entry: FeedScheduleEntryContainer) async throws
 }

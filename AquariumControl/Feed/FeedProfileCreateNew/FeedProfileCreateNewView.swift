@@ -1,10 +1,3 @@
-//
-//  FeedProfileCreateNewView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 16.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -55,7 +48,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
-                    .onChange(of: newProfileName) { newValue, _ in
+                    .onChange(of: newProfileName) { _, newValue in
                         validateName(newValue)
                     }
                 
@@ -96,7 +89,6 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
             return
         }
         
-        // Match the logic from FeedProfileService
         let allowedSet = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
         if name.rangeOfCharacter(from: allowedSet.inverted) != nil {
             profileNameIsInvalid = true
@@ -110,26 +102,11 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
         
         Task {
             do {
-                // 1. Call the service
-                try await FeedProfileService.createProfile(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    newName: newProfileName
-                )
-                
-                // 2. Refresh the data list in the background
                 if let dataProvider = feedProfileGetData {
+                    try await dataProvider.createProfile(name: newProfileName)
                     await dataProvider.loadData()
+                    dismiss()
                 }
-                
-                // 3. Dismiss only on success
-                dismiss()
-                
-            } catch FeedProfileService.FeedError.invalidName {
-                errorMessage = "The profile name contains invalid characters."
-                showError = true
-            } catch FeedProfileService.FeedError.invalidProfile {
-                errorMessage = "No valid server profile selected."
-                showError = true
             } catch {
                 errorMessage = "An unexpected error occurred: \(error.localizedDescription)"
                 showError = true
@@ -147,16 +124,16 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
-@MainActor // Fix: Ensures the preview context is aligned with the MainActor-isolated mock
+@MainActor
 struct FeedProfileCreateNew_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<FeedProfilesMockData> {
         PreviewSnapshots(
             configurations: [
-                // Use .mock instead of calling FeedProfilesMockData()
                 .init(name: "FeedProfileCreateNew - standard", state: FeedProfilesMockData.mock)
             ],
             configure: { state in

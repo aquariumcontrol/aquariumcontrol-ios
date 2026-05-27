@@ -93,10 +93,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
         Task {
             do {
                 // 1. Call the service
-                try await FeedScheduleService.removeEntry(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    entry: feedScheduleEntry
-                )
+                try await feedScheduleGetEntries.removeEntry(entry: feedScheduleEntry)
                 
                 // 2. Refresh the list
                 await feedScheduleGetEntries.loadData()
@@ -123,6 +120,7 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<FeedScheduleRemoveEntryPreviewState> {
         PreviewSnapshots(
             configurations: [

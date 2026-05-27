@@ -1,10 +1,3 @@
-//
-//  FeedEvent.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 03.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -32,75 +25,85 @@ import SharedAquariumControl
 
 struct FeedEvent: Codable, HistoryEvent {
     var event: FeedHistoryLogEntry
-    let dateFormatter = DateFormatter()
 
-    // Computed property satisfies Identifiable without taking up memory
-    // Combines the exact second with the profile ID (e.g., "1693051200.0-1")
     var id: String {
         "\(event.timestamp)-\(event.idx)"
     }
     
-    // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
     
-    // Map JSON keys (camelCase from api.php) to Swift properties
+
     enum CodingKeys: String, CodingKey {
-        case timestamp
-        case profileName
-        case feederOnTime
-        case profileId
+        case timestamp, profileName, feederOnTime, profileId
     }
-    
     init(from decoder: Decoder) throws {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        // 1. Decode basic types (handling String/Int mismatches safely)
+        let timestamp = try container.decode(String.self, forKey: .timestamp)
         let profileName = try container.decode(String.self, forKey: .profileName)
+        let feederOnTime = try container.decode(Double.self, forKey: .feederOnTime)
+        let profileId = try container.decode(Int.self, forKey: .profileId)
         
-        let profileId = if let val = try? container.decode(Int.self, forKey: .profileId) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .profileId) {
-            Int(valStr) ?? 0
-        } else {
-            0
-        }
-        
-        let feederOnTime = if let val = try? container.decode(Double.self, forKey: .feederOnTime) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .feederOnTime) {
-            Double(valStr) ?? 0.0
-        } else {
-            0.0
-        }
-        
-        // Decode Date
-        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
-        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
-        
-        event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+        let ts = (DateFormatter.defaultDisplayFormatter.date(from: timestamp) ?? Date()).timeIntervalSince1970 * 1000
+        self.event = FeedHistoryLogEntry(timestamp: Int64(ts), feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+    }
+    func encode(to encoder: Encoder) throws {}
+
+    init(event: FeedHistoryLogEntry) {
+        self.event = event
     }
     
     // Preview/Mock Init
     init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int) {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        
-        event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
-    }
-    
-    // Custom encoder to extract values from the KMP profile back into JSON
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
-        try container.encode(event.profileName, forKey: .profileName)
-        try container.encode(event.feederOnTime, forKey: .feederOnTime)
-        try container.encode(event.idx, forKey: .profileId)
+        self.event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
     }
 }
+
+
+#if DEBUG
+class FeedHistoryMockData: HistoryDataProvider {
+    typealias Event = FeedEvent
+    
+    var historyData: [FeedEvent] = []
+    var historyStartDate: Date? = Calendar.current.date(byAdding: .day, value: -30, to: Date())
+    var isFetching: Bool = false
+    
+    init() {
+        generateMockData()
+    }
+    
+    func loadStartDate() async {
+        // Mock start date
+    }
+    
+    func loadMoreData() async {
+        let mockEvents = [
+            FeedEvent(timestamp: Date().addingTimeInterval(-86400), profileName: "Mock Feed 4", feederOnTime: 15.0, profileId: 4),
+            FeedEvent(timestamp: Date().addingTimeInterval(-86400 * 2), profileName: "Mock Feed 5", feederOnTime: 10.0, profileId: 5)
+        ]
+        self.historyData.append(contentsOf: mockEvents)
+    }
+    
+    func loadData() async {
+        generateMockData()
+        try? await Task.sleep(nanoseconds: 500_000_000)
+    }
+    
+    private func generateMockData() {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        let date1 = dateFormatter.date(from: "2023-10-03 07:00:00") ?? Date()
+        let date2 = dateFormatter.date(from: "2023-10-03 08:30:00") ?? Date()
+        let date3 = dateFormatter.date(from: "2023-10-03 09:00:20") ?? Date()
+        
+        self.historyData = [
+            FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1),
+            FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2),
+            FeedEvent(timestamp: date3, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1)
+        ]
+    }
+}
+#endif

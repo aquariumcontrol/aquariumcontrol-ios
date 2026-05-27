@@ -74,10 +74,7 @@ where ViewModelServer: ServerProfileDataProvider {
                 // UPDATE
                 Button("Update feed profile") {
                     performAction(successMessage: "Profile updated successfully.") {
-                        try await FeedProfileService.updateProfile(
-                            serverProfile: serverProfileData.serverProfileSelection,
-                            feedProfile: feedProfile
-                        )
+                        try await feedProfileGetData.updateProfile(feedProfile: feedProfile)
                     }
                 }
                 .buttonStyle(.borderedProminent)
@@ -93,10 +90,7 @@ where ViewModelServer: ServerProfileDataProvider {
                 // EXECUTE
                 Button("Execute feed profile") {
                     performAction(successMessage: "Execution command sent.") {
-                        try await FeedProfileService.executeProfile(
-                            serverProfile: serverProfileData.serverProfileSelection,
-                            profileId: feedProfile.profileId
-                        )
+                        try await feedProfileGetData.executeProfile(profileId: feedProfile.profileId)
                     }
                 }
                 .buttonStyle(.bordered)
@@ -104,10 +98,7 @@ where ViewModelServer: ServerProfileDataProvider {
                 // DELETE
                 Button("Delete feed profile", role: .destructive) {
                     performAction(isDelete: true, successMessage: "Profile deleted.") {
-                        try await FeedProfileService.deleteProfile(
-                            serverProfile: serverProfileData.serverProfileSelection,
-                            profileId: feedProfile.profileId
-                        )
+                        try await feedProfileGetData.deleteProfile(profileId: feedProfile.profileId)
                     }
                 }
                 .buttonStyle(.bordered)
@@ -154,6 +145,7 @@ struct FeedProfileModification_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<FeedProfileModificationPreviewState> {
         PreviewSnapshots(
             configurations: [

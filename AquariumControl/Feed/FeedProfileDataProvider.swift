@@ -1,10 +1,3 @@
-//
-//  FeedProfileDataProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 04.10.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -29,10 +22,15 @@
 
 import Foundation
 import Observation
+import SharedAquariumControl
 
 @MainActor
 protocol FeedProfileDataProvider: AnyObject, Observable {
     var feedProfileData: [FeedProfileContainer] { get set }
     
     func loadData() async
+    func createProfile(name: String) async throws
+    func updateProfile(feedProfile: FeedProfileContainer) async throws
+    func deleteProfile(profileId: Int) async throws
+    func executeProfile(profileId: Int) async throws
 }

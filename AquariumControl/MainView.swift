@@ -80,8 +80,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
                 FeedView<FeedProfileGetData, FeedScheduleGetEntries, ViewModelServerProfileData>(
-                    feedProfileGetData: FeedProfileGetData(serverProfile: serverProfileData.serverProfileSelection),
-                    feedScheduleGetEntries: FeedScheduleGetEntries(serverProfile: serverProfileData.serverProfileSelection),
+                    feedProfileGetData: FeedProfileGetData(),
+                    feedScheduleGetEntries: FeedScheduleGetEntries(),
                     initialDate: summaryGetData.tableData.timestamp
                 )
             }

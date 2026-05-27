@@ -59,6 +59,7 @@ struct FeedHistory_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<FeedHistoryPreviewState> {
         PreviewSnapshots(
             configurations: [
