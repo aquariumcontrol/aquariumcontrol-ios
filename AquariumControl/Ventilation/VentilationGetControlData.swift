@@ -1,10 +1,3 @@
-//
-//  VentilationGetControlData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 31.12.24.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -34,51 +27,74 @@ import Observation
 @Observable
 @MainActor
 class VentilationGetControlData: VentilationControlDataProvider {
-    // Store the list directly
-    var ventilationControlData: [VentilationControlData] = []
-    
-    // Computed properties mapped to the first element (or defaults)
-    var ventilationSwitchOnTemperature: Double {
-        get { ventilationControlData.first?.ventilationSetVals.ventilationSwitchOnTemp ?? -10.0 }
-        set {
-            if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSetVals.ventilationSwitchOnTemp = newValue
-            } else {
-                // If empty, creating a placeholder to allow UI binding is optional but tricky.
-                // Usually we wait for data load.
+    var ventilationSetVals: SharedAquariumControl.VentilationSetVals? {
+        didSet {
+            if let vals = ventilationSetVals, !isUpdatingFromFlow {
+                repository.updateLocalValues(ventilationSetVals: vals)
             }
         }
     }
     
-    var ventilationSwitchOffTemperature: Double {
-        get { ventilationControlData.first?.ventilationSetVals.ventilationSwitchOffTemp ?? 10.0 }
-        set {
-            if !ventilationControlData.isEmpty {
-                ventilationControlData[0].ventilationSetVals.ventilationSwitchOffTemp = newValue
-            }
-        }
-    }
-
+    private var isUpdatingFromFlow = false
     private let serverProfile: SharedAquariumControl.ControllerProfile?
-
-    init(serverProfile: SharedAquariumControl.ControllerProfile?) {
+    private let repository: VentilationSetValsRepository
+    
+    init(serverProfile: SharedAquariumControl.ControllerProfile?, repository: VentilationSetValsRepository? = nil) {
         self.serverProfile = serverProfile
+        self.repository = repository ?? DependencyInjection.shared.ventilationSetValsRepository
+        
+        Task {
+            self.repository.ventilationSetValsFlow.collect(
+                collector: FlowCollector<DataFetchResult<SharedAquariumControl.VentilationSetVals>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-        
         do {
-            // Action: load_ventilation_set_vals
-            let fetchedData = try await GetData().decodedAsync(
-                [VentilationControlData].self,
-                serverProfile: serverProfile,
-                action: "load_ventilation_set_vals"
-            )
-            self.ventilationControlData = fetchedData
-            
+            try await repository.triggerRefresh()
         } catch {
             print("VentilationGetControlData: Error loading data: \(error)")
         }
     }
+    
+    func saveSetVals() async throws {
+        try await repository.updateValues()
+    }
+    
+    func resetSetVals() {
+        repository.reset()
+    }
+
+    private func handleResult(_ result: DataFetchResult<SharedAquariumControl.VentilationSetVals>) {
+        if let success = result as? DataFetchResultSuccess<SharedAquariumControl.VentilationSetVals> {
+            if let data = success.data {
+                self.isUpdatingFromFlow = true
+                self.ventilationSetVals = data
+                self.isUpdatingFromFlow = false
+            }
+        }
+    }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class VentilationControlMockData: VentilationControlDataProvider {
+    var ventilationSetVals: SharedAquariumControl.VentilationSetVals?
+
+    init() {
+        self.ventilationSetVals = SharedAquariumControl.VentilationSetVals(
+            ventilationSwitchOffTemp: 25.0,
+            ventilationSwitchOnTemp: 27.0
+        )
+    }
+
+    func loadData() async {}
+    func saveSetVals() async throws {}
+    func resetSetVals() {}
+}
+#endif

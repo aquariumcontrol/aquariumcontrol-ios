@@ -52,9 +52,7 @@
 		C63216562A9A916D002A4F71 /* BallingGetDosingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */; };
 		C63216582A9B2681002A4F71 /* BallingAdjustDosingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216572A9B2681002A4F71 /* BallingAdjustDosingView.swift */; };
 		C63E55A92EF1C81D00F85579 /* DateFormatterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */; };
-		C63E55AF2EF2982E00F85579 /* VentilationControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55AE2EF2982400F85579 /* VentilationControlService.swift */; };
 		C63E55B12EF3512A00F85579 /* ScheduleItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55B02EF3512100F85579 /* ScheduleItemView.swift */; };
-		C63E55BB2EF58B6300F85579 /* VentilationApiParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55BA2EF58B5C00F85579 /* VentilationApiParameter.swift */; };
 		C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */; };
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
 		C65655C82EF7DDFC006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */; };
@@ -105,7 +103,6 @@
 		C6DA0C552A63D0E00064B1DF /* ServerProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DA0C542A63D0E00064B1DF /* ServerProfileEditView.swift */; };
 		C6E682F52D23C1A900AC39B4 /* VentilationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E682F42D23C1A900AC39B4 /* VentilationView.swift */; };
 		C6E682F72D23C21D00AC39B4 /* VentilationControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E682F62D23C21D00AC39B4 /* VentilationControlView.swift */; };
-		C6E682F92D23C26700AC39B4 /* VentilationControlData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E682F82D23C26700AC39B4 /* VentilationControlData.swift */; };
 		C6E682FB2D23C29B00AC39B4 /* VentilationGetControlData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E682FA2D23C29B00AC39B4 /* VentilationGetControlData.swift */; };
 		C6E682FF2D23C32200AC39B4 /* VentilationControlDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E682FE2D23C32200AC39B4 /* VentilationControlDataProvider.swift */; };
 		C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FE54252A93ABEA00E74348 /* GetData.swift */; };
@@ -176,9 +173,7 @@
 		C63216552A9A916D002A4F71 /* BallingGetDosingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingGetDosingData.swift; sourceTree = "<group>"; };
 		C63216572A9B2681002A4F71 /* BallingAdjustDosingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingAdjustDosingView.swift; sourceTree = "<group>"; };
 		C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatterExtension.swift; sourceTree = "<group>"; };
-		C63E55AE2EF2982400F85579 /* VentilationControlService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationControlService.swift; sourceTree = "<group>"; };
 		C63E55B02EF3512100F85579 /* ScheduleItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleItemView.swift; sourceTree = "<group>"; };
-		C63E55BA2EF58B5C00F85579 /* VentilationApiParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationApiParameter.swift; sourceTree = "<group>"; };
 		C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSignalRow.swift; sourceTree = "<group>"; };
 		C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDataProvider.swift; sourceTree = "<group>"; };
 		C64FB0702FAC5B9000E8B903 /* AquariumControlTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = AquariumControlTestPlan.xctestplan; sourceTree = "<group>"; };
@@ -232,7 +227,6 @@
 		C6DA0C542A63D0E00064B1DF /* ServerProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileEditView.swift; sourceTree = "<group>"; };
 		C6E682F42D23C1A900AC39B4 /* VentilationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationView.swift; sourceTree = "<group>"; };
 		C6E682F62D23C21D00AC39B4 /* VentilationControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationControlView.swift; sourceTree = "<group>"; };
-		C6E682F82D23C26700AC39B4 /* VentilationControlData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationControlData.swift; sourceTree = "<group>"; };
 		C6E682FA2D23C29B00AC39B4 /* VentilationGetControlData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationGetControlData.swift; sourceTree = "<group>"; };
 		C6E682FE2D23C32200AC39B4 /* VentilationControlDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationControlDataProvider.swift; sourceTree = "<group>"; };
 		C6FE54252A93ABEA00E74348 /* GetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetData.swift; sourceTree = "<group>"; };
@@ -258,7 +252,7 @@
 				
 				
 				
-				VentilationControlMockData.swift,
+				
 			);
 			target = C61113852AF6C7670044F95A /* AquariumControlTests */;
 		};
@@ -615,11 +609,8 @@
 		C6E682F32D23C17E00AC39B4 /* Ventilation */ = {
 			isa = PBXGroup;
 			children = (
-				C63E55BA2EF58B5C00F85579 /* VentilationApiParameter.swift */,
-				C63E55AE2EF2982400F85579 /* VentilationControlService.swift */,
 				C6E682F42D23C1A900AC39B4 /* VentilationView.swift */,
 				C6E682F62D23C21D00AC39B4 /* VentilationControlView.swift */,
-				C6E682F82D23C26700AC39B4 /* VentilationControlData.swift */,
 				C6E682FA2D23C29B00AC39B4 /* VentilationGetControlData.swift */,
 				C6E682FE2D23C32200AC39B4 /* VentilationControlDataProvider.swift */,
 			);
@@ -818,7 +809,6 @@
 				C60763242AC8094200EAE4F3 /* ActionTopic.swift in Sources */,
 				C632164A2A9A844E002A4F71 /* BallingHistoryView.swift in Sources */,
 				C6CACEEB2ABEB5820016A076 /* RangedTimeSliderView.swift in Sources */,
-				C6E682F92D23C26700AC39B4 /* VentilationControlData.swift in Sources */,
 				C608E19B2A8A432100AA4000 /* TimeDataSeriesRawSample.swift in Sources */,
 				C6AB654B2AB789D40047D6B5 /* HeatingView.swift in Sources */,
 				C6AD62862A54AD550047DA5B /* MainView.swift in Sources */,
@@ -838,7 +828,6 @@
 				C6BF81E02AC9CA9900F326E9 /* HeatingDailyStatsDataProvider.swift in Sources */,
 				C6FE542D2A94D46800E74348 /* RefillHistoryView.swift in Sources */,
 				C6982C0E2AA4FDF9006B6F22 /* FeedView.swift in Sources */,
-				C63E55BB2EF58B6300F85579 /* VentilationApiParameter.swift in Sources */,
 				C6CACEF92AC048DB0016A076 /* HeatingStatsView.swift in Sources */,
 				C6D03B452AA7BB18002E6BBE /* FeedProfilePhaseContainer.swift in Sources */,
 				C607631E2AC8032800EAE4F3 /* TimeDataSeriespHChartView.swift in Sources */,
@@ -852,7 +841,6 @@
 				C65655C82EF7DDFC006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift in Sources */,
 				C623B1D82ADC2097002CB9F4 /* SummaryDataProvider.swift in Sources */,
 				C6E682FF2D23C32200AC39B4 /* VentilationControlDataProvider.swift in Sources */,
-				C63E55AF2EF2982E00F85579 /* VentilationControlService.swift in Sources */,
 				C6742F832A4B7483002D8688 /* ServerProfileSelectionMenuView.swift in Sources */,
 				C6742F762A4885C1002D8688 /* TopicMenuView.swift in Sources */,
 				C60763262AC809C700EAE4F3 /* SetupTopic.swift in Sources */,

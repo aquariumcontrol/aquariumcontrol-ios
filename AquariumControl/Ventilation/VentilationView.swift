@@ -66,6 +66,7 @@ struct Ventilation_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<VentilationPreviewState> {
         PreviewSnapshots(
             configurations: [

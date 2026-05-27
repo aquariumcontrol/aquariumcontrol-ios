@@ -1,10 +1,3 @@
-//
-//  VentilationControlView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 31.12.24.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -55,29 +48,36 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
     }
     
     var body: some View {
-        @Bindable
-        var ventilationGetControlData = ventilationGetControlData
+        @Bindable var provider = ventilationGetControlData
         
         VStack(spacing: 20) {
             Text("Ventilation control")
                 .font(.headline)
             
-            if ventilationGetControlData.ventilationControlData.isEmpty {
-                Text("Error: Could not retrieve set values.")
-                    .foregroundColor(.secondary)
-            } else {
+            if let setVals = provider.ventilationSetVals {
                 VStack(spacing: 5) {
-                    Text("Switch off temperature = \(ventilationGetControlData.ventilationSwitchOffTemperature, specifier: "%.1f")°C")
-                    Text("Switch on temperature = \(ventilationGetControlData.ventilationSwitchOnTemperature, specifier: "%.1f")°C")
+                    Text("Switch off temperature = \(setVals.ventilationSwitchOffTemp, specifier: "%.1f")°C")
+                    Text("Switch on temperature = \(setVals.ventilationSwitchOnTemp, specifier: "%.1f")°C")
                 }
                 
+                // Binding to the struct properties requires a bit of mapping if it's optional,
+                // but we can bind to the struct directly if we know it's not nil here.
                 RangedValueSliderView(
-                    sliderLowVal: $ventilationGetControlData.ventilationSwitchOffTemperature,
-                    sliderHighVal: $ventilationGetControlData.ventilationSwitchOnTemperature,
+                    sliderLowVal: Binding(
+                        get: { provider.ventilationSetVals?.ventilationSwitchOffTemp ?? 25.0 },
+                        set: { provider.ventilationSetVals?.ventilationSwitchOffTemp = $0 }
+                    ),
+                    sliderHighVal: Binding(
+                        get: { provider.ventilationSetVals?.ventilationSwitchOnTemp ?? 27.0 },
+                        set: { provider.ventilationSetVals?.ventilationSwitchOnTemp = $0 }
+                    ),
                     sliderMinVal: sliderMinVal,
                     sliderMaxVal: sliderMaxVal
                 )
                 .frame(height: 100.0)
+            } else {
+                 Text("Loading set values...")
+                    .foregroundColor(.secondary)
             }
             
             Button {
@@ -90,7 +90,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(isSaving || ventilationGetControlData.ventilationControlData.isEmpty)
+            .disabled(isSaving || provider.ventilationSetVals == nil)
         }
         .padding()
         .border(.secondary)
@@ -108,14 +108,8 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
         isSaving = true
         Task {
             do {
-                try await VentilationControlService.updateVentilationParameters(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    switchOnTemp: ventilationGetControlData.ventilationSwitchOnTemperature,
-                    switchOffTemp: ventilationGetControlData.ventilationSwitchOffTemperature
-                )
+                try await ventilationGetControlData.saveSetVals()
                 activeAlert = .success
-                // Refresh data to confirm
-                await ventilationGetControlData.loadData()
             } catch {
                 activeAlert = .error(error.localizedDescription)
             }
@@ -124,7 +118,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -133,6 +127,7 @@ struct VentilationControl_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<VentilationControlMockData> {
         PreviewSnapshots(
             configurations: [

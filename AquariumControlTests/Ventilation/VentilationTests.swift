@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class VentilationTests: XCTestCase {
     
     @MainActor
     func testVentilationControlViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.VentilationControlMockData> = VentilationControl_Previews.snapshots
         assertThemeSnapshots(
-            for: VentilationControl_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class VentilationTests: XCTestCase {
 
     @MainActor
     func testVentilationViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Ventilation_Previews.PreviewState> = Ventilation_Previews.snapshots
         assertThemeSnapshots(
-            for: Ventilation_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

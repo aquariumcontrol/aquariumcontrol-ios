@@ -1,10 +1,3 @@
-//
-//  VentilationControlDataProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 31.12.24.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,12 +21,13 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 @MainActor
 protocol VentilationControlDataProvider: AnyObject, Observable {
-    var ventilationSwitchOnTemperature: Double { get set }
-    var ventilationSwitchOffTemperature: Double { get set }
-    var ventilationControlData: [VentilationControlData] { get }
+    var ventilationSetVals: SharedAquariumControl.VentilationSetVals? { get set }
     
     func loadData() async
+    func saveSetVals() async throws
+    func resetSetVals()
 }
