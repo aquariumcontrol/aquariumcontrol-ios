@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class RefillTests: XCTestCase {
     
     @MainActor
     func testRefillHistoryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.RefillHistory_Previews.RefillHistoryPreviewState> = RefillHistory_Previews.snapshots
         assertThemeSnapshots(
-            for: RefillHistory_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class RefillTests: XCTestCase {
     
     @MainActor
     func testRefillViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Refill_Previews.PreviewState> = Refill_Previews.snapshots
         assertThemeSnapshots(
-            for: Refill_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

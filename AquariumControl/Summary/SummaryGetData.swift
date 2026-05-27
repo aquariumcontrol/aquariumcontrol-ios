@@ -1,10 +1,3 @@
-//
-//  SummaryGetData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 06.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,7 +21,7 @@
  */
 
 import Foundation
-import Combine
+import SharedAquariumControl
 import Observation
 
 @Observable
@@ -36,32 +29,97 @@ import Observation
 class SummaryGetData: SummaryDataProvider {
     var tableData: SummaryDataContainer
     
-    // Hold a reference to the data provider to access the current selection dynamically
-    var serverProfileData: ServerProfileData?
+    private let repository: SummaryRepository
     
-    init() {
+    init(repository: SummaryRepository? = nil) {
         self.tableData = SummaryDataContainer()
+        self.repository = repository ?? DependencyInjection.shared.summaryRepository
+        
+        Task {
+            self.repository.summaryData.collect(
+                collector: FlowCollector<DataFetchResult<SummaryData>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        // Dynamically retrieve the currently selected profile
-        guard let serverProfile = serverProfileData?.serverProfileSelection else {
-            print("SummaryGetData: No server profile selected.")
-            return
-        }
-        print("SummaryGetData: loadData")
-
         do {
-            let fetchedData = try await GetData().decodedAsync(
-                SummaryDataContainer.self,
-                serverProfile: serverProfile, //
-                action: "load_overview_signals"
-            )
-            
-            self.tableData = fetchedData
-            
+            try await repository.fetchSummaryData()
         } catch {
             print("SummaryGetData: Error: \(error)")
         }
     }
+    
+    private func handleResult(_ result: DataFetchResult<SummaryData>) {
+        if (result as AnyObject) is DataFetchResultLoading {
+            print("SummaryGetData: State is LOADING")
+        } else if let success = result as? DataFetchResultSuccess<SummaryData> {
+            print("SummaryGetData: State is SUCCESS")
+            if let data = success.data {
+                self.tableData = SummaryDataContainer(
+                    timestamp: Date(timeIntervalSince1970: Double(data.timestamp) / 1000.0),
+                    tempWater: data.waterTemperature,
+                    tempWaterFiltered: data.filteredWaterTemperature,
+                    pH: data.phValue,
+                    pHFiltered: data.filteredPhValue,
+                    conductivity: data.conductivity,
+                    conductivityFiltered: data.filteredConductivity,
+                    tankLevelSwitch: data.tankLevelSwitchPosition,
+                    surfaceVentilation: data.surfaceVentilationStatus == "ON",
+                    tempAmbient: data.ambientTemperature,
+                    humidityAmbient: data.ambientHumidity,
+                    heating: data.heatingStatus == "ON"
+                )
+            }
+        } else if let error = (result as AnyObject) as? DataFetchResultError {
+            print("SummaryGetData: State is ERROR: \(error.errorMessage)")
+        }
+    }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class SummaryMockData: SummaryDataProvider {
+    var tableData: SummaryDataContainer
+        
+    init(data: SummaryDataContainer = SummaryDataContainer()) {
+        self.tableData = data
+    }
+    
+    static var mock: SummaryMockData {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        
+        var components = DateComponents()
+        components.year = 2024
+        components.month = 1
+        components.day = 1
+        components.hour = 12
+        components.minute = 0
+        components.second = 0
+        
+        let fixedDate = calendar.date(from: components) ?? Date()
+        
+        return SummaryMockData(data: SummaryDataContainer(
+            timestamp: fixedDate,
+            tempWater: 25.0,
+            tempWaterFiltered: 25.1,
+            pH: 7.0,
+            pHFiltered: 7.1,
+            conductivity: 50000,
+            conductivityFiltered: 50001,
+            tankLevelSwitch: "HIGH",
+            surfaceVentilation: true,
+            tempAmbient: 23.0,
+            humidityAmbient: 70.0,
+            heating: true
+        ))
+    }
+    
+    func loadData() async {}
+}
+#endif

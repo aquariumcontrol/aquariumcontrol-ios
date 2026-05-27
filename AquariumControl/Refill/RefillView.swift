@@ -1,10 +1,3 @@
-//
-//  RefillView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,14 +23,16 @@
 import SwiftUI
 import SharedAquariumControl
 
-struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: RefillStateDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
+struct RefillView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: RefillStateDataProvider, 
+    ViewModelServerProfileData: ServerProfileDataProvider 
+{
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     @Environment(\.colorScheme) var colorScheme
     var refillStateGetData: ViewModel
     var initialDate: Date
     
     // UI State
-    @State private var controllerStatus: String = "ACTIVE"
     @State private var isBusy = false
     @State private var activeAlert: ActiveAlert?
     
@@ -46,8 +41,8 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
         case error(String)
         var id: String {
             switch self {
-            case .success(let s): return s
-            case .error(let s): return s
+            case .success(let s): return "success-\(s)"
+            case .error(let s): return "error-\(s)"
             }
         }
     }
@@ -58,19 +53,15 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
     }
     
     var body: some View {
-        @Bindable var refillStateGetData = refillStateGetData
+        @Bindable var provider = refillStateGetData
         NavigationStack {
             List {
-                // MARK: - Status Label Section
                 Section {
                     statusLabel
                 }
-                .listRowBackground(Color.clear) // Removes the white row box
-                .listRowInsets(EdgeInsets())    // Allows the label to take full width
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
                 
-                // MARK: - History Links
-                // Note: Instantiating ViewModels here works but ideally they should be StateObjects or passed in.
-                // Kept as-is to match your architecture.
                 NavigationLink(
                     destination: RefillHistoryView<PagedHistoryGetData<RefillEvent>, ViewModelServerProfileData>(
                         refillHistoryGetData: PagedHistoryGetData<RefillEvent>(
@@ -85,20 +76,19 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
                         .foregroundColor(.blue)
                 }
                 
-                // MARK: - Control Buttons
                 Section("Controls") {
                     Button("Start refill control") {
-                        performCommand(.Start, successMessage: "Requested controller to start refill control")
+                        Task { try await performCommand(action: provider.sendStartRequest, message: "Requested controller to start refill control") }
                     }
                     .disabled(isBusy)
                     
                     Button("Stop refill control") {
-                        performCommand(.Stop, successMessage: "Requested controller to stop refill control")
+                        Task { try await performCommand(action: provider.sendStopRequest, message: "Requested controller to stop refill control") }
                     }
                     .disabled(isBusy)
                     
                     Button("Reset errors") {
-                        performCommand(.ResetErrors, successMessage: "Requested controller to reset errors")
+                        Task { try await performCommand(action: provider.sendResetRequest, message: "Requested controller to reset errors") }
                     }
                     .disabled(isBusy)
                 }
@@ -115,33 +105,26 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
             }
             .onAppear() {
                 Task {
-                    await refillStateGetData.loadData()
+                    await provider.loadData()
                 }
             }
             .refreshable {
-                await refillStateGetData.loadData()
+                await provider.loadData()
             }
         }
     }
     
-    // Helper to handle commands
-    private func performCommand(_ command: RefillCommand, successMessage: String) {
+    private func performCommand(action: @MainActor @escaping () async throws -> Void, message: String) async {
         isBusy = true
-        Task {
-            do {
-                try await RefillService.sendCommand(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    command: command
-                )
-                activeAlert = .success(successMessage)
-            } catch {
-                activeAlert = .error(error.localizedDescription)
-            }
-            isBusy = false
+        do {
+            try await action()
+            activeAlert = .success(message)
+        } catch {
+            activeAlert = .error(error.localizedDescription)
         }
+        isBusy = false
     }
     
-    // MARK: - Status Label Component
     private var statusLabel: some View {
         Text(refillStateGetData.refillState.name)
             .font(.system(size: 55, weight: .heavy, design: .default))
@@ -151,23 +134,19 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where ViewModel: 
             .padding(.vertical, 20)
             .background(labelBackgroundColor)
             .cornerRadius(12)
-            .padding(.horizontal) // Adds spacing from screen edges
+            .padding(.horizontal)
     }
     
-    // Helper to calculate background color based on appearance
     private var labelBackgroundColor: Color {
         if colorScheme == .dark {
-            // Dark Mode: Muted Dark Purple/Grey
             return Color(red: 0.28, green: 0.28, blue: 0.35)
         } else {
-            // Light Mode: Very Light Lavender/Purple
             return Color(red: 0.90, green: 0.88, blue: 0.98)
         }
     }    
 }
 
-// Previews
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -176,6 +155,7 @@ struct Refill_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -193,7 +173,7 @@ struct Refill_Previews: PreviewProvider {
         )
     }
     
-        @MainActor
+    @MainActor
     struct PreviewState {
         let mockData: RefillStateMockData
         init(refillState: SharedAquariumControl.RefillState) {

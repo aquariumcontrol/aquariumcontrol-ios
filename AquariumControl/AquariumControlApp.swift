@@ -39,9 +39,7 @@ struct AquariumControlApp: App {
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
                 .environment(\.managedObjectContext, ServerProfileData.container.viewContext)
                 .environment(serverProfileData)
-                .onAppear {
-                    summaryGetData.serverProfileData = serverProfileData
-                }
+                
         }
     }
 }

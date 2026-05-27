@@ -62,6 +62,7 @@ struct RefillHistory_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<RefillHistoryPreviewState> {
         PreviewSnapshots(
             configurations: [

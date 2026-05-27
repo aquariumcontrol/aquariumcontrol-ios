@@ -75,18 +75,20 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+
+#if DEBUG
 import PreviewSnapshots
 
+@MainActor
 struct Summary_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<SummaryMockData> {
         PreviewSnapshots(
             configurations: [
-                // Access the mock via the static property
                 .init(name: "SummaryView - standard", state: SummaryMockData.mock)
             ],
             configure: { state in
@@ -96,3 +98,4 @@ struct Summary_Previews: PreviewProvider {
     }
 }
 #endif
+

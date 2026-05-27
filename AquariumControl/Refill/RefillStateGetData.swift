@@ -1,10 +1,3 @@
-//
-//  RefillStateGetData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 09.05.26.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -36,27 +29,63 @@ import Observation
 class RefillStateGetData: RefillStateDataProvider {
     var refillState: SharedAquariumControl.RefillState = .unknown
     
-    private let serverProfile: ServerProfile?
+    private let repository: RefillRepository
     
-    init(serverProfile: ServerProfile?) {
-        self.serverProfile = serverProfile
+    init(repository: RefillRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.refillRepository
+        
+        Task {
+            self.repository.refillStateFlow.collect(
+                collector: FlowCollector<DataFetchResult<SharedAquariumControl.RefillState>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-        
         do {
-            // Action: load_refill_state
-            let fetchedData = try await GetData().decodedAsync(
-                RefillStateApiData.self,
-                serverProfile: serverProfile,
-                action: "load_refill_state"
-            )
-            
-            self.refillState = fetchedData.state
-                       
+            try await repository.triggerRefresh()
         } catch {
-            print("RefillStateGetData: Error loading data: \(error)")
+            print("RefillStateGetData: Error: \(error)")
+        }
+    }
+    
+    func sendStartRequest() async throws {
+        try await repository.sendStartRequest()
+    }
+    
+    func sendStopRequest() async throws {
+        try await repository.sendStopRequest()
+    }
+    
+    func sendResetRequest() async throws {
+        try await repository.sendResetRequest()
+    }
+
+    private func handleResult(_ result: DataFetchResult<SharedAquariumControl.RefillState>) {
+        if let success = result as? DataFetchResultSuccess<SharedAquariumControl.RefillState> {
+            if let state = success.data {
+                self.refillState = state
+            }
         }
     }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class RefillStateMockData: RefillStateDataProvider {
+    var refillState: SharedAquariumControl.RefillState = .unknown
+    
+    init(mockRefillState: SharedAquariumControl.RefillState) {
+        refillState = mockRefillState
+    }
+    
+    func loadData() async {}
+    func sendStartRequest() async throws {}
+    func sendStopRequest() async throws {}
+    func sendResetRequest() async throws {}
+}
+#endif

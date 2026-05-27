@@ -1,12 +1,5 @@
-//
-//  RefillStateDataProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 09.05.26.
-//
-
 /*
- * Copyright 2026 Uwe Martin
+ * Copyright 2025 Uwe Martin
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -31,7 +24,11 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+@MainActor
 protocol RefillStateDataProvider: AnyObject, Observable {
-    @MainActor var refillState: SharedAquariumControl.RefillState { get set }
+    var refillState: SharedAquariumControl.RefillState { get set }
     func loadData() async
+    func sendStartRequest() async throws
+    func sendStopRequest() async throws
+    func sendResetRequest() async throws
 }

@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class SummaryTests: XCTestCase {
     
     @MainActor
     func testSummaryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.SummaryMockData> = Summary_Previews.snapshots
         assertThemeSnapshots(
-            for: Summary_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

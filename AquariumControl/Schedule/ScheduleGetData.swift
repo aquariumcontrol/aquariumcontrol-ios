@@ -95,7 +95,7 @@ class ScheduleGetData: ScheduleDataProvider {
     }
     
     private func handleResult(_ result: DataFetchResult<ScheduleEntries>) {
-        if result is DataFetchResultLoading {
+        if (result as AnyObject) is DataFetchResultLoading {
             print("ScheduleGetData: State is LOADING")
             self.isLoading = true
         } else if let success = result as? DataFetchResultSuccess<ScheduleEntries> {
@@ -104,7 +104,7 @@ class ScheduleGetData: ScheduleDataProvider {
             if let entries = success.data {
                 self.mapEntries(entries)
             }
-        } else if let error = result as? DataFetchResultError {
+        } else if let error = (result as AnyObject) as? DataFetchResultError {
             print("ScheduleGetData: State is ERROR: \(error.errorMessage)")
             self.isLoading = false
             self.errorMessage = error.errorMessage

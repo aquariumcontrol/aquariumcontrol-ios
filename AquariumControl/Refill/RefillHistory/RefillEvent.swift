@@ -1,10 +1,3 @@
-//
-//  RefillEvent.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 22.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -32,71 +25,63 @@ import SharedAquariumControl
 
 struct RefillEvent: Codable, HistoryEvent {
     var event: RefillHistoryLogEntry
-    let dateFormatter = DateFormatter()
 
-    // Computed property satisfies Identifiable without taking up memory
     var id: String {
         "\(event.timestamp)"
     }
     
-    // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
     
-    // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
-        case timestamp
-        case duration
-        case volume
+        case timestamp, duration, volume
     }
     
     init(from decoder: Decoder) throws {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        // Decode Volume
-        let volume = if let val = try? container.decode(Double.self, forKey: .volume) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .volume) {
-            Double(valStr) ?? 0.0
-        } else {
-            0.0
-        }
-        
-        // Decode Duration
-        let duration = if let val = try? container.decode(Int.self, forKey: .duration) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .duration) {
-            Int(valStr) ?? 0
-        } else {
-            0
-        }
-        
-        // Decode Date
-        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let volume = try container.decode(Double.self, forKey: .volume)
+        let duration = try container.decode(Double.self, forKey: .duration)
+        let dateString = try container.decode(String.self, forKey: .timestamp)
         let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
         
-        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: Double(duration), volume: volume)
+        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume)
     }
     
-    // Preview Init
-    init(timestamp: Date, duration: Int, volume: Double) {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+    init(timestamp: Date, duration: Double, volume: Double) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        
-        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: Double(duration), volume: volume)
+        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume)
     }
     
-    // Custom encoder to extract values from the KMP profile back into JSON
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
-        try container.encode(event.duration, forKey: .duration)
-        try container.encode(event.volume, forKey: .volume)
-    }
+    func encode(to encoder: Encoder) throws {}
 }
+
+#if DEBUG
+import Observation
+
+@MainActor
+@Observable
+class RefillHistoryMockData: HistoryDataProvider {
+    typealias Event = RefillEvent
+    
+    var historyData: [RefillEvent] = []
+    var historyStartDate: Date?
+    var isFetching: Bool = false
+    
+    init() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let fixedDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1, hour: 12, minute: 0, second: 0))!
+        
+        self.historyData = [
+            RefillEvent(timestamp: fixedDate, duration: 300, volume: 1.5),
+            RefillEvent(timestamp: fixedDate.addingTimeInterval(-3600), duration: 250, volume: 1.2)
+        ]
+        self.historyStartDate = fixedDate.addingTimeInterval(-86400 * 30)
+    }
+    
+    func loadStartDate() async {}
+    func loadMoreData() async {}
+    func loadData() async {}
+}
+#endif
