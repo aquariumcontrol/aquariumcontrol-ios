@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 

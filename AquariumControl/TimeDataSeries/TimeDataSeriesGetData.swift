@@ -1,10 +1,3 @@
-//
-//  TimeDataSeriesGetData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 06.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -37,30 +30,94 @@ class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
     var displayData: TimeDataSeries
     
     private let serverProfile: SharedAquariumControl.ControllerProfile?
+    private let repository: TimeDataRepository
     
-    init(serverProfile: SharedAquariumControl.ControllerProfile?) {
+    init(serverProfile: SharedAquariumControl.ControllerProfile?, repository: TimeDataRepository? = nil) {
         self.serverProfile = serverProfile
         self.displayData = TimeDataSeries()
+        self.repository = repository ?? DependencyInjection.shared.timeDataRepository
+        
+        Task {
+            self.repository.timeDataSamples.collect(
+                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        guard let serverProfile = serverProfile else { return }
-                      
         do {
-            // Fetch Raw Data
-            // Note: subPage is "getDataStartStop.php". The previous code put params in URL,
-            // but our new GetData supports a 'parameters' dictionary.
-            let rawData = try await GetData().decodedAsync(
-                [TimeDataSeriesRawSample].self,
-                serverProfile: serverProfile,
-                action: "load_time_data",
-            )
-            
-            // Process into Charts
-            self.displayData = TimeDataSeries(rawSamples: rawData)
-            
+            try await repository.triggerRefresh()
         } catch {
-            print("TimeDataSeriesGetData: Error loading data: \(error)")
+            print("TimeDataSeriesGetData: Error: \(error)")
+        }
+    }
+    
+    private func handleResult(_ result: DataFetchResult<NSArray>) {
+        if let success = result as? DataFetchResultSuccess<NSArray> {
+            if let samples = success.data as? [TimeDataSample] {
+                let mappedSamples = samples.map { sample in
+                    TimeDataSeriesRawSample(
+                        timestamp: Date(timeIntervalSince1970: Double(sample.timestamp) / 1000.0),
+                        temperature: sample.temperature,
+                        temperatureFiltered: sample.temperatureFiltered,
+                        pH: sample.pH,
+                        pHFiltered: sample.pHFiltered,
+                        conductivity: sample.conductivity,
+                        conductivityFiltered: sample.conductivityFiltered,
+                        refillInProgress: Int(sample.refillInProgress),
+                        tankLevelSwitchPosition: Int(sample.mainTankLevelSwitchStatus),
+                        surfaceVentilation: Int(sample.surfaceVentilation),
+                        temperatureAmbient: sample.ambientTemperature,
+                        humidityAmbient: sample.ambientHumidity,
+                        heater: Int(sample.heater)
+                    )
+                }
+                self.displayData = TimeDataSeries(rawSamples: mappedSamples)
+            }
         }
     }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
+    var displayData: TimeDataSeries
+
+    init(isEmpty: Bool = false) {
+        if isEmpty {
+            self.displayData = TimeDataSeries()
+        } else {
+            var rawSamples: [TimeDataSeriesRawSample] = []
+            let now = Date()
+            
+            for i in 0..<10 {
+                let sampleDate = now.addingTimeInterval(TimeInterval(-i * 3600))
+                let sample = TimeDataSeriesRawSample(
+                    timestamp: sampleDate,
+                    temperature: 25.0 + Double.random(in: -0.5...0.5),
+                    temperatureFiltered: 25.0,
+                    pH: 8.0 + Double.random(in: -0.1...0.1),
+                    pHFiltered: 8.0,
+                    conductivity: 50000.0 + Double.random(in: -100...100),
+                    conductivityFiltered: 50000.0,
+                    refillInProgress: 0,
+                    tankLevelSwitchPosition: 1,
+                    surfaceVentilation: Int.random(in: 0...1),
+                    temperatureAmbient: 22.0 + Double.random(in: -1...1),
+                    humidityAmbient: 60.0 + Double.random(in: -5...5),
+                    heater: Int.random(in: 0...1)
+                )
+                rawSamples.append(sample)
+            }
+            
+            self.displayData = TimeDataSeries(rawSamples: rawSamples)
+        }
+    }
+
+    func loadData() async {}
+}
+#endif

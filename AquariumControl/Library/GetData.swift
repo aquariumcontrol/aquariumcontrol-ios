@@ -144,6 +144,7 @@ class DependencyInjection {
     
     var sessionManager: SessionManager { iosComponent.sessionManager }
     var serverProfileRepository: ServerProfileRepository { iosComponent.serverProfileRepository }
+    var timeDataSeriesRepository: TimeDataRepository { iosComponent.timeDataRepository }
     var summaryRepository: SummaryRepository { iosComponent.summaryRepository }
     var refillRepository: RefillRepository { iosComponent.refillRepository }
     var refillHistoryRepository: RefillHistoryRepository { iosComponent.refillHistoryRepository }

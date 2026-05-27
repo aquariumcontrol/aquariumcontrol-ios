@@ -257,7 +257,7 @@
 				
 				
 				
-				TimeDataSeriesMockData.swift,
+				
 				VentilationControlMockData.swift,
 			);
 			target = C61113852AF6C7670044F95A /* AquariumControlTests */;
