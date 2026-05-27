@@ -63,6 +63,7 @@ struct BallingHistory_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [

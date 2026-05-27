@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class BallingTests: XCTestCase {
     
     @MainActor
     func testBallingAdjustDosingViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.BallingAdjustDosing_Previews.PreviewState> = BallingAdjustDosing_Previews.snapshots
         assertThemeSnapshots(
-            for: BallingAdjustDosing_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class BallingTests: XCTestCase {
     
     @MainActor
     func testBallingHistoryViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.BallingHistory_Previews.PreviewState> = BallingHistory_Previews.snapshots
         assertThemeSnapshots(
-            for: BallingHistory_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -60,8 +64,9 @@ final class BallingTests: XCTestCase {
     
     @MainActor
     func testBallingViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.Balling_Previews.PreviewState> = Balling_Previews.snapshots
         assertThemeSnapshots(
-            for: Balling_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

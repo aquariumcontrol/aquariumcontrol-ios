@@ -1,10 +1,3 @@
-//
-//  BallingAdjustDosing.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 27.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,12 +21,17 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
-struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
+struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View where 
+    ViewModel: BallingDosingDataProvider,
+    ViewModelServerProfileData: ServerProfileDataProvider 
+{
     @Binding var ballingSetVal: BallingSetVal
+    var ballingDosingDataProvider: ViewModel
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     
-    // New state to manage UI feedback
+    // UI state
     @State private var isSaving = false
     @State private var showSuccessAlert = false
     @State private var errorMessage: String?
@@ -54,7 +52,7 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
                 Text("Dosing Volume: \(ballingSetVal.profile.volume, specifier: "%.2f") ml/h")
                 
                 Slider(value: $ballingSetVal.profile.volume, in: 0.0...5.0) {
-                    Text("Dosing Volume") // Accessibility label
+                    Text("Dosing Volume")
                 }
             }
             .padding()
@@ -70,16 +68,14 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(isSaving) // Prevent double-tapping
+            .disabled(isSaving)
         }
         .padding()
-        // Success Alert
         .alert("Success", isPresented: $showSuccessAlert) {
             Button("OK", role: .cancel) { }
         } message: {
             Text("Updated Balling dosing control parameters.")
         }
-        // Error Alert
         .alert("Error", isPresented: $showErrorAlert) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -91,10 +87,7 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
         isSaving = true
         Task {
             do {
-                try await BallingDosingService.updateDosing(
-                    serverProfile: serverProfileData.serverProfileSelection,
-                    ballingSetVal: ballingSetVal
-                )
+                try await ballingDosingDataProvider.updateProfile(ballingSetVal: ballingSetVal)
                 showSuccessAlert = true
             } catch {
                 errorMessage = "Failed to update: \(error.localizedDescription)"
@@ -105,25 +98,31 @@ struct BallingAdjustDosingView<ViewModelServerProfileData>: View where ViewModel
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
+@MainActor
 struct BallingAdjustDosing_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<BallingSetVal> {
+    @MainActor
+    struct PreviewState {
+        var ballingSetVal = BallingSetVal(pumpId: 1, volume: 0.5, label: "PvLbl")
+        var mockData = BallingDosingMockData()
+    }
+    
+    @MainActor
+    static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [
-                .init(
-                    name: "BallingAdjustDosing - standard",
-                    state: BallingSetVal(pumpId: 1, volume: 0.5, label: "PvLbl")
-                )
+                .init(name: "BallingAdjustDosing - standard", state: PreviewState())
             ],
             configure: { state in
-                BallingAdjustDosingView<ServerProfileMockData>(
-                    ballingSetVal: .constant(state)
+                BallingAdjustDosingView<BallingDosingMockData, ServerProfileMockData>(
+                    ballingSetVal: .constant(state.ballingSetVal),
+                    ballingDosingDataProvider: state.mockData
                 ).environment(ServerProfileMockData())
             }
         )

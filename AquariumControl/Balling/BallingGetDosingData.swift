@@ -1,10 +1,3 @@
-//
-//  BallingGetDosingData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 26.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,6 +21,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 @Observable
@@ -35,30 +29,59 @@ import Observation
 class BallingGetDosingData: BallingDosingDataProvider {
     var ballingDosingData: [BallingSetVal] = []
     
-    private let serverProfile: ServerProfile?
-       
-    init(serverProfile: ServerProfile?) {
-        self.ballingDosingData = [BallingSetVal]()
-        self.serverProfile = serverProfile
+    private let repository: BallingProfilesRepository
+    
+    init(repository: BallingProfilesRepository? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.ballingProfilesRepository
+        
+        Task {
+            self.repository.ballingProfiles.collect(
+                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                    self?.handleResult(result)
+                },
+                completionHandler: { _ in }
+            )
+        }
     }
     
     func loadData() async {
-        print("BallingGetDosingData: loadData called")
-        guard let serverProfile = serverProfile else {
-            print("BallingGetDosingData: Invalid server profile.")
-            return
-        }
-               
         do {
-            let fetchedData = try await GetData().decodedAsync(
-                [BallingSetVal].self,
-                serverProfile: serverProfile,
-                action: "load_balling_set_vals"
-            )
-            print("BallingGetDosingData: fetchedData contains \(fetchedData.count) entries")
-            self.ballingDosingData = fetchedData
+            try await repository.triggerRefresh()
         } catch {
-            print("BallingGetDosingData: Error loading data: \(error)")
+            print("BallingGetDosingData: Error: \(error)")
+        }
+    }
+    
+    func updateProfile(ballingSetVal: BallingSetVal) async throws {
+        try await repository.updateBallingProfile(ballingProfile: ballingSetVal.profile)
+    }
+
+    private func handleResult(_ result: DataFetchResult<NSArray>) {
+        if let success = result as? DataFetchResultSuccess<NSArray> {
+            if let items = success.data as? [BallingProfile] {
+                self.ballingDosingData = items.map { profile in
+                    BallingSetVal(pumpId: Int(profile.pumpId), volume: profile.volume, label: profile.label)
+                }
+            }
         }
     }
 }
+
+#if DEBUG
+@MainActor
+@Observable
+class BallingDosingMockData: BallingDosingDataProvider {
+    var ballingDosingData: [BallingSetVal] = []
+    
+    init() {
+        self.ballingDosingData = [
+            BallingSetVal(pumpId: 1, volume: 10.5, label: "KH"),
+            BallingSetVal(pumpId: 2, volume: 5.0, label: "Ca"),
+            BallingSetVal(pumpId: 3, volume: 2.0, label: "Mg")
+        ]
+    }
+    
+    func loadData() async {}
+    func updateProfile(ballingSetVal: BallingSetVal) async throws {}
+}
+#endif

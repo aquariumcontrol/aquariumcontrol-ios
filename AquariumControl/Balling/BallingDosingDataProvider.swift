@@ -1,10 +1,3 @@
-//
-//  BallingDosingDataProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 15.10.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,7 +23,9 @@
 import Foundation
 import Observation
 
+@MainActor
 protocol BallingDosingDataProvider: AnyObject, Observable {
-    @MainActor var ballingDosingData: [BallingSetVal] { get set }
+    var ballingDosingData: [BallingSetVal] { get set }
     func loadData() async
+    func updateProfile(ballingSetVal: BallingSetVal) async throws
 }

@@ -58,7 +58,6 @@
 		C63E55A92EF1C81D00F85579 /* DateFormatterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */; };
 		C63E55AF2EF2982E00F85579 /* VentilationControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55AE2EF2982400F85579 /* VentilationControlService.swift */; };
 		C63E55B12EF3512A00F85579 /* ScheduleItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55B02EF3512100F85579 /* ScheduleItemView.swift */; };
-		C63E55B52EF4695100F85579 /* BallingDosingApiParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55B42EF4695100F85579 /* BallingDosingApiParameter.swift */; };
 		C63E55BB2EF58B6300F85579 /* VentilationApiParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55BA2EF58B5C00F85579 /* VentilationApiParameter.swift */; };
 		C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */; };
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
@@ -70,7 +69,6 @@
 		C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F772A4885C2002D8688 /* Assets.xcassets */; };
 		C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */; };
 		C6742F832A4B7483002D8688 /* ServerProfileSelectionMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6742F822A4B7483002D8688 /* ServerProfileSelectionMenuView.swift */; };
-		C6982C0B2AA338D9006B6F22 /* BallingDosingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6982C0A2AA338D9006B6F22 /* BallingDosingService.swift */; };
 		C6982C0E2AA4FDF9006B6F22 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6982C0D2AA4FDF9006B6F22 /* FeedView.swift */; };
 		C6982C122AA5013A006B6F22 /* FeedEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6982C112AA5013A006B6F22 /* FeedEvent.swift */; };
 		C6982C142AA50C94006B6F22 /* FeedHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6982C132AA50C94006B6F22 /* FeedHistoryView.swift */; };
@@ -186,7 +184,6 @@
 		C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatterExtension.swift; sourceTree = "<group>"; };
 		C63E55AE2EF2982400F85579 /* VentilationControlService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationControlService.swift; sourceTree = "<group>"; };
 		C63E55B02EF3512100F85579 /* ScheduleItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleItemView.swift; sourceTree = "<group>"; };
-		C63E55B42EF4695100F85579 /* BallingDosingApiParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingDosingApiParameter.swift; sourceTree = "<group>"; };
 		C63E55BA2EF58B5C00F85579 /* VentilationApiParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentilationApiParameter.swift; sourceTree = "<group>"; };
 		C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSignalRow.swift; sourceTree = "<group>"; };
 		C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDataProvider.swift; sourceTree = "<group>"; };
@@ -201,7 +198,6 @@
 		C6742F792A4885C2002D8688 /* AquariumControl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquariumControl.entitlements; sourceTree = "<group>"; };
 		C6742F7B2A4885C2002D8688 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		C6742F822A4B7483002D8688 /* ServerProfileSelectionMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSelectionMenuView.swift; sourceTree = "<group>"; };
-		C6982C0A2AA338D9006B6F22 /* BallingDosingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingDosingService.swift; sourceTree = "<group>"; };
 		C6982C0D2AA4FDF9006B6F22 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		C6982C112AA5013A006B6F22 /* FeedEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedEvent.swift; sourceTree = "<group>"; };
 		C6982C132AA50C94006B6F22 /* FeedHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedHistoryView.swift; sourceTree = "<group>"; };
@@ -259,8 +255,8 @@
 		C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				BallingDosingMockData.swift,
-				BallingHistoryMockData.swift,
+				
+				
 				
 				
 				
@@ -337,9 +333,7 @@
 		C60763292AC80E9600EAE4F3 /* BallingAdjustDosing */ = {
 			isa = PBXGroup;
 			children = (
-				C63E55B42EF4695100F85579 /* BallingDosingApiParameter.swift */,
 				C63216572A9B2681002A4F71 /* BallingAdjustDosingView.swift */,
-				C6982C0A2AA338D9006B6F22 /* BallingDosingService.swift */,
 			);
 			path = BallingAdjustDosing;
 			sourceTree = "<group>";
@@ -857,7 +851,6 @@
 				C69B36D52A6C4DA9002DAB9B /* SummaryView.swift in Sources */,
 				C60763362AC8657100EAE4F3 /* FeedProfileModificationElementsView.swift in Sources */,
 				C6BF81E02AC9CA9900F326E9 /* HeatingDailyStatsDataProvider.swift in Sources */,
-				C6982C0B2AA338D9006B6F22 /* BallingDosingService.swift in Sources */,
 				C6FE542D2A94D46800E74348 /* RefillHistoryView.swift in Sources */,
 				C6982C0E2AA4FDF9006B6F22 /* FeedView.swift in Sources */,
 				C63E55BB2EF58B6300F85579 /* VentilationApiParameter.swift in Sources */,
@@ -883,7 +876,6 @@
 				C63216542A9A906C002A4F71 /* BallingSetVal.swift in Sources */,
 				C6BF81E22AC9D5B400F326E9 /* FeedScheduleEntriesProvider.swift in Sources */,
 				C6CACEFB2AC04D0B0016A076 /* DailyStatsDataPoint.swift in Sources */,
-				C63E55B52EF4695100F85579 /* BallingDosingApiParameter.swift in Sources */,
 				C6982C142AA50C94006B6F22 /* FeedHistoryView.swift in Sources */,
 				C6FE54262A93ABEA00E74348 /* GetData.swift in Sources */,
 				C6AB65442AB6F6810047D6B5 /* FeedScheduleGetEntries.swift in Sources */,

@@ -1,10 +1,3 @@
-//
-//  BallingControl.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 26.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -38,14 +31,17 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
     var initialDate: Date
 
     var body: some View {
-        @Bindable var ballingDosingSetVals = ballingDosingSetVals
+        @Bindable var provider = ballingDosingSetVals
         NavigationStack() {
             List() {
                 Section("Dosing configuration") {
-                    ForEach(ballingDosingSetVals.ballingDosingData.indices, id:\.self) { setValIdx in
-                        NavigationLink(destination: BallingAdjustDosingView<ViewModelServerProfileData>(ballingSetVal: $ballingDosingSetVals.ballingDosingData[setValIdx])) {
-                            Button("\(ballingDosingSetVals.ballingDosingData[setValIdx].profile.label)") {
-                                print ("BallingControl: set value for \(ballingDosingSetVals.ballingDosingData[setValIdx].profile.label) selected")
+                    ForEach(provider.ballingDosingData.indices, id:\.self) { setValIdx in
+                        NavigationLink(destination: BallingAdjustDosingView<ViewModelDosingData, ViewModelServerProfileData>(
+                            ballingSetVal: $provider.ballingDosingData[setValIdx],
+                            ballingDosingDataProvider: provider
+                        )) {
+                            Button("\(provider.ballingDosingData[setValIdx].profile.label)") {
+                                print ("BallingControl: set value for \(provider.ballingDosingData[setValIdx].profile.label) selected")
                             }
                         }
                     }
@@ -65,11 +61,11 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
             .navigationTitle("Balling Mineral Dosing")
             .onAppear {
                 Task {
-                    await ballingDosingSetVals.loadData()
+                    await provider.loadData()
                 }
             }
             .refreshable {
-                await ballingDosingSetVals.loadData()
+                await provider.loadData()
             }
         }
     }
@@ -80,7 +76,7 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -89,6 +85,7 @@ struct Balling_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [

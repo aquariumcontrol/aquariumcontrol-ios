@@ -1,10 +1,3 @@
-//
-//  BallingEvent.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 26.08.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -32,78 +25,66 @@ import SharedAquariumControl
 
 struct BallingEvent: Codable, HistoryEvent {   
     var event: BallingHistoryLogEntry
-    let dateFormatter = DateFormatter()
 
-    // Computed property satisfies Identifiable without taking up memory
-    // Combines the exact second with the pump ID (e.g., "1693051200.0-1")
     var id: String {
         "\(event.timestamp)-\(event.pumpId)"
     }
 
-    // Computed property satisfies HistoryEvent protocol without taking up memory
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
 
-    // Map JSON keys (camelCase from api.php)
     enum CodingKeys: String, CodingKey {
-        case timestamp
-        case pumpId
-        case dosingVolume
-        case label
+        case timestamp, pumpId, dosingVolume, label
     }
     
-    // Custom decoding to safely handle String/Number mismatches from PHP
     init(from decoder: Decoder) throws {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        // Decode Label
         let label = try container.decode(String.self, forKey: .label)
-        
-        // Decode Pump ID (safely)
-        let pumpId = if let val = try? container.decode(Int.self, forKey: .pumpId) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .pumpId) {
-            Int(valStr) ?? 0
-        } else {
-            0
-        }
-        
-        // Decode Volume (safely)
-        let dosingVolume = if let val = try? container.decode(Double.self, forKey: .dosingVolume) {
-            val
-        } else if let valStr = try? container.decode(String.self, forKey: .dosingVolume) {
-            Double(valStr) ?? 0.0
-        } else {
-            0.0
-        }
-        
-        // Decode Date
-        let dateString = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        let pumpId = try container.decode(Int.self, forKey: .pumpId)
+        let dosingVolume = try container.decode(Double.self, forKey: .dosingVolume)
+        let dateString = try container.decode(String.self, forKey: .timestamp)
         let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
                
         event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
     }
     
-    // Preview Init
     init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
-        self.dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        self.dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        
         event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
     }
     
-    // Custom encoder to extract values from the KMP profile back into JSON
     func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        // Convert KMP Int32 back to Swift Int for standard JSON encoding
-        try container.encode(DateFormatter.defaultDisplayFormatter.string(from: timestamp), forKey: .timestamp)
-        try container.encode(Int(event.pumpId), forKey: .pumpId)
-        try container.encode(event.volume, forKey: .dosingVolume)
-        try container.encode(event.label, forKey: .label)
+        // Dummy for protocol
     }
 }
+
+#if DEBUG
+import Observation
+
+@MainActor
+@Observable
+class BallingHistoryMockData: HistoryDataProvider {
+    typealias Event = BallingEvent
+    var historyData: [BallingEvent] = []
+    var historyStartDate: Date?
+    var isFetching: Bool = false
+
+    init() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let fixedDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1, hour: 12, minute: 0, second: 0))!
+        
+        self.historyData = [
+            BallingEvent(timestamp: fixedDate, pumpId: 1, dosingVolume: 10.0, label: "KH"),
+            BallingEvent(timestamp: fixedDate.addingTimeInterval(-3600), pumpId: 2, dosingVolume: 5.0, label: "Ca")
+        ]
+        self.historyStartDate = fixedDate.addingTimeInterval(-86400 * 30)
+    }
+
+    
+    func loadStartDate() async {}
+    func loadMoreData() async {}
+    func loadData() async {}
+}
+#endif
