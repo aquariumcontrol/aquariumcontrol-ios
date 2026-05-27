@@ -41,7 +41,7 @@ where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
         NavigationStack {
             VStack {
                 ScrollView(.vertical) {
-                    Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                    Text("Selected profile: \(serverProfileData.serverProfileSelection?.name ?? "None")")
                         .font(.subheadline)
                         .padding(.top)
                     

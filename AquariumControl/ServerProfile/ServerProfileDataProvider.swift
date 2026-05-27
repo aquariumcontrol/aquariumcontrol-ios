@@ -1,10 +1,3 @@
-//
-//  ServerProfileDataProvider.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 09.11.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,17 +21,17 @@
  */
 
 import Foundation
-import CoreData
+import SharedAquariumControl
 
- @MainActor protocol ServerProfileDataProvider: AnyObject, Observable {
-    var serverProfileSelection: ServerProfile? { get set }
+@MainActor 
+protocol ServerProfileDataProvider: AnyObject, Observable {
+    var serverProfileSelection: SharedAquariumControl.ControllerProfile? { get set }
+    var allProfiles: [SharedAquariumControl.ControllerProfile] { get }
     
-    // Core Data Management
-    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool)
-    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool)
-    func deleteProfile(_ profile: ServerProfile)
+    func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool)
+    func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool)
+    func deleteProfile(profile: SharedAquariumControl.ControllerProfile)
     
-    // Selection Logic
-    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?)
-    func isDefaultProfile(serverProfile: ServerProfile) -> Bool
+    func setDefaultProfileId(id: Int64?)
+    func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool
 }

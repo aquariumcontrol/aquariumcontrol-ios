@@ -1,10 +1,3 @@
-//
-//  ServerProfileSetupView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 06.07.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,6 +21,7 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
@@ -73,7 +67,7 @@ struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDat
                         serverProfileData.addProfile(
                             name: profileName,
                             address: serverAddress,
-                            port: portString,
+                            port: Int32(portString) ?? 80,
                             user: userName,
                             pass: passWord,
                             isDefault: isDefault
@@ -87,7 +81,7 @@ struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDat
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -96,6 +90,7 @@ struct ServerProfileSetup_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<ServerProfileSetupPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -106,7 +101,6 @@ struct ServerProfileSetup_Previews: PreviewProvider {
             ],
             configure: { state in
                 ServerProfileSetupView<ServerProfileMockData>()
-                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
                     .environment(state.serverProfileMockData)
             }
         )

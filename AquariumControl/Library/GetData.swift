@@ -50,13 +50,14 @@ class GetData {
     ///   - action: The API action to perform (e.g. "load_feed_profiles")
     func decodedAsync<T: Decodable>(
         _ objectType: T.Type,
-        serverProfile: ServerProfile,
+        serverProfile: SharedAquariumControl.ControllerProfile,
         subPage: String = "api.php", // Default to the central API entry point
         action: String? = nil,
         parameters: [String: String]? = nil
     ) async throws -> T {
         // 1. Validate Profile and Address
-        guard let address = serverProfile.serverAddress, !address.isEmpty else {
+        let address = serverProfile.address
+        guard !address.isEmpty else {
             print("GetData: Invalid server profile")
             throw APIError.invalidProfile
         }
@@ -97,8 +98,8 @@ class GetData {
         request.httpMethod = "GET"
         
         // Basic Authentication Logic
-        let userName = serverProfile.userName ?? "anonymous"
-        let passWord = serverProfile.passWord ?? "password"
+        let userName = serverProfile.user
+        let passWord = serverProfile.password
         let loginString = "\(userName):\(passWord)"
         
         guard let loginData = loginString.data(using: .utf8) else {
@@ -142,6 +143,7 @@ class DependencyInjection {
     }
     
     var sessionManager: SessionManager { iosComponent.sessionManager }
+    var serverProfileRepository: ServerProfileRepository { iosComponent.serverProfileRepository }
     var summaryRepository: SummaryRepository { iosComponent.summaryRepository }
     var refillRepository: RefillRepository { iosComponent.refillRepository }
     var refillHistoryRepository: RefillHistoryRepository { iosComponent.refillHistoryRepository }
@@ -157,14 +159,20 @@ class DependencyInjection {
     var ventilationSetValsRepository: VentilationSetValsRepository { iosComponent.ventilationSetValsRepository }
 }
 
-@MainActor
-@preconcurrency class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
+@MainActor class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
     let callback: (T) -> Void
     init(callback: @escaping (T) -> Void) { self.callback = callback }
-    func emit(value: Any?, completionHandler: @escaping (Error?) -> Void) {
+    nonisolated func emit(value: Any?, completionHandler: @escaping (Error?) -> Void) {
+        Task { @MainActor in
+            self.emitIsolated(value: value)
+        }
+        completionHandler(nil)
+    }
+
+    func emitIsolated(value: Any?) {
         if let v = value as? T {
             callback(v)
         }
-        completionHandler(nil)
+        /* completionHandler(nil) moved out */
     }
 }

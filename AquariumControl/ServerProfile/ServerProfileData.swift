@@ -1,10 +1,3 @@
-//
-//  ServerProfileData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 14.07.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -27,199 +20,149 @@
  * SOFTWARE.
  */
 
-import CoreData
 import Foundation
-import SwiftUI
+import SharedAquariumControl
 import Observation
 
 @Observable
+@MainActor
 class ServerProfileData: ServerProfileDataProvider {
-    
-    // Singleton Container
-    static let container: NSPersistentContainer = {
-        let container = NSPersistentContainer(name: "ServerProfileModel")
-        container.loadPersistentStores { description, error in
-            if let error = error {
-                print("ServerProfileData: Core Data failed to load: \(error.localizedDescription)")
-            }
-        }
-        return container
-    }()
-    
-    // Helper to access context easily
-    var viewContext: NSManagedObjectContext {
-        return Self.container.viewContext
-    }
-    
-    private let userDefaultsKey = "defaultServerProfileUUID"
-    var defaultServerProfileUUID: UUID?
-    
-    var serverProfileSelection: ServerProfile?
-    
-    init() {
-        // Load default selection on startup
-        if let uuidString = UserDefaults.standard.string(forKey: userDefaultsKey),
-           let uuid = UUID(uuidString: uuidString) {
-            
-            self.defaultServerProfileUUID = uuid
-            
-            // Fetch the object for this UUID
-            let req: NSFetchRequest<ServerProfile> = ServerProfile.fetchRequest()
-            req.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-            
-            if let match = try? viewContext.fetch(req).first {
-                self.serverProfileSelection = match
+    var serverProfileSelection: SharedAquariumControl.ControllerProfile? {
+        didSet {
+            if let profile = serverProfileSelection, !isUpdatingFromFlow {
+                sessionManager.updateSelectedControllerProfile(controllerProfile: profile)
             }
         }
     }
-    
-    // MARK: - Protocol Implementation
-    
-    func isDefaultProfile(serverProfile: ServerProfile) -> Bool {
-        return serverProfile.id == defaultServerProfileUUID
-    }
-    
-    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
-        guard let uuid = defaultServerProfileUUID else { return }
-        UserDefaults.standard.set(uuid.uuidString, forKey: userDefaultsKey)
-        self.defaultServerProfileUUID = uuid
-    }
-    
-    // MARK: - CRUD Operations
-    
-    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
-        let newProfile = ServerProfile(context: viewContext)
-        newProfile.id = UUID()
-        newProfile.profileName = name
-        newProfile.serverAddress = address
-        newProfile.port = Int32(port) ?? 80
-        newProfile.userName = user
-        newProfile.passWord = pass
+    var allProfiles: [SharedAquariumControl.ControllerProfile] = []
+    private var defaultProfileId: Int64?
+    private var isUpdatingFromFlow = false
+
+    private let repository: ServerProfileRepository
+    private let sessionManager: SessionManager
+
+    init(repository: ServerProfileRepository? = nil, sessionManager: SessionManager? = nil) {
+        self.repository = repository ?? DependencyInjection.shared.serverProfileRepository
+        self.sessionManager = sessionManager ?? DependencyInjection.shared.sessionManager
         
-        saveContext()
+        Task {
+            self.repository.allProfiles.collect(
+                collector: FlowCollector<NSArray> { [weak self] items in
+                    if let profiles = items as? [SharedAquariumControl.ControllerProfile] {
+                        self?.allProfiles = profiles
+                    }
+                },
+                completionHandler: { _ in }
+            )
+        }
         
-        if isDefault {
-            setDefaultServerProfileUUID(defaultServerProfileUUID: newProfile.id)
-            self.serverProfileSelection = newProfile
+        Task {
+            self.sessionManager.selectedControllerProfile.collect(
+                collector: FlowCollector<SharedAquariumControl.ControllerProfile?> { [weak self] profile in
+                    self?.isUpdatingFromFlow = true
+                    self?.serverProfileSelection = profile
+                    self?.isUpdatingFromFlow = false
+                },
+                completionHandler: { _ in }
+            )
+        }
+
+        Task {
+            self.sessionManager.defaultControllerProfileId.collect(
+                collector: FlowCollector<KotlinLong?> { [weak self] id in
+                    self?.defaultProfileId = id?.int64Value
+                },
+                completionHandler: { _ in }
+            )
         }
     }
-    
-    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
-        profile.profileName = name
-        profile.serverAddress = address
-        profile.port = Int32(port) ?? 80
-        profile.userName = user
-        profile.passWord = pass
-        
-        saveContext()
-        
-        if isDefault {
-            setDefaultServerProfileUUID(defaultServerProfileUUID: profile.id)
+
+    func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool {
+        return profile.id == (defaultProfileId ?? -1)
+    }
+
+    func setDefaultProfileId(id: Int64?) {
+        if let id = id {
+            sessionManager.saveDefaultControllerProfileId(id: id)
         }
     }
-    
-    func deleteProfile(_ profile: ServerProfile) {
-        // If deleting the active selection, clear it
-        if serverProfileSelection == profile {
-            serverProfileSelection = nil
-        }
-        viewContext.delete(profile)
-        saveContext()
-    }
-    
-    private func saveContext() {
-        if viewContext.hasChanges {
-            do {
-                try viewContext.save()
-            } catch {
-                print("ServerProfileData: Error saving context: \(error)")
+
+    func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
+        let newProfile = SharedAquariumControl.ControllerProfile(
+            id: 0,
+            name: name,
+            address: address,
+            port: port,
+            user: user,
+            password: pass
+        )
+        Task {
+            let newId = try await repository.addProfile(profile: newProfile)
+            if isDefault {
+                setDefaultProfileId(id: newId.int64Value)
+                _ = try await sessionManager.selectControllerById(id: newId.int64Value)
             }
+        }
+    }
+
+    func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
+        profile.name = name
+        profile.address = address
+        profile.port = port
+        profile.user = user
+        profile.password = pass
+        
+        Task {
+            try await repository.updateProfile(profile: profile)
+            if isDefault {
+                setDefaultProfileId(id: profile.id)
+            }
+            // If the updated profile is the selected one, we might need to refresh it in SessionManager
+            if serverProfileSelection?.id == profile.id {
+                sessionManager.updateSelectedControllerProfile(controllerProfile: profile)
+            }
+        }
+    }
+
+    func deleteProfile(profile: SharedAquariumControl.ControllerProfile) {
+        Task {
+            try await repository.deleteProfile(profile: profile)
         }
     }
 }
-
 
 #if DEBUG
 @MainActor
 @Observable
 class ServerProfileMockData: ServerProfileDataProvider {
-    var serverProfileSelection: ServerProfile?
-    private var defaultServerProfileUUID: UUID?
-
-    // MARK: - Core Data Setup for Mocks
-    
-    /// Static model to avoid re-parsing during multiple initializations
-    private static let managedObjectModel: NSManagedObjectModel = {
-        let container = NSPersistentContainer(name: "ServerProfileModel")
-        return container.managedObjectModel
-    }()
-
-    /// Isolated in-memory container for this instance
-    @ObservationIgnored
-    let container: NSPersistentContainer
+    var serverProfileSelection: SharedAquariumControl.ControllerProfile?
+    var allProfiles: [SharedAquariumControl.ControllerProfile] = []
+    private var defaultId: Int64?
 
     init() {
-        self.container = NSPersistentContainer(name: "ServerProfileModel", managedObjectModel: Self.managedObjectModel)
-        let description = NSPersistentStoreDescription()
-        description.type = NSInMemoryStoreType
-        description.shouldAddStoreAsynchronously = false
-        self.container.persistentStoreDescriptions = [description]
-        
-        self.container.loadPersistentStores { _, error in
-            if let error = error as NSError? {
-                fatalError("Unresolved error \(error), \(error.userInfo)")
-            }
-        }
+        let mock = SharedAquariumControl.ControllerProfile(
+            id: 1,
+            name: "Mock Controller",
+            address: "192.168.1.100",
+            port: 80,
+            user: "admin",
+            password: "password"
+        )
+        self.allProfiles = [mock]
+        self.serverProfileSelection = mock
+        self.defaultId = 1
     }
 
-    var viewContext: NSManagedObjectContext {
-        return container.viewContext
+    func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool {
+        return profile.id == (defaultId ?? -1)
     }
 
-    // MARK: - Protocol Implementation
-
-    func isDefaultProfile(serverProfile: ServerProfile) -> Bool {
-        return serverProfile.id == defaultServerProfileUUID
-    }
-    
-    func setDefaultServerProfileUUID(defaultServerProfileUUID: UUID?) {
-        self.defaultServerProfileUUID = defaultServerProfileUUID
+    func setDefaultProfileId(id: Int64?) {
+        self.defaultId = id
     }
 
-    // MARK: - CRUD Operations (Mocked)
-
-    func addProfile(name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
-        let newProfile = ServerProfile(context: viewContext)
-        newProfile.id = UUID()
-        newProfile.profileName = name
-        newProfile.serverAddress = address
-        newProfile.port = Int32(port) ?? 80
-        newProfile.userName = user
-        newProfile.passWord = pass
-        
-        if isDefault {
-            setDefaultServerProfileUUID(defaultServerProfileUUID: newProfile.id)
-            self.serverProfileSelection = newProfile
-        }
-    }
-
-    func updateProfile(_ profile: ServerProfile, name: String, address: String, port: String, user: String, pass: String, isDefault: Bool) {
-        profile.profileName = name
-        profile.serverAddress = address
-        profile.port = Int32(port) ?? 80
-        profile.userName = user
-        profile.passWord = pass
-        
-        if isDefault {
-            setDefaultServerProfileUUID(defaultServerProfileUUID: profile.id)
-        }
-    }
-
-    func deleteProfile(_ profile: ServerProfile) {
-        if serverProfileSelection == profile {
-            serverProfileSelection = nil
-        }
-        viewContext.delete(profile)
-    }
+    func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {}
+    func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {}
+    func deleteProfile(profile: SharedAquariumControl.ControllerProfile) {}
 }
 #endif

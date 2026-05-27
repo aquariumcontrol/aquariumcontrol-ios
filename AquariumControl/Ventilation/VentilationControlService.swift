@@ -28,6 +28,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 enum VentilationControlService {
     
@@ -38,7 +39,7 @@ enum VentilationControlService {
 
     /// Updates the ventilation control parameters
     static func updateVentilationParameters(
-        serverProfile: ServerProfile?,
+        serverProfile: SharedAquariumControl.ControllerProfile?,
         switchOnTemp: Double,
         switchOffTemp: Double
     ) async throws {

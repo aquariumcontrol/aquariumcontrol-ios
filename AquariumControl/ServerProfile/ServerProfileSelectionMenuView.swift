@@ -1,10 +1,3 @@
-//
-//  ServerProfileSelectionMenuView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 27.06.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,16 +21,10 @@
  */
 
 import SwiftUI
-import CoreData
+import SharedAquariumControl
 
 struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(ViewModel.self) var serverProfileData
-    
-    // Fetch directly from Core Data to list available profiles
-    @FetchRequest(
-        entity: ServerProfile.entity(),
-        sortDescriptors: [NSSortDescriptor(keyPath: \ServerProfile.profileName, ascending: true)]
-    ) var serverProfiles: FetchedResults<ServerProfile>
     
     @State private var showSetupSheet = false
     
@@ -46,7 +33,7 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
             List {
                 Section("Active Profile") {
                     if let selected = serverProfileData.serverProfileSelection {
-                        Text(selected.profileName ?? "Unknown")
+                        Text(selected.name)
                             .foregroundColor(.blue)
                             .bold()
                     } else {
@@ -55,17 +42,17 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
                 }
                 
                 Section("Available Controllers") {
-                    ForEach(serverProfiles) { profile in
+                    ForEach(serverProfileData.allProfiles, id: \.id) { profile in
                         HStack {
                             // Tap to select
                             Button {
                                 serverProfileData.serverProfileSelection = profile
                             } label: {
                                 HStack {
-                                    Text(profile.profileName ?? "Unknown")
+                                    Text(profile.name)
                                         .foregroundColor(.primary)
                                     Spacer()
-                                    if serverProfileData.serverProfileSelection == profile {
+                                    if serverProfileData.serverProfileSelection?.id == profile.id {
                                         Image(systemName: "checkmark").foregroundColor(.blue)
                                     }
                                 }
@@ -74,11 +61,11 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
                             // Edit button
                             NavigationLink(destination: ServerProfileEditView<ViewModel>(
                                 serverProfile: profile,
-                                isDefault: serverProfileData.isDefaultProfile(serverProfile: profile)
+                                isDefault: serverProfileData.isDefaultProfile(profile: profile)
                             )) {
                                 EmptyView()
                             }
-                            .frame(width: 30) // Small touch area for the chevron/edit logic
+                            .frame(width: 30)
                         }
                     }
                 }
@@ -100,7 +87,7 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -110,26 +97,20 @@ struct ServerProfileSelectionMenu_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    static var snapshots: PreviewSnapshots<ServerProfileSelectionMenuPreviewState> {
+    @MainActor
+    static var snapshots: PreviewSnapshots<ServerProfileMockData> {
         PreviewSnapshots(
             configurations: [
                 .init(
                     name: "ServerProfileSelection - standard",
-                    state: ServerProfileSelectionMenuPreviewState()
+                    state: ServerProfileMockData()
                 )
             ],
             configure: { state in
                 ServerProfileSelectionMenuView<ServerProfileMockData>()
-                    .environment(\.managedObjectContext, state.context)
-                    .environment(state.serverProfileMockData)
+                    .environment(state)
             }
         )
-    }
-    
-        @MainActor
-    struct ServerProfileSelectionMenuPreviewState {
-        var serverProfileMockData = ServerProfileMockData()
-        var context: NSManagedObjectContext { serverProfileMockData.viewContext }
     }
 }
 #endif

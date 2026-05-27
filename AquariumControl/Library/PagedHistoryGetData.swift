@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 struct LogStartResponse: Codable {
@@ -17,13 +18,13 @@ class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
     var historyStartDate: Date?
     var isFetching: Bool = false
     
-    private let serverProfile: ServerProfile?
+    private let serverProfile: SharedAquariumControl.ControllerProfile?
     private var lastLoadedDate: Date?
     private let initialDate: Date
     private let action: String
     private let startAction: String
     
-    init(serverProfile: ServerProfile?, initialDate: Date, action: String, startAction: String) {
+    init(serverProfile: SharedAquariumControl.ControllerProfile?, initialDate: Date, action: String, startAction: String) {
         self.serverProfile = serverProfile
         self.initialDate = initialDate
         self.lastLoadedDate = initialDate

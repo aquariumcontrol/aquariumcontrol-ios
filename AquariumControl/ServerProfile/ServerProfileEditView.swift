@@ -1,10 +1,3 @@
-//
-//  ServerProfileEditView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 16.07.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -28,13 +21,13 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     @Environment(\.dismiss) var dismiss
     @Environment(ViewModel.self) var serverProfileData
     
-    // The profile being edited
-    var serverProfile: ServerProfile
+    var serverProfile: SharedAquariumControl.ControllerProfile
     
     @State private var profileName: String
     @State private var serverAddress: String
@@ -43,15 +36,14 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
     @State private var passWord: String
     @State private var isDefault: Bool
     
-    init(serverProfile: ServerProfile, isDefault: Bool) {
+    init(serverProfile: SharedAquariumControl.ControllerProfile, isDefault: Bool) {
         self.serverProfile = serverProfile
         
-        // Initialize state from profile
-        _profileName = State(initialValue: serverProfile.profileName ?? "")
-        _serverAddress = State(initialValue: serverProfile.serverAddress ?? "")
+        _profileName = State(initialValue: serverProfile.name)
+        _serverAddress = State(initialValue: serverProfile.address)
         _portString = State(initialValue: String(serverProfile.port))
-        _userName = State(initialValue: serverProfile.userName ?? "")
-        _passWord = State(initialValue: serverProfile.passWord ?? "")
+        _userName = State(initialValue: serverProfile.user)
+        _passWord = State(initialValue: serverProfile.password)
         _isDefault = State(initialValue: isDefault)
     }
     
@@ -81,10 +73,10 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
                 Section {
                     Button("Update Profile") {
                         serverProfileData.updateProfile(
-                            serverProfile,
+                            profile: serverProfile,
                             name: profileName,
                             address: serverAddress,
-                            port: portString,
+                            port: Int32(portString) ?? 80,
                             user: userName,
                             pass: passWord,
                             isDefault: isDefault
@@ -94,9 +86,8 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
                     .disabled(profileName.isEmpty || serverAddress.isEmpty)
                     
                     Button("Delete Profile", role: .destructive) {
-                        serverProfileData.deleteProfile(serverProfile)
-                        // If we are in a navigation stack, this view will be popped automatically
-                        // as the object is deleted from CoreData.
+                        serverProfileData.deleteProfile(profile: serverProfile)
+                        dismiss()
                     }
                 }
             }
@@ -105,7 +96,7 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
     }
 }
 
-#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
+#if DEBUG
 import PreviewSnapshots
 
 @MainActor
@@ -114,6 +105,7 @@ struct ServerProfileEdit_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<ServerProfileEditPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -124,7 +116,6 @@ struct ServerProfileEdit_Previews: PreviewProvider {
             ],
             configure: { state in
                 ServerProfileEditView<ServerProfileMockData>(serverProfile: state.serverProfilePreview, isDefault: true)
-                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
                     .environment(state.serverProfileMockData)
             }
         )
@@ -132,21 +123,18 @@ struct ServerProfileEdit_Previews: PreviewProvider {
     
         @MainActor
     struct ServerProfileEditPreviewState {
-        var serverProfileMockData: ServerProfileMockData
-        var serverProfilePreview: ServerProfile
+        var serverProfileMockData = ServerProfileMockData()
+        var serverProfilePreview: SharedAquariumControl.ControllerProfile
         
         init() {
-            let mockData = ServerProfileMockData()
-            self.serverProfileMockData = mockData
-            self.serverProfilePreview = ServerProfile(context: mockData.viewContext)
-            
-            // initialize the mock data
-            serverProfilePreview.id = UUID()
-            serverProfilePreview.profileName = "PreviewName"
-            serverProfilePreview.userName = "PreviewUser"
-            serverProfilePreview.passWord = "PreviewPassword"
-            serverProfilePreview.serverAddress = "127.0.0.1"
-            serverProfilePreview.port = 80
+            self.serverProfilePreview = SharedAquariumControl.ControllerProfile(
+                id: 1,
+                name: "PreviewName",
+                address: "127.0.0.1",
+                port: 80,
+                user: "PreviewUser",
+                password: "PreviewPassword"
+            )
         }
     }
 }

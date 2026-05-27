@@ -28,6 +28,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 import Observation
 
 @Observable
@@ -58,9 +59,9 @@ class VentilationGetControlData: VentilationControlDataProvider {
         }
     }
 
-    private let serverProfile: ServerProfile?
+    private let serverProfile: SharedAquariumControl.ControllerProfile?
 
-    init(serverProfile: ServerProfile?) {
+    init(serverProfile: SharedAquariumControl.ControllerProfile?) {
         self.serverProfile = serverProfile
     }
     

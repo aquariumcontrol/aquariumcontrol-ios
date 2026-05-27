@@ -28,6 +28,7 @@
  */
 
 import Foundation
+import SharedAquariumControl
 
 enum PostData {
     
@@ -50,7 +51,7 @@ enum PostData {
     ///   - getParameters: Dictionary of values to be sent as GET parameters
     
     static func send(
-        serverProfile: ServerProfile,
+        serverProfile: SharedAquariumControl.ControllerProfile,
         subPage: String = "api.php",
         action: String,
         parameters: [String: Any],
@@ -58,7 +59,8 @@ enum PostData {
     ) async throws {
         
         // Validate Profile
-        guard let address = serverProfile.serverAddress, !address.isEmpty else {
+        let address = serverProfile.address
+        guard !address.isEmpty else {
             print("PostData: Invalid server profile.")
             throw PostError.invalidProfile
         }
@@ -101,8 +103,8 @@ enum PostData {
         
         // Add Basic Authentication
         // The API checks PHP_AUTH_USER which requires the Authorization header
-        let userName = serverProfile.userName ?? "anonymous"
-        let passWord = serverProfile.passWord ?? "password"
+        let userName = serverProfile.user
+        let passWord = serverProfile.password
         let loginString = "\(userName):\(passWord)"
         
         if let loginData = loginString.data(using: .utf8) {

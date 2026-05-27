@@ -1,10 +1,3 @@
-//
-//  AquariumControlApp.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 25.06.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -37,9 +30,7 @@ struct AquariumControlApp: App {
     var body: some Scene {
         WindowGroup {
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
-                .environment(\.managedObjectContext, ServerProfileData.container.viewContext)
                 .environment(serverProfileData)
-                
         }
     }
 }

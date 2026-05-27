@@ -31,6 +31,8 @@ import PreviewSnapshotsTesting
 import SnapshotTesting
 import SwiftUI
 import XCTest
+import SharedAquariumControl
+import PreviewSnapshots
 
 @testable import AquariumControl
 
@@ -40,8 +42,9 @@ final class ServerProfileTests: XCTestCase {
     
     @MainActor
     func testServerProfileSetupViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.ServerProfileSetup_Previews.ServerProfileSetupPreviewState> = ServerProfileSetup_Previews.snapshots
         assertThemeSnapshots(
-            for: ServerProfileSetup_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -50,8 +53,9 @@ final class ServerProfileTests: XCTestCase {
     
     @MainActor
     func testServerProfileSelectionMenuViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.ServerProfileMockData> = ServerProfileSelectionMenu_Previews.snapshots
         assertThemeSnapshots(
-            for: ServerProfileSelectionMenu_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode
@@ -60,8 +64,9 @@ final class ServerProfileTests: XCTestCase {
 
     @MainActor
     func testServerProfileEditViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.ServerProfileEdit_Previews.ServerProfileEditPreviewState> = ServerProfileEdit_Previews.snapshots
         assertThemeSnapshots(
-            for: ServerProfileEdit_Previews.snapshots,
+            for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

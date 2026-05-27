@@ -1,10 +1,3 @@
-//
-//  MainView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 04.07.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -44,7 +37,7 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     var body: some View {
         NavigationSplitView {
             VStack {
-                Text("Selected profile: \(serverProfileData.serverProfileSelection?.profileName ?? "None")")
+                Text("Selected profile: \(serverProfileData.serverProfileSelection?.name ?? "None")")
                 
                 if (serverProfileData.serverProfileSelection != nil) {
                     SummaryView(overviewGetData: summaryGetData)
@@ -113,28 +106,6 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
         }
         .environment(topicNavigationModel)
-        .task(id: serverProfileData.serverProfileSelection?.id) {
-            syncSelection()
-        }
-    }
-
-    private func syncSelection() {
-        guard let selection = serverProfileData.serverProfileSelection else { 
-            print("MainView: syncSelection - No selection to sync")
-            return 
-        }
-        print("MainView: syncSelection - Profile: \(selection.profileName ?? "nil") Address: \(selection.serverAddress ?? "nil")")
-        let controllerProfile = SharedAquariumControl.ControllerProfile(
-            id: 0,
-            name: selection.profileName ?? "",
-            address: selection.serverAddress ?? "",
-            port: Int32(selection.port),
-            user: selection.userName ?? "",
-            password: selection.passWord ?? ""
-        )
-        print("MainView: syncSelection - Updating SessionManager with \(controllerProfile.address):\(controllerProfile.port)")
-        DependencyInjection.shared.sessionManager.updateSelectedControllerProfile(controllerProfile: controllerProfile)
-        print("MainView: syncSelection - SessionManager update called")
     }
 }
 
@@ -147,6 +118,7 @@ struct Main_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    @MainActor
     static var snapshots: PreviewSnapshots<MainPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -161,7 +133,6 @@ struct Main_Previews: PreviewProvider {
             ],
             configure: { state in
                 MainView<ServerProfileMockData, SummaryMockData>(summaryGetData: state.summaryMockData)
-                    .environment(\.managedObjectContext, state.serverProfileMockData.viewContext)
                     .environment(state.serverProfileMockData)
             }
         )
@@ -170,22 +141,11 @@ struct Main_Previews: PreviewProvider {
     @MainActor
     struct MainPreviewState {
         var serverProfileMockData: ServerProfileMockData
-        var summaryMockData: SummaryMockData // 6. Added to state
+        var summaryMockData: SummaryMockData
         
         init(isEmpty: Bool) {
             self.serverProfileMockData = ServerProfileMockData()
             self.summaryMockData = SummaryMockData.mock
-            
-            if !isEmpty {
-                serverProfileMockData.addProfile(
-                    name: "mock",
-                    address: "server.mock.com",
-                    port: "80",
-                    user: "mockUser",
-                    pass: "mockPassword",
-                    isDefault: true
-                )
-            }
         }
     }
 }
