@@ -27,14 +27,15 @@ import Observation
 @Observable
 @MainActor
 class VentilationGetControlData: VentilationControlDataProvider {
-    var ventilationSetVals: SharedAquariumControl.VentilationSetVals? {
-        didSet {
-            if let vals = ventilationSetVals, !isUpdatingFromFlow {
-                repository.updateLocalValues(ventilationSetVals: vals)
-            }
-        }
+    var ventilationSwitchOnTemp: Double = 27.0 {
+        didSet { syncToRepository() }
+    }
+    var ventilationSwitchOffTemp: Double = 25.0 {
+        didSet { syncToRepository() }
     }
     
+    var ventilationSetVals: SharedAquariumControl.VentilationSetVals?
+
     private var isUpdatingFromFlow = false
     private let serverProfile: SharedAquariumControl.ControllerProfile?
     private let repository: VentilationSetValsRepository
@@ -73,10 +74,22 @@ class VentilationGetControlData: VentilationControlDataProvider {
         if let success = result as? DataFetchResultSuccess<SharedAquariumControl.VentilationSetVals> {
             if let data = success.data {
                 self.isUpdatingFromFlow = true
+                self.ventilationSwitchOnTemp = data.ventilationSwitchOnTemp
+                self.ventilationSwitchOffTemp = data.ventilationSwitchOffTemp
                 self.ventilationSetVals = data
                 self.isUpdatingFromFlow = false
             }
         }
+    }
+    
+    private func syncToRepository() {
+        guard !isUpdatingFromFlow else { return }
+        
+        let newSetVals = SharedAquariumControl.VentilationSetVals(
+            ventilationSwitchOffTemp: ventilationSwitchOffTemp,
+            ventilationSwitchOnTemp: ventilationSwitchOnTemp
+        )
+        repository.updateLocalValues(ventilationSetVals: newSetVals)
     }
 }
 
@@ -84,6 +97,8 @@ class VentilationGetControlData: VentilationControlDataProvider {
 @MainActor
 @Observable
 class VentilationControlMockData: VentilationControlDataProvider {
+    var ventilationSwitchOnTemp: Double = 27.0
+    var ventilationSwitchOffTemp: Double = 25.0
     var ventilationSetVals: SharedAquariumControl.VentilationSetVals?
 
     init() {

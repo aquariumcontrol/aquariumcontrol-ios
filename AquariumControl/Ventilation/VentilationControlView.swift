@@ -54,31 +54,18 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
             Text("Ventilation control")
                 .font(.headline)
             
-            if let setVals = provider.ventilationSetVals {
-                VStack(spacing: 5) {
-                    Text("Switch off temperature = \(setVals.ventilationSwitchOffTemp, specifier: "%.1f")°C")
-                    Text("Switch on temperature = \(setVals.ventilationSwitchOnTemp, specifier: "%.1f")°C")
-                }
-                
-                // Binding to the struct properties requires a bit of mapping if it's optional,
-                // but we can bind to the struct directly if we know it's not nil here.
-                RangedValueSliderView(
-                    sliderLowVal: Binding(
-                        get: { provider.ventilationSetVals?.ventilationSwitchOffTemp ?? 25.0 },
-                        set: { provider.ventilationSetVals?.ventilationSwitchOffTemp = $0 }
-                    ),
-                    sliderHighVal: Binding(
-                        get: { provider.ventilationSetVals?.ventilationSwitchOnTemp ?? 27.0 },
-                        set: { provider.ventilationSetVals?.ventilationSwitchOnTemp = $0 }
-                    ),
-                    sliderMinVal: sliderMinVal,
-                    sliderMaxVal: sliderMaxVal
-                )
-                .frame(height: 100.0)
-            } else {
-                 Text("Loading set values...")
-                    .foregroundColor(.secondary)
+            VStack(spacing: 5) {
+                Text("Switch off temperature = \(provider.ventilationSwitchOffTemp, specifier: "%.1f")°C")
+                Text("Switch on temperature = \(provider.ventilationSwitchOnTemp, specifier: "%.1f")°C")
             }
+            
+            RangedValueSliderView(
+                sliderLowVal: $provider.ventilationSwitchOffTemp,
+                sliderHighVal: $provider.ventilationSwitchOnTemp,
+                sliderMinVal: sliderMinVal,
+                sliderMaxVal: sliderMaxVal
+            )
+            .frame(height: 100.0)
             
             Button {
                 updateSettings()
@@ -90,7 +77,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(isSaving || provider.ventilationSetVals == nil)
+            .disabled(isSaving)
         }
         .padding()
         .border(.secondary)

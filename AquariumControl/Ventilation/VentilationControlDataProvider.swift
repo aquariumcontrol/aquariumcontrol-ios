@@ -25,7 +25,8 @@ import SharedAquariumControl
 
 @MainActor
 protocol VentilationControlDataProvider: AnyObject, Observable {
-    var ventilationSetVals: SharedAquariumControl.VentilationSetVals? { get set }
+    var ventilationSwitchOnTemp: Double { get set }
+    var ventilationSwitchOffTemp: Double { get set }
     
     func loadData() async
     func saveSetVals() async throws
