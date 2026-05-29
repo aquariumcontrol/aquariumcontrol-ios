@@ -1,10 +1,3 @@
-//
-//  HeatingGetDailyStatsData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 04.01.2025.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -35,15 +28,23 @@ import Observation
 @MainActor
 class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
     var heatingStatsData: HeatingStatsData
+    var isLoading = false
     
     private let repository: HeatingStatsRepository
     
+    private class TaskManager {
+        var collection: Task<Void, Never>?
+        deinit { collection?.cancel() }
+    }
+    private let taskManager = TaskManager()
+
     init(repository: HeatingStatsRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.heatingStatsRepository
         self.heatingStatsData = HeatingStatsData()
         
-        Task {
-            self.repository.heatingStatsFlow.collect(
+        taskManager.collection = Task { [weak self] in
+            guard let repository = self?.repository else { return }
+            repository.heatingStatsFlow.collect(
                 collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
                     self?.handleResult(result)
                 },
@@ -61,65 +62,62 @@ class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
     }
     
     private func handleResult(_ result: DataFetchResult<NSArray>) {
-        if let success = result as? DataFetchResultSuccess<NSArray> {
+        if (result as AnyObject) is DataFetchResultLoading {
+            self.isLoading = true
+        } else if let success = result as? DataFetchResultSuccess<NSArray> {
             if let items = success.data as? [HeatingStatsEntry] {
-                self.mapEntries(items)
+                // Perform mapping on background thread
+                Task.detached(priority: .userInitiated) { [weak self] in
+                    // Map to simple structs (Value types)
+                    let ambient = items.map { DailyStatsDataPoint(date: Date(timeIntervalSince1970: Double($0.timestamp) / 1000.0), dailyStatsValue: $0.ambientTemperatureAverage) }
+                    let water = items.map { DailyStatsDataPoint(date: Date(timeIntervalSince1970: Double($0.timestamp) / 1000.0), dailyStatsValue: $0.waterTemperatureAverage) }
+                    let energy = items.map { DailyStatsDataPoint(date: Date(timeIntervalSince1970: Double($0.timestamp) / 1000.0), dailyStatsValue: $0.energy) }
+                    
+                    let newStats = HeatingStatsData(
+                        ambientTemperatureDailyStatsDataSeries: ambient,
+                        waterTemperatureDailyStatsDataSeries: water,
+                        energyDailyStatsDataSeries: energy
+                    )
+                    
+                    await MainActor.run { [weak self] in
+                        self?.heatingStatsData = newStats
+                        self?.isLoading = false
+                    }
+                }
+            } else {
+                self.isLoading = false
             }
+        } else if (result as AnyObject) is DataFetchResultError {
+            self.isLoading = false
         }
-    }
-    
-    private func mapEntries(_ items: [HeatingStatsEntry]) {
-        var ambientSeries = [DailyStatsDataPoint]()
-        var waterSeries = [DailyStatsDataPoint]()
-        var energySeries = [DailyStatsDataPoint]()
-        
-        for item in items {
-            let date = Date(timeIntervalSince1970: Double(item.timestamp) / 1000.0)
-            ambientSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.ambientTemperatureAverage))
-            waterSeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.waterTemperatureAverage))
-            energySeries.append(DailyStatsDataPoint(date: date, dailyStatsValue: item.energy))
-        }
-        
-        self.heatingStatsData = HeatingStatsData(
-            ambientTemperatureDailyStatsDataSeries: ambientSeries,
-            waterTemperatureDailyStatsDataSeries: waterSeries,
-            energyDailyStatsDataSeries: energySeries
-        )
     }
 }
 
-
 #if DEBUG
+@MainActor
+@Observable
 class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
-    // Conformance to HeatingDailyStatsDataProvider
-    var heatingStatsData: HeatingStatsData //
+    var heatingStatsData: HeatingStatsData
+    var isLoading = false
     
     init() {
-        // Initialize with empty data container first
         self.heatingStatsData = HeatingStatsData()
-        
-        // Populate mock data for previews
         self.generateMockData()
     }
     
-    /// Conformance to HeatingDailyStatsDataProvider protocol
     func loadData() async {
-        // Mocking a slight delay to simulate network latency
-        try? await Task.sleep(nanoseconds: 500_000_000) // 0.5 seconds
+        self.isLoading = true
+        try? await Task.sleep(nanoseconds: 500_000_000)
         generateMockData()
+        self.isLoading = false
     }
     
     private func generateMockData() {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
+        let day1 = Date().addingTimeInterval(-86400 * 3)
+        let day2 = Date().addingTimeInterval(-86400 * 2)
+        let day3 = Date().addingTimeInterval(-86400 * 1)
+        let day4 = Date()
         
-        // Safely parse mock dates
-        let day1 = dateFormatter.date(from: "2023-10-01") ?? Date()
-        let day2 = dateFormatter.date(from: "2023-10-02") ?? Date()
-        let day3 = dateFormatter.date(from: "2023-10-03") ?? Date()
-        let day4 = dateFormatter.date(from: "2023-10-04") ?? Date()
-        
-        // Create Data Points directly using the refactored model
         let ambientSeries = [
             DailyStatsDataPoint(date: day1, dailyStatsValue: 24.0),
             DailyStatsDataPoint(date: day2, dailyStatsValue: 24.5),
@@ -141,7 +139,6 @@ class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
             DailyStatsDataPoint(date: day4, dailyStatsValue: 0.0)
         ]
         
-        // Update the published object to trigger view refresh
         self.heatingStatsData = HeatingStatsData(
             ambientTemperatureDailyStatsDataSeries: ambientSeries,
             waterTemperatureDailyStatsDataSeries: waterSeries,

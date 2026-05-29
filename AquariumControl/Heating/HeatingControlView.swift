@@ -49,6 +49,7 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
     }
     
     var body: some View {
+        
         @Bindable var provider = heatingGetControlData
 
         VStack(spacing: 20) {

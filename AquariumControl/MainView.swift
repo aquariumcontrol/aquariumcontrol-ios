@@ -33,6 +33,17 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     var summaryGetData: ViewModelSummaryGetData
+
+    // Cached ViewModels to prevent render-storm re-instantiation
+    @State private var cachedHeatingControl = HeatingGetControlData()
+    @State private var cachedHeatingStats = HeatingGetDailyStatsData()
+    @State private var cachedSchedule = ScheduleGetData()
+    @State private var cachedVentilation = VentilationGetControlData(serverProfile: nil)
+    @State private var cachedBalling = BallingGetDosingData()
+    @State private var cachedFeedProfile = FeedProfileGetData()
+    @State private var cachedFeedSchedule = FeedScheduleGetEntries()
+    @State private var cachedRefill = RefillStateGetData()
+    @State private var cachedTimeData = TimeDataSeriesGetData(serverProfile: nil)
     
     var body: some View {
         NavigationSplitView {
@@ -62,41 +73,41 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.DisplayData.rawValue) {
                 TimeDataSeriesView<TimeDataSeriesGetData, ViewModelServerProfileData>(
-                    displayGetData: TimeDataSeriesGetData(serverProfile: serverProfileData.serverProfileSelection)
+                    displayGetData: cachedTimeData
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Balling.rawValue) {
                 BallingView<BallingGetDosingData, ViewModelServerProfileData>(
-                    ballingDosingSetVals: BallingGetDosingData(),
+                    ballingDosingSetVals: cachedBalling,
                     initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
                 FeedView<FeedProfileGetData, FeedScheduleGetEntries, ViewModelServerProfileData>(
-                    feedProfileGetData: FeedProfileGetData(),
-                    feedScheduleGetEntries: FeedScheduleGetEntries(),
+                    feedProfileGetData: cachedFeedProfile,
+                    feedScheduleGetEntries: cachedFeedSchedule,
                     initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
                 RefillView<RefillStateGetData, ViewModelServerProfileData>(
-                    refillStateGetData: RefillStateGetData(),
+                    refillStateGetData: cachedRefill,
                     initialDate: summaryGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
                 VentilationView<VentilationGetControlData, ViewModelServerProfileData>(
-                    ventilationGetControlData: VentilationGetControlData(serverProfile: serverProfileData.serverProfileSelection)
+                    ventilationGetControlData: cachedVentilation
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Heating.rawValue) {
                 HeatingView<HeatingGetControlData, HeatingGetDailyStatsData, ViewModelServerProfileData>(
-                    heatingGetControlData: HeatingGetControlData(),
-                    heatingGetDailyStatsData: HeatingGetDailyStatsData()
+                    heatingGetControlData: cachedHeatingControl,
+                    heatingGetDailyStatsData: cachedHeatingStats
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Schedule.rawValue) {
-                ScheduleView<ScheduleGetData, ViewModelServerProfileData>(scheduleGetData: ScheduleGetData())
+                ScheduleView<ScheduleGetData, ViewModelServerProfileData>(scheduleGetData: cachedSchedule)
             }
             else {
                 VStack {

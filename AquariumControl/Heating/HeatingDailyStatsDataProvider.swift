@@ -33,5 +33,6 @@ import Observation
 @MainActor
 protocol HeatingDailyStatsDataProvider: AnyObject, Observable {
     var heatingStatsData: HeatingStatsData { get set }
+    var isLoading: Bool { get }
     func loadData() async
 }

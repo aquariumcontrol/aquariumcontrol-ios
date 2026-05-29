@@ -1,10 +1,3 @@
-//
-//  HeatingView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 17.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -30,6 +23,23 @@
 import SwiftUI
 import SharedAquariumControl
 
+struct HeatingStatsViewWrapper: View, Equatable {
+    static func == (lhs: HeatingStatsViewWrapper, rhs: HeatingStatsViewWrapper) -> Bool {
+        // If it is the same object instance, do not re-render
+        if lhs.statsData === rhs.statsData { return true }
+        
+        // Otherwise, check for data changes
+        return lhs.statsData.ambientTemperatureDailyStatsDataSeries.count == rhs.statsData.ambientTemperatureDailyStatsDataSeries.count &&
+               lhs.statsData.ambientTemperatureDailyStatsDataSeries.last?.dailyStatsValue == rhs.statsData.ambientTemperatureDailyStatsDataSeries.last?.dailyStatsValue
+    }
+    
+    var statsData: HeatingStatsData
+    
+    var body: some View {
+        HeatingStatsView(heatingStatsData: statsData)
+    }
+}
+
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats, ViewModelServerProfileData>: View
     where ViewModelHeatingControl: HeatingControlDataProvider,
           ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider,
@@ -40,32 +50,34 @@ struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats, ViewMode
     var heatingGetDailyStatsData: ViewModelHeatingDailyStats
     
     var body: some View {
-        
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    HeatingControlView<ViewModelHeatingControl, ViewModelServerProfileData>(heatingGetControlData: heatingGetControlData)
-                    HeatingStatsView(heatingStatsData: heatingGetDailyStatsData.heatingStatsData)
+        ScrollView {
+            VStack(spacing: 20) {
+                HeatingControlView<ViewModelHeatingControl, ViewModelServerProfileData>(heatingGetControlData: heatingGetControlData)
+                
+                ZStack {
+                    HeatingStatsViewWrapper(statsData: heatingGetDailyStatsData.heatingStatsData)
+                        .opacity(heatingGetDailyStatsData.isLoading ? 0.4 : 1.0)
+                    
+                    if heatingGetDailyStatsData.isLoading {
+                        ProgressView("Loading statistics...")
+                            .padding()
+                            .background(Capsule().fill(.ultraThinMaterial))
+                    }
                 }
-                .padding()
             }
-            .onAppear {
-                Task {
-                    await loadAllData()
-                }
-            }
-            .refreshable {
-                await loadAllData()
-            }
-            .navigationTitle("Heating")
+            .padding()
         }
-    }
-    
-    private func loadAllData() async {
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await heatingGetControlData.loadData() }
-            group.addTask { await heatingGetDailyStatsData.loadData() }
+        .onAppear {
+            Task { await heatingGetControlData.loadData() }
+            Task { await heatingGetDailyStatsData.loadData() }
         }
+        .refreshable {
+            await withTaskGroup(of: Void.self) { group in
+                group.addTask { await heatingGetControlData.loadData() }
+                group.addTask { await heatingGetDailyStatsData.loadData() }
+            }
+        }
+        .navigationTitle("Heating")
     }
 }
 

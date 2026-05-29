@@ -1,10 +1,3 @@
-//
-//  HeatingGetControlData.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 31.12.24.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -36,22 +29,41 @@ import Observation
 class HeatingGetControlData: HeatingControlDataProvider {
     // MARK: - Protocol Conformance
     var heatingSwitchOnTemperature: Double = 23.5 {
-        didSet { syncToRepository() }
+        didSet { 
+            if oldValue != heatingSwitchOnTemperature {
+                debounceSync() 
+            }
+        }
     }
     var heatingSwitchOffTemperature: Double = 27.5 {
-        didSet { syncToRepository() }
+        didSet { 
+            if oldValue != heatingSwitchOffTemperature {
+                debounceSync() 
+            }
+        }
     }
     
     var heatingControlData: [HeatingControlData] = []
     
     private let repository: HeatingSetValsRepository
     private var isUpdatingFromFlow = false
+    
+    private class TaskManager {
+        var collection: Task<Void, Never>?
+        var sync: Task<Void, Never>?
+        deinit {
+            collection?.cancel()
+            sync?.cancel()
+        }
+    }
+    private let taskManager = TaskManager()
 
     init(repository: HeatingSetValsRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.heatingSetValsRepository
         
-        Task {
-            self.repository.heatingSetValsFlow.collect(
+        taskManager.collection = Task { [weak self] in
+            guard let repository = self?.repository else { return }
+            repository.heatingSetValsFlow.collect(
                 collector: FlowCollector<DataFetchResult<HeatingSetVals>> { [weak self] result in
                     self?.handleResult(result)
                 },
@@ -69,33 +81,45 @@ class HeatingGetControlData: HeatingControlDataProvider {
     }
     
     func save() async throws {
-        // Current values are already synced to repository's local state via syncToRepository()
+        taskManager.sync?.cancel()
         try await repository.updateValues()
     }
     
     private func handleResult(_ result: DataFetchResult<HeatingSetVals>) {
         if let success = result as? DataFetchResultSuccess<HeatingSetVals> {
             if let data = success.data {
-                self.isUpdatingFromFlow = true
-                self.heatingSwitchOnTemperature = data.heatingSwitchOnTemp
-                self.heatingSwitchOffTemperature = data.heatingSwitchOffTemp
-                self.heatingControlData = [HeatingControlData(
-                    heatingSwitchOnTemperature: data.heatingSwitchOnTemp,
-                    heatingSwitchOffTemperature: data.heatingSwitchOffTemp
-                )]
-                self.isUpdatingFromFlow = false
+                // Only update if values actually changed to avoid triggering unnecessary re-renders
+                if data.heatingSwitchOnTemp != self.heatingSwitchOnTemperature || 
+                   data.heatingSwitchOffTemp != self.heatingSwitchOffTemperature ||
+                   self.heatingControlData.isEmpty {
+                    
+                    self.isUpdatingFromFlow = true
+                    self.heatingSwitchOnTemperature = data.heatingSwitchOnTemp
+                    self.heatingSwitchOffTemperature = data.heatingSwitchOffTemp
+                    self.heatingControlData = [HeatingControlData(
+                        heatingSwitchOnTemperature: data.heatingSwitchOnTemp,
+                        heatingSwitchOffTemperature: data.heatingSwitchOffTemp
+                    )]
+                    self.isUpdatingFromFlow = false
+                }
             }
         }
     }
     
-    private func syncToRepository() {
+    private func debounceSync() {
         guard !isUpdatingFromFlow else { return }
         
-        let newSetVals = HeatingSetVals(
-            heatingSwitchOnTemp: heatingSwitchOnTemperature,
-            heatingSwitchOffTemp: heatingSwitchOffTemperature
-        )
-        repository.updateLocalValues(heatingSetVals: newSetVals)
+        taskManager.sync?.cancel()
+        taskManager.sync = Task {
+            try? await Task.sleep(nanoseconds: 250_000_000) // Increased to 250ms
+            guard !Task.isCancelled else { return }
+            
+            let newSetVals = HeatingSetVals(
+                heatingSwitchOnTemp: heatingSwitchOnTemperature,
+                heatingSwitchOffTemp: heatingSwitchOffTemperature
+            )
+            repository.updateLocalValues(heatingSetVals: newSetVals)
+        }
     }
 }
 

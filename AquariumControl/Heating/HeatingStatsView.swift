@@ -1,10 +1,3 @@
-//
-//  HeatingDailyStatsView.swift
-//  AquariumControl
-//
-//  Created by Uwe Martin on 24.09.23.
-//
-
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -33,19 +26,21 @@ import Charts
 
 struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtocol {
     var heatingStatsData: ViewModel
+    
+    // We only display the last 30 entries to ensure the UI stays responsive
+    // Moving the slicing out of the body evaluation into local properties
+    private var energySeries: [DailyStatsDataPoint] { heatingStatsData.energyDailyStatsDataSeries.suffix(30) }
+    private var waterSeries: [DailyStatsDataPoint] { heatingStatsData.waterTemperatureDailyStatsDataSeries.suffix(30) }
+    private var ambientSeries: [DailyStatsDataPoint] { heatingStatsData.ambientTemperatureDailyStatsDataSeries.suffix(30) }
 
     var body: some View {
-        @Bindable
-        var heatingStatsData = heatingStatsData
-        
         VStack(spacing: 15) {
             Text("Heating daily statistics")
                 .font(.headline)
             
-            // 1. The Chart
             Chart {
                 // Energy Bars
-                ForEach(heatingStatsData.energyDailyStatsDataSeries, id: \.date) { item in
+                ForEach(energySeries, id: \.date) { item in
                     BarMark(
                         x: .value("Date", item.date),
                         y: .value("Energy", item.dailyStatsValue)
@@ -55,24 +50,24 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
                 }
                                
                 // Water Temp Line
-                ForEach(heatingStatsData.waterTemperatureDailyStatsDataSeries, id: \.date) { item in
+                ForEach(waterSeries, id: \.date) { item in
                     LineMark(
                         x: .value("Date", item.date),
                         y: .value("Water", mapTemperatureToEnergy(item.dailyStatsValue)),
                         series: .value("Series", "Water")
                     )
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.linear) // Linear is much faster than catmullRom
                     .foregroundStyle(by: .value("Type", "Water temperature"))
                 }
                 
                 // Ambient Temp Line
-                ForEach(heatingStatsData.ambientTemperatureDailyStatsDataSeries, id: \.date) { item in
+                ForEach(ambientSeries, id: \.date) { item in
                     LineMark(
                         x: .value("Date", item.date),
                         y: .value("Ambient", mapTemperatureToEnergy(item.dailyStatsValue)),
                         series: .value("Series", "Ambient")
                     )
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.linear)
                     .foregroundStyle(by: .value("Type", "Ambient temperature"))
                 }
             }
@@ -81,23 +76,22 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
                 "Ambient temperature": .green,
                 "Water temperature": .blue
             ])
-            .chartLegend(.hidden) // Hidden because the table acts as a legend
+            .chartLegend(.hidden)
             .chartXAxis {
-                AxisMarks(values: .stride(by: .day, count: 14)) { value in
+                AxisMarks(values: .stride(by: .day, count: 7)) { value in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.day().month())
                 }
             }
-            // 2. Grid configuration with 10 horizontal lines and NO labels
             .chartYAxis {
-                AxisMarks(values: .stride(by: 0.1)) { // 0.0 to 1.0 with 0.1 step = 11 lines total
+                AxisMarks(preset: .extended, values: .automatic(desiredCount: 5)) {
                     AxisGridLine()
                 }
             }
             .chartYScale(domain: heatingStatsData.energyYScale[0]...heatingStatsData.energyYScale[1])
             .frame(height: 250)
             
-            // 3. Summary Statistics Table
+            // Statistics Table
             VStack(spacing: 0) {
                 statsRow(label: "Signal", min: "Min", max: "Max", isHeader: true)
                 Divider()
@@ -155,11 +149,11 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
     }
     
     private func maxVal(for series: [DailyStatsDataPoint]) -> Double {
-        series.map { $0.dailyStatsValue }.max() ?? 0.0
+        series.lazy.map { $0.dailyStatsValue }.max() ?? 0.0
     }
     
     private func minVal(for series: [DailyStatsDataPoint]) -> Double {
-        series.map { $0.dailyStatsValue }.min() ?? 0.0
+        series.lazy.map { $0.dailyStatsValue }.min() ?? 0.0
     }
 
     private func mapTemperatureToEnergy(_ temp: Double) -> Double {
@@ -167,7 +161,9 @@ struct HeatingStatsView<ViewModel>: View where ViewModel: HeatingStatsDataProtoc
         let tMax = heatingStatsData.temperatureYScale[1]
         let eMin = heatingStatsData.energyYScale[0]
         let eMax = heatingStatsData.energyYScale[1]
-        return ((temp - tMin) / (tMax - tMin)) * (eMax - eMin) + eMin
+        let range = tMax - tMin
+        guard range > 0 else { return eMin }
+        return ((temp - tMin) / range) * (eMax - eMin) + eMin
     }
 }
 
