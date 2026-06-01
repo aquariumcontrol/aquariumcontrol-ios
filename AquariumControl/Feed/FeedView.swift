@@ -174,11 +174,9 @@ struct Feed_Previews: PreviewProvider {
                 .init(name: "Feed - standard", state: FeedPreviewState())
             ],
             configure: { state in
-                FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(
-                    feedProfileGetData: state.feedProfilesMockData, 
-                    feedScheduleGetEntries: state.feedScheduleEntriesMockData,
-                    initialDate: Date()
-                ).environment(state.serverProfileMockData)
+                let calendar = Calendar(identifier: .gregorian)
+                let fixedDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1)) ?? Date()
+                return FeedView<FeedProfilesMockData, FeedScheduleEntriesMockData, ServerProfileMockData>(feedProfileGetData: state.feedProfilesMockData, feedScheduleGetEntries: state.feedScheduleEntriesMockData, initialDate: fixedDate).environment(state.serverProfileMockData)
             }
         )
     }

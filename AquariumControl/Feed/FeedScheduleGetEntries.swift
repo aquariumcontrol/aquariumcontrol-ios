@@ -80,11 +80,14 @@ class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
 class FeedScheduleEntriesMockData: FeedScheduleEntriesProvider {
     var feedScheduleEntries: [FeedScheduleEntryContainer] = []
     
-    init() {
-        let now = Date()
+        init() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let baseDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1, hour: 12, minute: 0, second: 0))!
+        
         self.feedScheduleEntries = [
-            FeedScheduleEntryContainer(timestamp: now, profileName: "Standard", profileId: 1, isDaily: true, isWeekly: false),
-            FeedScheduleEntryContainer(timestamp: now.addingTimeInterval(3600), profileName: "Heavy", profileId: 2, isDaily: false, isWeekly: false)
+            FeedScheduleEntryContainer(timestamp: baseDate, profileName: "Standard", profileId: 1, isDaily: true, isWeekly: false),
+            FeedScheduleEntryContainer(timestamp: baseDate.addingTimeInterval(3600), profileName: "Heavy", profileId: 2, isDaily: false, isWeekly: false)
         ]
     }
     
