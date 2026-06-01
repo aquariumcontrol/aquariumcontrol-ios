@@ -122,4 +122,25 @@ struct FeedProfilePhaseContainer: Identifiable {
             idx: Int32(idx)
         )
     }
+
+    #if DEBUG
+    static func mock(idx: Int) -> FeedProfilePhaseContainer {
+        return FeedProfilePhaseContainer(
+            idx: idx,
+            pauseDuration: 60,
+            pauseSkimmer: true,
+            pauseMainPump1: true,
+            pauseMainPump2: true,
+            pauseAuxPump1: false,
+            pauseAuxPump2: false,
+            feedDuration: 300,
+            feedSkimmer: false,
+            feedMainPump1: false,
+            feedMainPump2: false,
+            feedAuxPump1: true,
+            feedAuxPump2: true
+        )
+    }
+    #endif
+
 }

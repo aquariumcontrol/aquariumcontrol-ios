@@ -58,8 +58,6 @@ class FeedProfileGetData: FeedProfileDataProvider {
     
     func updateProfile(feedProfile: FeedProfileContainer) async throws {
         try await repository.updateFeedProfile(modifiedFeedProfile: feedProfile.feedProfile)
-        // Note: The KMP repository updateFeedProfile is currently not suspend and doesn't do network call?
-        // Let's check the implementation.
     }
     
     func deleteProfile(profileId: Int) async throws {
@@ -70,9 +68,6 @@ class FeedProfileGetData: FeedProfileDataProvider {
     
     func executeProfile(profileId: Int) async throws {
         try await repository.executeFeedProfile(profileId: Int32(profileId))
-        // Current KMP FeedProfilesRepository doesn't seem to have executeProfile.
-        // I might need to add it or use a different service.
-        // For now, I'll keep the signature.
     }
 
     private func handleResult(_ result: DataFetchResult<NSArray>) {
@@ -93,9 +88,10 @@ class FeedProfilesMockData: FeedProfileDataProvider {
     static let mock = FeedProfilesMockData()
     
     init() {
+        let phases = (1...10).map { FeedProfilePhaseContainer.mock(idx: $0) }
         self.feedProfileData = [
-            FeedProfileContainer(profileId: 1, profileName: "Standard Feed"),
-            FeedProfileContainer(profileId: 2, profileName: "Heavy Feed")
+            FeedProfileContainer(profileId: 1, profileName: "Standard Feed", phases: phases),
+            FeedProfileContainer(profileId: 2, profileName: "Heavy Feed", phases: phases)
         ]
     }
     
@@ -103,7 +99,6 @@ class FeedProfilesMockData: FeedProfileDataProvider {
     func createProfile(name: String) async throws {}
     func updateProfile(feedProfile: FeedProfileContainer) async throws {}
     func deleteProfile(profileId: Int) async throws {}
-    func executeProfile(profileId: Int) async throws {
-        }
+    func executeProfile(profileId: Int) async throws {}
 }
 #endif

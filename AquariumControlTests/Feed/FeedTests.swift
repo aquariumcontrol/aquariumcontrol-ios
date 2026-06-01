@@ -61,7 +61,7 @@ final class FeedTests: XCTestCase {
             record: recordMode
         )
     }
-
+    
     @MainActor
     func testFeedScheduleRemoveEntryViewSnapshot() throws {
         let snapshots: PreviewSnapshots<AquariumControl.FeedScheduleRemoveEntry_Previews.FeedScheduleRemoveEntryPreviewState> = FeedScheduleRemoveEntry_Previews.snapshots

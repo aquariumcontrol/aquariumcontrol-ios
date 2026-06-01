@@ -53,7 +53,7 @@ final class VentilationTests: XCTestCase {
 
     @MainActor
     func testVentilationViewSnapshot() throws {
-        let snapshots: PreviewSnapshots<AquariumControl.Ventilation_Previews.PreviewState> = Ventilation_Previews.snapshots
+        let snapshots: PreviewSnapshots<AquariumControl.Ventilation_Previews.VentilationPreviewState> = Ventilation_Previews.snapshots
         assertThemeSnapshots(
             for: snapshots,
             platformName: "iOS",
