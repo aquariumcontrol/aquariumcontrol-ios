@@ -89,20 +89,9 @@ class SummaryMockData: SummaryDataProvider {
     init(data: SummaryDataContainer = SummaryDataContainer()) {
         self.tableData = data
     }
-    
     static var mock: SummaryMockData {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        
-        var components = DateComponents()
-        components.year = 2025
-        components.month = 12
-        components.day = 31
-        components.hour = 13
-        components.minute = 0
-        components.second = 0
-        
-        let fixedDate = calendar.date(from: components) ?? Date()
+        // Timezone-independent definition using the project's default UTC formatter
+        let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 13:00:00") ?? Date()
         
         return SummaryMockData(data: SummaryDataContainer(
             timestamp: fixedDate,

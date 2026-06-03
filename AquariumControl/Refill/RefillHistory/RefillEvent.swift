@@ -68,10 +68,9 @@ class RefillHistoryMockData: HistoryDataProvider {
     var historyStartDate: Date?
     var isFetching: Bool = false
     
-    init() {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        let fixedDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1, hour: 12, minute: 0, second: 0))!
+        init() {
+        // Timezone-independent definition using the project's default UTC formatter
+        let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2024-01-01 12:00:00") ?? Date()
         
         self.historyData = [
             RefillEvent(timestamp: fixedDate, duration: 300, volume: 1.5),

@@ -53,21 +53,13 @@ struct ScheduleItem_Previews: PreviewProvider {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-    @MainActor static var snapshots: PreviewSnapshots<ScheduleUiData> {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-                
-        var components = DateComponents()
-        components.year = 2025
-        components.month = 12
-        components.day = 31
-        
-        let referenceDay = calendar.date(from: components) ?? Date()
-        
-        let fixedStartTime = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: referenceDay) ?? referenceDay
-        let fixedStopTime = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: referenceDay) ?? referenceDay
+        @MainActor static var snapshots: PreviewSnapshots<ScheduleUiData> {
+        // Timezone-independent definition using the project's default UTC formatter
+        let fixedStartTime = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 10:00:00") ?? Date()
+        let fixedStopTime = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 18:00:00") ?? Date()
 
         return PreviewSnapshots(
+
             configurations: [
                 .init(
                     name: "ScheduleItem - Active",

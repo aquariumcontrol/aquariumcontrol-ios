@@ -91,13 +91,12 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
         if isEmpty {
             self.displayData = TimeDataSeries()
         } else {
-                        var rawSamples: [TimeDataSeriesRawSample] = []
+                                    var rawSamples: [TimeDataSeriesRawSample] = []
             
-            var calendar = Calendar(identifier: .gregorian)
-            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-            let baseDate = calendar.date(from: DateComponents(year: 2024, month: 6, day: 1, hour: 12, minute: 0, second: 0))!
+            // Timezone-independent definition using the project's default UTC formatter
+            let baseDate = DateFormatter.defaultDisplayFormatter.date(from: "2024-06-01 14:00:00") ?? Date()
             
-            for i in 0..<24 {
+            for i in 0..<25 {
                 let sampleDate = baseDate.addingTimeInterval(TimeInterval(i * 3600))
                 let sample = TimeDataSeriesRawSample(
                     timestamp: sampleDate,
