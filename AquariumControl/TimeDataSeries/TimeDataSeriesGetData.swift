@@ -91,25 +91,28 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
         if isEmpty {
             self.displayData = TimeDataSeries()
         } else {
-            var rawSamples: [TimeDataSeriesRawSample] = []
-            let now = Date()
+                        var rawSamples: [TimeDataSeriesRawSample] = []
             
-            for i in 0..<10 {
-                let sampleDate = now.addingTimeInterval(TimeInterval(-i * 3600))
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+            let baseDate = calendar.date(from: DateComponents(year: 2024, month: 6, day: 1, hour: 12, minute: 0, second: 0))!
+            
+            for i in 0..<24 {
+                let sampleDate = baseDate.addingTimeInterval(TimeInterval(i * 3600))
                 let sample = TimeDataSeriesRawSample(
                     timestamp: sampleDate,
-                    temperature: 25.0 + Double.random(in: -0.5...0.5),
+                    temperature: 25.0 + sin(Double(i) * 0.5) * 0.5,
                     temperatureFiltered: 25.0,
-                    pH: 8.0 + Double.random(in: -0.1...0.1),
-                    pHFiltered: 8.0,
-                    conductivity: 50000.0 + Double.random(in: -100...100),
-                    conductivityFiltered: 50000.0,
-                    refillInProgress: 0,
+                    pH: 8.1 + cos(Double(i) * 0.5) * 0.1,
+                    pHFiltered: 8.1,
+                    conductivity: 52000.0 + sin(Double(i) * 0.5) * 100,
+                    conductivityFiltered: 52000.0,
+                    refillInProgress: i % 12 == 0 ? 1 : 0,
                     tankLevelSwitchPosition: 1,
-                    surfaceVentilation: Int.random(in: 0...1),
-                    temperatureAmbient: 22.0 + Double.random(in: -1...1),
-                    humidityAmbient: 60.0 + Double.random(in: -5...5),
-                    heater: Int.random(in: 0...1)
+                    surfaceVentilation: i % 6 == 0 ? 1 : 0,
+                    temperatureAmbient: 22.0 + sin(Double(i) * 0.3) * 2.0,
+                    humidityAmbient: 55.0 + cos(Double(i) * 0.3) * 10.0,
+                    heater: i % 4 == 0 ? 1 : 0
                 )
                 rawSamples.append(sample)
             }
