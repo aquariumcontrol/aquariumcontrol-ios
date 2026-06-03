@@ -95,10 +95,10 @@ class SummaryMockData: SummaryDataProvider {
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         
         var components = DateComponents()
-        components.year = 2024
-        components.month = 1
-        components.day = 1
-        components.hour = 12
+        components.year = 2025
+        components.month = 12
+        components.day = 31
+        components.hour = 13
         components.minute = 0
         components.second = 0
         
