@@ -1,0 +1,86 @@
+//
+//  TimeDataSeries.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the TimeDataSeries module.
+
+digraph TimeDataSeriesModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of TimeDataSeries module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        MainView [label="TimeDataSeriesView\n(Container)"];
+        
+        subgraph cluster_Charts {
+            label = "Specialized Charts";
+            style = dotted;
+            TempChart [label="TimeDataSeriesTemperatureChartView"];
+            PHChart [label="TimeDataSeriespHChartView"];
+            HumChart [label="TimeDataSeriesHumidityChartView"];
+            LevelChart [label="TimeDataSeriesMainTankLevelChartView"];
+            ActuatorChart [label="TimeDataSeriesActuatorChartView"];
+            CondChart [label="TimeDataSeriesConductivityChartView"];
+        }
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        DataProvider [label="<<protocol>>\nTimeDataSeriesDataProvider", style=dotted];
+        ProductionData [label="TimeDataSeriesGetData\n(Production Provider)"];
+        MockData [label="TimeDataSeriesMockData\n(Preview Provider)"];
+        
+        TimeDataSeries [label="<<struct>>\nTimeDataSeries\n(Chart Data Container)"];
+        
+        subgraph cluster_DataPoints {
+            label = "Point Models";
+            style = dotted;
+            TempPoint [label="TemperatureDataPoint"];
+            PHPoint [label="pHDataPoint"];
+            HumPoint [label="HumidityDataPoint"];
+            CondPoint [label="ConductivityDataPoint"];
+            OnOffPoint [label="OnOffDataPoint"];
+        }
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        TimeDataRepository [label="TimeDataRepository\n(Telemetry Logic)"];
+        TimeDataSample [label="<<dto>>\nTimeDataSample\n(Raw Telemetry)"];
+    }
+
+    // UI Structure
+    MainView -> {TempChart PHChart HumChart LevelChart ActuatorChart CondChart} [label="embeds"];
+    
+    // UI to Provider
+    MainView -> DataProvider [label="observes"];
+    {TempChart PHChart HumChart LevelChart ActuatorChart CondChart} -> TimeDataSeries [label="renders"];
+
+    // Implementation
+    ProductionData -> DataProvider [label="implements"];
+    MockData -> DataProvider [label="implements"];
+    DataProvider -> TimeDataSeries [label="exposes"];
+
+    // Data Container Relationships
+    TimeDataSeries -> {TempPoint PHPoint HumPoint CondPoint OnOffPoint} [label="contains collections of"];
+
+    // Provider to Repository
+    ProductionData -> TimeDataRepository [label="invokes refresh"];
+    ProductionData -> TimeDataSample [label="maps from"];
+    
+    // Repository Data Management
+    TimeDataRepository -> TimeDataSample [label="manages"];
+}
