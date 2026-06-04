@@ -1,0 +1,92 @@
+//
+//  Architecture.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the complete app.
+
+digraph AquariumControlArchitecture {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    compound=true;
+    label = "Architecture documentation"
+
+    // --- Tier 1: UI Layer ---
+    subgraph cluster_UI {
+        label = "UI Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        App [label="AquariumControlApp\n(Lifecycle)"];
+        MainView [label="MainView\n(Navigation Hub)"];
+        
+        subgraph cluster_Modules {
+            label = "Feature Modules";
+            style = dotted;
+            Modules [label="Schedule | Heating | Feed | Balling\nRefill | Summary | TimeData | Ventilation", shape=record];
+        }
+    }
+
+    // --- Tier 2: Data Provider Layer ---
+    subgraph cluster_DataProvider {
+        label = "Data Provider Layer (MVVM / Observation)";
+        style = dashed;
+        color = green;
+
+        Protocols [label="<<protocols>>\n*DataProvider\n(Abstract Interfaces)", style=dotted];
+        Implementations [label="*GetData\n(Production Providers)"];
+        Mocks [label="*MockData\n(Preview/Test Providers)"];
+        UIModels [label="<<structs>>\n*Container / *UiData\n(Presentation Models)"];
+    }
+
+    // --- Tier 3: Bridge Layer ---
+    subgraph cluster_Bridge {
+        label = "KMP Bridge Layer";
+        style = dashed;
+        color = gray;
+
+        DI [label="DependencyInjection\n(Swift Singleton)"];
+        IosComponent [label="IosComponent\n(Kotlin/Native Bridge)"];
+        FlowCollector [label="FlowCollector\n(Async Bridge)"];
+    }
+
+    // --- Tier 4: Shared Business Logic ---
+    subgraph cluster_Shared {
+        label = "Shared Module (Kotlin Multiplatform)";
+        style = dashed;
+        color = orange;
+
+        Repositories [label="*Repository\n(Domain Logic)"];
+        SessionManager [label="SessionManager\n(Profile & Auth)"];
+        
+        subgraph cluster_DataLayer {
+            label = "Data Persistence & Network";
+            style = dotted;
+            Room [label="Room DB\n(SQLite)"];
+            DataStore [label="DataStore\n(Settings)"];
+            Ktor [label="Ktor\n(API)"];
+        }
+    }
+
+    // Relationships
+    App -> MainView [label="starts"];
+    MainView -> Modules [label="coordinates"];
+    Modules -> Protocols [label="bind to"];
+    
+    Implementations -> Protocols [label="implement"];
+    Mocks -> Protocols [label="implement"];
+    Implementations -> UIModels [label="manage"];
+    
+    Implementations -> DI [label="inject from"];
+    DI -> IosComponent [label="wraps"];
+    Implementations -> FlowCollector [label="converts flows"];
+    
+    IosComponent -> Repositories [label="exposes"];
+    IosComponent -> SessionManager [label="exposes"];
+    
+    Repositories -> SessionManager [label="observes selection"];
+    Repositories -> {Ktor Room} [label="utilize"];
+    SessionManager -> DataStore [label="persists"];
+}
