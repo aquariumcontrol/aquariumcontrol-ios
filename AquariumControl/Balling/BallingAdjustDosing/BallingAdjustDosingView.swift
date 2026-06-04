@@ -1,3 +1,10 @@
+//
+//  BallingAdjustDosingView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 30.09.23.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

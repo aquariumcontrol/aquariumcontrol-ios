@@ -1,0 +1,78 @@
+//
+//  Balling.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the Feed module.
+
+digraph BallingModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Balling module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        BallingView [label="BallingView\n(Main Hub)"];
+        BallingAdjustDosingView [label="BallingAdjustDosingView\n(Editor)"];
+        BallingHistoryView [label="BallingHistoryView\n(Log List)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        // Dosing Providers
+        BallingDosingDataProvider [label="<<protocol>>\nBallingDosingDataProvider", style=dotted];
+        BallingGetDosingData [label="BallingGetDosingData\n(Production Provider)"];
+        BallingDosingMockData [label="BallingDosingMockData\n(Preview Provider)"];
+        
+        // History Providers
+        HistoryDataProvider [label="<<protocol>>\nHistoryDataProvider", style=dotted];
+        PagedHistoryGetData [label="PagedHistoryGetData\n(Generic Log Provider)"];
+        
+        // UI Models
+        BallingSetVal [label="<<struct>>\nBallingSetVal\n(Dosing UI Model)"];
+        BallingEvent [label="<<struct>>\nBallingEvent\n(History UI Model)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        BallingProfilesRepository [label="BallingProfilesRepository\n(Profile Logic)"];
+        HistoryRepository [label="HistoryRepository\n(Shared Log Logic)"];
+        BallingProfile [label="<<dto>>\nBallingProfile"];
+    }
+
+    // UI Hub Relationships
+    BallingView -> BallingAdjustDosingView [label="navigates to"];
+    BallingView -> BallingHistoryView [label="navigates to"];
+
+    // UI to Provider
+    BallingView -> BallingDosingDataProvider [label="observes"];
+    BallingAdjustDosingView -> BallingDosingDataProvider [label="invokes update"];
+    BallingHistoryView -> HistoryDataProvider [label="observes"];
+    
+    // Implementation
+    BallingGetDosingData -> BallingDosingDataProvider [label="implements"];
+    BallingDosingMockData -> BallingDosingDataProvider [label="implements"];
+    PagedHistoryGetData -> HistoryDataProvider [label="implements"];
+    
+    // Data Mapping
+    BallingGetDosingData -> BallingSetVal [label="manages"];
+    PagedHistoryGetData -> BallingEvent [label="manages"];
+
+    // Provider to Repository
+    BallingGetDosingData -> BallingProfilesRepository [label="invokes"];
+    PagedHistoryGetData -> HistoryRepository [label="invokes"];
+    
+    // Repository Data Management
+    BallingProfilesRepository -> BallingProfile [label="manages"];
+}

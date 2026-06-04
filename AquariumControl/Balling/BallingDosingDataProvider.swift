@@ -1,3 +1,10 @@
+//
+//  BallingDosingDataProvider.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 15.10.23.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *
