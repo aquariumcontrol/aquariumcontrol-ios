@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriesTemperatureChartView` struct.
 struct TimeDataSeriesTemperatureChartView: View {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
 
+    /// The `body` property.
     var body: some View {
         VStack {
             Text("Temperature").font(.headline).bold()
@@ -64,6 +67,7 @@ struct TimeDataSeriesTemperatureChartView: View {
     // MARK: - Sub-expressions
     // Breaking the chart content out enables the compiler to check it separately.
     @ChartContentBuilder
+    /// The `temperatureContent` property.
     private var temperatureContent: some ChartContent {
         // Series A: Raw Temp (Red)
         ForEach(displayData.temperatureDataSeries, id: \.date) { item in
@@ -102,6 +106,7 @@ struct TimeDataSeriesTemperatureChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// The `TimeDataSeriesTemperatureChart_Previews` struct.
 struct TimeDataSeriesTemperatureChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

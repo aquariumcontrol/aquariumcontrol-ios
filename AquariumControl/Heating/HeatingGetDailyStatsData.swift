@@ -24,20 +24,30 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A data provider that fetches and maps daily heating statistics.
 @Observable
 @MainActor
 class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
+    /// The fetched and processed heating statistics data.
     var heatingStatsData: HeatingStatsData
+    /// Indicates if a data fetch is currently in progress.
     var isLoading = false
     
+    /// The repository used to fetch heating statistics.
     private let repository: HeatingStatsRepository
     
+    /// A helper class to manage asynchronous tasks.
     private class TaskManager {
+        /// The task currently collecting data from the repository flow.
         var collection: Task<Void, Never>?
         deinit { collection?.cancel() }
     }
+    /// An instance of `TaskManager` to handle data collection tasks.
     private let taskManager = TaskManager()
 
+    /// Initializes the data provider.
+    /// - Parameters:
+    ///   - repository: An optional repository to use for fetching data. If nil, the shared repository from DependencyInjection is used.
     init(repository: HeatingStatsRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.heatingStatsRepository
         self.heatingStatsData = HeatingStatsData()
@@ -53,6 +63,7 @@ class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
         }
     }
     
+    /// Triggers a refresh of the heating statistics data.
     func loadData() async {
         do {
             try await repository.triggerRefresh()
@@ -61,6 +72,9 @@ class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
         }
     }
     
+    /// Handles the result of a data fetch from the repository.
+    /// - Parameters:
+    ///   - result: The result of the data fetch, containing either success data, an error, or a loading state.
     private func handleResult(_ result: DataFetchResult<NSArray>) {
         if (result as AnyObject) is DataFetchResultLoading {
             self.isLoading = true
@@ -94,17 +108,22 @@ class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
 }
 
 #if DEBUG
+/// A mock data provider for heating daily statistics, used for previews and testing.
 @MainActor
 @Observable
 class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
+    /// The mock heating statistics data.
     var heatingStatsData: HeatingStatsData
+    /// Indicates if a mock data fetch is currently in progress.
     var isLoading = false
     
+    /// Initializes the mock data provider with generated data.
     init() {
         self.heatingStatsData = HeatingStatsData()
         self.generateMockData()
     }
     
+    /// Simulates loading data by sleeping and then generating mock data.
     func loadData() async {
         self.isLoading = true
         try? await Task.sleep(nanoseconds: 500_000_000)
@@ -112,6 +131,7 @@ class HeatingDailyStatsMockData: HeatingDailyStatsDataProvider {
         self.isLoading = false
     }
     
+    /// Generates a set of mock data points for ambient temperature, water temperature, and energy consumption.
     private func generateMockData() {
         let day1 = Date().addingTimeInterval(-86400 * 3)
         let day2 = Date().addingTimeInterval(-86400 * 2)

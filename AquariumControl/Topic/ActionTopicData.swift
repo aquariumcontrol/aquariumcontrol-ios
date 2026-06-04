@@ -30,8 +30,10 @@
 import Foundation
 import Observation
 
+/// A data model that holds the list of action topics.
 @Observable
 class ActionTopicData {
+    /// The list of available topics.
     var topics: [Topic] = [
         Topic(name: ActionTopic.DisplayData.rawValue, image: "chart.line.uptrend.xyaxis"),
         Topic(name: ActionTopic.Refill.rawValue, image: "sink"),

@@ -30,13 +30,24 @@
 import Foundation
 import Observation
 
+/// A protocol that defines the requirements for a schedule data provider.
 @MainActor
 protocol ScheduleDataProvider: AnyObject {
+    /// The schedule data for all actuators.
     var scheduleData: [ScheduleUiData] { get }
+    
+    /// The schedule data for Balling mineral dosing.
     var scheduleBalling: ScheduleUiData { get set }
+    
+    /// The schedule data for refill control.
     var scheduleRefill: ScheduleUiData { get set }
+    
+    /// The schedule data for ventilation control.
     var scheduleVentilation: ScheduleUiData { get set }
+    
+    /// The schedule data for heating control.
     var scheduleHeating: ScheduleUiData { get set }
     
+    /// Loads the schedule data from the server.
     func loadData() async
 }

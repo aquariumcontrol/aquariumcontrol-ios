@@ -32,20 +32,37 @@ import SharedAquariumControl
 import Observation
 import Combine
 
+/// A class that provides and manages schedule data, fetching it from a repository.
 @Observable
 @MainActor
 class ScheduleGetData: ScheduleDataProvider {
+    /// The schedule data for all actuators.
     var scheduleData: [ScheduleUiData] = []
+    
+    /// The schedule data for Balling mineral dosing.
     var scheduleBalling = ScheduleUiData.unknown()
+    
+    /// The schedule data for refill control.
     var scheduleRefill = ScheduleUiData.unknown()
+    
+    /// The schedule data for ventilation control.
     var scheduleVentilation = ScheduleUiData.unknown()
+    
+    /// The schedule data for heating control.
     var scheduleHeating = ScheduleUiData.unknown()
     
+    /// A Boolean value that indicates whether the data is currently being loaded.
     var isLoading = false
+    
+    /// An optional error message if data loading fails.
     var errorMessage: String?
     
+    /// The repository used to fetch and update schedule data (from KMP shared module).
     private let repository: ScheduleRepository
     
+    /// Initializes a new schedule data provider with the specified repository.
+    ///
+    /// - Parameter repository: The repository to use. If `nil`, the default repository from dependency injection is used.
     init(repository: ScheduleRepository? = nil) {
         print("ScheduleGetData: init")
         self.repository = repository ?? DependencyInjection.shared.scheduleRepository
@@ -61,6 +78,7 @@ class ScheduleGetData: ScheduleDataProvider {
         }
     }
     
+    /// Triggers a refresh of the schedule data from the repository.
     func loadData() async {
         print("ScheduleGetData: loadData")
         do {
@@ -70,6 +88,9 @@ class ScheduleGetData: ScheduleDataProvider {
         }
     }
     
+    /// Saves the current schedule data to the repository.
+    ///
+    /// - Throws: An error if the save operation fails.
     func save() async throws {
         let entries = ScheduleEntries(
             ballingStartTime: scheduleBalling.startTime.toHoursFloat(),
@@ -94,23 +115,29 @@ class ScheduleGetData: ScheduleDataProvider {
         try await repository.updateSchedule()
     }
     
+    /// Handles the result of a data fetch from the repository.
+    ///
+    /// - Parameter result: The result of the data fetch.
     private func handleResult(_ result: DataFetchResult<ScheduleEntries>) {
         if (result as AnyObject) is DataFetchResultLoading {
-            print("ScheduleGetData: State is LOADING")
+            // print("ScheduleGetData: State is LOADING")
             self.isLoading = true
         } else if let success = result as? DataFetchResultSuccess<ScheduleEntries> {
-            print("ScheduleGetData: State is SUCCESS")
+            // print("ScheduleGetData: State is SUCCESS")
             self.isLoading = false
             if let entries = success.data {
                 self.mapEntries(entries)
             }
         } else if let error = (result as AnyObject) as? DataFetchResultError {
-            print("ScheduleGetData: State is ERROR: \(error.errorMessage)")
+            // print("ScheduleGetData: State is ERROR: \(error.errorMessage)")
             self.isLoading = false
             self.errorMessage = error.errorMessage
         }
     }
     
+    /// Maps the schedule entries from the repository to the UI data model.
+    ///
+    /// - Parameter entries: The schedule entries to map.
     private func mapEntries(_ entries: ScheduleEntries) {
         self.scheduleBalling = ScheduleUiData(
             scheduleType: .balling,
@@ -140,7 +167,11 @@ class ScheduleGetData: ScheduleDataProvider {
     }
 }
 
+/// A private extension of `Float` to provide date conversion.
 private extension Float {
+    /// Converts the float value (representing hours) to a `Date`.
+    ///
+    /// - Returns: A `Date` object representing the hours.
     func toDate() -> Date {
         let hours = Int(self)
         let minutes = Int((self - Float(hours)) * 60)
@@ -153,7 +184,11 @@ private extension Float {
     }
 }
 
+/// A private extension of `Date` to provide hour float conversion.
 private extension Date {
+    /// Converts the date to a float value representing hours in UTC.
+    ///
+    /// - Returns: A float value representing the hours and minutes.
     func toHoursFloat() -> Float {
         let calendar = Calendar.current
         let components = calendar.dateComponents(in: TimeZone(abbreviation: "UTC")!, from: self)
@@ -164,15 +199,26 @@ private extension Date {
 }
 
 #if DEBUG
+/// A mock data provider for schedule data used in previews and tests.
 @MainActor
 @Observable
 class ScheduleMockData: ScheduleDataProvider {
+    /// The schedule data for all actuators.
     var scheduleData: [ScheduleUiData] = []
+    
+    /// The schedule data for Balling mineral dosing.
     var scheduleBalling: ScheduleUiData
+    
+    /// The schedule data for refill control.
     var scheduleRefill: ScheduleUiData
+    
+    /// The schedule data for ventilation control.
     var scheduleVentilation: ScheduleUiData
+    
+    /// The schedule data for heating control.
     var scheduleHeating: ScheduleUiData
     
+    /// Initializes a new mock schedule data provider with sample data.
     init() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(abbreviation: "UTC")!
@@ -194,8 +240,9 @@ class ScheduleMockData: ScheduleDataProvider {
         self.scheduleData = [scheduleBalling, scheduleRefill, scheduleVentilation, scheduleHeating]
     }
     
+    /// A mock implementation of `loadData`.
     func loadData() async {
-        print("ScheduleGetData: loadData")
+        // print("ScheduleGetData: loadData")
         // No-op for mock
     }
 }

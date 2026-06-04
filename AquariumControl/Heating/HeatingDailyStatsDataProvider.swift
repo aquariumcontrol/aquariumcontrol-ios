@@ -30,9 +30,13 @@
 import Foundation
 import Observation
 
+/// A protocol defining the interface for a provider of heating daily statistics.
 @MainActor
 protocol HeatingDailyStatsDataProvider: AnyObject, Observable {
+    /// The heating statistics data.
     var heatingStatsData: HeatingStatsData { get set }
+    /// Indicates if data is currently being loaded.
     var isLoading: Bool { get }
+    /// Loads the heating statistics data asynchronously.
     func loadData() async
 }

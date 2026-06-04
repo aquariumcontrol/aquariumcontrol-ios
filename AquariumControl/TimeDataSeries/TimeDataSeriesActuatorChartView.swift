@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriesActuatorChartView` struct.
 struct TimeDataSeriesActuatorChartView: View {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
     
+    /// The `body` property.
     var body: some View {
         VStack {
             Text("Actuators").font(.headline).bold()
@@ -63,6 +66,7 @@ struct TimeDataSeriesActuatorChartView: View {
     // MARK: - Sub-Expressions for Chart Content
 
     @ChartContentBuilder
+    /// The `ventilationSeries` property.
     private var ventilationSeries: some ChartContent {
         ForEach(displayData.surfaceVentilationDataSeries, id: \.date) { item in
             LineMark(
@@ -76,6 +80,7 @@ struct TimeDataSeriesActuatorChartView: View {
     }
 
     @ChartContentBuilder
+    /// The `heaterSeries` property.
     private var heaterSeries: some ChartContent {
         ForEach(displayData.heaterDataSeries, id: \.date) { item in
             LineMark(
@@ -89,6 +94,7 @@ struct TimeDataSeriesActuatorChartView: View {
     }
 
     @ChartContentBuilder
+    /// The `refillSeries` property.
     private var refillSeries: some ChartContent {
         ForEach(displayData.refillInProgressDataSeries, id: \.date) { item in
             LineMark(
@@ -105,6 +111,7 @@ struct TimeDataSeriesActuatorChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// The `TimeDataSeriesActuatorChart_Previews` struct.
 struct TimeDataSeriesActuatorChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

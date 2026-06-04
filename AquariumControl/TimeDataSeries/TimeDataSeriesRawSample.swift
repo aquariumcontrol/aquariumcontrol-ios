@@ -32,25 +32,40 @@ import SharedAquariumControl
 
 /// Represents a single row of raw data from the API
 struct TimeDataSeriesRawSample: Codable {
+    /// The `sample` property.
     var sample: TimeDataSample
     
+    /// The `timestamp` property.
     var timestamp: Date { Date(timeIntervalSince1970: Double(sample.timestamp) / 1000.0) }
+    /// The `temperature` property.
     var temperature: Double { sample.temperature }
+    /// The `temperatureFiltered` property.
     var temperatureFiltered: Double { sample.temperatureFiltered }
+    /// The `pH` property.
     var pH: Double { sample.pH }
+    /// The `pHFiltered` property.
     var pHFiltered: Double { sample.pHFiltered }
+    /// The `conductivity` property.
     var conductivity: Double { sample.conductivity }
+    /// The `conductivityFiltered` property.
     var conductivityFiltered: Double { sample.conductivityFiltered }
+    /// The `refillInProgress` property.
     var refillInProgress: Int { Int(sample.refillInProgress) }
+    /// The `tankLevelSwitchPosition` property.
     var tankLevelSwitchPosition: Int { Int(sample.mainTankLevelSwitchStatus) }
+    /// The `surfaceVentilation` property.
     var surfaceVentilation: Int { Int(sample.surfaceVentilation) }
+    /// The `temperatureAmbient` property.
     var temperatureAmbient: Double { sample.ambientTemperature }
+    /// The `humidityAmbient` property.
     var humidityAmbient: Double { sample.ambientHumidity }
+    /// The `heater` property.
     var heater: Int { Int(sample.heater) }
     
     // Additional fields not in KMP yet
     
     // Map PascalCase JSON keys to camelCase Swift properties
+    /// The `CodingKeys` enum.
     enum CodingKeys: String, CodingKey {
         case timestamp = "timestamp"
         case temperature = "waterTemperature"
@@ -68,6 +83,20 @@ struct TimeDataSeriesRawSample: Codable {
     }
     
     // For creation of mock data
+    /// Initializes a new instance of the type.
+    /// - Parameter timestamp: The timestamp parameter.
+    /// - Parameter temperature: The temperature parameter.
+    /// - Parameter temperatureFiltered: The temperatureFiltered parameter.
+    /// - Parameter pH: The pH parameter.
+    /// - Parameter pHFiltered: The pHFiltered parameter.
+    /// - Parameter conductivity: The conductivity parameter.
+    /// - Parameter conductivityFiltered: The conductivityFiltered parameter.
+    /// - Parameter refillInProgress: The refillInProgress parameter.
+    /// - Parameter tankLevelSwitchPosition: The tankLevelSwitchPosition parameter.
+    /// - Parameter surfaceVentilation: The surfaceVentilation parameter.
+    /// - Parameter temperatureAmbient: The temperatureAmbient parameter.
+    /// - Parameter humidityAmbient: The humidityAmbient parameter.
+    /// - Parameter heater: The heater parameter.
     init(timestamp: Date, temperature: Double, temperatureFiltered: Double, pH: Double,
          pHFiltered: Double, conductivity: Double, conductivityFiltered: Double,
          refillInProgress: Int,
@@ -91,22 +120,32 @@ struct TimeDataSeriesRawSample: Codable {
         )
     }
     
+    /// Initializes a new instance of the type.
     init(from decoder: Decoder) throws {
+        /// The `container` property.
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
+        /// The `decodeDouble` function.
+        /// - Parameter key: The key parameter.
+        /// - Returns: The return value.
         func decodeDouble(_ key: CodingKeys) -> Double {
             if let val = try? container.decode(Double.self, forKey: key) { return val }
             if let str = try? container.decode(String.self, forKey: key) { return Double(str) ?? 0.0 }
             return 0.0
         }
         
+        /// The `decodeInt` function.
+        /// - Parameter key: The key parameter.
+        /// - Returns: The return value.
         func decodeInt(_ key: CodingKeys) -> Int {
             if let val = try? container.decode(Int.self, forKey: key) { return val }
             if let str = try? container.decode(String.self, forKey: key) { return Int(str) ?? 0 }
             return 0
         }
 
+        /// The `dateStr` property.
         let dateStr = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
+        /// The `date` property.
         let date = DateFormatter.defaultDisplayFormatter.date(from: dateStr) ?? Date()
         
         self.sample = TimeDataSample(
@@ -126,8 +165,11 @@ struct TimeDataSeriesRawSample: Codable {
         )
     }
 
+    /// The `encode` function.
     func encode(to encoder: Encoder) throws {
+        /// The `container` property.
         var container = encoder.container(keyedBy: CodingKeys.self)
+        /// The `dateString` property.
         let dateString = DateFormatter.defaultDisplayFormatter.string(from: timestamp)
         try container.encode(dateString, forKey: .timestamp)
         try container.encode(sample.temperature, forKey: .temperature)

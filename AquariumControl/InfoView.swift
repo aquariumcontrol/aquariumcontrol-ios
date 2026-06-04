@@ -29,11 +29,12 @@
 
 import SwiftUI
 
+/// A view that displays information about the application, including its version and legal disclaimers.
 struct InfoView: View {
-    // Optional property to override version for testing/snapshots
+    /// An optional property to override the version string, primarily for testing or snapshots.
     var fixedVersionString: String? = nil
     
-    // Computed property to fetch version from Info.plist
+    /// A computed property that fetches the application version and build number from Info.plist.
     private var appVersion: String {
         // If a fixed string is provided (e.g. for snapshots), use it
         if let fixed = fixedVersionString {
@@ -45,6 +46,7 @@ struct InfoView: View {
         return "Version: \(version) (Build \(build))"
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         VStack {
             Text("Aquarium Controller").font(.headline)
@@ -65,11 +67,14 @@ struct InfoView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for `InfoView`.
 struct Info_Previews: PreviewProvider {
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     static var snapshots: PreviewSnapshots<InfoPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -84,7 +89,9 @@ struct Info_Previews: PreviewProvider {
         )
     }
     
+    /// The state used for previews.
     struct InfoPreviewState {
+        /// A dummy property for the preview state.
         var dummy = Int(0)
     }
 }

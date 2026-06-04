@@ -22,14 +22,17 @@
 
 import SwiftUI
 
+/// A view for modifying the elements of a feed profile.
 struct FeedProfileModificationElementsView: View {
+    /// A binding to the feed profile container being modified.
     @Binding var feedProfile: FeedProfileContainer
-    // We pass the display data so we can trigger chart updates on change
+    /// The display data for the feed profile, used to trigger chart updates on change.
     var feedProfileDisplayData: FeedProfileDisplayData
     
-    // UI state for expanding sections (track 10 booleans)
+    /// UI state for tracking which phase sections are expanded.
     @State private var expandedPhases: [Bool] = Array(repeating: false, count: 10)
 
+    /// The main view content.
     var body: some View {
         VStack {
             // Loop through the phases dynamically

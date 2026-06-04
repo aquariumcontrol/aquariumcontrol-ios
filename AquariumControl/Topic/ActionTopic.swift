@@ -29,12 +29,20 @@
 
 import Foundation
 
+/// Represents the different types of action topics available in the aquarium control system.
 enum ActionTopic: String {
+    /// Display data topic.
     case DisplayData = "Display Data";
+    /// Fresh water refill topic.
     case Refill = "Fresh water refill";
+    /// Balling mineral dosing topic.
     case Balling = "Balling mineral dosing";
+    /// Feed topic.
     case Feed = "Feed";
+    /// Heating topic.
     case Heating = "Heating";
+    /// Ventilation topic.
     case Ventilation = "Ventilation";
+    /// Schedule topic.
     case Schedule = "Schedule";
 }

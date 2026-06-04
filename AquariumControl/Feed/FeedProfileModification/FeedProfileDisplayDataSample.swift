@@ -29,18 +29,35 @@
 
 import Foundation
 
+/// Represents a single data sample for the feed profile chart.
 struct FeedProfileDisplayDataSample: Identifiable {
+    /// Unique identifier for the sample.
     let id = UUID()
+    /// The timestamp for the sample.
     let timestamp: Date
     
-    // 0 or 1 integers for Chart logic
+    /// Y-value for the skimmer in the chart.
     let skimmerYVal: Int
+    /// Y-value for main pump 1 in the chart.
     let mainPump1YVal: Int
+    /// Y-value for main pump 2 in the chart.
     let mainPump2YVal: Int
+    /// Y-value for auxiliary pump 1 in the chart.
     let auxPump1YVal: Int
+    /// Y-value for auxiliary pump 2 in the chart.
     let auxPump2YVal: Int
+    /// Y-value for the feeder in the chart.
     let feederYVal: Int
     
+    /// Initializes a new display data sample.
+    /// - Parameters:
+    ///   - date: The timestamp for the sample.
+    ///   - skimmer: Whether the skimmer is active.
+    ///   - mp1: Whether main pump 1 is active.
+    ///   - mp2: Whether main pump 2 is active.
+    ///   - ap1: Whether auxiliary pump 1 is active.
+    ///   - ap2: Whether auxiliary pump 2 is active.
+    ///   - feeder: Whether the feeder is active.
     init(date: Date, skimmer: Bool, mp1: Bool, mp2: Bool, ap1: Bool, ap2: Bool, feeder: Bool) {
         self.timestamp = date
         // Base offsets + 1 if active (matches original logic)

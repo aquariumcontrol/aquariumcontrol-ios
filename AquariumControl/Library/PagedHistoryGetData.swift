@@ -7,23 +7,40 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A response containing the timestamp of the start of the logs.
 struct LogStartResponse: Codable {
+    /// The timestamp of the start of the logs.
     let timestamp: String
 }
 
+/// A class for fetching paged history data.
 @Observable
 @MainActor
 class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
+    /// The loaded history data.
     var historyData: [Event] = []
+    /// The date when the history starts.
     var historyStartDate: Date?
+    /// A Boolean value indicating whether a fetch operation is in progress.
     var isFetching: Bool = false
     
+    /// The server profile to use for requests.
     private let serverProfile: SharedAquariumControl.ControllerProfile?
+    /// The date of the last loaded day.
     private var lastLoadedDate: Date?
+    /// The initial date to start loading from.
     private let initialDate: Date
+    /// The API action to use for fetching history data.
     private let action: String
+    /// The API action to use for fetching the history start date.
     private let startAction: String
     
+    /// Initializes a new paged history data provider.
+    /// - Parameters:
+    ///   - serverProfile: The server profile to use for requests.
+    ///   - initialDate: The initial date to start loading from.
+    ///   - action: The API action to use for fetching history data.
+    ///   - startAction: The API action to use for fetching the history start date.
     init(serverProfile: SharedAquariumControl.ControllerProfile?, initialDate: Date, action: String, startAction: String) {
         self.serverProfile = serverProfile
         self.initialDate = initialDate
@@ -32,6 +49,7 @@ class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
         self.startAction = startAction
     }
     
+    /// Loads the start date of the history from the server.
     func loadStartDate() async {
         guard let serverProfile = serverProfile else { return }
         do {
@@ -46,6 +64,7 @@ class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
         }
     }
     
+    /// Loads the initial set of data.
     func loadData() async {
         historyData = []
         lastLoadedDate = initialDate
@@ -53,6 +72,7 @@ class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
         await loadMoreData()
     }
     
+    /// Loads more data from previous days.
     func loadMoreData() async {
         guard let serverProfile = serverProfile, !isFetching else { return }
         

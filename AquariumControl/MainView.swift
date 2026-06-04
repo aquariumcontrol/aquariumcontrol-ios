@@ -23,28 +23,56 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// The main view of the application, responsible for navigating between different sections.
 struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     ViewModelServerProfileData: ServerProfileDataProvider,
     ViewModelSummaryGetData: SummaryDataProvider {
     
+    /// The navigation model for topics.
     @State var topicNavigationModel = TopicNavigationModel()
+    
+    /// Data related to action topics.
     @State var actionTopicData = ActionTopicData()
+    
+    /// Data related to setup topics.
     @State var setupTopicData = SetupTopicData()
     
+    /// The data provider for server profiles.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    
+    /// The data provider for summary information.
     var summaryGetData: ViewModelSummaryGetData
 
     // Cached ViewModels to prevent render-storm re-instantiation
+    
+    /// Cached view model for heating control.
     @State private var cachedHeatingControl = HeatingGetControlData()
+    
+    /// Cached view model for heating statistics.
     @State private var cachedHeatingStats = HeatingGetDailyStatsData()
+    
+    /// Cached view model for schedule data.
     @State private var cachedSchedule = ScheduleGetData()
+    
+    /// Cached view model for ventilation control.
     @State private var cachedVentilation = VentilationGetControlData(serverProfile: nil)
+    
+    /// Cached view model for balling dosing data.
     @State private var cachedBalling = BallingGetDosingData()
+    
+    /// Cached view model for feed profile data.
     @State private var cachedFeedProfile = FeedProfileGetData()
+    
+    /// Cached view model for feed schedule entries.
     @State private var cachedFeedSchedule = FeedScheduleGetEntries()
+    
+    /// Cached view model for refill state data.
     @State private var cachedRefill = RefillStateGetData()
+    
+    /// Cached view model for time series data.
     @State private var cachedTimeData = TimeDataSeriesGetData(serverProfile: nil)
     
+    /// The body of the main view.
     var body: some View {
         NavigationSplitView {
             VStack {
@@ -123,12 +151,15 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// A preview provider for `MainView`.
 @MainActor
 struct Main_Previews: PreviewProvider {
+    /// The previews for `MainView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for the preview.
     @MainActor
     static var snapshots: PreviewSnapshots<MainPreviewState> {
         PreviewSnapshots(
@@ -149,11 +180,18 @@ struct Main_Previews: PreviewProvider {
         )
     }
     
+    /// The state for the `MainView` preview.
     @MainActor
     struct MainPreviewState {
+        /// The mock server profile data.
         var serverProfileMockData: ServerProfileMockData
+        
+        /// The mock summary data.
         var summaryMockData: SummaryMockData
         
+        /// Initializes the preview state.
+        ///
+        /// - Parameter isEmpty: A flag indicating if the state should be empty.
         init(isEmpty: Bool) {
             self.serverProfileMockData = ServerProfileMockData()
             self.summaryMockData = SummaryMockData.mock

@@ -26,12 +26,19 @@ import Observation
 
 @Observable
 @MainActor
+/// The `TimeDataSeriesGetData` class.
 class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
     
+    /// The `serverProfile` property.
     private let serverProfile: SharedAquariumControl.ControllerProfile?
+    /// The `repository` property.
     private let repository: TimeDataRepository
     
+    /// Initializes a new instance of the type.
+    /// - Parameter serverProfile: The serverProfile parameter.
+    /// - Parameter repository: The repository parameter.
     init(serverProfile: SharedAquariumControl.ControllerProfile?, repository: TimeDataRepository? = nil) {
         self.serverProfile = serverProfile
         self.displayData = TimeDataSeries()
@@ -47,6 +54,7 @@ class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
         }
     }
     
+    /// The `loadData` function.
     func loadData() async {
         do {
             try await repository.triggerRefresh()
@@ -55,9 +63,12 @@ class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
         }
     }
     
+    /// The `handleResult` function.
+    /// - Parameter result: The result parameter.
     private func handleResult(_ result: DataFetchResult<NSArray>) {
         if let success = result as? DataFetchResultSuccess<NSArray> {
             if let samples = success.data as? [TimeDataSample] {
+                /// The `mappedSamples` property.
                 let mappedSamples = samples.map { sample in
                     TimeDataSeriesRawSample(
                         timestamp: Date(timeIntervalSince1970: Double(sample.timestamp) / 1000.0),
@@ -84,20 +95,28 @@ class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
 #if DEBUG
 @MainActor
 @Observable
+/// The `TimeDataSeriesMockData` class.
 class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
 
+    /// Initializes a new instance of the type.
+    /// - Parameter isEmpty: The isEmpty parameter.
     init(isEmpty: Bool = false) {
         if isEmpty {
             self.displayData = TimeDataSeries()
         } else {
+                                    /// The `rawSamples` property.
                                     var rawSamples: [TimeDataSeriesRawSample] = []
             
             // Timezone-independent definition using the project's default UTC formatter
+            /// The `baseDate` property.
             let baseDate = DateFormatter.defaultDisplayFormatter.date(from: "2024-06-01 14:00:00") ?? Date()
             
             for i in 0..<25 {
+                /// The `sampleDate` property.
                 let sampleDate = baseDate.addingTimeInterval(TimeInterval(i * 3600))
+                /// The `sample` property.
                 let sample = TimeDataSeriesRawSample(
                     timestamp: sampleDate,
                     temperature: 25.0 + sin(Double(i) * 0.5) * 0.5,
@@ -120,6 +139,7 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
         }
     }
 
+    /// The `loadData` function.
     func loadData() async {}
 }
 #endif

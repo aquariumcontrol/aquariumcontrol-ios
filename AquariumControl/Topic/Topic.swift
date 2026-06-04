@@ -29,8 +29,12 @@
 
 import Foundation
 
+/// Represents a topic within the application.
 struct Topic : Identifiable, Hashable {
+    /// The name of the topic.
     let name: String
+    /// The image name associated with the topic.
     let image: String
+    /// The unique identifier for the topic.
     let id = UUID()
 }

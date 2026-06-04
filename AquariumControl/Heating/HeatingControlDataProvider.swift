@@ -30,12 +30,23 @@
 import Foundation
 import Observation
 
+/// A protocol that defines the data provider for heating control.
 @MainActor
 protocol HeatingControlDataProvider: Observable, AnyObject {
+    /// The temperature at which the heating should switch on.
     var heatingSwitchOnTemperature: Double { get set }
+    
+    /// The temperature at which the heating should switch off.
     var heatingSwitchOffTemperature: Double { get set }
+    
+    /// The collection of heating control data.
     var heatingControlData: [HeatingControlData] { get }
     
+    /// Loads the heating control data asynchronously.
     func loadData() async
+    
+    /// Saves the current heating control settings asynchronously.
+    ///
+    /// - Throws: An error if the save operation fails.
     func save() async throws
 }

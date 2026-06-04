@@ -29,7 +29,9 @@
 
 import Foundation
 
+/// An extension for DateFormatter to provide common date formatters used in the application.
 extension DateFormatter {
+    /// A date formatter for displaying dates in the format "yyyy-MM-dd HH:mm:ss" in UTC.
     static let defaultDisplayFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
@@ -37,6 +39,7 @@ extension DateFormatter {
         return formatter
     }()
     
+    /// A date formatter for API dates in the format "yyyyMMdd" in UTC.
     static let apiDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd"

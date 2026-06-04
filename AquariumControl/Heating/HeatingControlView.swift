@@ -23,23 +23,34 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view for controlling aquarium heating settings.
 struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
     ViewModel: HeatingControlDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// Environment property for server profile data.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    /// Provider for heating control data.
     var heatingGetControlData: ViewModel
     
     // UI State
+    /// State indicating if updates are being saved.
     @State private var isSaving = false
+    /// The currently active alert.
     @State private var activeAlert: ActiveAlert?
     
+    /// Minimum value for the temperature slider.
     let sliderMinVal = Double(20.0)
+    /// Maximum value for the temperature slider.
     let sliderMaxVal = Double(30.0)
     
+    /// Possible alerts shown by the view.
     enum ActiveAlert: Identifiable {
+        /// Indicates success.
         case success
+        /// Indicates an error with a message.
         case error(String)
+        /// Unique identifier for the alert.
         var id: String {
             switch self {
             case .success: return "success"
@@ -48,6 +59,7 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         
         @Bindable var provider = heatingGetControlData
@@ -98,6 +110,7 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Triggers the update of heating parameters.
     private func updateHeatingParameters() {
         isSaving = true
         Task {
@@ -115,17 +128,22 @@ struct HeatingControlView<ViewModel, ViewModelServerProfileData>: View where
 #if DEBUG
 import PreviewSnapshots
 
+/// Preview provider for `HeatingControlView`.
 @MainActor
 struct HeatingControl_Previews: PreviewProvider {
+    /// The previews for `HeatingControlView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// State for the `HeatingControlView` preview.
     @MainActor
     struct PreviewState {
+        /// Mock data provider for heating control.
         var mockData = HeatingControlMockData()
     }
     
+    /// Snapshots for the preview configurations.
     @MainActor static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
             configurations: [

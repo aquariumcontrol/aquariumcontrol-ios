@@ -23,20 +23,31 @@
 import SwiftUI
 import SharedAquariumControl
 
-struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where 
+/// A view that displays and allows editing of the actuator schedule.
+struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
     ViewModel: ScheduleDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The server profile data provider.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    
+    /// The data provider for the schedule.
     var scheduleGetData: ViewModel
     
-    // UI State
+    /// A Boolean value that indicates whether the schedule is currently being saved.
     @State private var isSaving = false
+    
+    /// The currently active alert.
     @State private var activeAlert: ActiveAlert?
     
+    /// An enumeration representing the different types of alerts that can be shown.
     enum ActiveAlert: Identifiable {
+        /// An alert indicating that the schedule was updated successfully.
         case success
+        /// An alert indicating that an error occurred while updating the schedule.
         case error(String)
+        
+        /// A unique identifier for the alert.
         var id: String {
             switch self {
             case .success: return "success"
@@ -45,10 +56,14 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
 
+    /// Initializes a new schedule view with the specified data provider.
+    ///
+    /// - Parameter scheduleGetData: The data provider to use for the schedule.
     init(scheduleGetData: ViewModel) {
         self.scheduleGetData = scheduleGetData
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         NavigationStack {
             VStack(spacing: 15) {
@@ -111,6 +126,7 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Updates the schedule by saving the current state to the data provider.
     private func updateSchedule() {
         isSaving = true
         Task {
@@ -131,8 +147,12 @@ struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
     }
 }
 
+/// An extension of `ScheduleView` providing helper methods.
 extension ScheduleView {
-    // Helper to create a binding for the provider's properties
+    /// Creates a binding for a property of the data provider.
+    ///
+    /// - Parameter keyPath: The key path to the property.
+    /// - Returns: A binding to the property.
     private func binding(for keyPath: ReferenceWritableKeyPath<ViewModel, ScheduleUiData>) -> Binding<ScheduleUiData> {
         Binding(
             get: { scheduleGetData[keyPath: keyPath] },
@@ -144,16 +164,21 @@ extension ScheduleView {
 #if DEBUG
 import PreviewSnapshots
 
+/// A preview provider for `ScheduleView`.
 @MainActor
 struct Schedule_Previews: PreviewProvider {
+    /// The previews for the view.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The state for the preview.
     struct PreviewState {
+        /// The mock data for the preview.
         var mockData: ScheduleMockData
     }
     
+    /// The snapshots for the preview.
     @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(

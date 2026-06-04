@@ -22,14 +22,19 @@
 
 import SwiftUI
 
+/// A view for managing Balling mineral dosing.
 struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
     ViewModelDosingData: BallingDosingDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The server profile data provider.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    /// The data provider for Balling dosing set values.
     var ballingDosingSetVals: ViewModelDosingData
+    /// The initial date for history display.
     var initialDate: Date
 
+    /// The content and behavior of the view.
     var body: some View {
         @Bindable var provider = ballingDosingSetVals
         NavigationStack() {
@@ -70,6 +75,10 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Initializes a new instance of `BallingView`.
+    /// - Parameters:
+    ///   - ballingDosingSetVals: The data provider for Balling dosing set values.
+    ///   - initialDate: The initial date for history display.
     init(ballingDosingSetVals: ViewModelDosingData, initialDate: Date) {
         self.ballingDosingSetVals = ballingDosingSetVals
         self.initialDate = initialDate
@@ -79,12 +88,15 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for the `BallingView`.
 @MainActor
 struct Balling_Previews: PreviewProvider {
+    /// The previews to display.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing the view.
     @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
@@ -103,8 +115,10 @@ struct Balling_Previews: PreviewProvider {
         )
     }
     
-        @MainActor
+    /// The state used for previews.
+    @MainActor
     struct PreviewState {
+        /// Mock dosing data for previews.
         let dosingMockData = BallingDosingMockData()
     }
 }

@@ -30,12 +30,23 @@
 
 import SwiftUI
 
+/// A view that represents a slider with a range between two values.
 struct RangedValueSliderView: View {
+    /// The lower value of the range.
     @Binding var sliderLowVal: Double
+    /// The upper value of the range.
     @Binding var sliderHighVal: Double
+    /// The minimum value allowed for the slider.
     let sliderMinVal: Double
+    /// The maximum value allowed for the slider.
     let sliderMaxVal: Double
     
+    /// Initializes a new ranged value slider view.
+    /// - Parameters:
+    ///   - sliderLowVal: A binding to the lower value of the range.
+    ///   - sliderHighVal: A binding to the upper value of the range.
+    ///   - sliderMinVal: The minimum value allowed for the slider.
+    ///   - sliderMaxVal: The maximum value allowed for the slider.
     public init(sliderLowVal: Binding<Double>, sliderHighVal: Binding<Double>, sliderMinVal: Double, sliderMaxVal: Double) {
         self._sliderLowVal = sliderLowVal
         self._sliderHighVal = sliderHighVal
@@ -43,12 +54,16 @@ struct RangedValueSliderView: View {
         self.sliderMinVal = sliderMinVal
     }
     
+    /// The body of the view.
     var body: some View {
         GeometryReader { geometry in
             sliderView(sliderSize: geometry.size)
         }
     }
     
+    /// Creates the slider view based on the provided size.
+    /// - Parameter sliderSize: The size available for the slider.
+    /// - Returns: A view representing the slider.
     @ViewBuilder private func sliderView(sliderSize: CGSize) -> some View {
         let sliderViewYCenter = sliderSize.height / 2
         ZStack {
@@ -105,6 +120,11 @@ struct RangedValueSliderView: View {
         }
     }
     
+    /// Creates a line between the two thumb handles.
+    /// - Parameters:
+    ///   - from: The starting point of the line.
+    ///   - to: The ending point of the line.
+    /// - Returns: A view representing the line.
     @ViewBuilder func lineBetweenThumbs(from: CGPoint, to: CGPoint) -> some View {
         Path { path in
             path.move(to: from)
@@ -112,6 +132,12 @@ struct RangedValueSliderView: View {
         }.stroke(Color.primary, lineWidth: 4)
     }
     
+    /// Creates a thumb handle view.
+    /// - Parameters:
+    ///   - position: The position of the thumb handle.
+    ///   - value: The value associated with the thumb handle.
+    ///   - textBelowGraph: A Boolean value indicating whether the value text should be displayed below the graph.
+    /// - Returns: A view representing the thumb handle.
     @ViewBuilder func thumbView(position: CGPoint, value: Double, textBelowGraph: Bool) -> some View {
         ZStack {
             Text(String(format: "%.1f", value))
@@ -130,12 +156,15 @@ struct RangedValueSliderView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// A preview provider for RangedValueSliderView.
 struct RangedValueSlider_Previews: PreviewProvider {
 
+    /// The previews for RangedValueSliderView.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for RangedValueSliderView.
     static var snapshots: PreviewSnapshots<RangedValueSliderPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -152,8 +181,11 @@ struct RangedValueSlider_Previews: PreviewProvider {
         )
     }
     
+    /// A structure representing the state for RangedValueSliderView preview.
     struct RangedValueSliderPreviewState {
+        /// The lower value for the slider in preview.
         var sliderLowVal = Double(0.1)
+        /// The upper value for the slider in preview.
         var sliderHighVal = Double(0.9)
     }
 }

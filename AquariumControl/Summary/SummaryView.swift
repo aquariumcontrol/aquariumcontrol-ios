@@ -29,9 +29,12 @@
 
 import SwiftUI
 
+/// A view that displays a summary of the aquarium's status.
 struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
+    /// The data provider for the summary view.
     var overviewGetData: ViewModel
     
+    /// The body of the summary view.
     var body: some View {
         VStack(spacing: 8) {
             HStack {
@@ -79,12 +82,15 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
 #if DEBUG
 import PreviewSnapshots
 
+/// A preview provider for `SummaryView`.
 @MainActor
 struct Summary_Previews: PreviewProvider {
+    /// The previews for `SummaryView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for the preview.
     @MainActor
     static var snapshots: PreviewSnapshots<SummaryMockData> {
         PreviewSnapshots(
@@ -98,4 +104,3 @@ struct Summary_Previews: PreviewProvider {
     }
 }
 #endif
-

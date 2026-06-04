@@ -23,19 +23,39 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view that allows editing an existing server profile.
 struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
+    /// Dismisses the view.
     @Environment(\.dismiss) var dismiss
+    
+    /// The data provider for server profiles.
     @Environment(ViewModel.self) var serverProfileData
     
+    /// The server profile being edited.
     var serverProfile: SharedAquariumControl.ControllerProfile
     
+    /// The name of the profile.
     @State private var profileName: String
+    
+    /// The server address.
     @State private var serverAddress: String
+    
+    /// The server port as a string.
     @State private var portString: String
+    
+    /// The username for authentication.
     @State private var userName: String
+    
+    /// The password for authentication.
     @State private var passWord: String
+    
+    /// A Boolean value indicating if this should be the default profile.
     @State private var isDefault: Bool
     
+    /// Initializes a new instance of `ServerProfileEditView`.
+    /// - Parameters:
+    ///   - serverProfile: The server profile to edit.
+    ///   - isDefault: A Boolean value indicating if this is currently the default profile.
     init(serverProfile: SharedAquariumControl.ControllerProfile, isDefault: Bool) {
         self.serverProfile = serverProfile
         
@@ -47,6 +67,7 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
         _isDefault = State(initialValue: isDefault)
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         NavigationStack {
             Form {
@@ -99,12 +120,15 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for `ServerProfileEditView`.
 @MainActor
 struct ServerProfileEdit_Previews: PreviewProvider {
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     @MainActor
     static var snapshots: PreviewSnapshots<ServerProfileEditPreviewState> {
         PreviewSnapshots(
@@ -121,11 +145,16 @@ struct ServerProfileEdit_Previews: PreviewProvider {
         )
     }
     
-        @MainActor
+    /// The state used for previews.
+    @MainActor
     struct ServerProfileEditPreviewState {
+        /// The mock data provider for server profiles.
         var serverProfileMockData = ServerProfileMockData()
+        
+        /// The server profile used for the preview.
         var serverProfilePreview: SharedAquariumControl.ControllerProfile
         
+        /// Initializes a new instance of `ServerProfileEditPreviewState`.
         init() {
             self.serverProfilePreview = SharedAquariumControl.ControllerProfile(
                 id: 1,

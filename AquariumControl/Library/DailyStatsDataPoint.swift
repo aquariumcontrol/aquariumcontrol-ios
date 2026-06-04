@@ -29,8 +29,12 @@
 
 import Foundation
 
+/// A data point representing daily statistics.
 struct DailyStatsDataPoint: Identifiable {
+    /// Unique identifier for the data point.
     let id = UUID()
+    /// The date the statistics were recorded.
     let date: Date
+    /// The value of the daily statistics.
     let dailyStatsValue: Double
 }

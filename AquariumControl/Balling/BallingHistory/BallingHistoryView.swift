@@ -29,13 +29,16 @@
 
 import SwiftUI
 
+/// A view that displays the history of Balling dosing events.
 struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider, 
     ViewModel.Event == BallingEvent,
     ViewModelServerProfileData: ServerProfileDataProvider 
 {
+    /// The data provider for fetching Balling history.
     var ballingHistoryGetData: ViewModel
     
+    /// The content and behavior of the view.
     var body: some View {
         PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack> (
             historyGetData: ballingHistoryGetData,
@@ -49,6 +52,8 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Initializes a new instance of `BallingHistoryView`.
+    /// - Parameter ballingHistoryGetData: The data provider for fetching Balling history.
     init(ballingHistoryGetData: ViewModel) {
         self.ballingHistoryGetData = ballingHistoryGetData
     }
@@ -57,12 +62,15 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for the `BallingHistoryView`.
 @MainActor
 struct BallingHistory_Previews: PreviewProvider {
+    /// The previews to display.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing the history view.
     @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
@@ -78,8 +86,10 @@ struct BallingHistory_Previews: PreviewProvider {
         )
     }
     
+    /// The state used for previews.
     @MainActor
     struct PreviewState {
+        /// Mock data for history previews.
         let mockData = BallingHistoryMockData()
     }
 }

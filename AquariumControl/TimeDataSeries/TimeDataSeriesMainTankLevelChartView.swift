@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// A view that displays a chart of the main tank level switch position over time.
 struct TimeDataSeriesMainTankLevelChartView: View {
+    /// The data series to display in the chart.
     var displayData: TimeDataSeries
     
+    /// The body of the view.
     var body: some View {
         VStack {
             Text(displayData.mainTankLevelSwitchPositionDataSeriesName).font(.headline).bold()
@@ -77,11 +80,14 @@ struct TimeDataSeriesMainTankLevelChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for `TimeDataSeriesMainTankLevelChartView`.
 struct TimeDataSeriesMainTankLevelChart_Previews: PreviewProvider {
+    /// The previews for the chart.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for the chart previews.
     static var snapshots: PreviewSnapshots<TimeDataSeriesMockData> {
         PreviewSnapshots(
             configurations: [

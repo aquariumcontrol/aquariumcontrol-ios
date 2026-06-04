@@ -21,11 +21,14 @@
 import SwiftUI
 import SharedAquariumControl
 
-// Helper View to reduce duplication
+/// A view that displays and edits a schedule item (Helper View to reduce duplication).
 struct ScheduleItemView: View {
+    /// The title of the schedule item.
     let title: String
+    /// The data for the schedule item.
     @Binding var data: ScheduleUiData
     
+    /// The content and layout of the view.
     var body: some View {
         VStack {
             Text(title).font(.headline)
@@ -48,12 +51,15 @@ struct ScheduleItemView: View {
 import PreviewSnapshots
 
 @MainActor
+/// Previews for the `ScheduleItemView`.
 struct ScheduleItem_Previews: PreviewProvider {
+    /// The previews for the view.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
-        @MainActor static var snapshots: PreviewSnapshots<ScheduleUiData> {
+    /// Snapshots for the previews.
+    @MainActor static var snapshots: PreviewSnapshots<ScheduleUiData> {
         // Timezone-independent definition using the project's default UTC formatter
         let fixedStartTime = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 10:00:00") ?? Date()
         let fixedStopTime = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 18:00:00") ?? Date()
@@ -86,13 +92,18 @@ struct ScheduleItem_Previews: PreviewProvider {
         )
     }
     
+    /// A wrapper view for the previews to manage state.
     struct PreviewWrapper: View {
+        /// The data for the preview.
         @State var data: ScheduleUiData
         
+        /// Initializes the preview wrapper with the given data.
+        /// - Parameter data: The initial data for the preview.
         init(data: ScheduleUiData) {
             _data = State(initialValue: data)
         }
 
+        /// The content and layout of the preview wrapper.
         var body: some View {
             ScheduleItemView(title: "Sample Limitation", data: $data)
         }

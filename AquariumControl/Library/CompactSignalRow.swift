@@ -29,10 +29,14 @@
 
 import SwiftUI
 
+/// A view that displays a label and a value in a compact horizontal row.
 struct CompactSignalRow: View {
+    /// The label for the signal.
     let label: String
+    /// The value of the signal.
     let value: String
     
+    /// The body of the view.
     var body: some View {
         HStack {
             Text(label)
@@ -48,11 +52,14 @@ struct CompactSignalRow: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// A preview provider for CompactSignalRow.
 struct CompactSignalRow_Previews: PreviewProvider {
+    /// The previews for CompactSignalRow.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for CompactSignalRow.
     static var snapshots: PreviewSnapshots<RowPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -68,8 +75,11 @@ struct CompactSignalRow_Previews: PreviewProvider {
         )
     }
     
+    /// A structure representing the state for CompactSignalRow preview.
     struct RowPreviewState {
+        /// The label for the row in preview.
         let label: String
+        /// The value for the row in preview.
         let value: String
     }
 }

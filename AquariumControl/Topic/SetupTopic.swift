@@ -29,7 +29,10 @@
 
 import Foundation
 
+/// An enumeration representing different setup topics.
 enum SetupTopic: String {
+    /// The topic for selecting a controller.
     case SelectController = "Select Controller"
+    /// The topic for displaying information.
     case Info = "Info"
 }

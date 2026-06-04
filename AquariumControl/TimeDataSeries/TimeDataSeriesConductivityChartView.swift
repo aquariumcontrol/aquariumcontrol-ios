@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriesConductivityChartView` struct.
 struct TimeDataSeriesConductivityChartView: View {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
     
+    /// The `body` property.
     var body: some View {
         VStack {
             Text("Conductivity").font(.headline).bold()
@@ -62,6 +65,7 @@ struct TimeDataSeriesConductivityChartView: View {
     // MARK: - Sub-Expressions for Chart Content
     
     @ChartContentBuilder
+    /// The `rawSeries` property.
     private var rawSeries: some ChartContent {
         ForEach(displayData.conductivityDataSeries, id: \.date) { item in
             LineMark(
@@ -75,6 +79,7 @@ struct TimeDataSeriesConductivityChartView: View {
     }
 
     @ChartContentBuilder
+    /// The `filteredSeries` property.
     private var filteredSeries: some ChartContent {
         ForEach(displayData.conductivityFilteredDataSeries, id: \.date) { item in
             LineMark(
@@ -91,6 +96,7 @@ struct TimeDataSeriesConductivityChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// The `TimeDataSeriesConductivityChart_Previews` struct.
 struct TimeDataSeriesConductivityChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

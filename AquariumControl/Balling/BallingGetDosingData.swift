@@ -24,13 +24,18 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A data provider that fetches and manages Balling dosing data from a repository.
 @Observable
 @MainActor
 class BallingGetDosingData: BallingDosingDataProvider {
+    /// The list of Balling dosing set values.
     var ballingDosingData: [BallingSetVal] = []
     
+    /// The repository used for fetching Balling profiles.
     private let repository: BallingProfilesRepository
     
+    /// Initializes a new instance of `BallingGetDosingData`.
+    /// - Parameter repository: The repository to use. If nil, the shared instance is used.
     init(repository: BallingProfilesRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.ballingProfilesRepository
         
@@ -44,6 +49,7 @@ class BallingGetDosingData: BallingDosingDataProvider {
         }
     }
     
+    /// Loads the Balling dosing data by triggering a refresh in the repository.
     func loadData() async {
         do {
             try await repository.triggerRefresh()
@@ -52,10 +58,14 @@ class BallingGetDosingData: BallingDosingDataProvider {
         }
     }
     
+    /// Updates a specific Balling profile in the repository.
+    /// - Parameter ballingSetVal: The set value containing the profile to update.
     func updateProfile(ballingSetVal: BallingSetVal) async throws {
         try await repository.updateBallingProfile(ballingProfile: ballingSetVal.profile)
     }
 
+    /// Handles the result of a data fetch from the repository.
+    /// - Parameter result: The result of the data fetch.
     private func handleResult(_ result: DataFetchResult<NSArray>) {
         if let success = result as? DataFetchResultSuccess<NSArray> {
             if let items = success.data as? [BallingProfile] {
@@ -68,11 +78,14 @@ class BallingGetDosingData: BallingDosingDataProvider {
 }
 
 #if DEBUG
+/// A mock data provider for Balling dosing data used during development and testing.
 @MainActor
 @Observable
 class BallingDosingMockData: BallingDosingDataProvider {
+    /// The list of mock Balling dosing set values.
     var ballingDosingData: [BallingSetVal] = []
     
+    /// Initializes a new instance of `BallingDosingMockData` with default mock values.
     init() {
         self.ballingDosingData = [
             BallingSetVal(pumpId: 1, volume: 10.5, label: "KH"),
@@ -81,7 +94,9 @@ class BallingDosingMockData: BallingDosingDataProvider {
         ]
     }
     
+    /// A mock implementation of `loadData`.
     func loadData() async {}
+    /// A mock implementation of `updateProfile`.
     func updateProfile(ballingSetVal: BallingSetVal) async throws {}
 }
 #endif

@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriespHChartView` struct.
 struct TimeDataSeriespHChartView: View {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
 
+    /// The `body` property.
     var body: some View {
         VStack {
             Text("pH").font(.headline).bold()
@@ -62,6 +65,7 @@ struct TimeDataSeriespHChartView: View {
     // MARK: - Extracted Chart Content
     
     @ChartContentBuilder
+    /// The `rawPHSeries` property.
     private var rawPHSeries: some ChartContent {
         ForEach(displayData.pHDataSeries, id: \.date) { item in
             LineMark(
@@ -75,6 +79,7 @@ struct TimeDataSeriespHChartView: View {
     }
 
     @ChartContentBuilder
+    /// The `filteredPHSeries` property.
     private var filteredPHSeries: some ChartContent {
         ForEach(displayData.pHFilteredDataSeries, id: \.date) { item in
             LineMark(
@@ -91,6 +96,7 @@ struct TimeDataSeriespHChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// The `TimeDataSeriespHChart_Previews` struct.
 struct TimeDataSeriespHChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

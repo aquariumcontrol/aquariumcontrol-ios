@@ -30,9 +30,14 @@
 import Foundation
 import SharedAquariumControl
 
+/// A protocol that defines the requirements for a feed profile provider.
 protocol FeedProfileProvider: Identifiable {
+    /// The unique identifier for the feed profile.
     var id: UUID { get }
+    /// The phases associated with the feed profile.
     var phases: [FeedProfilePhaseContainer] { get set }
+    /// The name of the feed profile.
     var profileName: String { get }
+    /// The identifier of the profile.
     var profileId: Int { get }
 }

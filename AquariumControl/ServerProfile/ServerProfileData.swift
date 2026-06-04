@@ -24,9 +24,11 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A class that manages server profile data and interactions.
 @Observable
 @MainActor
 class ServerProfileData: ServerProfileDataProvider {
+    /// The currently selected server profile.
     var serverProfileSelection: SharedAquariumControl.ControllerProfile? {
         didSet {
             if let profile = serverProfileSelection, !isUpdatingFromFlow {
@@ -34,13 +36,26 @@ class ServerProfileData: ServerProfileDataProvider {
             }
         }
     }
+    
+    /// A list of all available server profiles.
     var allProfiles: [SharedAquariumControl.ControllerProfile] = []
+    
+    /// The ID of the default server profile.
     private var defaultProfileId: Int64?
+    
+    /// A Boolean value indicating whether the selection is being updated from a data flow.
     private var isUpdatingFromFlow = false
 
+    /// The repository for server profile data.
     private let repository: ServerProfileRepository
+    
+    /// The session manager for handling session-related tasks.
     private let sessionManager: SessionManager
 
+    /// Initializes a new instance of `ServerProfileData`.
+    /// - Parameters:
+    ///   - repository: An optional repository for server profile data. Defaults to the shared instance.
+    ///   - sessionManager: An optional session manager. Defaults to the shared instance.
     init(repository: ServerProfileRepository? = nil, sessionManager: SessionManager? = nil) {
         self.repository = repository ?? DependencyInjection.shared.serverProfileRepository
         self.sessionManager = sessionManager ?? DependencyInjection.shared.sessionManager
@@ -77,16 +92,29 @@ class ServerProfileData: ServerProfileDataProvider {
         }
     }
 
+    /// Checks if a given profile is the default profile.
+    /// - Parameter profile: The profile to check.
+    /// - Returns: `true` if it is the default profile, `false` otherwise.
     func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool {
         return profile.id == (defaultProfileId ?? -1)
     }
 
+    /// Sets the ID of the default profile.
+    /// - Parameter id: The ID of the default profile.
     func setDefaultProfileId(id: Int64?) {
         if let id = id {
             sessionManager.saveDefaultControllerProfileId(id: id)
         }
     }
 
+    /// Adds a new server profile.
+    /// - Parameters:
+    ///   - name: The name of the profile.
+    ///   - address: The server address.
+    ///   - port: The server port.
+    ///   - user: The username for authentication.
+    ///   - pass: The password for authentication.
+    ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
         let newProfile = SharedAquariumControl.ControllerProfile(
             id: 0,
@@ -105,6 +133,15 @@ class ServerProfileData: ServerProfileDataProvider {
         }
     }
 
+    /// Updates an existing server profile.
+    /// - Parameters:
+    ///   - profile: The profile to update.
+    ///   - name: The new name.
+    ///   - address: The new address.
+    ///   - port: The new port.
+    ///   - user: The new username.
+    ///   - pass: The new password.
+    ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
         profile.name = name
         profile.address = address
@@ -124,6 +161,8 @@ class ServerProfileData: ServerProfileDataProvider {
         }
     }
 
+    /// Deletes a server profile.
+    /// - Parameter profile: The profile to delete.
     func deleteProfile(profile: SharedAquariumControl.ControllerProfile) {
         Task {
             try await repository.deleteProfile(profile: profile)
@@ -132,13 +171,20 @@ class ServerProfileData: ServerProfileDataProvider {
 }
 
 #if DEBUG
+/// A mock data provider for server profiles used during development and testing.
 @MainActor
 @Observable
 class ServerProfileMockData: ServerProfileDataProvider {
+    /// The currently selected server profile.
     var serverProfileSelection: SharedAquariumControl.ControllerProfile?
+    
+    /// A list of all available server profiles.
     var allProfiles: [SharedAquariumControl.ControllerProfile] = []
+    
+    /// The ID of the default server profile.
     private var defaultId: Int64?
 
+    /// Initializes a new instance of `ServerProfileMockData` with sample data.
     init() {
         let mock = SharedAquariumControl.ControllerProfile(
             id: 1,
@@ -153,16 +199,26 @@ class ServerProfileMockData: ServerProfileDataProvider {
         self.defaultId = 1
     }
 
+    /// Checks if a given profile is the default profile.
+    /// - Parameter profile: The profile to check.
+    /// - Returns: `true` if it is the default profile, `false` otherwise.
     func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool {
         return profile.id == (defaultId ?? -1)
     }
 
+    /// Sets the ID of the default profile.
+    /// - Parameter id: The ID of the default profile.
     func setDefaultProfileId(id: Int64?) {
         self.defaultId = id
     }
 
+    /// Mock implementation of adding a profile.
     func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {}
+    
+    /// Mock implementation of updating a profile.
     func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {}
+    
+    /// Mock implementation of deleting a profile.
     func deleteProfile(profile: SharedAquariumControl.ControllerProfile) {}
 }
 #endif

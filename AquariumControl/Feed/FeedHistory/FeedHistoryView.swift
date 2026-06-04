@@ -29,13 +29,16 @@
 
 import SwiftUI
 
+/// A view that displays the history of feeding events.
 struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider,
     ViewModel.Event == FeedEvent,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The provider for feeding history data.
     var feedHistoryGetData: ViewModel
     
+    /// The content and behavior of the view.
     var body: some View {        
         PagedHistoryView<ViewModel, ViewModelServerProfileData, Text>(
             historyGetData: feedHistoryGetData,
@@ -45,6 +48,8 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Initializes a new FeedHistoryView.
+    /// - Parameter feedHistoryGetData: The provider for feeding history data.
     init(feedHistoryGetData: ViewModel) {
         self.feedHistoryGetData = feedHistoryGetData
     }
@@ -53,12 +58,15 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for the FeedHistoryView.
 @MainActor
 struct FeedHistory_Previews: PreviewProvider {
+    /// The previews for the FeedHistoryView.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for the FeedHistoryView previews.
     @MainActor
     static var snapshots: PreviewSnapshots<FeedHistoryPreviewState> {
         PreviewSnapshots(
@@ -74,8 +82,10 @@ struct FeedHistory_Previews: PreviewProvider {
         )
     }
     
+    /// The state for FeedHistoryView previews.
     @MainActor
     struct FeedHistoryPreviewState {
+        /// The mock data provider for feeding history.
         var feedHistoryGetData = FeedHistoryMockData()
     }
 }

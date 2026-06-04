@@ -33,21 +33,43 @@
 import SwiftUI
 
 extension Date {
+    /// Calculates the time interval between two dates.
+    /// - Parameters:
+    ///   - lhs: The first date.
+    ///   - rhs: The second date.
+    /// - Returns: The time interval between the two dates.
     static func - (lhs: Date, rhs: Date) -> TimeInterval {
         return lhs.timeIntervalSinceReferenceDate - rhs.timeIntervalSinceReferenceDate
     }
 }
 
+/// A view that provides a slider with two handles to select a time range within a day.
 struct RangedTimeSliderView: View {
+    /// The start time selected by the slider.
     @Binding var sliderStartTime: Date
+    
+    /// The stop time selected by the slider.
     @Binding var sliderStopTime: Date
     
+    /// The internal representation of the start time in seconds from the reference date.
     @State var sliderLowVal: Int
+    
+    /// The internal representation of the stop time in seconds from the reference date.
     @State var sliderHighVal: Int
+    
+    /// The number of seconds in a day minus one.
     private let secondsPerDay = 24 * 3600 - 1
+    
+    /// The reference date used for time calculations (start of the day).
     private var referenceDate: Date
+    
+    /// The date formatter for displaying time.
     private let dateFormatter = DateFormatter()
     
+    /// Initializes a new instance of `RangedTimeSliderView`.
+    /// - Parameters:
+    ///   - sliderStartTime: A binding to the start time.
+    ///   - sliderStopTime: A binding to the stop time.
     public init(sliderStartTime: Binding<Date>, sliderStopTime: Binding<Date>) {
         self._sliderStartTime = sliderStartTime
         self._sliderStopTime = sliderStopTime
@@ -70,12 +92,16 @@ struct RangedTimeSliderView: View {
         dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         GeometryReader { geometry in
             sliderView(sliderSize: geometry.size)
         }
     }
     
+    /// Creates the slider view based on the available size.
+    /// - Parameter sliderSize: The size available for the slider.
+    /// - Returns: A view representing the slider.
     @ViewBuilder private func sliderView(sliderSize: CGSize) -> some View {
         let sliderMaxVal = secondsPerDay
         let sliderMinVal = 0
@@ -140,6 +166,11 @@ struct RangedTimeSliderView: View {
         }
     }
     
+    /// Draws a line between the two thumbs.
+    /// - Parameters:
+    ///   - from: The starting point.
+    ///   - to: The ending point.
+    /// - Returns: A view representing the line.
     @ViewBuilder func lineBetweenThumbs(from: CGPoint, to: CGPoint) -> some View {
         Path { path in
             path.move(to: from)
@@ -147,6 +178,13 @@ struct RangedTimeSliderView: View {
         }.stroke(Color.primary, lineWidth: 4)
     }
     
+    /// Creates a thumb view.
+    /// - Parameters:
+    ///   - position: The position of the thumb.
+    ///   - time: The time associated with the thumb.
+    ///   - textBelowGraph: A Boolean value indicating if the time text should be below the thumb.
+    ///   - textOffsetToRight: A Boolean value indicating if the time text should be offset to the right.
+    /// - Returns: A view representing the thumb and its label.
     @ViewBuilder func thumbView(position: CGPoint, time: Date, textBelowGraph: Bool, textOffsetToRight: Bool) -> some View {
         ZStack {
             let timeString = dateFormatter.string(from: time)
@@ -167,12 +205,15 @@ struct RangedTimeSliderView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for `RangedTimeSliderView`.
 struct RangedTimeSlider_Previews: PreviewProvider {
 
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     static var snapshots: PreviewSnapshots<RangedTimeSliderPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -187,8 +228,12 @@ struct RangedTimeSlider_Previews: PreviewProvider {
         )
     }
     
+    /// The state used for previews.
     struct RangedTimeSliderPreviewState {
+        /// The start time for the preview.
         var sliderStartTime = Date(timeIntervalSinceReferenceDate: 3600)
+        
+        /// The stop time for the preview.
         var sliderStopTime = Date(timeIntervalSinceReferenceDate: 3600*22)
     }
 }

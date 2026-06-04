@@ -23,11 +23,15 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view that displays a menu for selecting and managing server profiles.
 struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
+    /// The data provider for server profiles.
     @Environment(ViewModel.self) var serverProfileData
     
+    /// A Boolean value that indicates whether the setup sheet is presented.
     @State private var showSetupSheet = false
     
+    /// The content and behavior of the view.
     var body: some View {
         NavigationStack {
             List {
@@ -90,13 +94,16 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for `ServerProfileSelectionMenuView`.
 @MainActor
 struct ServerProfileSelectionMenu_Previews: PreviewProvider {
 
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     @MainActor
     static var snapshots: PreviewSnapshots<ServerProfileMockData> {
         PreviewSnapshots(

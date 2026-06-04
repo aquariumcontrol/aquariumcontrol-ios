@@ -29,8 +29,12 @@
 
 import Foundation
 
+/// A protocol that defines the requirements for a summary data provider.
 @MainActor
 protocol SummaryDataProvider: Observable, AnyObject {
+    /// The container for the summary data displayed in the table.
     var tableData: SummaryDataContainer { get set }
+    
+    /// Fetches the latest summary data.
     func loadData() async
 }

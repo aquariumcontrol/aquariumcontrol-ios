@@ -29,10 +29,14 @@
 
 import SwiftUI
 
+/// A view that displays the detail information for a specific topic.
 struct TopicDetailView: View {
+    /// The topic to display details for.
     let topic: Topic
+    /// The navigation model for managing the topic's navigation state.
     @Environment(TopicNavigationModel.self) var topicNavigationModel
 
+    /// The content and behavior of the view.
     var body : some View {
         Text(topic.name)
     }
@@ -41,11 +45,14 @@ struct TopicDetailView: View {
 #if arch(arm64) && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for the TopicDetailView.
 struct TopicDetail_Previews: PreviewProvider {
+    /// The previews to display.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing different topic states.
     static var snapshots: PreviewSnapshots<Topic> {
         PreviewSnapshots(
             configurations: [

@@ -22,21 +22,31 @@
 
 import SwiftUI
 
+/// A view for creating a new feed profile.
 struct FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>: View
 where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileData: ServerProfileDataProvider {
     
+    /// The current server profile data.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    /// The dismiss action for the view.
     @Environment(\.dismiss) var dismiss
     
+    /// The data provider for feed profiles.
     let feedProfileGetData: ViewModelFeedProfileData?
 
     // Local States
+    /// The name of the new profile.
     @State private var newProfileName: String = ""
+    /// Indicates if the entered profile name is invalid.
     @State private var profileNameIsInvalid = true
+    /// Indicates if the creation process is in progress.
     @State private var isCreating = false
+    /// Indicates if an error should be shown.
     @State private var showError = false
+    /// The error message to display.
     @State private var errorMessage = ""
 
+    /// The content and behavior of the view.
     var body: some View {
         VStack(spacing: 20) {
             Text("Create a new feed profile")
@@ -83,6 +93,8 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
         }
     }
 
+    /// Validates the entered profile name.
+    /// - Parameter name: The name to validate.
     private func validateName(_ name: String) {
         if name.isEmpty {
             profileNameIsInvalid = true
@@ -97,6 +109,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
         }
     }
 
+    /// Triggers the creation of the new profile.
     private func createNewProfile() {
         isCreating = true
         
@@ -116,6 +129,8 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
         }
     }
     
+    /// Initializes the view with a feed profile data provider.
+    /// - Parameter feedProfileGetData: The data provider for feed profiles.
     init(feedProfileGetData: ViewModelFeedProfileData?) {
         self.feedProfileGetData = feedProfileGetData
     }
@@ -124,12 +139,15 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for the `FeedProfileCreateNewView`.
 @MainActor
 struct FeedProfileCreateNew_Previews: PreviewProvider {
+    /// The previews for the FeedProfileCreateNewView.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for testing and previewing the view.
     @MainActor
     static var snapshots: PreviewSnapshots<FeedProfilesMockData> {
         PreviewSnapshots(

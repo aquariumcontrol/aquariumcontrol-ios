@@ -29,13 +29,16 @@
 
 import SwiftUI
 
+/// A view that displays the refill history for the aquarium.
 struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider,
     ViewModel.Event == RefillEvent,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The data provider for the refill history.
     var refillHistoryGetData: ViewModel
       
+    /// The content and behavior of the view.
     var body: some View {
         PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack>(
             historyGetData: refillHistoryGetData,
@@ -48,6 +51,8 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Initializes a new instance of `RefillHistoryView`.
+    /// - Parameter refillHistoryGetData: The data provider for the refill history.
     init(refillHistoryGetData: ViewModel) {
         self.refillHistoryGetData = refillHistoryGetData
     }
@@ -56,12 +61,15 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for `RefillHistoryView`.
 @MainActor
 struct RefillHistory_Previews: PreviewProvider {
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     @MainActor
     static var snapshots: PreviewSnapshots<RefillHistoryPreviewState> {
         PreviewSnapshots(
@@ -77,8 +85,10 @@ struct RefillHistory_Previews: PreviewProvider {
         )
     }
     
+    /// The state used for previews.
     @MainActor
     struct RefillHistoryPreviewState {
+        /// The mock data provider for the refill history.
         var refillHistoryGetData = RefillHistoryMockData()
     }
 }

@@ -22,11 +22,15 @@
 
 import SwiftUI
 
+/// The main entry point for the AquariumControl application.
 @main
 struct AquariumControlApp: App {
+    /// The data for the server profile.
     @State private var serverProfileData = ServerProfileData()
+    /// The data provider for summary information.
     @State private var summaryGetData = SummaryGetData()
     
+    /// The main scene of the application.
     var body: some Scene {
         WindowGroup {
             MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)

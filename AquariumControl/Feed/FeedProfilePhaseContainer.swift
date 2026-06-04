@@ -23,68 +23,105 @@
 import Foundation
 import SharedAquariumControl
 
+/// A container for a single feed profile phase, including both pause and feed sub-phases.
 struct FeedProfilePhaseContainer: Identifiable {
+    /// Unique identifier for the phase container.
     var id: UUID { UUID() }
+    /// The index of the phase.
     var idx: Int
+    /// The pause sub-phase configuration.
     var pause: FeedProfilePhase
+    /// The feed sub-phase configuration.
     var feed: FeedProfilePhase
     
+    /// Duration of the feed sub-phase.
     var feedDuration: Double {
         get { feed.duration }
         set { feed.duration = newValue }
     }
+    /// Whether the skimmer is active during the feed sub-phase.
     var feedSkimmer: Bool {
         get { feed.skimmer }
         set { feed.skimmer = newValue }
     }
+    /// Whether main pump 1 is active during the feed sub-phase.
     var feedMainPump1: Bool {
         get { feed.mainPump1 }
         set { feed.mainPump1 = newValue }
     }
+    /// Whether main pump 2 is active during the feed sub-phase.
     var feedMainPump2: Bool {
         get { feed.mainPump2 }
         set { feed.mainPump2 = newValue }
     }
+    /// Whether auxiliary pump 1 is active during the feed sub-phase.
     var feedAuxPump1: Bool {
         get { feed.auxPump1 }
         set { feed.auxPump1 = newValue }
     }
+    /// Whether auxiliary pump 2 is active during the feed sub-phase.
     var feedAuxPump2: Bool {
         get { feed.auxPump2 }
         set { feed.auxPump2 = newValue }
     }
     
+    /// Duration of the pause sub-phase.
     var pauseDuration: Double {
         get { pause.duration }
         set { pause.duration = newValue }
     }
+    /// Whether the skimmer is active during the pause sub-phase.
     var pauseSkimmer: Bool {
         get { pause.skimmer }
         set { pause.skimmer = newValue }
     }
+    /// Whether main pump 1 is active during the pause sub-phase.
     var pauseMainPump1: Bool {
         get { pause.mainPump1 }
         set { pause.mainPump1 = newValue }
     }
+    /// Whether main pump 2 is active during the pause sub-phase.
     var pauseMainPump2: Bool {
         get { pause.mainPump2 }
         set { pause.mainPump2 = newValue }
     }
+    /// Whether auxiliary pump 1 is active during the pause sub-phase.
     var pauseAuxPump1: Bool {
         get { pause.auxPump1 }
         set { pause.auxPump1 = newValue }
     }
+    /// Whether auxiliary pump 2 is active during the pause sub-phase.
     var pauseAuxPump2: Bool {
         get { pause.auxPump2 }
         set { pause.auxPump2 = newValue }
     }
     
+    /// Initializes a new phase container with explicit pause and feed phases.
+    /// - Parameters:
+    ///   - idx: The index of the phase.
+    ///   - pause: The pause sub-phase.
+    ///   - feed: The feed sub-phase.
     init(idx: Int, pause: FeedProfilePhase, feed: FeedProfilePhase) {
         self.idx = idx
         self.pause = pause
         self.feed = feed
     }
 
+    /// Initializes a new phase container with detailed properties for both pause and feed sub-phases.
+    /// - Parameters:
+    ///   - idx: The index of the phase.
+    ///   - pauseDuration: Duration of the pause sub-phase.
+    ///   - pauseSkimmer: Skimmer state during pause.
+    ///   - pauseMainPump1: Main pump 1 state during pause.
+    ///   - pauseMainPump2: Main pump 2 state during pause.
+    ///   - pauseAuxPump1: Auxiliary pump 1 state during pause.
+    ///   - pauseAuxPump2: Auxiliary pump 2 state during pause.
+    ///   - feedDuration: Duration of the feed sub-phase.
+    ///   - feedSkimmer: Skimmer state during feed.
+    ///   - feedMainPump1: Main pump 1 state during feed.
+    ///   - feedMainPump2: Main pump 2 state during feed.
+    ///   - feedAuxPump1: Auxiliary pump 1 state during feed.
+    ///   - feedAuxPump2: Auxiliary pump 2 state during feed.
     init(
         idx: Int,
         pauseDuration: Double,
@@ -124,6 +161,9 @@ struct FeedProfilePhaseContainer: Identifiable {
     }
 
     #if DEBUG
+    /// Creates a mock phase container for testing and previews.
+    /// - Parameter idx: The index for the mock phase.
+    /// - Returns: A `FeedProfilePhaseContainer` with sample data.
     static func mock(idx: Int) -> FeedProfilePhaseContainer {
         return FeedProfilePhaseContainer(
             idx: idx,

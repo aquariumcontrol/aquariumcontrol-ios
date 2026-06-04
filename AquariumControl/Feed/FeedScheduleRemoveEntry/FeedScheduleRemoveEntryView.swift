@@ -29,22 +29,31 @@
 
 import SwiftUI
 
+/// A view for confirming and executing the removal of a feed schedule entry.
 struct FeedScheduleRemoveEntryView<ViewModelFeedScheduleEntriesProvider, ViewModelServerProfileData>: View
 where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
       ViewModelServerProfileData: ServerProfileDataProvider {
     
+    /// Environment property to dismiss the current view.
     @Environment(\.dismiss) var dismiss
+    /// Environment property for server profile data.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     
     // Bindings & Data
+    /// Binding to the feed schedule entry container to be removed.
     @Binding var feedScheduleEntry: FeedScheduleEntryContainer
+    /// Provider for feed schedule entries.
     var feedScheduleGetEntries: ViewModelFeedScheduleEntriesProvider
     
     // UI State
+    /// State indicating if removal is in progress.
     @State private var isRemoving = false
+    /// State indicating if an error alert should be shown.
     @State private var showError = false
+    /// The error message to display in the alert.
     @State private var errorMessage = ""
    
+    /// The content and behavior of the view.
     var body: some View {
         VStack(spacing: 20) {
             Text("Confirm Deletion")
@@ -87,6 +96,7 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
         }
     }
        
+    /// Triggers the removal of the feed schedule entry.
     private func removeEntry() {
         isRemoving = true
         
@@ -114,12 +124,15 @@ where ViewModelFeedScheduleEntriesProvider: FeedScheduleEntriesProvider,
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Preview provider for `FeedScheduleRemoveEntryView`.
 @MainActor
 struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
+    /// The previews for `FeedScheduleRemoveEntryView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// Snapshots for the preview configurations.
     @MainActor
     static var snapshots: PreviewSnapshots<FeedScheduleRemoveEntryPreviewState> {
         PreviewSnapshots(
@@ -135,12 +148,17 @@ struct FeedScheduleRemoveEntry_Previews: PreviewProvider {
         )
     }
     
+    /// State for the `FeedScheduleRemoveEntryView` preview.
     @MainActor
     struct FeedScheduleRemoveEntryPreviewState {
+        /// The feed schedule entry for the preview.
         var feedScheduleEntry: FeedScheduleEntryContainer
+        /// The mock provider for feed schedule entries.
         var feedScheduleGetEntries: FeedScheduleEntriesMockData
+        /// The mock provider for server profile data.
         var serverProfileMockData: ServerProfileMockData
         
+        /// Initializes the preview state with mock data.
         init() {
             let dateFormatter = DateFormatter()
             dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"

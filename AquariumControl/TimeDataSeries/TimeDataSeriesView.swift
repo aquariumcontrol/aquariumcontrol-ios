@@ -30,13 +30,16 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriesView` struct.
 struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfileData>: View
 where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
       ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The `displayGetData` property.
     var displayGetData: ViewModelTimeDataSeriesProvider
     @Environment(ViewModelServerProfileData.self) var serverProfileData
 
+    /// The `body` property.
     var body: some View {
         NavigationStack {
             VStack {
@@ -81,6 +84,7 @@ where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
 import PreviewSnapshots
 
 @MainActor
+/// The `TimeDataSeries_Previews` struct.
 struct TimeDataSeries_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

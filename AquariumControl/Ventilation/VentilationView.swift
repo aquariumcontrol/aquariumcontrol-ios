@@ -29,13 +29,18 @@
 
 import SwiftUI
 
+/// A view that displays ventilation control settings and information.
 struct VentilationView<ViewModelVentilationControl, ViewModelServerProfileData>: View where 
     ViewModelVentilationControl: VentilationControlDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider 
 {
+    /// The ventilation control data provider.
     var ventilationGetControlData: ViewModelVentilationControl
+    
+    /// The server profile data provider.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
 
+    /// The body of the ventilation view.
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -60,12 +65,15 @@ struct VentilationView<ViewModelVentilationControl, ViewModelServerProfileData>:
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// Previews for `VentilationView`.
 @MainActor
 struct Ventilation_Previews: PreviewProvider {
+    /// The previews for `VentilationView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshot configurations for `VentilationView`.
     @MainActor
     static var snapshots: PreviewSnapshots<VentilationPreviewState> {
         PreviewSnapshots(
@@ -81,8 +89,10 @@ struct Ventilation_Previews: PreviewProvider {
         )
     }
     
+    /// Represents the state used for previews.
     @MainActor
     struct VentilationPreviewState {
+        /// The mock ventilation control data provider.
         var ventilationGetControlData = VentilationControlMockData()
     }
 }

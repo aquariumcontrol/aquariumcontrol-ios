@@ -31,14 +31,21 @@ import Foundation
 import Observation
 import SharedAquariumControl
 
+/// A class for fetching data from the API.
 @Observable
 @MainActor
 class GetData {
+    /// Errors that can occur during API requests.
     enum APIError: Error {
+        /// The server profile is invalid.
         case invalidProfile
+        /// The URL is invalid.
         case invalidURL
+        /// An HTTP error occurred with the specified status code.
         case httpError(statusCode: Int)
+        /// A decoding error occurred.
         case decodingError(Error)
+        /// An encoding error occurred.
         case encodingError
     }
 
@@ -48,6 +55,8 @@ class GetData {
     ///   - serverProfile: The server configuration
     ///   - subPage: The file to request (default: "api.php")
     ///   - action: The API action to perform (e.g. "load_feed_profiles")
+    ///   - parameters: Optional query parameters for the request.
+    /// - Returns: The decoded object of type `T`.
     func decodedAsync<T: Decodable>(
         _ objectType: T.Type,
         serverProfile: SharedAquariumControl.ControllerProfile,
@@ -130,39 +139,67 @@ class GetData {
     }
 }
 
+/// A class for managing dependency injection.
 @MainActor
 class DependencyInjection {
+    /// The shared singleton instance.
     static let shared = DependencyInjection()
     
+    /// The iOS component for shared logic.
     let iosComponent: IosComponent
     
+    /// Initializes the dependency injection system.
     private init() {
         print("DependencyInjection: Creating IosComponent")
         self.iosComponent = IosComponentFactoryKt.createIosComponent()
         print("DependencyInjection: IosComponent created")
     }
     
+    /// The session manager.
     var sessionManager: SessionManager { iosComponent.sessionManager }
+    /// The server profile repository.
     var serverProfileRepository: ServerProfileRepository { iosComponent.serverProfileRepository }
+    /// The time data series repository.
     var timeDataSeriesRepository: TimeDataRepository { iosComponent.timeDataRepository }
+    /// The summary repository.
     var summaryRepository: SummaryRepository { iosComponent.summaryRepository }
+    /// The refill repository.
     var refillRepository: RefillRepository { iosComponent.refillRepository }
+    /// The refill history repository.
     var refillHistoryRepository: RefillHistoryRepository { iosComponent.refillHistoryRepository }
+    /// The balling profiles repository.
     var ballingProfilesRepository: BallingProfilesRepository { iosComponent.ballingProfilesRepository }
+    /// The balling history repository.
     var ballingHistoryRepository: BallingHistoryRepository { iosComponent.ballingHistoryRepository }
+    /// The feed profiles repository.
     var feedProfilesRepository: FeedProfilesRepository { iosComponent.feedProfilesRepository }
+    /// The feed schedule repository.
     var feedScheduleRepository: FeedScheduleRepository { iosComponent.feedScheduleRepository }
+    /// The feed history repository.
     var feedHistoryRepository: FeedHistoryRepository { iosComponent.feedHistoryRepository }
+    /// The heating set values repository.
     var heatingSetValsRepository: HeatingSetValsRepository { iosComponent.heatingSetValsRepository }
+    /// The heating statistics repository.
     var heatingStatsRepository: HeatingStatsRepository { iosComponent.heatingStatsRepository }
+    /// The schedule repository.
     var scheduleRepository: ScheduleRepository { iosComponent.scheduleRepository }
+    /// The time data repository.
     var timeDataRepository: TimeDataRepository { iosComponent.timeDataRepository }
+    /// The ventilation set values repository.
     var ventilationSetValsRepository: VentilationSetValsRepository { iosComponent.ventilationSetValsRepository }
 }
 
+/// A collector for Kotlin coroutine flows.
 @MainActor class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
+    /// The callback to execute when a value is emitted.
     let callback: (T) -> Void
+    /// Initializes a new flow collector.
+    /// - Parameter callback: The callback to execute when a value is emitted.
     init(callback: @escaping (T) -> Void) { self.callback = callback }
+    /// Emits a value to the collector.
+    /// - Parameters:
+    ///   - value: The value to emit.
+    ///   - completionHandler: A completion handler to call when emission is complete.
     nonisolated func emit(value: Any?, completionHandler: @escaping (Error?) -> Void) {
         Task { @MainActor in
             self.emitIsolated(value: value)
@@ -170,6 +207,8 @@ class DependencyInjection {
         completionHandler(nil)
     }
 
+    /// Emits a value to the collector in an isolated context.
+    /// - Parameter value: The value to emit.
     func emitIsolated(value: Any?) {
         if let v = value as? T {
             callback(v)

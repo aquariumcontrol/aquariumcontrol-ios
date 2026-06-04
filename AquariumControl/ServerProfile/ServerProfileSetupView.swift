@@ -23,17 +23,33 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view that allows the user to set up a new server profile.
 struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
+    /// Dismisses the view.
     @Environment(\.dismiss) var dismiss
+    
+    /// The data provider for server profiles.
     @Environment(ViewModel.self) var serverProfileData
     
+    /// The name of the profile.
     @State private var profileName = ""
+    
+    /// The server address (IP or hostname).
     @State private var serverAddress = ""
+    
+    /// The server port as a string.
     @State private var portString = "80"
+    
+    /// The username for authentication.
     @State private var userName = ""
+    
+    /// The password for authentication.
     @State private var passWord = ""
+    
+    /// A Boolean value indicating if this should be the default profile.
     @State private var isDefault = false
     
+    /// The content and behavior of the view.
     var body: some View {
         NavigationStack {
             Form {
@@ -84,12 +100,15 @@ struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDat
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for `ServerProfileSetupView`.
 @MainActor
 struct ServerProfileSetup_Previews: PreviewProvider {
+    /// The previews to be displayed.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for previewing.
     @MainActor
     static var snapshots: PreviewSnapshots<ServerProfileSetupPreviewState> {
         PreviewSnapshots(
@@ -106,8 +125,10 @@ struct ServerProfileSetup_Previews: PreviewProvider {
         )
     }
     
+    /// The state used for previews.
     @MainActor
     struct ServerProfileSetupPreviewState {
+        /// The mock data provider for server profiles.
         var serverProfileMockData = ServerProfileMockData()
     }
 }

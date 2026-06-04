@@ -30,23 +30,32 @@
 import Foundation
 import SharedAquariumControl
 
+/// Represents a set value for a Balling dosing pump.
 struct BallingSetVal: Codable, Identifiable {
+    /// The unique identifier (pump ID).
     let id: Int
+    /// The underlying Balling profile.
     var profile: BallingProfile
 
+    /// Coding keys for encoding and decoding.
     enum CodingKeys: String, CodingKey {
         case pumpId = "pumpId"
         case dosingVolume = "dosingVolume"
         case label = "label"
     }
 
-    // Standard initializer
+    /// Initializes a new Balling set value.
+    /// - Parameters:
+    ///   - pumpId: The ID of the dosing pump.
+    ///   - volume: The dosing volume.
+    ///   - label: The label for the dosing pump.
     init(pumpId: Int, volume: Double, label: String) {
         self.id = pumpId
         self.profile = BallingProfile(pumpId: Int32(pumpId), volume: volume, label: label)
     }
 
-    // Custom decoder to handle the absence of UUID in the JSON response
+    /// Initializes a new Balling set value from a decoder.
+    /// - Parameter decoder: The decoder to read data from.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
@@ -74,7 +83,8 @@ struct BallingSetVal: Codable, Identifiable {
         self.profile = BallingProfile(pumpId: Int32(id), volume: volume, label: label)
     }
     
-    // Custom encoder to extract values from the KMP profile back into JSON
+    /// Encodes the Balling set value to an encoder.
+    /// - Parameter encoder: The encoder to write data to.
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         

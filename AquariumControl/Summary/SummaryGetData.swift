@@ -24,13 +24,18 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A class that manages fetching and providing summary data for the aquarium.
 @Observable
 @MainActor
 class SummaryGetData: SummaryDataProvider {
+    /// The container for the summary data displayed in the table.
     var tableData: SummaryDataContainer
     
+    /// The repository used to fetch summary data.
     private let repository: SummaryRepository
     
+    /// Initializes a new instance of `SummaryGetData`.
+    /// - Parameter repository: An optional `SummaryRepository` instance. If nil, the default instance from `DependencyInjection` is used.
     init(repository: SummaryRepository? = nil) {
         self.tableData = SummaryDataContainer()
         self.repository = repository ?? DependencyInjection.shared.summaryRepository
@@ -45,6 +50,7 @@ class SummaryGetData: SummaryDataProvider {
         }
     }
     
+    /// Fetches the latest summary data from the repository.
     func loadData() async {
         do {
             try await repository.fetchSummaryData()
@@ -53,6 +59,8 @@ class SummaryGetData: SummaryDataProvider {
         }
     }
     
+    /// Handles the result of a data fetch operation.
+    /// - Parameter result: The result of the data fetch, which can be loading, success, or error.
     private func handleResult(_ result: DataFetchResult<SummaryData>) {
         if (result as AnyObject) is DataFetchResultLoading {
             print("SummaryGetData: State is LOADING")
@@ -81,14 +89,20 @@ class SummaryGetData: SummaryDataProvider {
 }
 
 #if DEBUG
+/// A mock implementation of `SummaryDataProvider` for testing and previews.
 @MainActor
 @Observable
 class SummaryMockData: SummaryDataProvider {
+    /// The container for the mock summary data.
     var tableData: SummaryDataContainer
         
+    /// Initializes a new instance of `SummaryMockData`.
+    /// - Parameter data: The mock summary data container.
     init(data: SummaryDataContainer = SummaryDataContainer()) {
         self.tableData = data
     }
+    
+    /// A static property providing a default mock instance of `SummaryMockData`.
     static var mock: SummaryMockData {
         // Timezone-independent definition using the project's default UTC formatter
         let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 13:00:00") ?? Date()
@@ -109,6 +123,7 @@ class SummaryMockData: SummaryDataProvider {
         ))
     }
     
+    /// A mock implementation of `loadData` that does nothing.
     func loadData() async {}
 }
 #endif

@@ -23,20 +23,28 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view for adjusting the Balling dosing configuration.
 struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: BallingDosingDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider 
 {
+    /// The Balling set value being adjusted.
     @Binding var ballingSetVal: BallingSetVal
+    /// The data provider for Balling dosing operations.
     var ballingDosingDataProvider: ViewModel
+    /// The server profile data provider.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     
-    // UI state
+    /// State indicating if a saving operation is in progress.
     @State private var isSaving = false
+    /// State indicating if the success alert should be shown.
     @State private var showSuccessAlert = false
+    /// The error message to display in case of failure.
     @State private var errorMessage: String?
+    /// State indicating if the error alert should be shown.
     @State private var showErrorAlert = false
 
+    /// The content and behavior of the view.
     var body: some View {
         VStack(spacing: 20) {
             Text("Balling Mineral Dosing Configuration")
@@ -83,6 +91,7 @@ struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View wher
         }
     }
     
+    /// Saves the current dosing configuration.
     private func saveDosingConfiguration() {
         isSaving = true
         Task {
@@ -101,18 +110,22 @@ struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View wher
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for the `BallingAdjustDosingView`.
 @MainActor
 struct BallingAdjustDosing_Previews: PreviewProvider {
+    /// The previews to display.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The state used for previews.
     @MainActor
     struct PreviewState {
         var ballingSetVal = BallingSetVal(pumpId: 1, volume: 0.5, label: "PvLbl")
         var mockData = BallingDosingMockData()
     }
     
+    /// The snapshots for previewing the view.
     @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(

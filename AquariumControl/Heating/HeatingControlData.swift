@@ -23,10 +23,15 @@
 import Foundation
 import SharedAquariumControl
 
+/// A data structure representing heating control settings.
 struct HeatingControlData {
+    /// The underlying heating set values.
     var heatingSetVals: HeatingSetVals
     
-    // Init for Mocks/Preview/Mapping
+    /// Initializes the heating control data with specific temperatures.
+    /// - Parameters:
+    ///   - heatingSwitchOnTemperature: The temperature at which the heating should switch on.
+    ///   - heatingSwitchOffTemperature: The temperature at which the heating should switch off.
     init(heatingSwitchOnTemperature: Double, heatingSwitchOffTemperature: Double) {
         self.heatingSetVals = HeatingSetVals(
             heatingSwitchOnTemp: heatingSwitchOnTemperature,

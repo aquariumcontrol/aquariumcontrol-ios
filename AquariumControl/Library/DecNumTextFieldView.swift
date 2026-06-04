@@ -29,12 +29,23 @@
 
 import SwiftUI
 
+/// A view that provides a text field for entering decimal numbers.
 struct DecNumTextFieldView: View {
+    /// A binding to the decimal value.
     @Binding var duration: Double
+    /// The number formatter to use for the text field.
     let formatter: NumberFormatter
+    /// The title of the text field.
     let title: String
+    /// The unit of the value.
     let unit: String
     
+    /// Initializes a new decimal number text field view.
+    /// - Parameters:
+    ///   - duration: A binding to the decimal value.
+    ///   - formatter: The number formatter to use for the text field.
+    ///   - title: The title of the text field.
+    ///   - unit: The unit of the value.
     init(duration: Binding<Double>, formatter: NumberFormatter, title: String, unit: String) {
         self._duration = duration
         self.formatter = formatter
@@ -42,6 +53,7 @@ struct DecNumTextFieldView: View {
         self.unit = unit
     }
     
+    /// The body of the view.
     var body: some View {
         HStack {
             Text(title)
@@ -56,12 +68,15 @@ struct DecNumTextFieldView: View {
 #if arch(arm64) && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// A preview provider for DecNumTextFieldView.
 struct DecNumTextField_Previews: PreviewProvider {
 
+    /// The previews for DecNumTextFieldView.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for DecNumTextFieldView.
     static var snapshots: PreviewSnapshots<DecNumTextFieldPreviewState> {
         PreviewSnapshots(
             configurations: [
@@ -78,7 +93,9 @@ struct DecNumTextField_Previews: PreviewProvider {
         )
     }
     
+    /// A structure representing the state for DecNumTextFieldView preview.
     struct DecNumTextFieldPreviewState {
+        /// The duration value for the text field in preview.
         var duration = Double(5)
     }
 }

@@ -24,10 +24,12 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
+/// A class that provides heating control data by interacting with a repository.
 @Observable
 @MainActor
 class HeatingGetControlData: HeatingControlDataProvider {
     // MARK: - Protocol Conformance
+    /// The temperature at which the heating should switch on.
     var heatingSwitchOnTemperature: Double = 23.5 {
         didSet { 
             if oldValue != heatingSwitchOnTemperature {
@@ -35,6 +37,7 @@ class HeatingGetControlData: HeatingControlDataProvider {
             }
         }
     }
+    /// The temperature at which the heating should switch off.
     var heatingSwitchOffTemperature: Double = 27.5 {
         didSet { 
             if oldValue != heatingSwitchOffTemperature {
@@ -43,21 +46,31 @@ class HeatingGetControlData: HeatingControlDataProvider {
         }
     }
     
+    /// The list of heating control data entries.
     var heatingControlData: [HeatingControlData] = []
     
+    /// The repository used for fetching and updating heating values.
     private let repository: HeatingSetValsRepository
+    /// A flag indicating if an update is currently being processed from a flow.
     private var isUpdatingFromFlow = false
     
+    /// A private class to manage asynchronous tasks.
     private class TaskManager {
+        /// The task for collecting data from the repository flow.
         var collection: Task<Void, Never>?
+        /// The task for synchronizing data updates.
         var sync: Task<Void, Never>?
+        /// Cancels tasks upon deinitialization.
         deinit {
             collection?.cancel()
             sync?.cancel()
         }
     }
+    /// The task manager instance.
     private let taskManager = TaskManager()
 
+    /// Initializes the data provider with an optional repository.
+    /// - Parameter repository: The repository to use. If nil, the default instance is used.
     init(repository: HeatingSetValsRepository? = nil) {
         self.repository = repository ?? DependencyInjection.shared.heatingSetValsRepository
         
@@ -72,6 +85,7 @@ class HeatingGetControlData: HeatingControlDataProvider {
         }
     }
     
+    /// Loads the heating control data from the repository.
     func loadData() async {
         do {
             try await repository.triggerRefresh()
@@ -80,11 +94,15 @@ class HeatingGetControlData: HeatingControlDataProvider {
         }
     }
     
+    /// Saves the current heating control values to the repository.
+    /// - Throws: An error if the save operation fails.
     func save() async throws {
         taskManager.sync?.cancel()
         try await repository.updateValues()
     }
     
+    /// Handles the result of a data fetch from the repository.
+    /// - Parameter result: The result of the data fetch.
     private func handleResult(_ result: DataFetchResult<HeatingSetVals>) {
         if let success = result as? DataFetchResultSuccess<HeatingSetVals> {
             if let data = success.data {
@@ -106,6 +124,7 @@ class HeatingGetControlData: HeatingControlDataProvider {
         }
     }
     
+    /// Debounces the synchronization of local values to the repository.
     private func debounceSync() {
         guard !isUpdatingFromFlow else { return }
         
@@ -124,13 +143,18 @@ class HeatingGetControlData: HeatingControlDataProvider {
 }
 
 #if DEBUG
+/// A mock class for providing heating control data during development and testing.
 @MainActor
 @Observable
 class HeatingControlMockData: HeatingControlDataProvider {
+    /// The mock temperature at which the heating should switch on.
     var heatingSwitchOnTemperature: Double = 24.0
+    /// The mock temperature at which the heating should switch off.
     var heatingSwitchOffTemperature: Double = 25.5
+    /// The list of mock heating control data entries.
     var heatingControlData: [HeatingControlData] = []
     
+    /// Initializes the mock provider with initial data.
     init() {
         let initialData = HeatingControlData(
             heatingSwitchOnTemperature: heatingSwitchOnTemperature,
@@ -139,6 +163,7 @@ class HeatingControlMockData: HeatingControlDataProvider {
         self.heatingControlData = [initialData]
     }
     
+    /// Simulates loading heating control data.
     func loadData() async {
         try? await Task.sleep(nanoseconds: 500_000_000)
         if heatingControlData.isEmpty {
@@ -150,6 +175,7 @@ class HeatingControlMockData: HeatingControlDataProvider {
         }
     }
 
+    /// Simulates saving heating control data.
     func save() async throws { 
         try? await Task.sleep(nanoseconds: 100_000_000) 
     }

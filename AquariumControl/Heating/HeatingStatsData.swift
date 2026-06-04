@@ -29,32 +29,51 @@
 
 import Foundation
 
+/// A class that implements `HeatingStatsDataProtocol` to provide heating statistics data.
 class HeatingStatsData: HeatingStatsDataProtocol {
     
     // MARK: - Data Series
+    /// The data series for the ambient temperature daily statistics.
     var ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint] = []
+    /// The name of the ambient temperature daily statistics data series.
     let ambientTemperatureDailyStatsDataSeriesName = "Avg. ambient temperature"
+    /// The X-axis unit for the ambient temperature daily statistics.
     let ambientTemperatureDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the ambient temperature daily statistics.
     let ambientTemperatureDailyStatsDataSeriesYUnit = "°C"
     
+    /// The data series for the water temperature daily statistics.
     var waterTemperatureDailyStatsDataSeries: [DailyStatsDataPoint] = []
+    /// The name of the water temperature daily statistics data series.
     let waterTemperatureDailyStatsDataSeriesName = "Avg. water temperature"
+    /// The X-axis unit for the water temperature daily statistics.
     let waterTemperatureDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the water temperature daily statistics.
     let waterTemperatureDailyStatsDataSeriesYUnit = "°C"
     
+    /// The data series for the energy daily statistics.
     var energyDailyStatsDataSeries: [DailyStatsDataPoint] = []
+    /// The name of the energy daily statistics data series.
     let energyDailyStatsDataSeriesName = "Energy consumption"
+    /// The X-axis unit for the energy daily statistics.
     let energyDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the energy daily statistics.
     let energyDailyStatsDataSeriesYUnit = "kWh"
     
     // MARK: - Scales
+    /// The Y-axis scale for the temperature chart.
     var temperatureYScale: [Double] = [20.0, 30.0]
+    /// The Y-axis scale for the energy chart.
     var energyYScale: [Double] = [0.0, 1.0]
 
-    // Default Init (Empty)
+    /// Default initializer.
     init() {}
 
-    // Init with Data
+    /// Initializer with data.
+    /// - Parameters:
+    ///   - ambientTemperatureDailyStatsDataSeries: The data series for ambient temperature.
+    ///   - waterTemperatureDailyStatsDataSeries: The data series for water temperature.
+    ///   - energyDailyStatsDataSeries: The data series for energy.
     init(ambientTemperatureDailyStatsDataSeries: [DailyStatsDataPoint],
          waterTemperatureDailyStatsDataSeries: [DailyStatsDataPoint],
          energyDailyStatsDataSeries: [DailyStatsDataPoint]) {
@@ -80,25 +99,41 @@ class HeatingStatsData: HeatingStatsDataProtocol {
 
 
 #if DEBUG
+/// A mock class that implements `HeatingStatsDataProtocol` for testing and previews.
 class HeatingStatsMockData: HeatingStatsDataProtocol {
+    /// The mock data series for ambient temperature.
     var ambientTemperatureDailyStatsDataSeries = [DailyStatsDataPoint]()
+    /// The name of the ambient temperature daily statistics data series.
     let ambientTemperatureDailyStatsDataSeriesName = "Avg. ambient temperature"
+    /// The X-axis unit for the ambient temperature daily statistics.
     let ambientTemperatureDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the ambient temperature daily statistics.
     let ambientTemperatureDailyStatsDataSeriesYUnit = "°C"
     
+    /// The mock data series for water temperature.
     var waterTemperatureDailyStatsDataSeries = [DailyStatsDataPoint]()
+    /// The name of the water temperature daily statistics data series.
     let waterTemperatureDailyStatsDataSeriesName = "Avg. water temperature"
+    /// The X-axis unit for the water temperature daily statistics.
     let waterTemperatureDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the water temperature daily statistics.
     let waterTemperatureDailyStatsDataSeriesYUnit = "°C"
     
+    /// The mock data series for energy.
     var energyDailyStatsDataSeries = [DailyStatsDataPoint]()
+    /// The name of the energy daily statistics data series.
     let energyDailyStatsDataSeriesName = "Energy consumption"
+    /// The X-axis unit for the energy daily statistics.
     let energyDailyStatsDataSeriesXUnit = "Date"
+    /// The Y-axis unit for the energy daily statistics.
     let energyDailyStatsDataSeriesYUnit = "kWh"
     
+    /// The mock Y-axis scale for the temperature chart.
     let temperatureYScale = [20.0, 30.0]
+    /// The mock Y-axis scale for the energy chart.
     let energyYScale = [0.0, 1.0]
 
+    /// Initializer that generates mock data.
     init() {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"

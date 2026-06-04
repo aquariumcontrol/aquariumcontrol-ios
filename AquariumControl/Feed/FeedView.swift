@@ -23,20 +23,31 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view that provides management and scheduling for feed profiles.
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelServerProfileData>: View
     where ViewModelFeedProfileData: FeedProfileDataProvider,
           ViewModelFeedScheduleData: FeedScheduleEntriesProvider,
           ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The current server profile data.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    /// The data provider for feed profiles.
     var feedProfileGetData: ViewModelFeedProfileData
+    /// The data provider for feed schedule entries.
     var feedScheduleGetEntries: ViewModelFeedScheduleData
+    /// The initial date for the view's context.
     var initialDate: Date
     
-    // State for scheduling dates
+    /// The start range for scheduling.
     @State private var startDateRange = Date()
+    /// The selected date for execution.
     @State private var selectedExecutionDate = Date()
     
+    /// Initializes the feed view with necessary data providers and an initial date.
+    /// - Parameters:
+    ///   - feedProfileGetData: The data provider for feed profiles.
+    ///   - feedScheduleGetEntries: The data provider for feed schedule entries.
+    ///   - initialDate: The initial date for the view.
     init(feedProfileGetData: ViewModelFeedProfileData,
          feedScheduleGetEntries: ViewModelFeedScheduleData,
          initialDate: Date) {
@@ -45,6 +56,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
         self.initialDate = initialDate
     }
     
+    /// The content and behavior of the view.
     var body: some View {
         
         @Bindable var provider = feedScheduleGetEntries
@@ -142,6 +154,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     
     // MARK: - Helpers
     
+    /// Loads all necessary data for the view asynchronously.
     private func loadAllData() async {
         // Run fetches in parallel for speed
         await withTaskGroup(of: Void.self) { group in
@@ -154,19 +167,26 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for the `FeedView`.
 @MainActor
 struct Feed_Previews: PreviewProvider {
+    /// The previews for the FeedView.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The state used for the previews.
     @MainActor
     struct FeedPreviewState {
+        /// Mock data for feed profiles.
         var feedProfilesMockData = FeedProfilesMockData.mock
+        /// Mock data for feed schedule entries.
         var feedScheduleEntriesMockData = FeedScheduleEntriesMockData()
+        /// Mock data for the server profile.
         var serverProfileMockData = ServerProfileMockData()
     }
 
+    /// The snapshots for testing and previewing the view.
     @MainActor
     static var snapshots: PreviewSnapshots<FeedPreviewState> {
         PreviewSnapshots(

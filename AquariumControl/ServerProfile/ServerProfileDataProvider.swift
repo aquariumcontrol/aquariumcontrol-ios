@@ -23,15 +23,46 @@
 import Foundation
 import SharedAquariumControl
 
+/// A protocol that defines the data provider for server profiles.
 @MainActor 
 protocol ServerProfileDataProvider: AnyObject, Observable {
+    /// The currently selected server profile.
     var serverProfileSelection: SharedAquariumControl.ControllerProfile? { get set }
+    
+    /// A list of all available server profiles.
     var allProfiles: [SharedAquariumControl.ControllerProfile] { get }
     
+    /// Adds a new server profile.
+    /// - Parameters:
+    ///   - name: The name of the profile.
+    ///   - address: The server address.
+    ///   - port: The server port.
+    ///   - user: The username for authentication.
+    ///   - pass: The password for authentication.
+    ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool)
+    
+    /// Updates an existing server profile.
+    /// - Parameters:
+    ///   - profile: The profile to update.
+    ///   - name: The new name.
+    ///   - address: The new address.
+    ///   - port: The new port.
+    ///   - user: The new username.
+    ///   - pass: The new password.
+    ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool)
+    
+    /// Deletes a server profile.
+    /// - Parameter profile: The profile to delete.
     func deleteProfile(profile: SharedAquariumControl.ControllerProfile)
     
+    /// Sets the ID of the default profile.
+    /// - Parameter id: The ID of the default profile.
     func setDefaultProfileId(id: Int64?)
+    
+    /// Checks if a given profile is the default profile.
+    /// - Parameter profile: The profile to check.
+    /// - Returns: `true` if it is the default profile, `false` otherwise.
     func isDefaultProfile(profile: SharedAquariumControl.ControllerProfile) -> Bool
 }

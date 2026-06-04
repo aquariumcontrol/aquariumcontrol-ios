@@ -22,23 +22,38 @@
 
 import SwiftUI
 
+/// A view for controlling ventilation settings.
 struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: VentilationControlDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
 {
+    /// The server profile data provider.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    
+    /// The ventilation control data provider.
     var ventilationGetControlData: ViewModel
 
     // UI State
+    /// Indicates whether a save operation is in progress.
     @State private var isSaving = false
+    
+    /// The currently active alert.
     @State private var activeAlert: ActiveAlert?
 
+    /// The minimum value for the temperature slider.
     let sliderMinVal = Double(20.0)
+    
+    /// The maximum value for the temperature slider.
     let sliderMaxVal = Double(30.0)
     
+    /// Represents the different types of alerts that can be shown.
     enum ActiveAlert: Identifiable {
+        /// A success alert.
         case success
+        /// An error alert with a message.
         case error(String)
+        
+        /// The identifier for the alert.
         var id: String {
             switch self {
             case .success: return "success"
@@ -47,6 +62,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// The body of the ventilation control view.
     var body: some View {
         @Bindable var provider = ventilationGetControlData
         
@@ -91,6 +107,7 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Updates the ventilation settings by saving them to the data provider.
     private func updateSettings() {
         isSaving = true
         Task {
@@ -108,12 +125,15 @@ struct VentilationControlView<ViewModel, ViewModelServerProfileData>: View where
 #if DEBUG
 import PreviewSnapshots
 
+/// Previews for `VentilationControlView`.
 @MainActor
 struct VentilationControl_Previews: PreviewProvider {
+    /// The previews for `VentilationControlView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshot configurations for `VentilationControlView`.
     @MainActor
     static var snapshots: PreviewSnapshots<VentilationControlMockData> {
         PreviewSnapshots(

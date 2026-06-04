@@ -30,9 +30,12 @@
 import SwiftUI
 import Charts
 
+/// The `TimeDataSeriesHumidityChartView` struct.
 struct TimeDataSeriesHumidityChartView: View {
+    /// The `displayData` property.
     var displayData: TimeDataSeries
     
+    /// The `body` property.
     var body: some View {
         VStack {
             Text(displayData.humidityDataSeriesName).font(.headline).bold()
@@ -68,6 +71,7 @@ struct TimeDataSeriesHumidityChartView: View {
 #if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
+/// The `TimeDataSeriesHumidityChart_Previews` struct.
 struct TimeDataSeriesHumidityChart_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)

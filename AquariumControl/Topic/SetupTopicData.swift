@@ -30,11 +30,12 @@
 import Foundation
 import Observation
 
+/// A class that provides the data for setup topics.
 @Observable
 class SetupTopicData {
+    /// The list of setup topics.
     var topics: [Topic] = [
         Topic(name: SetupTopic.SelectController.rawValue, image: "gamecontroller"),
         Topic(name: SetupTopic.Info.rawValue, image: "info.bubble"),
     ]
 }
-

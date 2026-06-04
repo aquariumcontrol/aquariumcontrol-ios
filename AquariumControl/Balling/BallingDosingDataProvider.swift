@@ -23,9 +23,17 @@
 import Foundation
 import Observation
 
+/// A protocol that defines the data provider for Balling dosing.
 @MainActor
 protocol BallingDosingDataProvider: AnyObject, Observable {
+    /// The current Balling dosing data.
     var ballingDosingData: [BallingSetVal] { get set }
+    
+    /// Loads the Balling dosing data asynchronously.
     func loadData() async
+    
+    /// Updates a Balling dosing profile asynchronously.
+    /// - Parameter ballingSetVal: The Balling dosing value to update.
+    /// - Throws: An error if the update fails.
     func updateProfile(ballingSetVal: BallingSetVal) async throws
 }

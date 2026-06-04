@@ -23,12 +23,22 @@
 import Foundation
 import SharedAquariumControl
 
+/// A protocol that defines the requirements for a ventilation control data provider.
 @MainActor
 protocol VentilationControlDataProvider: AnyObject, Observable {
+    /// The temperature at which ventilation should switch on.
     var ventilationSwitchOnTemp: Double { get set }
+    
+    /// The temperature at which ventilation should switch off.
     var ventilationSwitchOffTemp: Double { get set }
     
+    /// Fetches the latest ventilation control data.
     func loadData() async
+    
+    /// Saves the current ventilation control settings.
+    /// - Throws: An error if the save operation fails.
     func saveSetVals() async throws
+    
+    /// Resets the ventilation control settings.
     func resetSetVals()
 }
