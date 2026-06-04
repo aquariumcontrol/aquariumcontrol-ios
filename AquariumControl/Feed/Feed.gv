@@ -29,14 +29,21 @@ digraph FeedModule {
         style = dashed;
         color = green;
 
+        // Core Providers
         FeedProfileDataProvider [label="<<protocol>>\nFeedProfileDataProvider", style=dotted];
         FeedScheduleEntriesProvider [label="<<protocol>>\nFeedScheduleEntriesProvider", style=dotted];
         
-        FeedProfileGetData [label="FeedProfileGetData\n(Feed Profiles)"];
-        FeedScheduleGetEntries [label="FeedScheduleGetEntries\n(Feed Schedule Entries)"];
+        FeedProfileGetData [label="FeedProfileGetData\n(Production Profiles)"];
+        FeedScheduleGetEntries [label="FeedScheduleGetEntries\n(Production Schedule)"];
         
+        // History Providers
+        HistoryDataProvider [label="<<protocol>>\nHistoryDataProvider", style=dotted];
+        PagedHistoryGetData [label="PagedHistoryGetData\n(Generic Log Provider)"];
+
+        // UI Models
         FeedProfileContainer [label="<<struct>>\nFeedProfileContainer\n(UI Model)"];
         FeedScheduleEntryContainer [label="<<struct>>\nFeedScheduleEntryContainer\n(UI Model)"];
+        FeedEvent [label="<<struct>>\nFeedEvent\n(History UI Model)"];
     }
 
     subgraph cluster_Shared {
@@ -46,6 +53,8 @@ digraph FeedModule {
 
         FeedProfilesRepository [label="FeedProfilesRepository\n(Profile Logic)"];
         FeedScheduleRepository [label="FeedScheduleRepository\n(Scheduling Logic)"];
+        HistoryRepository [label="HistoryRepository\n(Shared Log Logic)"];
+
         FeedProfile [label="<<dto>>\nFeedProfile"];
         FeedScheduleEntry [label="<<dto>>\nFeedScheduleEntry"];
     }
@@ -59,18 +68,22 @@ digraph FeedModule {
     FeedView -> FeedProfileDataProvider [label="observes"];
     FeedView -> FeedScheduleEntriesProvider [label="observes"];
     FeedProfileModificationView -> FeedProfileChartView [label="embeds"];
+    FeedHistoryView -> HistoryDataProvider [label="observes"];
     
     // Implementation
     FeedProfileGetData -> FeedProfileDataProvider [label="implements"];
     FeedScheduleGetEntries -> FeedScheduleEntriesProvider [label="implements"];
+    PagedHistoryGetData -> HistoryDataProvider [label="implements"];
     
     // Data Mapping
     FeedProfileGetData -> FeedProfileContainer [label="manages"];
     FeedScheduleGetEntries -> FeedScheduleEntryContainer [label="manages"];
+    PagedHistoryGetData -> FeedEvent [label="manages"];
 
     // Provider to Repository
     FeedProfileGetData -> FeedProfilesRepository [label="invokes"];
     FeedScheduleGetEntries -> FeedScheduleRepository [label="invokes"];
+    PagedHistoryGetData -> HistoryRepository [label="invokes"];
     
     // Shared Data Models
     FeedProfilesRepository -> FeedProfile [label="manages"];
