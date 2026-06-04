@@ -1,3 +1,10 @@
+//
+//  FeedProfileModificationElementsView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 02.10.23.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

@@ -1,3 +1,10 @@
+//
+//  FeedScheduleEntryContainer.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 22.05.26.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

@@ -1,0 +1,78 @@
+//
+//  Feed.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the Feed module.
+
+digraph FeedModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Feed module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        FeedView [label="FeedView\n(Main Hub)"];
+        FeedProfileModificationView [label="FeedProfileModificationView\n(Profile Editor)"];
+        FeedProfileChartView [label="FeedProfileChartView\n(Timeline Visualizer)"];
+        FeedScheduleCreateNewEntryView [label="FeedScheduleCreateNewEntryView\n(Scheduler)"];
+        FeedHistoryView [label="FeedHistoryView\n(Log List)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        FeedProfileDataProvider [label="<<protocol>>\nFeedProfileDataProvider", style=dotted];
+        FeedScheduleEntriesProvider [label="<<protocol>>\nFeedScheduleEntriesProvider", style=dotted];
+        
+        FeedProfileGetData [label="FeedProfileGetData\n(Feed Profiles)"];
+        FeedScheduleGetEntries [label="FeedScheduleGetEntries\n(Feed Schedule Entries)"];
+        
+        FeedProfileContainer [label="<<struct>>\nFeedProfileContainer\n(UI Model)"];
+        FeedScheduleEntryContainer [label="<<struct>>\nFeedScheduleEntryContainer\n(UI Model)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        FeedProfilesRepository [label="FeedProfilesRepository\n(Profile Logic)"];
+        FeedScheduleRepository [label="FeedScheduleRepository\n(Scheduling Logic)"];
+        FeedProfile [label="<<dto>>\nFeedProfile"];
+        FeedScheduleEntry [label="<<dto>>\nFeedScheduleEntry"];
+    }
+
+    // UI Hub Relationships
+    FeedView -> FeedProfileModificationView [label="navigates to"];
+    FeedView -> FeedScheduleCreateNewEntryView [label="navigates to"];
+    FeedView -> FeedHistoryView [label="navigates to"];
+
+    // UI to Provider
+    FeedView -> FeedProfileDataProvider [label="observes"];
+    FeedView -> FeedScheduleEntriesProvider [label="observes"];
+    FeedProfileModificationView -> FeedProfileChartView [label="embeds"];
+    
+    // Implementation
+    FeedProfileGetData -> FeedProfileDataProvider [label="implements"];
+    FeedScheduleGetEntries -> FeedScheduleEntriesProvider [label="implements"];
+    
+    // Data Mapping
+    FeedProfileGetData -> FeedProfileContainer [label="manages"];
+    FeedScheduleGetEntries -> FeedScheduleEntryContainer [label="manages"];
+
+    // Provider to Repository
+    FeedProfileGetData -> FeedProfilesRepository [label="invokes"];
+    FeedScheduleGetEntries -> FeedScheduleRepository [label="invokes"];
+    
+    // Shared Data Models
+    FeedProfilesRepository -> FeedProfile [label="manages"];
+    FeedScheduleRepository -> FeedScheduleEntry [label="manages"];
+}

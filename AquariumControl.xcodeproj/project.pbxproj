@@ -57,6 +57,7 @@
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
 		C64420D92FD1DB340051F6EE /* Schedule.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420D82FD1DB340051F6EE /* Schedule.gv */; };
 		C64420DB2FD1F1E00051F6EE /* Heating.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420DA2FD1F1E00051F6EE /* Heating.gv */; };
+		C64420DD2FD1F35A0051F6EE /* Feed.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420DC2FD1F35A0051F6EE /* Feed.gv */; };
 		C65655C82EF7DDFC006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */; };
 		C65655DB2EF81423006AE6A8 /* XCTestCaseExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655DA2EF8141A006AE6A8 /* XCTestCaseExtension.swift */; };
 		C66B4E422A8EA94A00D59B45 /* RefillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66B4E412A8EA94A00D59B45 /* RefillView.swift */; };
@@ -177,6 +178,7 @@
 		C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDataProvider.swift; sourceTree = "<group>"; };
 		C64420D82FD1DB340051F6EE /* Schedule.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Schedule.gv; sourceTree = "<group>"; };
 		C64420DA2FD1F1E00051F6EE /* Heating.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Heating.gv; sourceTree = "<group>"; };
+		C64420DC2FD1F35A0051F6EE /* Feed.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Feed.gv; sourceTree = "<group>"; };
 		C64FB0702FAC5B9000E8B903 /* AquariumControlTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = AquariumControlTestPlan.xctestplan; sourceTree = "<group>"; };
 		C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileElementsPhaseSubSectionView.swift; sourceTree = "<group>"; };
 		C65655DA2EF8141A006AE6A8 /* XCTestCaseExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XCTestCaseExtension.swift; sourceTree = "<group>"; };
@@ -538,6 +540,7 @@
 		C6982C0C2AA4D7EC006B6F22 /* Feed */ = {
 			isa = PBXGroup;
 			children = (
+				C64420DC2FD1F35A0051F6EE /* Feed.gv */,
 				C607632E2AC810FD00EAE4F3 /* FeedScheduleRemoveEntry */,
 				C607632D2AC8106600EAE4F3 /* FeedProfileModification */,
 				C607632C2AC80FAD00EAE4F3 /* FeedScheduleCreateNewEntry */,
@@ -720,6 +723,7 @@
 				C64420DB2FD1F1E00051F6EE /* Heating.gv in Resources */,
 				C64420D92FD1DB340051F6EE /* Schedule.gv in Resources */,
 				C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */,
+				C64420DD2FD1F35A0051F6EE /* Feed.gv in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
