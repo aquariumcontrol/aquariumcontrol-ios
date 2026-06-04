@@ -35,12 +35,15 @@ class RefillStateGetData: RefillStateDataProvider {
         self.repository = repository ?? DependencyInjection.shared.refillRepository
         
         Task {
-            self.repository.refillStateFlow.collect(
-                collector: FlowCollector<DataFetchResult<SharedAquariumControl.RefillState>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.repository.refillStateFlow.collect(
+                    collector: FlowCollector<DataFetchResult<SharedAquariumControl.RefillState>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     

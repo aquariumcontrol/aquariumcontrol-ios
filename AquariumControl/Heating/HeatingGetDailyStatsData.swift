@@ -54,12 +54,15 @@ class HeatingGetDailyStatsData: HeatingDailyStatsDataProvider {
         
         taskManager.collection = Task { [weak self] in
             guard let repository = self?.repository else { return }
-            repository.heatingStatsFlow.collect(
-                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await repository.heatingStatsFlow.collect(
+                    collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     

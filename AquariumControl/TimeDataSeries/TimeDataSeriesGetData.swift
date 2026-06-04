@@ -45,12 +45,15 @@ class TimeDataSeriesGetData: TimeDataSeriesDataProvider {
         self.repository = repository ?? DependencyInjection.shared.timeDataRepository
         
         Task {
-            self.repository.timeDataSamples.collect(
-                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.repository.timeDataSamples.collect(
+                    collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     
@@ -106,8 +109,8 @@ class TimeDataSeriesMockData: TimeDataSeriesDataProvider {
         if isEmpty {
             self.displayData = TimeDataSeries()
         } else {
-                                    /// The `rawSamples` property.
-                                    var rawSamples: [TimeDataSeriesRawSample] = []
+            /// The `rawSamples` property.
+            var rawSamples: [TimeDataSeriesRawSample] = []
             
             // Timezone-independent definition using the project's default UTC formatter
             /// The `baseDate` property.

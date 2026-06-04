@@ -35,12 +35,15 @@ class FeedScheduleGetEntries: FeedScheduleEntriesProvider {
         self.repository = repository ?? DependencyInjection.shared.feedScheduleRepository
         
         Task {
-            self.repository.scheduleFlow.collect(
-                collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.repository.scheduleFlow.collect(
+                    collector: FlowCollector<DataFetchResult<NSArray>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     

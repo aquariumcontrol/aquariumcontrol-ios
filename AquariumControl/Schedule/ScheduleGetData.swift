@@ -69,12 +69,15 @@ class ScheduleGetData: ScheduleDataProvider {
         
         // Start observing the scheduleFlow using our FlowCollector helper
         Task {
-            self.repository.scheduleFlow.collect(
-                collector: FlowCollector<DataFetchResult<ScheduleEntries>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.repository.scheduleFlow.collect(
+                    collector: FlowCollector<DataFetchResult<ScheduleEntries>> { [weak self] result in
+                        self?.handleResult(result)
+                    },
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     

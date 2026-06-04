@@ -76,12 +76,15 @@ class HeatingGetControlData: HeatingControlDataProvider {
         
         taskManager.collection = Task { [weak self] in
             guard let repository = self?.repository else { return }
-            repository.heatingSetValsFlow.collect(
-                collector: FlowCollector<DataFetchResult<HeatingSetVals>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await repository.heatingSetValsFlow.collect(
+                    collector: FlowCollector<DataFetchResult<HeatingSetVals>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     

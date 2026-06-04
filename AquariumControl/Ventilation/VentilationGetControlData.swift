@@ -59,12 +59,15 @@ class VentilationGetControlData: VentilationControlDataProvider {
         self.repository = repository ?? DependencyInjection.shared.ventilationSetValsRepository
         
         Task {
-            self.repository.ventilationSetValsFlow.collect(
-                collector: FlowCollector<DataFetchResult<SharedAquariumControl.VentilationSetVals>> { [weak self] result in
-                    self?.handleResult(result)
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.repository.ventilationSetValsFlow.collect(
+                    collector: FlowCollector<DataFetchResult<SharedAquariumControl.VentilationSetVals>> { [weak self] result in
+                        self?.handleResult(result)
+                    }
+                )
+            } catch {
+                print("Flow collection error: \(error)")
+            }
         }
     }
     
