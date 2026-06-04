@@ -1,3 +1,10 @@
+//
+//  ServerProfileDataProvider.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 11.11.23.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

@@ -1,0 +1,67 @@
+//
+//  ServerProfile.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the ServerProfile module.
+
+digraph ServerProfileModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of ServerProfile module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        SelectionMenu [label="ServerProfileSelectionMenuView\n(Main Hub)"];
+        EditView [label="ServerProfileEditView\n(Editor)"];
+        SetupView [label="ServerProfileSetupView\n(Creator)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        DataProvider [label="<<protocol>>\nServerProfileDataProvider", style=dotted];
+        ProductionData [label="ServerProfileData\n(Production Provider)"];
+        MockData [label="ServerProfileMockData\n(Preview Provider)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        ServerProfileRepository [label="ServerProfileRepository\n(DB CRUD)"];
+        SessionManager [label="SessionManager\n(Active Selection)"];
+        ControllerProfile [label="<<dto>>\nControllerProfile\n(Entity)"];
+    }
+
+    // UI Hub Relationships
+    SelectionMenu -> EditView [label="navigates to"];
+    SelectionMenu -> SetupView [label="presents"];
+
+    // UI to Provider
+    SelectionMenu -> DataProvider [label="observes"];
+    EditView -> DataProvider [label="invokes update/delete"];
+    SetupView -> DataProvider [label="invokes add"];
+
+    // Implementation
+    ProductionData -> DataProvider [label="implements"];
+    MockData -> DataProvider [label="implements"];
+    DataProvider -> ControllerProfile [label="exposes"];
+
+    // Provider to Repository/Manager
+    ProductionData -> ServerProfileRepository [label="invokes CRUD"];
+    ProductionData -> SessionManager [label="syncs selection"];
+    ProductionData -> ControllerProfile [label="maps to/from"];
+    
+    // Repository Data Management
+    ServerProfileRepository -> ControllerProfile [label="manages"];
+    SessionManager -> ControllerProfile [label="holds selected"];
+}
