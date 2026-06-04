@@ -1,5 +1,5 @@
 //
-//  File.swift
+//  RangedValueSliderView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 18.09.23.

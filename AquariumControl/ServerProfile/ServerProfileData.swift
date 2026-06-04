@@ -61,34 +61,43 @@ class ServerProfileData: ServerProfileDataProvider {
         self.sessionManager = sessionManager ?? DependencyInjection.shared.sessionManager
         
         Task {
-            self.repository.allProfiles.collect(
-                collector: FlowCollector<NSArray> { [weak self] items in
-                    if let profiles = items as? [SharedAquariumControl.ControllerProfile] {
-                        self?.allProfiles = profiles
+            do {
+                try await self.repository.allProfiles.collect(
+                    collector: FlowCollector<NSArray> { [weak self] items in
+                        if let profiles = items as? [SharedAquariumControl.ControllerProfile] {
+                            self?.allProfiles = profiles
+                        }
                     }
-                },
-                completionHandler: { _ in }
-            )
+                )
+            } catch {
+                print("Flow collection failed.")
+            }
         }
         
         Task {
-            self.sessionManager.selectedControllerProfile.collect(
-                collector: FlowCollector<SharedAquariumControl.ControllerProfile?> { [weak self] profile in
-                    self?.isUpdatingFromFlow = true
-                    self?.serverProfileSelection = profile
-                    self?.isUpdatingFromFlow = false
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.sessionManager.selectedControllerProfile.collect(
+                    collector: FlowCollector<SharedAquariumControl.ControllerProfile?> { [weak self] profile in
+                        self?.isUpdatingFromFlow = true
+                        self?.serverProfileSelection = profile
+                        self?.isUpdatingFromFlow = false
+                    }
+                )
+            } catch {
+                print("Flow collection failed.")
+            }
         }
 
         Task {
-            self.sessionManager.defaultControllerProfileId.collect(
-                collector: FlowCollector<KotlinLong?> { [weak self] id in
-                    self?.defaultProfileId = id?.int64Value
-                },
-                completionHandler: { _ in }
-            )
+            do {
+                try await self.sessionManager.defaultControllerProfileId.collect(
+                    collector: FlowCollector<KotlinLong?> { [weak self] id in
+                        self?.defaultProfileId = id?.int64Value
+                    }
+                )
+            } catch {
+                print("Flow collection failed.")
+            }
         }
     }
 

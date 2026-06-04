@@ -1,16 +1,16 @@
-/*
+/* 
  * Copyright 2025 Uwe Martin
- *
+ * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
+ * in this Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
+ * 
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- *
+ * 
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,22 +23,34 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// A view for displaying and controlling the refill system state.
 struct RefillView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: RefillStateDataProvider, 
     ViewModelServerProfileData: ServerProfileDataProvider 
 {
+    /// The environment data for the server profile.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
+    /// The color scheme of the environment.
     @Environment(\.colorScheme) var colorScheme
+    /// The data provider for the refill state.
     var refillStateGetData: ViewModel
+    /// The initial date used for history fetching.
     var initialDate: Date
     
     // UI State
+    /// A Boolean indicating whether a command is currently being executed.
     @State private var isBusy = false
+    /// The currently active alert, if any.
     @State private var activeAlert: ActiveAlert?
     
+    /// An enumeration representing the different types of alerts that can be shown.
     enum ActiveAlert: Identifiable {
+        /// A success alert with a message.
         case success(String)
+        /// An error alert with a message.
         case error(String)
+        
+        /// The unique identifier for the alert.
         var id: String {
             switch self {
             case .success(let s): return "success-\(s)"
@@ -47,11 +59,16 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
 
+    /// Initializes the refill view.
+    /// - Parameters:
+    ///   - refillStateGetData: The data provider for the refill state.
+    ///   - initialDate: The initial date to use when fetching history.
     init(refillStateGetData: ViewModel, initialDate: Date) {
         self.refillStateGetData = refillStateGetData
         self.initialDate = initialDate
     }
     
+    /// The body of the view.
     var body: some View {
         @Bindable var provider = refillStateGetData
         NavigationStack {
@@ -78,17 +95,17 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
                 
                 Section("Controls") {
                     Button("Start refill control") {
-                        Task { try await performCommand(action: provider.sendStartRequest, message: "Requested controller to start refill control") }
+                        Task { await performCommand(action: provider.sendStartRequest, message: "Requested controller to start refill control") }
                     }
                     .disabled(isBusy)
                     
                     Button("Stop refill control") {
-                        Task { try await performCommand(action: provider.sendStopRequest, message: "Requested controller to stop refill control") }
+                        Task { await performCommand(action: provider.sendStopRequest, message: "Requested controller to stop refill control") }
                     }
                     .disabled(isBusy)
                     
                     Button("Reset errors") {
-                        Task { try await performCommand(action: provider.sendResetRequest, message: "Requested controller to reset errors") }
+                        Task { await performCommand(action: provider.sendResetRequest, message: "Requested controller to reset errors") }
                     }
                     .disabled(isBusy)
                 }
@@ -114,6 +131,10 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
         }
     }
     
+    /// Executes a given command asynchronously and updates the UI state accordingly.
+    /// - Parameters:
+    ///   - action: The async action closure to perform.
+    ///   - message: The success message to display on completion.
     private func performCommand(action: @MainActor @escaping () async throws -> Void, message: String) async {
         isBusy = true
         do {
@@ -125,6 +146,7 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
         isBusy = false
     }
     
+    /// A view representing the current status label.
     private var statusLabel: some View {
         Text(refillStateGetData.refillState.name)
             .font(.system(size: 55, weight: .heavy, design: .default))
@@ -137,6 +159,7 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
             .padding(.horizontal)
     }
     
+    /// The background color for the status label.
     private var labelBackgroundColor: Color {
         if colorScheme == .dark {
             return Color(red: 0.28, green: 0.28, blue: 0.35)
@@ -149,12 +172,15 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
 #if DEBUG
 import PreviewSnapshots
 
+/// A preview provider for `RefillView`.
 @MainActor
 struct Refill_Previews: PreviewProvider {
+    /// The previews for `RefillView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
+    /// The snapshots for the preview.
     @MainActor
     static var snapshots: PreviewSnapshots<PreviewState> {
         PreviewSnapshots(
@@ -173,9 +199,14 @@ struct Refill_Previews: PreviewProvider {
         )
     }
     
+    /// The state for the refill view preview.
     @MainActor
     struct PreviewState {
+        /// The mock data provider.
         let mockData: RefillStateMockData
+        
+        /// Initializes the preview state with a specific refill state.
+        /// - Parameter refillState: The simulated refill state.
         init(refillState: SharedAquariumControl.RefillState) {
             self.mockData = RefillStateMockData(mockRefillState: refillState)
         }

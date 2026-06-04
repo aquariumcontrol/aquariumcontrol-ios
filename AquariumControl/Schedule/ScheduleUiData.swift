@@ -1,16 +1,16 @@
-/*
+/* 
  * Copyright 2025 Uwe Martin
- *
+ * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
+ * in this Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
+ * 
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- *
+ * 
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,14 +23,30 @@
 import Foundation
 import SharedAquariumControl
 
+/// A structured representation of schedule data for the UI.
 struct ScheduleUiData: Identifiable, Equatable {
+    /// A unique identifier for the schedule data instance.
     let id = UUID()
+    
+    /// The type of the schedule.
     var scheduleType: SharedAquariumControl.ScheduleType
+    
+    /// The start time for the schedule.
     var startTime: Date
+    
+    /// The stop time for the schedule.
     var stopTime: Date
+    
+    /// A Boolean value indicating whether the schedule limitation is active.
     var isActive: Bool
 
-    // Init for Mocks/Defaults
+    /// Initializes a new instance of `ScheduleUiData` with the specified parameters.
+    ///
+    /// - Parameters:
+    ///   - scheduleType: The type of the schedule.
+    ///   - startTime: The start time for the schedule.
+    ///   - stopTime: The stop time for the schedule.
+    ///   - isActive: A Boolean value indicating whether the schedule limitation is active.
     init(scheduleType: SharedAquariumControl.ScheduleType, startTime: Date, stopTime: Date, isActive: Bool) {
         self.scheduleType = scheduleType
         self.startTime = startTime
@@ -38,6 +54,9 @@ struct ScheduleUiData: Identifiable, Equatable {
         self.isActive = isActive
     }
     
+    /// Creates a default "unknown" or empty representation of `ScheduleUiData`.
+    ///
+    /// - Returns: A new `ScheduleUiData` instance with default values (00:00 to 23:59).
     static func unknown() -> ScheduleUiData {
         return ScheduleUiData(
             scheduleType: .balling,
@@ -47,6 +66,12 @@ struct ScheduleUiData: Identifiable, Equatable {
         )
     }
 
+    /// Creates a reference `Date` for a given hour and minute in the UTC time zone.
+    ///
+    /// - Parameters:
+    ///   - hour: The hour of the day (0-23).
+    ///   - minute: The minute of the hour (0-59).
+    /// - Returns: A `Date` object representing the specified time.
     private static func referenceDate(hour: Int, minute: Int) -> Date {
         var components = DateComponents()
         components.hour = hour
