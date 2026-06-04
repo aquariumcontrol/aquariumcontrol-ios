@@ -112,7 +112,6 @@
 		C6FF73A92FC391D900654FE6 /* ScheduleDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FF73A52FC391D900654FE6 /* ScheduleDataProvider.swift */; };
 		C6FF73AA2FC391D900654FE6 /* ScheduleGetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FF73A62FC391D900654FE6 /* ScheduleGetData.swift */; };
 		C6FF73B02FC3967B00654FE6 /* ScheduleUiData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FF73AE2FC3967B00654FE6 /* ScheduleUiData.swift */; };
-		F7C02CAA022D86C59DF30CC4 /* SharedAquariumControl.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,7 +125,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = SharedAquariumControl.framework; sourceTree = "<group>"; };
 		C60254E72FAF1F1100D426F6 /* RefillStateGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateGetData.swift; sourceTree = "<group>"; };
 		C60254E92FAF204700D426F6 /* RefillStateDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefillStateDataProvider.swift; sourceTree = "<group>"; };
 		C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangedValueSliderView.swift; sourceTree = "<group>"; };
@@ -152,7 +150,6 @@
 		C60816F52AC7FA090024A3B5 /* FeedDevLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedDevLabel.swift; sourceTree = "<group>"; };
 		C608E1982A8A3FE700AA4000 /* TimeDataSeriesGetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesGetData.swift; sourceTree = "<group>"; };
 		C608E19A2A8A432100AA4000 /* TimeDataSeriesRawSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDataSeriesRawSample.swift; sourceTree = "<group>"; };
-		C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ServerProfileModel.xcdatamodel; sourceTree = "<group>"; };
 		C61113862AF6C7670044F95A /* AquariumControlTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AquariumControlTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C61113942AF769880044F95A /* SnapshotExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotExtensions.swift; sourceTree = "<group>"; };
 		C61113962AF769FB0044F95A /* LibTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibTests.swift; sourceTree = "<group>"; };
@@ -238,26 +235,6 @@
 		C6FF73AE2FC3967B00654FE6 /* ScheduleUiData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleUiData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-			);
-			target = C61113852AF6C7670044F95A /* AquariumControlTests */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C654D5332FAD1A3700303078 /* Balling */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Balling; sourceTree = "<group>"; };
 		C654D5342FAD1A4100303078 /* Heating */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Heating; sourceTree = "<group>"; };
@@ -271,7 +248,7 @@
 		C654D53D2FAD1B1F00303078 /* Info */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Info; sourceTree = "<group>"; };
 		C654D53E2FAD1B2A00303078 /* Main */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Main; sourceTree = "<group>"; };
 		C654D53F2FAD1B4D00303078 /* Topic */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Topic; sourceTree = "<group>"; };
-		C654D5542FAD1E5700303078 /* Mocks */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C6D749B12FC43A87003EDC25 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Mocks; sourceTree = "<group>"; };
+		C654D5542FAD1E5700303078 /* Mocks */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Mocks; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -289,7 +266,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F7C02CAA022D86C59DF30CC4 /* SharedAquariumControl.framework in Frameworks */,
 				C6CF65A22EFEB281000D6A0D /* PreviewSnapshots in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -485,7 +461,6 @@
 			isa = PBXGroup;
 			children = (
 				C6D749DA2FC43F50003EDC25 /* XCTest.framework */,
-				3362ACA59473221AA63B5E2B /* SharedAquariumControl.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1252,19 +1227,6 @@
 			productName = PreviewSnapshotsTesting;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCVersionGroup section */
-		C60990E92A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */,
-			);
-			currentVersion = C60990EA2A5EF5F4004C7E6C /* ServerProfileModel.xcdatamodel */;
-			path = ServerProfileModel.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-/* End XCVersionGroup section */
 	};
 	rootObject = C6742F682A4885C1002D8688 /* Project object */;
 }
