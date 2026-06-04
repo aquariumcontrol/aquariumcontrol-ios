@@ -1,0 +1,71 @@
+//
+//  Heating.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.07.26.
+//
+
+// This is the architecture documentation for the Heating module.
+
+digraph HeatingModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Heating module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        HeatingView [label="HeatingView\n(Main Container)"];
+        HeatingControlView [label="HeatingControlView\n(Setpoint Editor)"];
+        HeatingStatsViewWrapper [label="HeatingStatsViewWrapper\n(Equatable Guard)"];
+        HeatingStatsView [label="HeatingStatsView\n(Charts & Tables)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        HeatingControlDataProvider [label="<<protocol>>\nHeatingControlDataProvider", style=dotted];
+        HeatingDailyStatsDataProvider [label="<<protocol>>\nHeatingDailyStatsDataProvider", style=dotted];
+        
+        HeatingGetControlData [label="HeatingGetControlData\n(Debounced Sync)"];
+        HeatingGetDailyStatsData [label="HeatingGetDailyStatsData\n(Background Mapping)"];
+        
+        HeatingStatsData [label="<<class>>\nHeatingStatsData\n(Chart Model)"];
+        HeatingControlData [label="<<struct>>\nHeatingControlData\n(Control Model)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        HeatingSetValsRepository [label="HeatingSetValsRepository\n(Control Logic)"];
+        HeatingStatsRepository [label="HeatingStatsRepository\n(Statistics Data)"];
+    }
+
+    // UI Structure
+    HeatingView -> HeatingControlView [label="embeds"];
+    HeatingView -> HeatingStatsViewWrapper [label="embeds"];
+    HeatingStatsViewWrapper -> HeatingStatsView [label="optimizes"];
+    
+    // UI to Provider
+    HeatingView -> HeatingControlDataProvider [label="observes"];
+    HeatingView -> HeatingDailyStatsDataProvider [label="observes"];
+    HeatingStatsView -> HeatingStatsData [label="renders"];
+
+    // Provider Implementation
+    HeatingGetControlData -> HeatingControlDataProvider [label="implements"];
+    HeatingGetDailyStatsData -> HeatingDailyStatsDataProvider [label="implements"];
+    
+    // Data Relationships
+    HeatingGetDailyStatsData -> HeatingStatsData [label="populates"];
+    HeatingGetControlData -> HeatingControlData [label="manages"];
+
+    // Provider to Repository
+    HeatingGetControlData -> HeatingSetValsRepository [label="syncs with"];
+    HeatingGetDailyStatsData -> HeatingStatsRepository [label="fetches from"];
+}
