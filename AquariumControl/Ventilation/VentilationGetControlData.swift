@@ -1,3 +1,10 @@
+//
+//  VentilationGetControlData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 31.12.24.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

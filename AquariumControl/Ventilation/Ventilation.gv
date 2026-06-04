@@ -1,0 +1,60 @@
+//
+//  Ventilation.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the Ventilation module.
+
+digraph VentilationModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Ventilation module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        VentilationView [label="VentilationView\n(Main Container)"];
+        VentilationControlView [label="VentilationControlView\n(Setpoint Editor)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        DataProvider [label="<<protocol>>\nVentilationControlDataProvider", style=dotted];
+        ProductionData [label="VentilationGetControlData\n(Production Provider)"];
+        MockData [label="VentilationControlMockData\n(Preview Provider)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        VentilationRepository [label="VentilationSetValsRepository\n(Business Logic)"];
+        VentilationSetVals [label="<<dto>>\nVentilationSetVals\n(Entity)"];
+    }
+
+    // UI Structure
+    VentilationView -> VentilationControlView [label="embeds"];
+    
+    // UI to Provider
+    VentilationView -> DataProvider [label="observes"];
+    VentilationControlView -> DataProvider [label="binds to"];
+
+    // Implementation
+    ProductionData -> DataProvider [label="implements"];
+    MockData -> DataProvider [label="implements"];
+
+    // Provider to Repository
+    ProductionData -> VentilationRepository [label="syncs with"];
+    ProductionData -> VentilationSetVals [label="maps to/from"];
+    
+    // Repository Data Management
+    VentilationRepository -> VentilationSetVals [label="manages"];
+}
