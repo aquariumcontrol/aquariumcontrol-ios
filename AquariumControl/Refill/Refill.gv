@@ -1,0 +1,76 @@
+//
+//  Refill.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.06.26.
+//
+
+// This is the architecture documentation for the Refill module.
+
+digraph RefillModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Refill module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        RefillView [label="RefillView\n(Main Hub)"];
+        RefillHistoryView [label="RefillHistoryView\n(Log List)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        // State Providers
+        RefillStateDataProvider [label="<<protocol>>\nRefillStateDataProvider", style=dotted];
+        RefillStateGetData [label="RefillStateGetData\n(Production Provider)"];
+        RefillStateMockData [label="RefillStateMockData\n(Preview Provider)"];
+        
+        // History Providers
+        HistoryDataProvider [label="<<protocol>>\nHistoryDataProvider", style=dotted];
+        PagedHistoryGetData [label="PagedHistoryGetData\n(Generic Log Provider)"];
+        RefillHistoryMockData [label="RefillHistoryMockData\n(Preview Provider)"];
+
+        // UI Models
+        RefillEvent [label="<<struct>>\nRefillEvent\n(History UI Model)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        RefillRepository [label="RefillRepository\n(Business Logic)"];
+        HistoryRepository [label="HistoryRepository\n(Shared Log Logic)"];
+        
+        RefillState [label="<<enum>>\nRefillState"];
+        RefillHistoryLogEntry [label="<<dto>>\nRefillHistoryLogEntry"];
+    }
+
+    // UI Hub Relationships
+    RefillView -> RefillHistoryView [label="navigates to"];
+
+    // UI to Provider
+    RefillView -> RefillStateDataProvider [label="observes"];
+    RefillHistoryView -> HistoryDataProvider [label="observes"];
+    
+    // Implementation
+    RefillStateGetData -> RefillStateDataProvider [label="implements"];
+    RefillStateMockData -> RefillStateDataProvider [label="implements"];
+    PagedHistoryGetData -> HistoryDataProvider [label="implements"];
+    RefillHistoryMockData -> HistoryDataProvider [label="implements"];
+    
+    // Data Mapping
+    RefillStateGetData -> RefillState [label="observes"];
+    PagedHistoryGetData -> RefillEvent [label="manages"];
+    RefillEvent -> RefillHistoryLogEntry [label="wraps"];
+
+    // Provider to Repository
+    RefillStateGetData -> RefillRepository [label="invokes commands"];
+    PagedHistoryGetData -> HistoryRepository [label="fetches from"];
+}
