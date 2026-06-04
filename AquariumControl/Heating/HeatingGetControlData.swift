@@ -1,3 +1,10 @@
+//
+//  HeatingGetControlData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 30.09.2023
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

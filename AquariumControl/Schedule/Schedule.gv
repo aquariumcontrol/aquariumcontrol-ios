@@ -1,0 +1,60 @@
+//
+//  Schedule.gv
+//  AquariumControl
+//
+//  Created by Uwe Martin on 04.07.26.
+//
+
+// This is the architecture documentation for the Schedule module.
+
+digraph ScheduleModule {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    label = "Architecture documentation of Schedule module"
+
+    subgraph cluster_UI {
+        label = "iOS Presentation Layer (SwiftUI)";
+        style = dashed;
+        color = blue;
+
+        ScheduleView [label="ScheduleView\n(Main View)"];
+        ScheduleItemView [label="ScheduleItemView\n(Row Component)"];
+    }
+
+    subgraph cluster_DataProviding {
+        label = "Data Provider Layer (MVVM)";
+        style = dashed;
+        color = green;
+
+        ScheduleDataProvider [label="<<protocol>>\nScheduleDataProvider", style=dotted];
+        ScheduleGetData [label="ScheduleGetData\n(Production Provider)"];
+        ScheduleMockData [label="ScheduleMockData\n(Preview Provider)"];
+        ScheduleUiData [label="<<struct>>\nScheduleUiData\n(UI Model)"];
+    }
+
+    subgraph cluster_Shared {
+        label = "Shared KMP Layer (Kotlin)";
+        style = dashed;
+        color = orange;
+
+        ScheduleRepository [label="ScheduleRepository\n(Business Logic)"];
+        ScheduleEntries [label="<<dto>>\nScheduleEntries\n(Data Model)"];
+    }
+
+    // UI to Provider
+    ScheduleView -> ScheduleDataProvider [label="observes"];
+    ScheduleView -> ScheduleItemView [label="contains"];
+    ScheduleItemView -> ScheduleUiData [label="displays"];
+
+    // Implementation
+    ScheduleGetData -> ScheduleDataProvider [label="implements"];
+    ScheduleMockData -> ScheduleDataProvider [label="implements"];
+    ScheduleDataProvider -> ScheduleUiData [label="exposes"];
+
+    // Provider to Repository
+    ScheduleGetData -> ScheduleRepository [label="invokes"];
+    ScheduleGetData -> ScheduleEntries [label="maps from"];
+    
+    // Repository to DTO
+    ScheduleRepository -> ScheduleEntries [label="manages"];
+}

@@ -1,3 +1,10 @@
+//
+//  HeatingStatsView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 01.10.2023
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *

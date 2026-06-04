@@ -1,4 +1,11 @@
-/* 
+//
+//  ScheduleUiData.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 25.05.26.
+//
+
+/*
  * Copyright 2025 Uwe Martin
  * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy

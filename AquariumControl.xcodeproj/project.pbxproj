@@ -55,6 +55,7 @@
 		C63E55B12EF3512A00F85579 /* ScheduleItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55B02EF3512100F85579 /* ScheduleItemView.swift */; };
 		C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */; };
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
+		C64420D92FD1DB340051F6EE /* Schedule.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420D82FD1DB340051F6EE /* Schedule.gv */; };
 		C65655C82EF7DDFC006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */; };
 		C65655DB2EF81423006AE6A8 /* XCTestCaseExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65655DA2EF8141A006AE6A8 /* XCTestCaseExtension.swift */; };
 		C66B4E422A8EA94A00D59B45 /* RefillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66B4E412A8EA94A00D59B45 /* RefillView.swift */; };
@@ -173,6 +174,7 @@
 		C63E55B02EF3512100F85579 /* ScheduleItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleItemView.swift; sourceTree = "<group>"; };
 		C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSignalRow.swift; sourceTree = "<group>"; };
 		C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDataProvider.swift; sourceTree = "<group>"; };
+		C64420D82FD1DB340051F6EE /* Schedule.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Schedule.gv; sourceTree = "<group>"; };
 		C64FB0702FAC5B9000E8B903 /* AquariumControlTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = AquariumControlTestPlan.xctestplan; sourceTree = "<group>"; };
 		C65655C72EF7DDE3006AE6A8 /* FeedProfileElementsPhaseSubSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileElementsPhaseSubSectionView.swift; sourceTree = "<group>"; };
 		C65655DA2EF8141A006AE6A8 /* XCTestCaseExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XCTestCaseExtension.swift; sourceTree = "<group>"; };
@@ -572,6 +574,7 @@
 		C6CACEDF2ABE20A20016A076 /* Schedule */ = {
 			isa = PBXGroup;
 			children = (
+				C64420D82FD1DB340051F6EE /* Schedule.gv */,
 				C6FF73AE2FC3967B00654FE6 /* ScheduleUiData.swift */,
 				C6FF73A52FC391D900654FE6 /* ScheduleDataProvider.swift */,
 				C6FF73A62FC391D900654FE6 /* ScheduleGetData.swift */,
@@ -711,6 +714,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6742F7C2A4885C2002D8688 /* Preview Assets.xcassets in Resources */,
+				C64420D92FD1DB340051F6EE /* Schedule.gv in Resources */,
 				C6742F782A4885C2002D8688 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

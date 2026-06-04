@@ -1,3 +1,10 @@
+//
+//  ScheduleItemView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 18.12.25.
+//
+
 /*
  * Copyright 2025 Uwe Martin
  *
@@ -16,7 +23,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 
 import SwiftUI
 import SharedAquariumControl

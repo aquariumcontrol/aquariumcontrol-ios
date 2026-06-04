@@ -2,6 +2,8 @@
 //  HistoryDataProvider.swift
 //  AquariumControl
 //
+//  Created by Uwe Martin on 09.05.2026
+//
 
 /*
  * Copyright 2026 Uwe Martin

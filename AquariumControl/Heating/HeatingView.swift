@@ -1,4 +1,11 @@
-/* 
+//
+//  HeatingView.swift
+//  AquariumControl
+//
+//  Created by Uwe Martin on 30.09.2023
+//
+
+/*
  * Copyright 2025 Uwe Martin
  * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
