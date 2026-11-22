@@ -1,10 +1,19 @@
-.gitignore
-.gitignore~
-*.xcuserstate
-AquariumControl.xcodeproj/project.xcworkspace/xcuserdata/uwe.xcuserdatad/UserInterfaceState
-Breakpoints_v2
-project.xcworkspace/xcuserdata/
+# macOS
 .DS_Store
-*/.DS_Store
-*/*/.DS_Store
-*/*/*/.DS_Store
+*~
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcbkptlist
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
