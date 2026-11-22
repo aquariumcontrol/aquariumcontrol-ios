@@ -773,7 +773,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = " cd /Users/uwe/AndroidStudioProjects/AquariumControl\n ./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "cd \"$SRCROOT/../aquariumcontrol-android\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1104,8 +1104,8 @@
 				"EXCLUDED_ARCHS[sdk=*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/bin/iosSimulatorArm64/debugFramework,
+					"$(SRCROOT)/../aquariumcontrol-android/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"$(SRCROOT)/../aquariumcontrol-android/shared/build/bin/iosSimulatorArm64/debugFramework",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AquariumControl/Info.plist;
@@ -1160,8 +1160,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					/Users/uwe/AndroidStudioProjects/AquariumControl/shared/build/bin/iosSimulatorArm64/releaseFramework,
+					"$(SRCROOT)/../aquariumcontrol-android/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"$(SRCROOT)/../aquariumcontrol-android/shared/build/bin/iosSimulatorArm64/releaseFramework",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AquariumControl/Info.plist;
