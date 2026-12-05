@@ -42,7 +42,7 @@ struct TopicDetailView: View {
     }
 }
 
-#if arch(arm64) && canImport(PreviewSnapshots)
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
 /// Previews for the TopicDetailView.

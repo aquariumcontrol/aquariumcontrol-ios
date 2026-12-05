@@ -65,7 +65,7 @@ struct DecNumTextFieldView: View {
     }
 }
 
-#if arch(arm64) && canImport(PreviewSnapshots)
+#if arch(arm64) && DEBUG && canImport(PreviewSnapshots)
 import PreviewSnapshots
 
 /// A preview provider for DecNumTextFieldView.

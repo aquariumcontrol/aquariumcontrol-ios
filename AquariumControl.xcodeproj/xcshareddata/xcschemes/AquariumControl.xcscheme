@@ -92,9 +92,7 @@
       buildConfiguration = "Debug">
    </AnalyzeAction>
    <ArchiveAction
-      buildConfiguration = "Debug"
-      customArchiveName = "AquariumControlTestFlight"
-      revealArchiveInOrganizer = "YES"
-      allowsArchivingForSimulator = "YES">
+      buildConfiguration = "Release"
+      revealArchiveInOrganizer = "YES">
    </ArchiveAction>
 </Scheme>
