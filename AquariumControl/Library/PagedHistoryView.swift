@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays a paged list of history events.
+// [impl->SW_REQ__ios__kmp_di_and_flow_bridge]
 struct PagedHistoryView<ViewModel, ViewModelServerProfileData, Row: View>: View where 
     ViewModel: HistoryDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider

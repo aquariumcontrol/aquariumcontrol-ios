@@ -29,6 +29,7 @@
 
 import SwiftUI
 
+// [impl->SW_REQ__ios__app_navigation_shell]
 struct TopicMenuView<ViewModelServerProfileData>: View where ViewModelServerProfileData: ServerProfileDataProvider {
     var actionTopicData: ActionTopicData
     var setupTopicData: SetupTopicData

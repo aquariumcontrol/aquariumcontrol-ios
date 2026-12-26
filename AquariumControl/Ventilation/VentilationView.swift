@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays ventilation control settings and information.
+// [impl->SW_REQ__ios__ui_ventilation_manager]
 struct VentilationView<ViewModelVentilationControl, ViewModelServerProfileData>: View where 
     ViewModelVentilationControl: VentilationControlDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider 

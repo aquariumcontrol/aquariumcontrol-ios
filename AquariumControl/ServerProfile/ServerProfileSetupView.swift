@@ -31,6 +31,7 @@ import SwiftUI
 import SharedAquariumControl
 
 /// A view that allows the user to set up a new server profile.
+// [impl->SW_REQ__ios__ui_server_profile_management]
 struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     /// Dismisses the view.
     @Environment(\.dismiss) var dismiss

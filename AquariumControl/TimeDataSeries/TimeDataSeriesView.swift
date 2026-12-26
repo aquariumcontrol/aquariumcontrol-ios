@@ -31,6 +31,7 @@ import SwiftUI
 import Charts
 
 /// The `TimeDataSeriesView` struct.
+// [impl->SW_REQ__ios__ui_timedata_charts]
 struct TimeDataSeriesView<ViewModelTimeDataSeriesProvider, ViewModelServerProfileData>: View
 where ViewModelTimeDataSeriesProvider: TimeDataSeriesDataProvider,
       ViewModelServerProfileData: ServerProfileDataProvider

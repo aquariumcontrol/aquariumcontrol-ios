@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+// [utest->SW_REQ__ios__ui_ventilation_manager]
 final class VentilationTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false

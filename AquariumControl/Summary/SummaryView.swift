@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays a summary of the aquarium's status.
+// [impl->SW_REQ__ios__ui_summary_dashboard]
 struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
     /// The data provider for the summary view.
     var overviewGetData: ViewModel

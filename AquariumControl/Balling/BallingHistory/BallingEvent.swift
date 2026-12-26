@@ -30,8 +30,8 @@
 import Foundation
 import SharedAquariumControl
 
-/// Represents a Balling dosing event, conforming to `Codable` and `HistoryEvent`.
-struct BallingEvent: Codable, HistoryEvent {   
+/// Represents a Balling dosing event, conforming to `HistoryEvent`.
+struct BallingEvent: HistoryEvent {
     /// The underlying Balling history log entry.
     var event: BallingHistoryLogEntry
 
@@ -45,24 +45,12 @@ struct BallingEvent: Codable, HistoryEvent {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
 
-    /// Coding keys for encoding and decoding.
-    enum CodingKeys: String, CodingKey {
-        case timestamp, pumpId, dosingVolume, label
+    /// Initializes a new `BallingEvent` wrapping a KMP log entry.
+    /// - Parameter event: The KMP `BallingHistoryLogEntry` to wrap.
+    init(event: BallingHistoryLogEntry) {
+        self.event = event
     }
-    
-    /// Initializes a new `BallingEvent` from a decoder.
-    /// - Parameter decoder: The decoder to read data from.
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let label = try container.decode(String.self, forKey: .label)
-        let pumpId = try container.decode(Int.self, forKey: .pumpId)
-        let dosingVolume = try container.decode(Double.self, forKey: .dosingVolume)
-        let dateString = try container.decode(String.self, forKey: .timestamp)
-        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
-               
-        event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
-    }
-    
+
     /// Initializes a new `BallingEvent` with the specified parameters.
     /// - Parameters:
     ///   - timestamp: The date and time of the event.
@@ -72,12 +60,6 @@ struct BallingEvent: Codable, HistoryEvent {
     init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
-    }
-    
-    /// Encodes the `BallingEvent` to an encoder.
-    /// - Parameter encoder: The encoder to write data to.
-    func encode(to encoder: Encoder) throws {
-        // Dummy for protocol
     }
 }
 

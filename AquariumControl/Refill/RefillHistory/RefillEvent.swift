@@ -30,7 +30,7 @@
 import Foundation
 import SharedAquariumControl
 
-struct RefillEvent: Codable, HistoryEvent {
+struct RefillEvent: HistoryEvent {
     var event: RefillHistoryLogEntry
 
     var id: String {
@@ -40,27 +40,15 @@ struct RefillEvent: Codable, HistoryEvent {
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
-    
-    enum CodingKeys: String, CodingKey {
-        case timestamp, duration, volume
-    }
-    
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let volume = try container.decode(Double.self, forKey: .volume)
-        let duration = try container.decode(Double.self, forKey: .duration)
-        let dateString = try container.decode(String.self, forKey: .timestamp)
-        let timestampMs = Int64((DateFormatter.defaultDisplayFormatter.date(from: dateString) ?? Date()).timeIntervalSince1970 * 1000)
-        
-        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume)
+
+    init(event: RefillHistoryLogEntry) {
+        self.event = event
     }
     
     init(timestamp: Date, duration: Double, volume: Double) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
         event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume)
     }
-    
-    func encode(to encoder: Encoder) throws {}
 }
 
 #if DEBUG

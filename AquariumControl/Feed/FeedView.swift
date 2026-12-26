@@ -31,6 +31,7 @@ import SwiftUI
 import SharedAquariumControl
 
 /// A view that provides management and scheduling for feed profiles.
+// [impl->SW_REQ__ios__ui_feed_manager]
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelServerProfileData>: View
     where ViewModelFeedProfileData: FeedProfileDataProvider,
           ViewModelFeedScheduleData: FeedScheduleEntriesProvider,
@@ -134,10 +135,17 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                     NavigationLink(
                         destination: FeedHistoryView<PagedHistoryGetData<FeedEvent>, ViewModelServerProfileData>(
                             feedHistoryGetData: PagedHistoryGetData<FeedEvent>(
-                                serverProfile: serverProfileData.serverProfileSelection,
                                 initialDate: initialDate,
-                                action: "load_feed_log",
-                                startAction: "load_feed_log_start"
+                                fetchStartDate: {
+                                    let repo = DependencyInjection.shared.feedHistoryRepository
+                                    guard let startMs = try await repo.getHistoryStart() else { return nil }
+                                    return Date(timeIntervalSince1970: Double(startMs.int64Value) / 1000.0)
+                                },
+                                fetchEventsForDate: { dateMs in
+                                    let repo = DependencyInjection.shared.feedHistoryRepository
+                                    let items = try await repo.getHistory(date: dateMs)
+                                    return items.compactMap { $0 as? FeedHistoryLogEntry }.map(FeedEvent.init(event:))
+                                }
                             )
                         )
                     ) {

@@ -31,7 +31,7 @@ import Foundation
 import SharedAquariumControl
 
 /// Represents a feeding event in the history.
-struct FeedEvent: Codable, HistoryEvent {
+struct FeedEvent: HistoryEvent {
     /// The underlying feed history log entry.
     var event: FeedHistoryLogEntry
 
@@ -44,31 +44,6 @@ struct FeedEvent: Codable, HistoryEvent {
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(event.timestamp) / 1000.0)
     }
-    
-
-    /// Keys used for encoding and decoding the feed event.
-    enum CodingKeys: String, CodingKey {
-        case timestamp, profileName, feederOnTime, profileId
-    }
-    
-    /// Initializes a feed event from a decoder.
-    /// - Parameter decoder: The decoder to read data from.
-    /// - Throws: An error if decoding fails.
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let timestamp = try container.decode(String.self, forKey: .timestamp)
-        let profileName = try container.decode(String.self, forKey: .profileName)
-        let feederOnTime = try container.decode(Double.self, forKey: .feederOnTime)
-        let profileId = try container.decode(Int.self, forKey: .profileId)
-        
-        let ts = (DateFormatter.defaultDisplayFormatter.date(from: timestamp) ?? Date()).timeIntervalSince1970 * 1000
-        self.event = FeedHistoryLogEntry(timestamp: Int64(ts), feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
-    }
-    
-    /// Encodes the feed event to an encoder.
-    /// - Parameter encoder: The encoder to write data to.
-    /// - Throws: An error if encoding fails.
-    func encode(to encoder: Encoder) throws {}
 
     /// Initializes a feed event with a log entry.
     /// - Parameter event: The log entry to wrap.

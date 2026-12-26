@@ -58,6 +58,7 @@ struct HeatingStatsViewWrapper: View, Equatable {
 }
 
 /// The main view for displaying and managing heating controls and statistics.
+// [impl->SW_REQ__ios__ui_heating_manager]
 struct HeatingView<ViewModelHeatingControl, ViewModelHeatingDailyStats, ViewModelServerProfileData>: View
     where ViewModelHeatingControl: HeatingControlDataProvider,
           ViewModelHeatingDailyStats: HeatingDailyStatsDataProvider,

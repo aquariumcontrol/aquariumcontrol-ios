@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays the history of Balling dosing events.
+// [impl->SW_REQ__ios__ui_balling_manager]
 struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider, 
     ViewModel.Event == BallingEvent,

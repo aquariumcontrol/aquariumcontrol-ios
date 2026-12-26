@@ -32,6 +32,7 @@ import SharedAquariumControl
 import Observation
 
 /// A class that manages server profile data and interactions.
+// [impl->SW_REQ__ios__ui_server_profile_management]
 @Observable
 @MainActor
 class ServerProfileData: ServerProfileDataProvider {

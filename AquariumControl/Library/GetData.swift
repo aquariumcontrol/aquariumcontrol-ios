@@ -28,118 +28,10 @@
  */
 
 import Foundation
-import Observation
 import SharedAquariumControl
 
-/// A class for fetching data from the API.
-@Observable
-@MainActor
-class GetData {
-    /// Errors that can occur during API requests.
-    enum APIError: Error {
-        /// The server profile is invalid.
-        case invalidProfile
-        /// The URL is invalid.
-        case invalidURL
-        /// An HTTP error occurred with the specified status code.
-        case httpError(statusCode: Int)
-        /// A decoding error occurred.
-        case decodingError(Error)
-        /// An encoding error occurred.
-        case encodingError
-    }
-
-    /// Modern async method to fetch and decode data using Basic Auth and Actions
-    /// - Parameters:
-    ///   - objectType: The Decodable type to return
-    ///   - serverProfile: The server configuration
-    ///   - subPage: The file to request (default: "api.php")
-    ///   - action: The API action to perform (e.g. "load_feed_profiles")
-    ///   - parameters: Optional query parameters for the request.
-    /// - Returns: The decoded object of type `T`.
-    func decodedAsync<T: Decodable>(
-        _ objectType: T.Type,
-        serverProfile: SharedAquariumControl.ControllerProfile,
-        subPage: String = "api.php", // Default to the central API entry point
-        action: String? = nil,
-        parameters: [String: String]? = nil
-    ) async throws -> T {
-        // 1. Validate Profile and Address
-        let address = serverProfile.address
-        guard !address.isEmpty else {
-            print("GetData: Invalid server profile")
-            throw APIError.invalidProfile
-        }
-        
-        // 2. Safely Construct URL with Query Parameters
-        var components = URLComponents()
-        components.scheme = "http"
-        components.host = address
-        components.port = Int(serverProfile.port)
-        // Ensure subPage starts with a "/"
-        if subPage.hasPrefix("/") {
-            components.path = subPage
-        } else {
-            components.path = "/" + subPage
-        }
-
-        // Build Query Items
-        var queryItems: [URLQueryItem] = []
-        if let action = action {
-            queryItems.append(URLQueryItem(name: "action", value: action))
-        }
-        if let params = parameters {
-            for (key, value) in params {
-                queryItems.append(URLQueryItem(name: key, value: value))
-            }
-        }
-        if !queryItems.isEmpty {
-            components.queryItems = queryItems
-        }
-        
-        guard let url = components.url else {
-            print("GetData: Could not create URL object. Address=\(address) Port=\(serverProfile.port) subPage=\(subPage)")
-            throw APIError.invalidURL
-        }
-
-        // 3. Configure Request with Authentication
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        
-        // Basic Authentication Logic
-        let userName = serverProfile.user
-        let passWord = serverProfile.password
-        let loginString = "\(userName):\(passWord)"
-        
-        guard let loginData = loginString.data(using: .utf8) else {
-            throw APIError.encodingError
-        }
-        let base64LoginString = loginData.base64EncodedString()
-        request.setValue("Basic \(base64LoginString)", forHTTPHeaderField: "Authorization")
-
-        // 4. Perform Network Request
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        // 5. Check HTTP Status Code
-        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
-            print("GetData: HTTP Error \(httpResponse.statusCode)")
-            throw APIError.httpError(statusCode: httpResponse.statusCode)
-        }
-
-        print("GetData: data received from API: \(data)")
-        
-        // 6. Decode
-        do {
-            let decodedObject = try JSONDecoder().decode(T.self, from: data)
-            return decodedObject
-        } catch {
-            print("GetData: Decoding error for \(subPage)?action=\(action ?? ""): \(error)")
-            throw APIError.decodingError(error)
-        }
-    }
-}
-
-/// A class for managing dependency injection.
+/// A class for managing dependency injection into the shared KMP framework.
+// [impl->SW_REQ__ios__kmp_di_and_flow_bridge]
 @MainActor
 class DependencyInjection {
     /// The shared singleton instance.
@@ -190,6 +82,7 @@ class DependencyInjection {
 }
 
 /// A collector for Kotlin coroutine flows.
+// [impl->SW_REQ__ios__kmp_di_and_flow_bridge]
 @MainActor class FlowCollector<T>: Kotlinx_coroutines_coreFlowCollector {
     /// The callback to execute when a value is emitted.
     let callback: (T) -> Void

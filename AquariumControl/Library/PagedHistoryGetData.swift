@@ -31,63 +31,52 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
-/// A response containing the timestamp of the start of the logs.
-struct LogStartResponse: Codable {
-    /// The timestamp of the start of the logs.
-    let timestamp: String
-}
-
-/// A class for fetching paged history data.
+/// A class for fetching date-paged history data via the shared KMP repositories.
+// [impl->SW_REQ__ios__kmp_di_and_flow_bridge]
 @Observable
 @MainActor
-class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
+class PagedHistoryGetData<Event: HistoryEvent>: HistoryDataProvider {
     /// The loaded history data.
     var historyData: [Event] = []
     /// The date when the history starts.
     var historyStartDate: Date?
     /// A Boolean value indicating whether a fetch operation is in progress.
     var isFetching: Bool = false
-    
-    /// The server profile to use for requests.
-    private let serverProfile: SharedAquariumControl.ControllerProfile?
+
     /// The date of the last loaded day.
     private var lastLoadedDate: Date?
     /// The initial date to start loading from.
     private let initialDate: Date
-    /// The API action to use for fetching history data.
-    private let action: String
-    /// The API action to use for fetching the history start date.
-    private let startAction: String
-    
-    /// Initializes a new paged history data provider.
+    /// Closure fetching the earliest recorded history date via KMP.
+    private let fetchStartDate: () async throws -> Date?
+    /// Closure fetching history events for a calendar date (epoch ms) via KMP.
+    private let fetchEventsForDate: (Int64) async throws -> [Event]
+
+    /// Initializes a new paged history data provider backed by a KMP `HistoryRepository`.
     /// - Parameters:
-    ///   - serverProfile: The server profile to use for requests.
     ///   - initialDate: The initial date to start loading from.
-    ///   - action: The API action to use for fetching history data.
-    ///   - startAction: The API action to use for fetching the history start date.
-    init(serverProfile: SharedAquariumControl.ControllerProfile?, initialDate: Date, action: String, startAction: String) {
-        self.serverProfile = serverProfile
+    ///   - fetchStartDate: Async closure returning the earliest history timestamp as a `Date`.
+    ///   - fetchEventsForDate: Async closure returning history events for the given epoch-ms date.
+    init(
+        initialDate: Date,
+        fetchStartDate: @escaping () async throws -> Date?,
+        fetchEventsForDate: @escaping (Int64) async throws -> [Event]
+    ) {
         self.initialDate = initialDate
         self.lastLoadedDate = initialDate
-        self.action = action
-        self.startAction = startAction
+        self.fetchStartDate = fetchStartDate
+        self.fetchEventsForDate = fetchEventsForDate
     }
-    
-    /// Loads the start date of the history from the server.
+
+    /// Loads the start date of the history via the shared KMP repository.
     func loadStartDate() async {
-        guard let serverProfile = serverProfile else { return }
         do {
-            let response = try await GetData().decodedAsync(
-                LogStartResponse.self,
-                serverProfile: serverProfile,
-                action: startAction
-            )
-            self.historyStartDate = DateFormatter.defaultDisplayFormatter.date(from: response.timestamp)
+            self.historyStartDate = try await fetchStartDate()
         } catch {
-            print("PagedHistoryGetData: Error loading start date for \(startAction): \(error)")
+            print("PagedHistoryGetData: Error loading start date: \(error)")
         }
     }
-    
+
     /// Loads the initial set of data.
     func loadData() async {
         historyData = []
@@ -95,50 +84,45 @@ class PagedHistoryGetData<Event: HistoryEvent & Codable>: HistoryDataProvider {
         await loadStartDate()
         await loadMoreData()
     }
-    
+
     /// Loads more data from previous days.
     func loadMoreData() async {
-        guard let serverProfile = serverProfile, !isFetching else { return }
-        
+        guard !isFetching else { return }
+
         isFetching = true
         defer { isFetching = false }
-        
+
         var foundData = false
         var daysSearched = 0
         let maxDaysToSearch = 180
-        
+
         while !foundData && daysSearched < maxDaysToSearch {
             guard let dateToLoad = lastLoadedDate else { break }
-            
+
             if let start = historyStartDate {
                 let calendar = Calendar.current
                 let dayToLoad = calendar.startOfDay(for: dateToLoad)
                 let startDay = calendar.startOfDay(for: start)
                 if dayToLoad < startDay {
-                    break 
+                    break
                 }
             }
 
-            let dateString = DateFormatter.apiDateFormatter.string(from: dateToLoad)
-            
+            let dateMs = Int64(dateToLoad.timeIntervalSince1970 * 1000.0)
+
             do {
-                let fetchedData = try await GetData().decodedAsync(
-                    [Event].self,
-                    serverProfile: serverProfile,
-                    action: action,
-                    parameters: ["date": dateString]
-                )
-                
+                let fetchedData = try await fetchEventsForDate(dateMs)
+
                 if !fetchedData.isEmpty {
                     self.historyData.append(contentsOf: fetchedData)
                     self.historyData.sort { $0.timestamp > $1.timestamp }
                     foundData = true
                 }
             } catch {
-                print("PagedHistoryGetData: Error loading data for \(dateString) (\(action)): \(error)")
+                print("PagedHistoryGetData: Error loading data for \(dateToLoad): \(error)")
                 break
             }
-            
+
             lastLoadedDate = Calendar.current.date(byAdding: .day, value: -1, to: dateToLoad)
             daysSearched += 1
         }

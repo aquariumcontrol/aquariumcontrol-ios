@@ -24,6 +24,7 @@ import SwiftUI
 import SharedAquariumControl
 
 /// The main view of the application, responsible for navigating between different sections.
+// [impl->SW_REQ__ios__app_navigation_shell]
 struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     ViewModelServerProfileData: ServerProfileDataProvider,
     ViewModelSummaryGetData: SummaryDataProvider {

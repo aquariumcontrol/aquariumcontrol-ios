@@ -23,6 +23,7 @@
 import SwiftUI
 
 /// The main entry point for the AquariumControl application.
+// [impl->SW_REQ__ios__app_navigation_shell]
 @main
 struct AquariumControlApp: App {
     /// The data for the server profile.

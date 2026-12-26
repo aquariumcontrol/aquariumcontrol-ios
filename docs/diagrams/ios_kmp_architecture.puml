@@ -1,0 +1,74 @@
+@startuml
+title iOS SwiftUI & KMP Bridge Architecture (COMP_ARC~__ios~__swiftui_kmp_bridge_architecture)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 10
+skinparam roundcorner 8
+scale max 900 width
+skinparam packageStyle rectangle
+
+skinparam package {
+    BackgroundColor #F8FAFF
+    BorderColor #6C8EBF
+}
+skinparam component {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam interface {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+
+package "aquariumcontrol-ios (Swift / SwiftUI)" as ios_repo {
+    package "App Shell & Navigation (COMP~__ios~__app_shell)" as shell #EEF5FF {
+        component "AquariumControlApp\n& MainView (NavigationSplitView)" as main_view #DAE8FC
+        component "TopicMenuView &\nTopicNavigationModel" as topic_menu #DAE8FC
+    }
+
+    package "Feature Views (SwiftUI + Swift Charts)" as views #EEF5FF {
+        component "ServerProfile / Summary /\nTimeDataSeries / Info" as views_mon #DAE8FC
+        component "Balling / Feed / Heating /\nVentilation / Refill / Schedule" as views_ctrl #DAE8FC
+        component "PagedHistoryView\n(Balling, Feed, Refill logs)" as hist_view #DAE8FC
+    }
+
+    package "Protocol-Driven Providers (@Observable @MainActor)" as providers #F3FAF3 {
+        component "~*GetData & ServerProfileData\n(Production Providers)" as prod_prov #D5E8D4
+        component "PagedHistoryGetData<Event>\n(KMP Date-Paged History)" as hist_prov #D5E8D4
+        component "~*MockData\n(#if DEBUG PreviewSnapshots)" as mock_prov #F5F5F5
+    }
+
+    package "KMP Bridge Layer (COMP~__ios~__library_bridge)" as bridge #FFFDF2 {
+        component "DependencyInjection.shared\n(IosComponentFactoryKt)" as di #FFF2CC
+        component "FlowCollector<T>\n(StateFlow -> @MainActor)" as flow_col #FFF2CC
+    }
+}
+
+interface "INT~__kmp_shared_bridge\n(SharedAquariumControl.framework)" as int_kmp
+
+package "aquariumcontrol-android (:shared KMP)" as kmp_pkg #E9F5E9 {
+    component "IosComponent\n(15 Repositories, SessionManager,\nKtor HTTP, Room KMP, DataStore)" as shared_kmp #C8E6C9
+}
+
+main_view --> topic_menu
+main_view --> views_mon
+main_view --> views_ctrl
+views_ctrl --> hist_view
+
+views_mon --> prod_prov : observes (*DataProvider)
+views_ctrl --> prod_prov : observes (*DataProvider)
+hist_view --> hist_prov : observes (HistoryDataProvider)
+views_mon ..> mock_prov : XCTest / PreviewSnapshots
+views_ctrl ..> mock_prov : XCTest / PreviewSnapshots
+
+prod_prov --> di : resolves repositories
+prod_prov --> flow_col : collects StateFlow
+hist_prov --> di : getHistoryStart() / getHistory(date)
+
+di --> int_kmp : ObjC/Swift FFI
+flow_col --> int_kmp : Kotlinx_coroutines_coreFlowCollector
+int_kmp --> shared_kmp : all REST API & persistence
+
+@enduml

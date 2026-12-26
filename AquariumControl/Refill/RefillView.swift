@@ -31,6 +31,7 @@ import SwiftUI
 import SharedAquariumControl
 
 /// A view for displaying and controlling the refill system state.
+// [impl->SW_REQ__ios__ui_refill_manager]
 struct RefillView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: RefillStateDataProvider, 
     ViewModelServerProfileData: ServerProfileDataProvider 
@@ -89,10 +90,17 @@ struct RefillView<ViewModel, ViewModelServerProfileData>: View where
                 NavigationLink(
                     destination: RefillHistoryView<PagedHistoryGetData<RefillEvent>, ViewModelServerProfileData>(
                         refillHistoryGetData: PagedHistoryGetData<RefillEvent>(
-                            serverProfile: serverProfileData.serverProfileSelection, 
                             initialDate: initialDate,
-                            action: "load_refill_log",
-                            startAction: "load_refill_log_start"
+                            fetchStartDate: {
+                                let repo = DependencyInjection.shared.refillHistoryRepository
+                                guard let startMs = try await repo.getHistoryStart() else { return nil }
+                                return Date(timeIntervalSince1970: Double(startMs.int64Value) / 1000.0)
+                            },
+                            fetchEventsForDate: { dateMs in
+                                let repo = DependencyInjection.shared.refillHistoryRepository
+                                let items = try await repo.getHistory(date: dateMs)
+                                return items.compactMap { $0 as? RefillHistoryLogEntry }.map(RefillEvent.init(event:))
+                            }
                         )
                     )
                 ) {

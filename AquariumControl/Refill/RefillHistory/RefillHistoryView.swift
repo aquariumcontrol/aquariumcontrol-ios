@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays the refill history for the aquarium.
+// [impl->SW_REQ__ios__ui_refill_manager]
 struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider,
     ViewModel.Event == RefillEvent,

@@ -36,6 +36,7 @@ import SharedAquariumControl
 
 @testable import AquariumControl
 
+// [utest->SW_REQ__ios__ui_schedule_manager]
 final class ScheduleTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false

@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+// [utest->SW_REQ__ios__ui_feed_manager]
 final class FeedTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false

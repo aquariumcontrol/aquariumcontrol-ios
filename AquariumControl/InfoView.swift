@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays information about the application, including its version and legal disclaimers.
+// [impl->SW_REQ__ios__ui_info_view]
 struct InfoView: View {
     /// An optional property to override the version string, primarily for testing or snapshots.
     var fixedVersionString: String? = nil

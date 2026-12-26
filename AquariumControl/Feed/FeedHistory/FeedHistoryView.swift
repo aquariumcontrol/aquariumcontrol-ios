@@ -30,6 +30,7 @@
 import SwiftUI
 
 /// A view that displays the history of feeding events.
+// [impl->SW_REQ__ios__ui_feed_manager]
 struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where 
     ViewModel: HistoryDataProvider,
     ViewModel.Event == FeedEvent,

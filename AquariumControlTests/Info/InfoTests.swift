@@ -34,6 +34,7 @@ import XCTest
 
 @testable import AquariumControl
 
+// [utest->SW_REQ__ios__ui_info_view]
 final class InfoTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false

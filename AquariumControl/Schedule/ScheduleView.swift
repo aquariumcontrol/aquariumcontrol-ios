@@ -31,6 +31,7 @@ import SwiftUI
 import SharedAquariumControl
 
 /// A view that displays and allows editing of the actuator schedule.
+// [impl->SW_REQ__ios__ui_schedule_manager]
 struct ScheduleView<ViewModel, ViewModelServerProfileData>: View where
     ViewModel: ScheduleDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider

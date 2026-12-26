@@ -28,8 +28,10 @@
  */
 
 import SwiftUI
+import SharedAquariumControl
 
 /// A view for managing Balling mineral dosing.
+// [impl->SW_REQ__ios__ui_balling_manager]
 struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
     ViewModelDosingData: BallingDosingDataProvider,
     ViewModelServerProfileData: ServerProfileDataProvider
@@ -61,10 +63,17 @@ struct BallingView<ViewModelDosingData, ViewModelServerProfileData>: View where
                 Section("History") {
                     NavigationLink(destination: BallingHistoryView<PagedHistoryGetData<BallingEvent>, ViewModelServerProfileData>(
                         ballingHistoryGetData: PagedHistoryGetData<BallingEvent>(
-                            serverProfile: serverProfileData.serverProfileSelection, 
                             initialDate: initialDate,
-                            action: "load_balling_log",
-                            startAction: "load_balling_log_start"
+                            fetchStartDate: {
+                                let repo = DependencyInjection.shared.ballingHistoryRepository
+                                guard let startMs = try await repo.getHistoryStart() else { return nil }
+                                return Date(timeIntervalSince1970: Double(startMs.int64Value) / 1000.0)
+                            },
+                            fetchEventsForDate: { dateMs in
+                                let repo = DependencyInjection.shared.ballingHistoryRepository
+                                let items = try await repo.getHistory(date: dateMs)
+                                return items.compactMap { $0 as? BallingHistoryLogEntry }.map(BallingEvent.init(event:))
+                            }
                         ))) {
                             Button("View Balling events history") {}
                         }
