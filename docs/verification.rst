@@ -4,8 +4,7 @@ iOS Verification Suite
 
 ``aquariumcontrol-ios`` verifies every SwiftUI screen and shared UI component
 with automated ``XCTest`` snapshot tests powered by ``PreviewSnapshots`` and
-``SnapshotTesting`` (see :doc:`/development/ios_application` for Xcode and
-``xcodebuild`` instructions):
+``SnapshotTesting``:
 
 * **13 XCTest Suites (41 test methods)** covering all twelve SwiftUI components
   in both **light** and **dark** appearance against reference PNGs tracked in
@@ -21,6 +20,10 @@ with automated ``XCTest`` snapshot tests powered by ``PreviewSnapshots`` and
 
 Running Snapshot Tests
 ======================
+
+Run the full iOS test suite from the command line (Xcode automatically builds
+and embeds ``SharedAquariumControl.framework`` via the
+``:shared:embedAndSignAppleFrameworkForXcode`` build phase):
 
 .. code-block:: bash
 

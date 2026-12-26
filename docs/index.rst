@@ -7,8 +7,10 @@ implementation/test traceability, and verification documentation for the native
 iOS client (``aquariumcontrol-ios`` — SwiftUI + Kotlin Multiplatform
 ``SharedAquariumControl.framework``).
 
-For developer setup, testing instructions, and the automated App Store /
-TestFlight release guide, see :doc:`/development/ios_application`.
+For testing instructions, see :doc:`verification`; for the automated App Store
+and TestFlight release guide, see :doc:`release`. For details on the shared
+Kotlin Multiplatform data/domain layer, see
+:doc:`/_components/android/shared_kmp`.
 
 .. toctree::
    :maxdepth: 2
@@ -18,3 +20,4 @@ TestFlight release guide, see :doc:`/development/ios_application`.
    requirements/index
    generated_traces
    verification
+   release
