@@ -1,6 +1,6 @@
-=================================
-aquariumcontrol-ios Documentation
-=================================
+=======
+iOS App
+=======
 
 Component-level architecture, software requirements, auto-extracted Swift
 implementation/test traceability, and verification documentation for the native

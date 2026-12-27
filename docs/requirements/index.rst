@@ -1,6 +1,6 @@
-====================================
-aquariumcontrol-ios Requirements
-====================================
+====================
+iOS App Requirements
+====================
 
 Software requirements (``sw_req`` / ``SW_REQ__ios__*``) for the native iOS
 SwiftUI client (:need:`MOD__ios`). Every requirement traces upward to

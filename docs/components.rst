@@ -1,6 +1,6 @@
-==============================
-aquariumcontrol-ios Components
-==============================
+==================
+iOS App Components
+==================
 
 Software module (``sw_mod`` / ``MOD__``) and SwiftUI feature-folder component
 inventory (``comp`` / ``COMP__``) for ``aquariumcontrol-ios``. All networking,
