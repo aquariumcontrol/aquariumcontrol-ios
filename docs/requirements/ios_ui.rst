@@ -94,7 +94,7 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    temperature, pH, humidity, main tank level, actuator, and conductivity
    charts using Swift Charts with pull-to-refresh support.
 
-.. sw_req:: Display and Edit Balling Dosing Profiles and History
+.. sw_req:: Display, Edit, and Execute Balling Dosing Profiles and History
    :id: SW_REQ__ios__ui_balling_manager
    :reqtype: Functional
    :safety: none
@@ -102,14 +102,15 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    :status: valid
    :repo: aquariumcontrol-ios
    :satisfied_by: COMP__ios__balling
-   :derived_from: SYS_REQ__api__expose_telemetry_and_config
+   :derived_from: SYS_REQ__api__expose_telemetry_and_config, SYS_REQ__mineral__execute_manual_dosing
    :verification_method: unit_test
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``Balling/`` shall list configured Balling dosing pumps, edit per-pump
-   dosing volumes through ``BallingAdjustDosingView``, and present KMP-paged
-   dosing event history through ``BallingHistoryView``.
+   ``Balling/`` shall list configured Balling dosing pumps, allow editing
+   per-pump dosing volumes and triggering immediate manual execution of the
+   currently edited profile through ``BallingAdjustDosingView``, and present
+   KMP-paged dosing event history through ``BallingHistoryView``.
 
 .. sw_req:: Manage Feed Profiles, Phase Chart, Execution, Schedule, and History
    :id: SW_REQ__ios__ui_feed_manager

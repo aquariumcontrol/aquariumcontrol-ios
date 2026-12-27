@@ -44,6 +44,10 @@ struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View wher
     
     /// State indicating if a saving operation is in progress.
     @State private var isSaving = false
+    /// State indicating if a dosing execution command is in progress.
+    @State private var isExecuting = false
+    /// Message displayed in the success alert.
+    @State private var successMessage = "Updated Balling dosing control parameters."
     /// State indicating if the success alert should be shown.
     @State private var showSuccessAlert = false
     /// The error message to display in case of failure.
@@ -83,13 +87,26 @@ struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View wher
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(isSaving)
+            .disabled(isSaving || isExecuting)
+
+            Button {
+                executeDosingProfile()
+            } label: {
+                if isExecuting {
+                    ProgressView()
+                        .padding(.horizontal)
+                } else {
+                    Text("Execute Balling profile")
+                }
+            }
+            .buttonStyle(.bordered)
+            .disabled(isSaving || isExecuting)
         }
         .padding()
         .alert("Success", isPresented: $showSuccessAlert) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text("Updated Balling dosing control parameters.")
+            Text(successMessage)
         }
         .alert("Error", isPresented: $showErrorAlert) {
             Button("OK", role: .cancel) { }
@@ -104,12 +121,29 @@ struct BallingAdjustDosingView<ViewModel, ViewModelServerProfileData>: View wher
         Task {
             do {
                 try await ballingDosingDataProvider.updateProfile(ballingSetVal: ballingSetVal)
+                successMessage = "Updated Balling dosing control parameters."
                 showSuccessAlert = true
             } catch {
                 errorMessage = "Failed to update: \(error.localizedDescription)"
                 showErrorAlert = true
             }
             isSaving = false
+        }
+    }
+
+    /// Triggers immediate execution of the currently edited Balling dosing profile.
+    private func executeDosingProfile() {
+        isExecuting = true
+        Task {
+            do {
+                try await ballingDosingDataProvider.executeProfile(pumpId: Int(ballingSetVal.profile.pumpId))
+                successMessage = "Execution command sent."
+                showSuccessAlert = true
+            } catch {
+                errorMessage = "Failed to execute: \(error.localizedDescription)"
+                showErrorAlert = true
+            }
+            isExecuting = false
         }
     }
 }

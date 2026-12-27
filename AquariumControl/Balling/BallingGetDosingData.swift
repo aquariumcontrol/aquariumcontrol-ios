@@ -74,6 +74,12 @@ class BallingGetDosingData: BallingDosingDataProvider {
         try await repository.updateBallingProfile(ballingProfile: ballingSetVal.profile)
     }
 
+    /// Executes a specific Balling dosing profile immediately via the repository.
+    /// - Parameter pumpId: The pump ID of the Balling profile to execute.
+    func executeProfile(pumpId: Int) async throws {
+        try await repository.executeBallingProfile(pumpId: Int32(pumpId))
+    }
+
     /// Handles the result of a data fetch from the repository.
     /// - Parameter result: The result of the data fetch.
     private func handleResult(_ result: DataFetchResult<NSArray>) {
@@ -108,5 +114,7 @@ class BallingDosingMockData: BallingDosingDataProvider {
     func loadData() async {}
     /// A mock implementation of `updateProfile`.
     func updateProfile(ballingSetVal: BallingSetVal) async throws {}
+    /// A mock implementation of `executeProfile`.
+    func executeProfile(pumpId: Int) async throws {}
 }
 #endif

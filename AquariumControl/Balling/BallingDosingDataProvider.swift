@@ -43,4 +43,9 @@ protocol BallingDosingDataProvider: AnyObject, Observable {
     /// - Parameter ballingSetVal: The Balling dosing value to update.
     /// - Throws: An error if the update fails.
     func updateProfile(ballingSetVal: BallingSetVal) async throws
+    
+    /// Executes a Balling dosing profile immediately on the controller.
+    /// - Parameter pumpId: The pump ID of the Balling profile to execute.
+    /// - Throws: An error if dispatching the execution command fails.
+    func executeProfile(pumpId: Int) async throws
 }
