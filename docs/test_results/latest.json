@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "repo": "aquariumcontrol-ios",
+  "short_name": "ios",
+  "version": "1.1",
+  "semver": "v1.1.0",
+  "git_branch": "main",
+  "git_commit": "e0abb4bf6dc9fb4481c2cf17c70e21ccdc2240ba",
+  "code_commit": "e0abb4bf6dc9fb4481c2cf17c70e21ccdc2240ba",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-27T12:40:03Z",
+  "environment": "macOS Xcode iPhone 17 Simulator",
+  "source_kind": "xcresult",
+  "runner": "xcodebuild test -scheme AquariumControl -parallel-testing-enabled NO",
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverage": {},
+  "cases": {
+    "BallingTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testBallingAdjustDosingViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testBallingHistoryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testBallingViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "FeedTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedHistoryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileCreateNewEntryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileElementsPhaseSubSectionViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileModificationElementsViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileModificationViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedScheduleCreateNewEntryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedScheduleRemoveEntryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "HeatingTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingControlViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingStatsViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "InfoTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testInfoViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "LibTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testCompactSignalRowSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "testDecNumTextFieldViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRangedTimeSliderViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRangedValueSliderViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "testSectionHeaderViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testMainViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRefillHistoryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRefillViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "ScheduleTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testScheduleItemViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "testScheduleViewSnapshots": {
+      "result": "passed",
+      "message": ""
+    },
+    "ServerProfileTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testServerProfileEditViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testServerProfileSelectionMenuViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testServerProfileSetupViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "SummaryTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testSummaryViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "TimeDataSeriesTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesActuatorChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesConductivityChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesHumidityChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesMainTankLevelChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriespHChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesTemperatureChartViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "TopicTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTopicDetailViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTopicMenuViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "VentilationTests": {
+      "result": "passed",
+      "message": ""
+    },
+    "testVentilationControlViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    },
+    "testVentilationViewSnapshot": {
+      "result": "passed",
+      "message": ""
+    }
+  }
+}
