@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests Balling SwiftUI screens (BallingView, BallingAdjustDosingView, and paged BallingHistoryView) in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_balling_manager]
 final class BallingTests: XCTestCase {
     // Set this to true temporarily to renew references

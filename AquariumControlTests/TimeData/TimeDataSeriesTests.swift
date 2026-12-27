@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests TimeDataSeries SwiftUI telemetry chart views (overview, tank level, temperature, actuator, pH, conductivity, and humidity charts) in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_timedata_charts]
 final class TimeDataSeriesTests: XCTestCase {
     // Set this to true temporarily to renew references

@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests Refill SwiftUI screens (RefillView across controller states and paged RefillHistoryView) in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_refill_manager]
 final class RefillTests: XCTestCase {
     // Set this to true temporarily to renew references

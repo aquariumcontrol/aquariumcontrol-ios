@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests Ventilation SwiftUI screens (VentilationView and VentilationControlView threshold editor) in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_ventilation_manager]
 final class VentilationTests: XCTestCase {
     // Set this to true temporarily to renew references

@@ -34,6 +34,7 @@ import XCTest
 
 @testable import AquariumControl
 
+/// Snapshot-tests the InfoView SwiftUI screen displaying application metadata and licenses in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_info_view]
 final class InfoTests: XCTestCase {
     // Set this to true temporarily to renew references

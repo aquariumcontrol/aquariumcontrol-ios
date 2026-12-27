@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests the SummaryView live telemetry overview dashboard in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_summary_dashboard]
 final class SummaryTests: XCTestCase {
     // Set this to true temporarily to renew references

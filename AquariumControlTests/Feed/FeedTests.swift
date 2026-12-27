@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests Feed SwiftUI screens (FeedView, profile creation/modification, phase subsections, feed profile chart, schedule entry creation/removal, and paged FeedHistoryView) in light and dark mode.
 // [utest->SW_REQ__ios__ui_feed_manager]
 final class FeedTests: XCTestCase {
     // Set this to true temporarily to renew references

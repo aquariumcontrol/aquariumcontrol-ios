@@ -35,6 +35,7 @@ import XCTest
 
 @testable import AquariumControl
 
+/// Snapshot-tests shared reusable SwiftUI components (RangedValueSliderView, RangedTimeSliderView, DecNumTextFieldView, SectionHeaderView, and CompactSignalRow) across states in light and dark mode.
 // [utest->SW_REQ__ios__kmp_di_and_flow_bridge]
 final class LibTests: XCTestCase {
     // Set this to true temporarily to renew all reference snapshots in this file

@@ -36,6 +36,7 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
+/// Snapshot-tests ServerProfile SwiftUI screens (ServerProfileSetupView, ServerProfileSelectionMenuView, and ServerProfileEditView) in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_server_profile_management]
 final class ServerProfileTests: XCTestCase {
     // Set this to true temporarily to renew references
