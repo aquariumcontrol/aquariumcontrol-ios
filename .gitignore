@@ -13,6 +13,7 @@ xcuserdata/
 *.perspectivev3
 DerivedData/
 build/
+*.xcresult
 *.hmap
 *.ipa
 *.dSYM.zip

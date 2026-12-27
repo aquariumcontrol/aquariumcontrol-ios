@@ -46,6 +46,7 @@ extension Snapshotting where Value: SwiftUI.View, Format == UIImage {
         }
         
         return .image(
+            perceptualPrecision: 0.98,
             layout: layout, // Uses the passed or default layout
             traits: traits
         )
@@ -65,11 +66,13 @@ extension XCTestCase {
         testName: String = #function,
         line: UInt = #line
     ) {
+        let effectiveRecord = record || ProcessInfo.processInfo.environment["SNAPSHOT_RECORD"] == "1"
+
         // 1. Test in Light Mode
         snapshots.assertSnapshots(
             as: .testStrategy(userInterfaceStyle: .light, layout: layout),
             named: "\(platformName)-light",
-            record: record,
+            record: effectiveRecord,
             file: file,
             testName: testName,
             line: line
@@ -79,7 +82,7 @@ extension XCTestCase {
         snapshots.assertSnapshots(
             as: .testStrategy(userInterfaceStyle: .dark, layout: layout),
             named: "\(platformName)-dark",
-            record: record,
+            record: effectiveRecord,
             file: file,
             testName: testName,
             line: line

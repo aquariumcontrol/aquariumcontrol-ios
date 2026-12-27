@@ -52,7 +52,8 @@ and embeds ``SharedAquariumControl.framework`` via the
    xcodebuild test \
      -project AquariumControl.xcodeproj \
      -scheme "AquariumControl" \
-     -destination "platform=iOS Simulator,name=iPhone 16"
+     -destination "platform=iOS Simulator,name=iPhone 17,OS=27.2" \
+     -parallel-testing-enabled NO
 
 Quality Gates & Known Limitations
 =================================
@@ -63,9 +64,10 @@ Quality Gates & Known Limitations
   frameworks in the release archive.
 * **Known limitations:**
 
-  * Snapshot reference PNGs are simulator- and OS-version-sensitive; upgrading
-    Xcode or iOS Simulator runtimes may require regenerating baselines with
-    Git LFS.
+  * Snapshot reference PNGs are simulator- and OS-version-sensitive (current
+    baselines target ``iPhone 17, OS=27.2``); after upgrading Xcode or iOS
+    Simulator runtimes, regenerate baselines in one pass with
+    ``TEST_RUNNER_SNAPSHOT_RECORD=1`` and commit the updated PNGs via Git LFS.
   * iOS tests require macOS/Xcode and are therefore executed locally rather
     than in the Linux-based ``aquariumcontrol-doc`` CI runner.
 
