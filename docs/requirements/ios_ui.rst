@@ -110,7 +110,9 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    ``Balling/`` shall list configured Balling dosing pumps, allow editing
    per-pump dosing volumes and triggering immediate manual execution of the
    currently edited profile through ``BallingAdjustDosingView``, and present
-   KMP-paged dosing event history through ``BallingHistoryView``.
+   KMP-paged dosing event history through ``BallingHistoryView`` including each
+   entry's ``aborted`` status rendered as ``no`` (``false``) or ``yes``
+   (``true``).
 
 .. sw_req:: Manage Feed Profiles, Phase Chart, Execution, Schedule, and History
    :id: SW_REQ__ios__ui_feed_manager
@@ -127,7 +129,9 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
 
    ``Feed/`` shall enable creating and editing 10-phase feed profiles with a
    Swift Charts preview, triggering immediate remote feed execution, adding and
-   removing feed schedule entries, and browsing KMP-paged feeding history.
+   removing feed schedule entries, and browsing KMP-paged feeding history
+   including each entry's ``aborted`` status rendered as ``no`` (``false``) or
+   ``yes`` (``true``).
 
 .. sw_req:: Configure Heating Thresholds and Display Daily Heating Statistics
    :id: SW_REQ__ios__ui_heating_manager
@@ -178,7 +182,8 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
 
    ``Refill/`` shall render the live refill controller state banner, dispatch
    remote ``start``, ``stop``, and ``reset`` commands with confirmation or
-   error alerts, and present KMP-paged refill history.
+   error alerts, and present KMP-paged refill history including each entry's
+   ``aborted`` status rendered as ``no`` (``false``) or ``yes`` (``true``).
 
 .. sw_req:: Configure Daily Actuator Operation Schedules
    :id: SW_REQ__ios__ui_schedule_manager

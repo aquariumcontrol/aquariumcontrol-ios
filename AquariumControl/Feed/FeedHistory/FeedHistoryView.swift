@@ -41,11 +41,16 @@ struct FeedHistoryView<ViewModel, ViewModelServerProfileData>: View where
     
     /// The content and behavior of the view.
     var body: some View {        
-        PagedHistoryView<ViewModel, ViewModelServerProfileData, Text>(
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, VStack>(
             historyGetData: feedHistoryGetData,
             title: "Feed History"
         ) { feedEvent in
-            Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.event.profileName)")
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(feedEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter): \(feedEvent.event.profileName)")
+                Text("Aborted: \(feedEvent.event.aborted ? "yes" : "no")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
     

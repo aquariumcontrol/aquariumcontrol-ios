@@ -45,9 +45,9 @@ struct RefillEvent: HistoryEvent {
         self.event = event
     }
     
-    init(timestamp: Date, duration: Double, volume: Double) {
+    init(timestamp: Date, duration: Double, volume: Double, aborted: Bool = false) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume)
+        event = RefillHistoryLogEntry(timestamp: timestampMs, duration: duration, volume: volume, aborted: aborted)
     }
 }
 
@@ -68,8 +68,8 @@ class RefillHistoryMockData: HistoryDataProvider {
         let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2024-01-01 12:00:00") ?? Date()
         
         self.historyData = [
-            RefillEvent(timestamp: fixedDate, duration: 300, volume: 1.5),
-            RefillEvent(timestamp: fixedDate.addingTimeInterval(-3600), duration: 250, volume: 1.2)
+            RefillEvent(timestamp: fixedDate, duration: 300, volume: 1.5, aborted: false),
+            RefillEvent(timestamp: fixedDate.addingTimeInterval(-3600), duration: 250, volume: 1.2, aborted: true)
         ]
         self.historyStartDate = fixedDate.addingTimeInterval(-86400 * 30)
     }

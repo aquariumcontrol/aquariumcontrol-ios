@@ -57,9 +57,10 @@ struct FeedEvent: HistoryEvent {
     ///   - profileName: The name of the feed profile.
     ///   - feederOnTime: The duration the feeder was on.
     ///   - profileId: The identifier of the feed profile.
-    init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int) {
+    ///   - aborted: `false` if the feed completed normally, `true` otherwise.
+    init(timestamp: Date, profileName: String, feederOnTime: Double, profileId: Int, aborted: Bool = false) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        self.event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId))
+        self.event = FeedHistoryLogEntry(timestamp: timestampMs, feederOnTime: feederOnTime, profileName: profileName, idx: Int32(profileId), aborted: aborted)
     }
 }
 
@@ -112,9 +113,9 @@ class FeedHistoryMockData: HistoryDataProvider {
         let date3 = dateFormatter.date(from: "2023-10-03 09:00:20") ?? Date()
         
         self.historyData = [
-            FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1),
-            FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2),
-            FeedEvent(timestamp: date3, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1)
+            FeedEvent(timestamp: date1, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1, aborted: false),
+            FeedEvent(timestamp: date2, profileName: "Evening Pellets", feederOnTime: 20.0, profileId: 2, aborted: true),
+            FeedEvent(timestamp: date3, profileName: "Morning Flakes", feederOnTime: 20.0, profileId: 1, aborted: false)
         ]
     }
 }

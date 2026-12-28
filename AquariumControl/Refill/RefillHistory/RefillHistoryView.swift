@@ -41,13 +41,18 @@ struct RefillHistoryView<ViewModel, ViewModelServerProfileData>: View where
       
     /// The content and behavior of the view.
     var body: some View {
-        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack>(
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, VStack>(
             historyGetData: refillHistoryGetData,
             title: "Refill History"
         ) { refillEvent in
-            HStack {
-                Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                Text("\(refillEvent.event.volume, specifier: "%.2f")L")
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text("\(refillEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                    Text("\(refillEvent.event.volume, specifier: "%.2f")L")
+                }
+                Text("Aborted: \(refillEvent.event.aborted ? "yes" : "no")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
     }

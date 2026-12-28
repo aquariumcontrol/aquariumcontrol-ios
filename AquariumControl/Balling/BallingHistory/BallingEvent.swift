@@ -57,9 +57,10 @@ struct BallingEvent: HistoryEvent {
     ///   - pumpId: The ID of the dosing pump.
     ///   - dosingVolume: The volume of liquid dosed.
     ///   - label: The label for the event.
-    init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String) {
+    ///   - aborted: `false` if the dosing completed normally, `true` otherwise.
+    init(timestamp: Date, pumpId: Int, dosingVolume: Double, label: String, aborted: Bool = false) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label)
+        event = BallingHistoryLogEntry(timestamp: timestampMs, pumpId: Int32(pumpId), volume: dosingVolume, label: label, aborted: aborted)
     }
 }
 
@@ -85,8 +86,8 @@ class BallingHistoryMockData: HistoryDataProvider {
         let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2024-01-01 12:00:00") ?? Date()
         
         self.historyData = [
-            BallingEvent(timestamp: fixedDate, pumpId: 1, dosingVolume: 10.0, label: "KH"),
-            BallingEvent(timestamp: fixedDate.addingTimeInterval(-3600), pumpId: 2, dosingVolume: 5.0, label: "Ca")
+            BallingEvent(timestamp: fixedDate, pumpId: 1, dosingVolume: 10.0, label: "KH", aborted: false),
+            BallingEvent(timestamp: fixedDate.addingTimeInterval(-3600), pumpId: 2, dosingVolume: 5.0, label: "Ca", aborted: true)
         ]
         self.historyStartDate = fixedDate.addingTimeInterval(-86400 * 30)
     }

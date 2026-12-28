@@ -41,14 +41,19 @@ struct BallingHistoryView<ViewModel, ViewModelServerProfileData>: View where
     
     /// The content and behavior of the view.
     var body: some View {
-        PagedHistoryView<ViewModel, ViewModelServerProfileData, HStack> (
+        PagedHistoryView<ViewModel, ViewModelServerProfileData, VStack> (
             historyGetData: ballingHistoryGetData,
             title: "Balling History"
         ) { ballingEvent in
-            HStack {
-                Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
-                Text("\(ballingEvent.event.volume, specifier: "%.2f")ml")
-                Text(ballingEvent.event.label)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text("\(ballingEvent.timestamp, formatter: DateFormatter.defaultDisplayFormatter):")
+                    Text("\(ballingEvent.event.volume, specifier: "%.2f")ml")
+                    Text(ballingEvent.event.label)
+                }
+                Text("Aborted: \(ballingEvent.event.aborted ? "yes" : "no")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
     }
