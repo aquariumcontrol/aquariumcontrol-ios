@@ -4,6 +4,7 @@
 
 # Xcode
 xcuserdata/
+*.xcodeproj/xcshareddata/xcodecloud/
 *.xcuserstate
 *.xcbkptlist
 *.moved-aside
