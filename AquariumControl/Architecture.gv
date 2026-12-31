@@ -25,7 +25,7 @@ digraph AquariumControlArchitecture {
         subgraph cluster_Modules {
             label = "Feature Modules";
             style = dotted;
-            Modules [label="Schedule | Heating | Feed | Balling\nRefill | Summary | TimeData | Ventilation", shape=record];
+            Modules [label="Schedule | Heating | Feed | Balling\nRefill | Overview | TimeData | Ventilation", shape=record];
         }
     }
 

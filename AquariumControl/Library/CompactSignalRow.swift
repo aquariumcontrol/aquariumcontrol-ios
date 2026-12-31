@@ -70,7 +70,7 @@ struct CompactSignalRow_Previews: PreviewProvider {
             configure: { state in
                 CompactSignalRow(label: state.label, value: state.value)
                     .padding()
-                    .frame(width: 300) // Constrain width to simulate the SummaryView container
+                    .frame(width: 300) // Constrain width to simulate the OverviewView container
             }
         )
     }

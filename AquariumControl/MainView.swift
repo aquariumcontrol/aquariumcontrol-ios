@@ -25,9 +25,9 @@ import SharedAquariumControl
 
 /// The main view of the application, responsible for navigating between different sections.
 // [impl->SW_REQ__ios__app_navigation_shell]
-struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
+struct MainView<ViewModelServerProfileData, ViewModelOverviewGetData>: View where
     ViewModelServerProfileData: ServerProfileDataProvider,
-    ViewModelSummaryGetData: SummaryDataProvider {
+    ViewModelOverviewGetData: OverviewDataProvider {
     
     /// The navigation model for topics.
     @State var topicNavigationModel = TopicNavigationModel()
@@ -41,8 +41,8 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
     /// The data provider for server profiles.
     @Environment(ViewModelServerProfileData.self) var serverProfileData
     
-    /// The data provider for summary information.
-    var summaryGetData: ViewModelSummaryGetData
+    /// The data provider for overview information.
+    var overviewGetData: ViewModelOverviewGetData
 
     // Cached ViewModels to prevent render-storm re-instantiation
     
@@ -80,17 +80,17 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.name ?? "None")")
                 
                 if (serverProfileData.serverProfileSelection != nil) {
-                    SummaryView(overviewGetData: summaryGetData)
+                    OverviewView(overviewGetData: overviewGetData)
                 }
                 
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)
                     .environment(serverProfileData)
             }
             .onTapGesture(count: 2) {
-                Task { await summaryGetData.loadData() }
+                Task { await overviewGetData.loadData() }
             }
             .refreshable {
-                await summaryGetData.loadData()
+                await overviewGetData.loadData()
             }
         }
         detail: {
@@ -108,20 +108,20 @@ struct MainView<ViewModelServerProfileData, ViewModelSummaryGetData>: View where
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Balling.rawValue) {
                 BallingView<BallingGetDosingData, ViewModelServerProfileData>(
                     ballingDosingSetVals: cachedBalling,
-                    initialDate: summaryGetData.tableData.timestamp
+                    initialDate: overviewGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Feed.rawValue) {
                 FeedView<FeedProfileGetData, FeedScheduleGetEntries, ViewModelServerProfileData>(
                     feedProfileGetData: cachedFeedProfile,
                     feedScheduleGetEntries: cachedFeedSchedule,
-                    initialDate: summaryGetData.tableData.timestamp
+                    initialDate: overviewGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Refill.rawValue) {
                 RefillView<RefillStateGetData, ViewModelServerProfileData>(
                     refillStateGetData: cachedRefill,
-                    initialDate: summaryGetData.tableData.timestamp
+                    initialDate: overviewGetData.tableData.timestamp
                 )
             }
             else if (topicNavigationModel.selectedTopic?.name == ActionTopic.Ventilation.rawValue) {
@@ -175,7 +175,7 @@ struct Main_Previews: PreviewProvider {
                 )
             ],
             configure: { state in
-                MainView<ServerProfileMockData, SummaryMockData>(summaryGetData: state.summaryMockData)
+                MainView<ServerProfileMockData, OverviewMockData>(overviewGetData: state.overviewMockData)
                     .environment(state.serverProfileMockData)
             }
         )
@@ -187,15 +187,15 @@ struct Main_Previews: PreviewProvider {
         /// The mock server profile data.
         var serverProfileMockData: ServerProfileMockData
         
-        /// The mock summary data.
-        var summaryMockData: SummaryMockData
+        /// The mock overview data.
+        var overviewMockData: OverviewMockData
         
         /// Initializes the preview state.
         ///
         /// - Parameter isEmpty: A flag indicating if the state should be empty.
         init(isEmpty: Bool) {
             self.serverProfileMockData = ServerProfileMockData()
-            self.summaryMockData = SummaryMockData.mock
+            self.overviewMockData = OverviewMockData.mock
         }
     }
 }

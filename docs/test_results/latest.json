@@ -172,11 +172,11 @@
       "result": "passed",
       "message": ""
     },
-    "SummaryTests": {
+    "OverviewTests": {
       "result": "passed",
       "message": ""
     },
-    "testSummaryViewSnapshot": {
+    "testOverviewViewSnapshot": {
       "result": "passed",
       "message": ""
     },

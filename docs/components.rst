@@ -15,7 +15,7 @@ authentication, persistence, and domain validation are delegated across
    :status: valid
    :safety: none
    :security: YES
-   :consists_of: COMP__ios__app_shell, COMP__ios__library_bridge, COMP__ios__server_profile, COMP__ios__summary, COMP__ios__timedata, COMP__ios__balling, COMP__ios__feed, COMP__ios__heating, COMP__ios__ventilation, COMP__ios__refill, COMP__ios__schedule, COMP__ios__info
+   :consists_of: COMP__ios__app_shell, COMP__ios__library_bridge, COMP__ios__server_profile, COMP__ios__overview, COMP__ios__timedata, COMP__ios__balling, COMP__ios__feed, COMP__ios__heating, COMP__ios__ventilation, COMP__ios__refill, COMP__ios__schedule, COMP__ios__info
    :uses: INT__kmp_shared_bridge
    :version: 1
 
@@ -72,8 +72,8 @@ authentication, persistence, and domain validation are delegated across
    and default-profile assignment (``ServerProfile/``), backed by KMP
    ``ServerProfileRepository`` and ``SessionManager``.
 
-.. comp:: iOS Live Summary Dashboard UI
-   :id: COMP__ios__summary
+.. comp:: iOS Live Overview Dashboard UI
+   :id: COMP__ios__overview
    :repo: aquariumcontrol-ios
    :language: swift
    :status: valid
@@ -83,7 +83,7 @@ authentication, persistence, and domain validation are delegated across
    :uses: INT__kmp_shared_bridge
    :version: 1
 
-   Sidebar live overview card (``Summary/``) displaying water temperature, pH,
+   Sidebar live overview card (``Overview/``) displaying water temperature, pH,
    conductivity, ambient temperature/humidity, heating/ventilation state, and
    tank level with pull-to-refresh and double-tap refresh.
 

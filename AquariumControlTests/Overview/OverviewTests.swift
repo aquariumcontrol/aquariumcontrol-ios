@@ -1,5 +1,5 @@
 //
-//  SummaryTests.swift
+//  OverviewTests.swift
 //  AquariumControlTests
 //
 //  Created by Uwe Martin on 07.11.23.
@@ -36,15 +36,15 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
-/// Snapshot-tests the SummaryView live telemetry overview dashboard in light and dark mode against reference PNG baselines.
-// [utest->SW_REQ__ios__ui_summary_dashboard]
-final class SummaryTests: XCTestCase {
+/// Snapshot-tests the OverviewView live telemetry overview dashboard in light and dark mode against reference PNG baselines.
+// [utest->SW_REQ__ios__ui_overview_dashboard]
+final class OverviewTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false
     
     @MainActor
-    func testSummaryViewSnapshot() throws {
-        let snapshots: PreviewSnapshots<AquariumControl.SummaryMockData> = Summary_Previews.snapshots
+    func testOverviewViewSnapshot() throws {
+        let snapshots: PreviewSnapshots<AquariumControl.OverviewMockData> = Overview_Previews.snapshots
         assertThemeSnapshots(
             for: snapshots,
             platformName: "iOS",

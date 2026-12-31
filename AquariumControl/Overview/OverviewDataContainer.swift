@@ -1,5 +1,5 @@
 //
-//  SummaryDataContainer.swift
+//  OverviewDataContainer.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.07.23.
@@ -30,12 +30,12 @@
 import Foundation
 import SharedAquariumControl
 
-/// A container for summary data, supporting encoding and decoding.
-struct SummaryDataContainer: Codable {
-    /// The raw summary data from SharedAquariumControl.
-    var data: SharedAquariumControl.SummaryData
+/// A container for overview data, supporting encoding and decoding.
+struct OverviewDataContainer: Codable {
+    /// The raw overview data from SharedAquariumControl.
+    var data: SharedAquariumControl.OverviewData
 
-    /// The timestamp of the summary data.
+    /// The timestamp of the overview data.
     var timestamp: Date {
         Date(timeIntervalSince1970: Double(data.timestamp) / 1000.0)
     }
@@ -74,7 +74,7 @@ struct SummaryDataContainer: Codable {
         return surfaceVentilation ? "ON" : "OFF"
     }
     
-    /// The coding keys for `SummaryDataContainer`.
+    /// The coding keys for `OverviewDataContainer`.
     enum CodingKeys: String, CodingKey {
         /// The timestamp key.
         case timestamp = "timestamp"
@@ -102,7 +102,7 @@ struct SummaryDataContainer: Codable {
         case heating = "heatingStatus"
     }
 
-    /// Initializes the summary data container from a decoder.
+    /// Initializes the overview data container from a decoder.
     ///
     /// - Parameter decoder: The decoder to use for decoding.
     /// - Throws: An error if decoding fails.
@@ -132,7 +132,7 @@ struct SummaryDataContainer: Codable {
         let timestampStr = (try? container.decode(String.self, forKey: .timestamp)) ?? ""
         let timestamp = Int64((DateFormatter.defaultDisplayFormatter.date(from: timestampStr) ?? Date()).timeIntervalSince1970 * 1000)
         
-        self.data = SharedAquariumControl.SummaryData(
+        self.data = SharedAquariumControl.OverviewData(
             timestamp: timestamp,
             waterTemperature: decodeDouble(.tempWater),
             filteredWaterTemperature: decodeDouble(.tempWaterFiltered),
@@ -148,10 +148,10 @@ struct SummaryDataContainer: Codable {
         )
     }
     
-    /// Initializes the summary data container with default or mock values.
+    /// Initializes the overview data container with default or mock values.
     ///
     /// - Parameters:
-    ///   - timestamp: The timestamp of the summary data.
+    ///   - timestamp: The timestamp of the overview data.
     ///   - tempWater: The water temperature.
     ///   - tempWaterFiltered: The filtered water temperature.
     ///   - pH: The pH value.
@@ -165,7 +165,7 @@ struct SummaryDataContainer: Codable {
     ///   - heating: A flag indicating if the heating is on.
     init(timestamp: Date = Date(), tempWater: Double = 0, tempWaterFiltered: Double = 0, pH: Double = 0, pHFiltered: Double = 0, conductivity: Double = 0, conductivityFiltered: Double = 0, tankLevelSwitch: String = "NA", surfaceVentilation: Bool = false, tempAmbient: Double = 0, humidityAmbient: Double = 0, heating: Bool = false) {
         let timestampMs = Int64(timestamp.timeIntervalSince1970 * 1000)
-        self.data = SharedAquariumControl.SummaryData(
+        self.data = SharedAquariumControl.OverviewData(
             timestamp: timestampMs,
             waterTemperature: tempWater,
             filteredWaterTemperature: tempWaterFiltered,
@@ -181,7 +181,7 @@ struct SummaryDataContainer: Codable {
         )
     }
 
-    /// Encodes the summary data container to an encoder.
+    /// Encodes the overview data container to an encoder.
     ///
     /// - Parameter encoder: The encoder to use for encoding.
     /// - Throws: An error if encoding fails.

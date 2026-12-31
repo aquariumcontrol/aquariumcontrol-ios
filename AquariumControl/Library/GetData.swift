@@ -53,8 +53,8 @@ class DependencyInjection {
     var serverProfileRepository: ServerProfileRepository { iosComponent.serverProfileRepository }
     /// The time data series repository.
     var timeDataSeriesRepository: TimeDataRepository { iosComponent.timeDataRepository }
-    /// The summary repository.
-    var summaryRepository: SummaryRepository { iosComponent.summaryRepository }
+    /// The overview repository.
+    var overviewRepository: OverviewRepository { iosComponent.overviewRepository }
     /// The refill repository.
     var refillRepository: RefillRepository { iosComponent.refillRepository }
     /// The refill history repository.

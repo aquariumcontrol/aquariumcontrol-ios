@@ -1,5 +1,5 @@
 //
-//  SummaryDataProvider.swift
+//  OverviewDataProvider.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 15.10.23.
@@ -29,12 +29,12 @@
 
 import Foundation
 
-/// A protocol that defines the requirements for a summary data provider.
+/// A protocol that defines the requirements for a overview data provider.
 @MainActor
-protocol SummaryDataProvider: Observable, AnyObject {
-    /// The container for the summary data displayed in the table.
-    var tableData: SummaryDataContainer { get set }
+protocol OverviewDataProvider: Observable, AnyObject {
+    /// The container for the overview data displayed in the table.
+    var tableData: OverviewDataContainer { get set }
     
-    /// Fetches the latest summary data.
+    /// Fetches the latest overview data.
     func loadData() async
 }

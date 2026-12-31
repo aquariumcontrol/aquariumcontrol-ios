@@ -1,5 +1,5 @@
 //
-//  SummaryView.swift
+//  OverviewView.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 22.07.23.
@@ -29,13 +29,13 @@
 
 import SwiftUI
 
-/// A view that displays a summary of the aquarium's status.
-// [impl->SW_REQ__ios__ui_summary_dashboard]
-struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
-    /// The data provider for the summary view.
+/// A view that displays a overview of the aquarium's status.
+// [impl->SW_REQ__ios__ui_overview_dashboard]
+struct OverviewView<ViewModel>: View where ViewModel: OverviewDataProvider {
+    /// The data provider for the overview view.
     var overviewGetData: ViewModel
     
-    /// The body of the summary view.
+    /// The body of the overview view.
     var body: some View {
         VStack(spacing: 8) {
             HStack {
@@ -83,23 +83,23 @@ struct SummaryView<ViewModel>: View where ViewModel: SummaryDataProvider {
 #if DEBUG
 import PreviewSnapshots
 
-/// A preview provider for `SummaryView`.
+/// A preview provider for `OverviewView`.
 @MainActor
-struct Summary_Previews: PreviewProvider {
-    /// The previews for `SummaryView`.
+struct Overview_Previews: PreviewProvider {
+    /// The previews for `OverviewView`.
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
     
     /// The snapshots for the preview.
     @MainActor
-    static var snapshots: PreviewSnapshots<SummaryMockData> {
+    static var snapshots: PreviewSnapshots<OverviewMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "SummaryView - standard", state: SummaryMockData.mock)
+                .init(name: "OverviewView - standard", state: OverviewMockData.mock)
             ],
             configure: { state in
-                SummaryView(overviewGetData: state)
+                OverviewView(overviewGetData: state)
             }
         )
     }

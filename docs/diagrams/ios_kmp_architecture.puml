@@ -29,7 +29,7 @@ package "aquariumcontrol-ios (Swift / SwiftUI)" as ios_repo {
     }
 
     package "Feature Views (SwiftUI + Swift Charts)" as views #EEF5FF {
-        component "ServerProfile / Summary /\nTimeDataSeries / Info" as views_mon #DAE8FC
+        component "ServerProfile / Overview /\nTimeDataSeries / Info" as views_mon #DAE8FC
         component "Balling / Feed / Heating /\nVentilation / Refill / Schedule" as views_ctrl #DAE8FC
         component "PagedHistoryView\n(Balling, Feed, Refill logs)" as hist_view #DAE8FC
     }

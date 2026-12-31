@@ -12,7 +12,7 @@ across :need:`INT__kmp_shared_bridge`.
    :status: valid
    :belongs_to: MOD__ios
    :uses: INT__kmp_shared_bridge
-   :fulfils: SW_REQ__ios__app_navigation_shell, SW_REQ__ios__kmp_di_and_flow_bridge, SW_REQ__ios__ui_server_profile_management, SW_REQ__ios__ui_summary_dashboard, SW_REQ__ios__ui_balling_manager, SW_REQ__ios__ui_feed_manager, SW_REQ__ios__ui_refill_manager
+   :fulfils: SW_REQ__ios__app_navigation_shell, SW_REQ__ios__kmp_di_and_flow_bridge, SW_REQ__ios__ui_server_profile_management, SW_REQ__ios__ui_overview_dashboard, SW_REQ__ios__ui_balling_manager, SW_REQ__ios__ui_feed_manager, SW_REQ__ios__ui_refill_manager
    :version: 1
 
    ``aquariumcontrol-ios`` follows a protocol-driven SwiftUI architecture in
@@ -25,11 +25,11 @@ across :need:`INT__kmp_shared_bridge`.
       :align: center
 
    * **App Shell & Caching** (``AquariumControlApp``, ``MainView``) — hosts a
-     ``NavigationSplitView`` with sidebar live summary + ``TopicMenuView`` and
+     ``NavigationSplitView`` with sidebar live overview + ``TopicMenuView`` and
      caches ``@Observable`` feature providers in ``@State`` to prevent
      re-instantiation during SwiftUI re-renders.
    * **Protocol-Driven Testability** — every feature view is generic over a
-     ``*DataProvider`` protocol (e.g. ``SummaryDataProvider``,
+     ``*DataProvider`` protocol (e.g. ``OverviewDataProvider``,
      ``HistoryDataProvider``), allowing production KMP providers to be swapped
      for deterministic ``*MockData`` implementations in ``PreviewSnapshots``
      and ``XCTest`` snapshot suites.

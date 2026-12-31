@@ -28,13 +28,13 @@ import SwiftUI
 struct AquariumControlApp: App {
     /// The data for the server profile.
     @State private var serverProfileData = ServerProfileData()
-    /// The data provider for summary information.
-    @State private var summaryGetData = SummaryGetData()
+    /// The data provider for overview information.
+    @State private var overviewGetData = OverviewGetData()
     
     /// The main scene of the application.
     var body: some Scene {
         WindowGroup {
-            MainView<ServerProfileData, SummaryGetData>(summaryGetData: summaryGetData)
+            MainView<ServerProfileData, OverviewGetData>(overviewGetData: overviewGetData)
                 .environment(serverProfileData)
         }
     }

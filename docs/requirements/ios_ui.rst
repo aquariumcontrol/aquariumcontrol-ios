@@ -19,7 +19,7 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    :version: 1
 
    ``AquariumControlApp`` and ``MainView`` shall host a ``NavigationSplitView``
-   combining the active controller header, live summary card, and
+   combining the active controller header, live overview card, and
    ``TopicMenuView`` sidebar, caching ``@Observable`` feature providers in
    ``@State`` and gating action topics until a controller profile is selected.
 
@@ -60,22 +60,22 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    delete, and designate a default controller connection profile via KMP
    ``ServerProfileRepository`` and ``SessionManager``.
 
-.. sw_req:: Display Live Aquarium Summary Card with Refresh Support
-   :id: SW_REQ__ios__ui_summary_dashboard
+.. sw_req:: Display Live Aquarium Overview Card with Refresh Support
+   :id: SW_REQ__ios__ui_overview_dashboard
    :reqtype: Functional
    :safety: none
    :security: NO
    :status: valid
    :repo: aquariumcontrol-ios
-   :satisfied_by: COMP__ios__summary
+   :satisfied_by: COMP__ios__overview
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: unit_test
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``Summary/`` shall render live water temperature, pH, conductivity, ambient
+   ``Overview/`` shall render live water temperature, pH, conductivity, ambient
    temperature and humidity, heating and ventilation states, tank level status,
-   and update timestamp from ``SummaryGetData`` with pull-to-refresh support.
+   and update timestamp from ``OverviewGetData`` with pull-to-refresh support.
 
 .. sw_req:: Visualize 24-Hour Sensor and Actuator Telemetry Charts
    :id: SW_REQ__ios__ui_timedata_charts

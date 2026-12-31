@@ -1,5 +1,5 @@
 //
-//  SummaryGetData.swift
+//  OverviewGetData.swift
 //  AquariumControl
 //
 //  Created by Uwe Martin on 30.09.23.
@@ -31,26 +31,26 @@ import Foundation
 import SharedAquariumControl
 import Observation
 
-/// A class that manages fetching and providing summary data for the aquarium.
+/// A class that manages fetching and providing overview data for the aquarium.
 @Observable
 @MainActor
-class SummaryGetData: SummaryDataProvider {
-    /// The container for the summary data displayed in the table.
-    var tableData: SummaryDataContainer
+class OverviewGetData: OverviewDataProvider {
+    /// The container for the overview data displayed in the table.
+    var tableData: OverviewDataContainer
     
-    /// The repository used to fetch summary data.
-    private let repository: SummaryRepository
+    /// The repository used to fetch overview data.
+    private let repository: OverviewRepository
     
-    /// Initializes a new instance of `SummaryGetData`.
-    /// - Parameter repository: An optional `SummaryRepository` instance. If nil, the default instance from `DependencyInjection` is used.
-    init(repository: SummaryRepository? = nil) {
-        self.tableData = SummaryDataContainer()
-        self.repository = repository ?? DependencyInjection.shared.summaryRepository
+    /// Initializes a new instance of `OverviewGetData`.
+    /// - Parameter repository: An optional `OverviewRepository` instance. If nil, the default instance from `DependencyInjection` is used.
+    init(repository: OverviewRepository? = nil) {
+        self.tableData = OverviewDataContainer()
+        self.repository = repository ?? DependencyInjection.shared.overviewRepository
         
         Task {
             do {
-                try await self.repository.summaryData.collect(
-                    collector: FlowCollector<DataFetchResult<SummaryData>> { [weak self] result in
+                try await self.repository.overviewData.collect(
+                    collector: FlowCollector<DataFetchResult<OverviewData>> { [weak self] result in
                         self?.handleResult(result)
                     }
                 )
@@ -60,24 +60,24 @@ class SummaryGetData: SummaryDataProvider {
         }
     }
     
-    /// Fetches the latest summary data from the repository.
+    /// Fetches the latest overview data from the repository.
     func loadData() async {
         do {
-            try await repository.fetchSummaryData()
+            try await repository.fetchOverviewData()
         } catch {
-            print("SummaryGetData: Error: \(error)")
+            print("OverviewGetData: Error: \(error)")
         }
     }
     
     /// Handles the result of a data fetch operation.
     /// - Parameter result: The result of the data fetch, which can be loading, success, or error.
-    private func handleResult(_ result: DataFetchResult<SummaryData>) {
+    private func handleResult(_ result: DataFetchResult<OverviewData>) {
         if (result as AnyObject) is DataFetchResultLoading {
-            print("SummaryGetData: State is LOADING")
-        } else if let success = result as? DataFetchResultSuccess<SummaryData> {
-            print("SummaryGetData: State is SUCCESS")
+            print("OverviewGetData: State is LOADING")
+        } else if let success = result as? DataFetchResultSuccess<OverviewData> {
+            print("OverviewGetData: State is SUCCESS")
             if let data = success.data {
-                self.tableData = SummaryDataContainer(
+                self.tableData = OverviewDataContainer(
                     timestamp: Date(timeIntervalSince1970: Double(data.timestamp) / 1000.0),
                     tempWater: data.waterTemperature,
                     tempWaterFiltered: data.filteredWaterTemperature,
@@ -93,31 +93,31 @@ class SummaryGetData: SummaryDataProvider {
                 )
             }
         } else if let error = (result as AnyObject) as? DataFetchResultError {
-            print("SummaryGetData: State is ERROR: \(error.errorMessage)")
+            print("OverviewGetData: State is ERROR: \(error.errorMessage)")
         }
     }
 }
 
 #if DEBUG
-/// A mock implementation of `SummaryDataProvider` for testing and previews.
+/// A mock implementation of `OverviewDataProvider` for testing and previews.
 @MainActor
 @Observable
-class SummaryMockData: SummaryDataProvider {
-    /// The container for the mock summary data.
-    var tableData: SummaryDataContainer
+class OverviewMockData: OverviewDataProvider {
+    /// The container for the mock overview data.
+    var tableData: OverviewDataContainer
         
-    /// Initializes a new instance of `SummaryMockData`.
-    /// - Parameter data: The mock summary data container.
-    init(data: SummaryDataContainer = SummaryDataContainer()) {
+    /// Initializes a new instance of `OverviewMockData`.
+    /// - Parameter data: The mock overview data container.
+    init(data: OverviewDataContainer = OverviewDataContainer()) {
         self.tableData = data
     }
     
-    /// A static property providing a default mock instance of `SummaryMockData`.
-    static var mock: SummaryMockData {
+    /// A static property providing a default mock instance of `OverviewMockData`.
+    static var mock: OverviewMockData {
         // Timezone-independent definition using the project's default UTC formatter
         let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 13:00:00") ?? Date()
         
-        return SummaryMockData(data: SummaryDataContainer(
+        return OverviewMockData(data: OverviewDataContainer(
             timestamp: fixedDate,
             tempWater: 25.0,
             tempWaterFiltered: 25.1,
