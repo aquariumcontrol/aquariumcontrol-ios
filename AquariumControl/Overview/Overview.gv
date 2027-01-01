@@ -18,7 +18,7 @@ digraph OverviewModule {
         color = blue;
 
         OverviewView [label="OverviewView\n(Main View)"];
-        CompactSignalRow [label="CompactSignalRow\n(UI Component)"];
+        OverviewTile [label="OverviewTile\n(Status Tile Component)"];
     }
 
     subgraph cluster_DataProviding {
@@ -42,7 +42,7 @@ digraph OverviewModule {
     }
 
     // UI Hub Relationships
-    OverviewView -> CompactSignalRow [label="uses"];
+    OverviewView -> OverviewTile [label="uses"];
     
     // UI to Provider
     OverviewView -> OverviewDataProvider [label="observes"];

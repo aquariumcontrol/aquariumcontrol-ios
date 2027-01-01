@@ -54,7 +54,7 @@ authentication, persistence, and domain validation are delegated across
    singleton wrapping ``IosComponentFactoryKt.createIosComponent()``,
    ``FlowCollector<T>`` bridging Kotlin ``StateFlow`` streams onto
    ``@MainActor``, generic KMP-backed ``PagedHistoryGetData`` /
-   ``PagedHistoryView``, and reusable SwiftUI controls (``CompactSignalRow``,
+   ``PagedHistoryView``, and reusable SwiftUI controls (section headers,
    range sliders, numeric input fields, and date formatters).
 
 .. comp:: iOS Server Profile Management UI
@@ -83,9 +83,11 @@ authentication, persistence, and domain validation are delegated across
    :uses: INT__kmp_shared_bridge
    :version: 1
 
-   Sidebar live overview card (``Overview/``) displaying water temperature, pH,
-   conductivity, ambient temperature/humidity, heating/ventilation state, and
-   tank level with pull-to-refresh and double-tap refresh.
+   Sidebar live overview card (``Overview/``) presenting a two-row, six-tile
+   dashboard with SF Symbols for water temperature, pH, conductivity, water
+   level, heating state, and ventilation state—including status-colored tile
+   borders, Light/Dark mode support, an update timestamp, and pull-to-refresh
+   / double-tap refresh.
 
 .. comp:: iOS 24-Hour Time-Series Telemetry UI
    :id: COMP__ios__timedata

@@ -76,11 +76,14 @@ struct MainView<ViewModelServerProfileData, ViewModelOverviewGetData>: View wher
     /// The body of the main view.
     var body: some View {
         NavigationSplitView {
-            VStack {
+            VStack(spacing: 6) {
                 Text("Selected profile: \(serverProfileData.serverProfileSelection?.name ?? "None")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 
                 if (serverProfileData.serverProfileSelection != nil) {
                     OverviewView(overviewGetData: overviewGetData)
+                        .padding(.horizontal, 12)
                 }
                 
                 TopicMenuView<ViewModelServerProfileData>(actionTopicData: actionTopicData, setupTopicData: setupTopicData)

@@ -73,9 +73,12 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``Overview/`` shall render live water temperature, pH, conductivity, ambient
-   temperature and humidity, heating and ventilation states, tank level status,
-   and update timestamp from ``OverviewGetData`` with pull-to-refresh support.
+   ``Overview/`` shall render live water temperature, pH, conductivity, water
+   level, heating state, and ventilation state from ``OverviewGetData`` as a
+   two-row, six-tile layout with symbols, Light and Dark mode styling,
+   status-colored borders (red when heating is on, blue when ventilation is on,
+   green when water level is high, and yellow when water level is low), an
+   update timestamp, and pull-to-refresh support.
 
 .. sw_req:: Visualize 24-Hour Sensor and Actuator Telemetry Charts
    :id: SW_REQ__ios__ui_timedata_charts

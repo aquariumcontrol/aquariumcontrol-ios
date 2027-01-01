@@ -35,7 +35,7 @@ import XCTest
 
 @testable import AquariumControl
 
-/// Snapshot-tests shared reusable SwiftUI components (RangedValueSliderView, RangedTimeSliderView, DecNumTextFieldView, SectionHeaderView, and CompactSignalRow) across states in light and dark mode.
+/// Snapshot-tests shared reusable SwiftUI components (RangedValueSliderView, RangedTimeSliderView, DecNumTextFieldView, and SectionHeaderView) across states in light and dark mode.
 // [utest->SW_REQ__ios__kmp_di_and_flow_bridge]
 final class LibTests: XCTestCase {
     // Set this to true temporarily to renew all reference snapshots in this file
@@ -75,16 +75,6 @@ final class LibTests: XCTestCase {
     func testSectionHeaderViewSnapshots() throws {
         assertThemeSnapshots(
             for: SectionHeader_Previews.snapshots,
-            platformName: "iOS",
-            layout: .fixed(width: 400, height: 800),
-            record: recordMode
-        )
-    }
-    
-    @MainActor
-    func testCompactSignalRowSnapshots() throws {
-        assertThemeSnapshots(
-            for: CompactSignalRow_Previews.snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
             record: recordMode

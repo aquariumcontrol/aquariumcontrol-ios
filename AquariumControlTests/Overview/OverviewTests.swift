@@ -36,11 +36,13 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
-/// Snapshot-tests the OverviewView live telemetry overview dashboard in light and dark mode against reference PNG baselines.
+/// Snapshot-tests the OverviewView live telemetry overview dashboard and each individual OverviewTile variation in light and dark mode against reference PNG baselines.
 // [utest->SW_REQ__ios__ui_overview_dashboard]
 final class OverviewTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false
+
+    private let tileLayout: SwiftUISnapshotLayout = .fixed(width: 160, height: 140)
     
     @MainActor
     func testOverviewViewSnapshot() throws {
@@ -49,6 +51,66 @@ final class OverviewTests: XCTestCase {
             for: snapshots,
             platformName: "iOS",
             layout: .fixed(width: 400, height: 800),
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testWaterTemperatureTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.waterTemperatureSnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testPhTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.phSnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testConductivityTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.conductivitySnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testWaterLevelTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.waterLevelSnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testHeatingTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.heatingSnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
+            record: recordMode
+        )
+    }
+
+    @MainActor
+    func testVentilationTileSnapshot() throws {
+        assertThemeSnapshots(
+            for: OverviewTile_Previews.ventilationSnapshots,
+            platformName: "iOS",
+            layout: tileLayout,
             record: recordMode
         )
     }

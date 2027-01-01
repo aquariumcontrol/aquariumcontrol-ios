@@ -112,7 +112,8 @@ class OverviewMockData: OverviewDataProvider {
         self.tableData = data
     }
     
-    /// A static property providing a default mock instance of `OverviewMockData`.
+    /// A static property providing a default mock instance of `OverviewMockData`
+    /// with water level HIGH (green border), heating ON (red border), and ventilation ON (blue border).
     static var mock: OverviewMockData {
         // Timezone-independent definition using the project's default UTC formatter
         let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 13:00:00") ?? Date()
@@ -130,6 +131,26 @@ class OverviewMockData: OverviewDataProvider {
             tempAmbient: 23.0,
             humidityAmbient: 70.0,
             heating: true
+        ))
+    }
+
+    /// A mock instance with water level LOW (yellow border) and heating/ventilation OFF.
+    static var mockLowLevelOff: OverviewMockData {
+        let fixedDate = DateFormatter.defaultDisplayFormatter.date(from: "2025-12-31 13:00:00") ?? Date()
+
+        return OverviewMockData(data: OverviewDataContainer(
+            timestamp: fixedDate,
+            tempWater: 25.2,
+            tempWaterFiltered: 25.2,
+            pH: 8.15,
+            pHFiltered: 8.15,
+            conductivity: 52300,
+            conductivityFiltered: 52300,
+            tankLevelSwitch: "LOW",
+            surfaceVentilation: false,
+            tempAmbient: 23.0,
+            humidityAmbient: 60.0,
+            heating: false
         ))
     }
     

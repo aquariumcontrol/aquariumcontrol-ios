@@ -29,47 +29,85 @@
 
 import SwiftUI
 
-/// A view that displays a overview of the aquarium's status.
+/// A view that displays an overview of the aquarium's live status in a two-row tile layout.
 // [impl->SW_REQ__ios__ui_overview_dashboard]
 struct OverviewView<ViewModel>: View where ViewModel: OverviewDataProvider {
     /// The data provider for the overview view.
     var overviewGetData: ViewModel
-    
+
+    private var waterLevelBorderColor: Color? {
+        switch overviewGetData.tableData.tankLevelSwitch.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "HIGH":
+            return .green
+        case "LOW":
+            return .yellow
+        default:
+            return nil
+        }
+    }
+
+    private var heatingBorderColor: Color? {
+        overviewGetData.tableData.heating ? .red : nil
+    }
+
+    private var ventilationBorderColor: Color? {
+        overviewGetData.tableData.surfaceVentilation ? .blue : nil
+    }
+
     /// The body of the overview view.
     var body: some View {
         VStack(spacing: 8) {
-            HStack {
-                // Group 1: Environment & Water
-                VStack(spacing: 4) {
-                    CompactSignalRow(label: "Water temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempWater))
-                    CompactSignalRow(label: "pH", value: String(format: "%.2f", overviewGetData.tableData.pH))
-                    CompactSignalRow(label: "Conductivity", value: String(format: "%.0f µS", overviewGetData.tableData.conductivity))
-                }
-                // Group 2: Ambient & Tank
-                VStack(spacing: 4) {
-                    CompactSignalRow(label: "Ambient temperature", value: String(format: "%.1f°C", overviewGetData.tableData.tempAmbient))
-                    CompactSignalRow(label: "Ambient humidity", value: String(format: "%.0f%%", overviewGetData.tableData.humidityAmbient))
-                }
+            // Row 1: Water temperature, pH, Conductivity
+            HStack(spacing: 8) {
+                OverviewTile(
+                    symbolName: "thermometer.medium",
+                    value: String(format: "%.1f", overviewGetData.tableData.tempWater),
+                    unit: "°C",
+                    label: "Temp"
+                )
+                OverviewTile(
+                    symbolName: "flask",
+                    value: String(format: "%.2f", overviewGetData.tableData.pH),
+                    label: "pH"
+                )
+                OverviewTile(
+                    symbolName: "bolt",
+                    value: String(format: "%.0f", overviewGetData.tableData.conductivity),
+                    unit: "µS",
+                    label: "Conductivity"
+                )
             }
-            
-            Divider()
-                       
-            HStack {
-                // Group 3: Actuators (State)
-                VStack(spacing: 4) {
-                    CompactSignalRow(label: "Ventilation", value: overviewGetData.tableData.ventilationStateString)
-                    CompactSignalRow(label: "Heating", value: overviewGetData.tableData.heatingStateString)
-                }
-                CompactSignalRow(label: "Tank level", value: overviewGetData.tableData.tankLevelSwitch)
+
+            // Row 2: Water level, Heating, Ventilation
+            HStack(spacing: 8) {
+                OverviewTile(
+                    symbolName: "water.waves",
+                    value: overviewGetData.tableData.tankLevelSwitch,
+                    label: "Level",
+                    borderColor: waterLevelBorderColor
+                )
+                OverviewTile(
+                    symbolName: "flame",
+                    value: overviewGetData.tableData.heatingStateString,
+                    label: "Heating",
+                    borderColor: heatingBorderColor
+                )
+                OverviewTile(
+                    symbolName: "fanblades",
+                    value: overviewGetData.tableData.ventilationStateString,
+                    label: "Ventilation",
+                    borderColor: ventilationBorderColor
+                )
             }
+
             Text("Updated: \(overviewGetData.tableData.timestamp, formatter: DateFormatter.defaultDisplayFormatter)")
                 .font(.system(size: 10))
-                .foregroundColor(.gray)
-                .padding(.top, 4)
+                .foregroundStyle(.secondary)
+                .padding(.top, 2)
         }
         .padding(10)
         .background(Color(UIColor.secondarySystemBackground))
-        .cornerRadius(8)
+        .cornerRadius(12)
         .onAppear {
             Task {
                 await overviewGetData.loadData()
@@ -90,13 +128,14 @@ struct Overview_Previews: PreviewProvider {
     static var previews: some View {
         snapshots.previews.previewLayout(.sizeThatFits)
     }
-    
+
     /// The snapshots for the preview.
     @MainActor
     static var snapshots: PreviewSnapshots<OverviewMockData> {
         PreviewSnapshots(
             configurations: [
-                .init(name: "OverviewView - standard", state: OverviewMockData.mock)
+                .init(name: "OverviewView - standard", state: OverviewMockData.mock),
+                .init(name: "OverviewView - low level, actuators off", state: OverviewMockData.mockLowLevelOff)
             ],
             configure: { state in
                 OverviewView(overviewGetData: state)

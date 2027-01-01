@@ -53,7 +53,6 @@
 		C63216582A9B2681002A4F71 /* BallingAdjustDosingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63216572A9B2681002A4F71 /* BallingAdjustDosingView.swift */; };
 		C63E55A92EF1C81D00F85579 /* DateFormatterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */; };
 		C63E55B12EF3512A00F85579 /* ScheduleItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55B02EF3512100F85579 /* ScheduleItemView.swift */; };
-		C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */; };
 		C641E4292ACD2A94005EBFE8 /* FeedProfileDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */; };
 		C64420D92FD1DB340051F6EE /* Schedule.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420D82FD1DB340051F6EE /* Schedule.gv */; };
 		C64420DB2FD1F1E00051F6EE /* Heating.gv in Resources */ = {isa = PBXBuildFile; fileRef = C64420DA2FD1F1E00051F6EE /* Heating.gv */; };
@@ -78,6 +77,7 @@
 		C6982C142AA50C94006B6F22 /* FeedHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6982C132AA50C94006B6F22 /* FeedHistoryView.swift */; };
 		C69B36D32A6C3CA0002DAB9B /* OverviewDataContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B36D22A6C3CA0002DAB9B /* OverviewDataContainer.swift */; };
 		C69B36D52A6C4DA9002DAB9B /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B36D42A6C4DA9002DAB9B /* OverviewView.swift */; };
+		C69B36E12FD31001002DAB9B /* OverviewTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B36E02FD31001002DAB9B /* OverviewTile.swift */; };
 		C69D41A72A5742B7004870F2 /* ServerProfileSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69D41A62A5742B7004870F2 /* ServerProfileSetupView.swift */; };
 		C6AB65322AB56DE50047D6B5 /* FeedProfileCreateNewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AB65312AB56DE50047D6B5 /* FeedProfileCreateNewView.swift */; };
 		C6AB653A2AB6179C0047D6B5 /* FeedScheduleCreateNewEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6AB65392AB6179C0047D6B5 /* FeedScheduleCreateNewEntryView.swift */; };
@@ -180,7 +180,6 @@
 		C63216572A9B2681002A4F71 /* BallingAdjustDosingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallingAdjustDosingView.swift; sourceTree = "<group>"; };
 		C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatterExtension.swift; sourceTree = "<group>"; };
 		C63E55B02EF3512100F85579 /* ScheduleItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleItemView.swift; sourceTree = "<group>"; };
-		C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSignalRow.swift; sourceTree = "<group>"; };
 		C641E4282ACD2A94005EBFE8 /* FeedProfileDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileDataProvider.swift; sourceTree = "<group>"; };
 		C64420D82FD1DB340051F6EE /* Schedule.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Schedule.gv; sourceTree = "<group>"; };
 		C64420DA2FD1F1E00051F6EE /* Heating.gv */ = {isa = PBXFileReference; lastKnownFileType = text; path = Heating.gv; sourceTree = "<group>"; };
@@ -208,6 +207,7 @@
 		C6982C132AA50C94006B6F22 /* FeedHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedHistoryView.swift; sourceTree = "<group>"; };
 		C69B36D22A6C3CA0002DAB9B /* OverviewDataContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewDataContainer.swift; sourceTree = "<group>"; };
 		C69B36D42A6C4DA9002DAB9B /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
+		C69B36E02FD31001002DAB9B /* OverviewTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewTile.swift; sourceTree = "<group>"; };
 		C69C85B72BB80AC50033F0A8 /* AppStore TestFlight.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "AppStore TestFlight.xctestplan"; sourceTree = "<group>"; };
 		C69D41A62A5742B7004870F2 /* ServerProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileSetupView.swift; sourceTree = "<group>"; };
 		C6AB65312AB56DE50047D6B5 /* FeedProfileCreateNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedProfileCreateNewView.swift; sourceTree = "<group>"; };
@@ -294,7 +294,6 @@
 		C60256792AB8AD1B00A0C451 /* Library */ = {
 			isa = PBXGroup;
 			children = (
-				C63E55E02EF5D71700F85579 /* CompactSignalRow.swift */,
 				C63E55A82EF1C80D00F85579 /* DateFormatterExtension.swift */,
 				C6FE54252A93ABEA00E74348 /* GetData.swift */,
 				C60256802AB8B91000A0C451 /* RangedValueSliderView.swift */,
@@ -411,6 +410,7 @@
 				C64422BA2FD203780051F6EE /* Overview.gv */,
 				C69B36D22A6C3CA0002DAB9B /* OverviewDataContainer.swift */,
 				C69B36D42A6C4DA9002DAB9B /* OverviewView.swift */,
+				C69B36E02FD31001002DAB9B /* OverviewTile.swift */,
 				C62ADED92A7FED5B00083B35 /* OverviewGetData.swift */,
 				C623B1D72ADC2097002CB9F4 /* OverviewDataProvider.swift */,
 			);
@@ -793,7 +793,6 @@
 				C6AB65322AB56DE50047D6B5 /* FeedProfileCreateNewView.swift in Sources */,
 				C62ADEDF2A84009E00083B35 /* ActionTopicData.swift in Sources */,
 				C61564E22AFD7090007E8C88 /* ServerProfileDataProvider.swift in Sources */,
-				C63E55E12EF5D71E00F85579 /* CompactSignalRow.swift in Sources */,
 				C6CACEF52AC033E60016A076 /* HeatingGetDailyStatsData.swift in Sources */,
 				C6D03B492AA90945002E6BBE /* FeedProfileModificationView.swift in Sources */,
 				C62ADEE12A8400CF00083B35 /* TopicNagivationModel.swift in Sources */,
@@ -835,6 +834,7 @@
 				C6CACEE12ABE20D20016A076 /* ScheduleView.swift in Sources */,
 				C6AB65462AB6FF570047D6B5 /* FeedScheduleRemoveEntryView.swift in Sources */,
 				C69B36D52A6C4DA9002DAB9B /* OverviewView.swift in Sources */,
+				C69B36E12FD31001002DAB9B /* OverviewTile.swift in Sources */,
 				C60763362AC8657100EAE4F3 /* FeedProfileModificationElementsView.swift in Sources */,
 				C6BF81E02AC9CA9900F326E9 /* HeatingDailyStatsDataProvider.swift in Sources */,
 				C6FE542D2A94D46800E74348 /* RefillHistoryView.swift in Sources */,
