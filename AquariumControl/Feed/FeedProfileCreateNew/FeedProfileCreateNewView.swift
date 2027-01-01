@@ -61,15 +61,29 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
                 .multilineTextAlignment(.center)
             
             VStack(alignment: .leading, spacing: 8) {
-                TextField("Enter new profile name", text: $newProfileName)
-                    .textFieldStyle(.roundedBorder)
-                    .textInputAutocapitalization(.never)
-                    .disableAutocorrection(true)
-                    .onChange(of: newProfileName) { _, newValue in
-                        validateName(newValue)
-                    }
+                HStack(spacing: 8) {
+                    TextField("Enter new profile name", text: $newProfileName)
+                        .textFieldStyle(.roundedBorder)
+                        .textInputAutocapitalization(.never)
+                        .disableAutocorrection(true)
+                        .onChange(of: newProfileName) { _, newValue in
+                            let clamped = FeedProfileValidation.clampedProfileName(newValue)
+                            if clamped != newValue {
+                                newProfileName = clamped
+                            }
+                            validateName(clamped)
+                        }
+                    Text("\(newProfileName.count)/\(FeedProfileValidation.maxProfileNameLength)")
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(
+                            newProfileName.count >= FeedProfileValidation.maxProfileNameLength
+                                ? .orange
+                                : .secondary
+                        )
+                }
                 
-                Text("Name must be alphanumeric (a-z, 0-9) without spaces.")
+                Text("Name must be alphanumeric (a-z, 0-9), without spaces, and at most \(FeedProfileValidation.maxProfileNameLength) characters.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -103,17 +117,7 @@ where ViewModelFeedProfileData: FeedProfileDataProvider, ViewModelServerProfileD
     /// Validates the entered profile name.
     /// - Parameter name: The name to validate.
     private func validateName(_ name: String) {
-        if name.isEmpty {
-            profileNameIsInvalid = true
-            return
-        }
-        
-        let allowedSet = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
-        if name.rangeOfCharacter(from: allowedSet.inverted) != nil {
-            profileNameIsInvalid = true
-        } else {
-            profileNameIsInvalid = false
-        }
+        profileNameIsInvalid = !FeedProfileValidation.isValidProfileName(name)
     }
 
     /// Triggers the creation of the new profile.

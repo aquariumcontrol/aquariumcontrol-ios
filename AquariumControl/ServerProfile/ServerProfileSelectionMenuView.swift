@@ -30,13 +30,23 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// Wrapper identifying a profile currently presented in the edit sheet.
+private struct EditableServerProfile: Identifiable {
+    let profile: SharedAquariumControl.ControllerProfile
+    var id: Int64 { profile.id }
+}
+
 /// A view that displays a menu for selecting and managing server profiles.
+// [impl->SW_REQ__ios__ui_server_profile_management]
 struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerProfileDataProvider {
     /// The data provider for server profiles.
     @Environment(ViewModel.self) var serverProfileData
     
     /// A Boolean value that indicates whether the setup sheet is presented.
     @State private var showSetupSheet = false
+
+    /// The profile currently open in the edit sheet, if any.
+    @State private var profileToEdit: EditableServerProfile?
     
     /// The content and behavior of the view.
     var body: some View {
@@ -44,40 +54,99 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
             List {
                 Section("Active Profile") {
                     if let selected = serverProfileData.serverProfileSelection {
-                        Text(selected.name)
-                            .foregroundColor(.blue)
-                            .bold()
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(selected.name)
+                                .foregroundStyle(Color.accentColor)
+                                .fontWeight(.semibold)
+                            Text("\(selected.address):\(String(selected.port))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     } else {
-                        Text("None Selected").foregroundColor(.secondary)
+                        Text("None Selected")
+                            .foregroundStyle(.secondary)
                     }
                 }
                 
                 Section("Available Controllers") {
                     ForEach(serverProfileData.allProfiles, id: \.id) { profile in
-                        HStack {
-                            // Tap to select
-                            Button {
-                                serverProfileData.serverProfileSelection = profile
-                            } label: {
-                                HStack {
-                                    Text(profile.name)
-                                        .foregroundColor(.primary)
-                                    Spacer()
-                                    if serverProfileData.serverProfileSelection?.id == profile.id {
-                                        Image(systemName: "checkmark").foregroundColor(.blue)
+                        let isSelected = serverProfileData.serverProfileSelection?.id == profile.id
+                        let isDefault = serverProfileData.isDefaultProfile(profile: profile)
+
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(profile.name)
+                                    .font(.body.weight(isSelected ? .semibold : .regular))
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+
+                                HStack(spacing: 4) {
+                                    Text("\(profile.address):\(String(profile.port))")
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                    if isDefault {
+                                        Text("· Default")
+                                            .fontWeight(.medium)
                                     }
                                 }
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                             }
-                            
-                            // Edit button
-                            NavigationLink(destination: ServerProfileEditView<ViewModel>(
-                                serverProfile: profile,
-                                isDefault: serverProfileData.isDefaultProfile(profile: profile)
-                            )) {
-                                EmptyView()
+
+                            Spacer(minLength: 8)
+
+                            HStack(spacing: 8) {
+                                if isSelected {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "checkmark.circle.fill")
+                                        Text("Active")
+                                    }
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(
+                                        Capsule()
+                                            .fill(Color.accentColor)
+                                    )
+                                    .accessibilityElement(children: .combine)
+                                    .accessibilityLabel("\(profile.name) is active")
+                                } else {
+                                    Button {
+                                        serverProfileData.serverProfileSelection = profile
+                                    } label: {
+                                        Text("Select")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(Color.accentColor)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 6)
+                                            .background(
+                                                Capsule()
+                                                    .fill(Color.accentColor.opacity(0.14))
+                                            )
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityLabel("Select \(profile.name)")
+                                }
+
+                                Button {
+                                    profileToEdit = EditableServerProfile(profile: profile)
+                                } label: {
+                                    Image(systemName: "pencil")
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundStyle(.secondary)
+                                        .frame(width: 30, height: 30)
+                                        .background(
+                                            Circle()
+                                                .fill(Color(UIColor.tertiarySystemFill))
+                                        )
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel("Edit \(profile.name)")
                             }
-                            .frame(width: 30)
                         }
+                        .padding(.vertical, 2)
                     }
                 }
             }
@@ -93,6 +162,12 @@ struct ServerProfileSelectionMenuView<ViewModel>: View where ViewModel: ServerPr
             }
             .sheet(isPresented: $showSetupSheet) {
                 ServerProfileSetupView<ViewModel>()
+            }
+            .sheet(item: $profileToEdit) { editable in
+                ServerProfileEditView<ViewModel>(
+                    serverProfile: editable.profile,
+                    isDefault: serverProfileData.isDefaultProfile(profile: editable.profile)
+                )
             }
         }
     }

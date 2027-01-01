@@ -30,6 +30,24 @@
 import Foundation
 import SharedAquariumControl
 
+/// Validation constants and helpers for controller profile fields.
+enum ServerProfileValidation {
+    /// Maximum allowed number of characters in a controller profile name.
+    static let maxProfileNameLength = 12
+
+    /// Returns `true` when the trimmed profile name is non-empty and does not exceed `maxProfileNameLength`.
+    static func isValidProfileName(_ name: String) -> Bool {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && trimmed.count <= maxProfileNameLength
+    }
+
+    /// Clamps a profile name string to `maxProfileNameLength` characters.
+    static func clampedProfileName(_ name: String) -> String {
+        guard name.count > maxProfileNameLength else { return name }
+        return String(name.prefix(maxProfileNameLength))
+    }
+}
+
 /// A protocol that defines the data provider for server profiles.
 @MainActor 
 protocol ServerProfileDataProvider: AnyObject, Observable {

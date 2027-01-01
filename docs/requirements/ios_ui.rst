@@ -58,7 +58,10 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
 
    ``ServerProfile/`` shall allow operators to list, select, create, edit,
    delete, and designate a default controller connection profile via KMP
-   ``ServerProfileRepository`` and ``SessionManager``.
+   ``ServerProfileRepository`` and ``SessionManager``, providing distinct
+   inline per-row selection (``Select``/``Active``) and icon-based edit
+   controls and enforcing a maximum controller profile name length of
+   12 characters.
 
 .. sw_req:: Display Live Aquarium Overview Card with Refresh Support
    :id: SW_REQ__ios__ui_overview_dashboard
@@ -130,11 +133,13 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``Feed/`` shall enable creating and editing 10-phase feed profiles with a
-   Swift Charts preview, triggering immediate remote feed execution, adding and
-   removing feed schedule entries, and browsing KMP-paged feeding history
-   including each entry's ``aborted`` status rendered as ``no`` (``false``) or
-   ``yes`` (``true``).
+   ``Feed/`` shall present a single unified feed profile list with inline
+   ``Schedule`` and icon-based edit actions, enable creating feed profiles with
+   alphanumeric names of at most 12 characters and editing 10-phase feed
+   profiles with a Swift Charts preview, trigger immediate remote feed
+   execution, add and remove feed schedule entries, and browse KMP-paged
+   feeding history including each entry's ``aborted`` status rendered as ``no``
+   (``false``) or ``yes`` (``true``).
 
 .. sw_req:: Configure Heating Thresholds and Display Daily Heating Statistics
    :id: SW_REQ__ios__ui_heating_manager

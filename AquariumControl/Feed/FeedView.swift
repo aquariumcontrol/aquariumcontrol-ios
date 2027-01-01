@@ -30,6 +30,19 @@
 import SwiftUI
 import SharedAquariumControl
 
+/// Navigation wrapper identifying a feed profile selected for editing or scheduling.
+private struct FeedProfileNavigationTarget: Hashable {
+    let profile: FeedProfileContainer
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.profile.id == rhs.profile.id
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(profile.id)
+    }
+}
+
 /// A view that provides management and scheduling for feed profiles.
 // [impl->SW_REQ__ios__ui_feed_manager]
 struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelServerProfileData>: View
@@ -50,6 +63,10 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     @State private var startDateRange = Date()
     /// The selected date for execution.
     @State private var selectedExecutionDate = Date()
+    /// The feed profile currently opened for modification.
+    @State private var profileToEdit: FeedProfileNavigationTarget?
+    /// The feed profile currently opened for scheduling.
+    @State private var profileToSchedule: FeedProfileNavigationTarget?
     
     /// Initializes the feed view with necessary data providers and an initial date.
     /// - Parameters:
@@ -71,47 +88,70 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
         
         NavigationStack {
             List {
-                // MARK: - 1. Modification
-                Section("Feed profile modification") {
-                    ForEach(feedProfileGetData.feedProfileData) { feedProfile in
-                        NavigationLink(
-                            destination: FeedProfileModificationView<ViewModelServerProfileData>(
-                                feedProfile: feedProfile,
-                                feedProfileGetData: feedProfileGetData
-                            )
-                        ) {
-                            Text(feedProfile.profileName)
+                // MARK: - 1. Feed Profiles (Schedule & Edit)
+                Section("Feed profiles") {
+                    if feedProfileGetData.feedProfileData.isEmpty {
+                        Text("No feed profiles")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(feedProfileGetData.feedProfileData) { feedProfile in
+                            HStack(spacing: 10) {
+                                Text(feedProfile.profileName)
+                                    .font(.body)
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+
+                                Spacer(minLength: 8)
+
+                                HStack(spacing: 8) {
+                                    Button {
+                                        profileToSchedule = FeedProfileNavigationTarget(profile: feedProfile)
+                                    } label: {
+                                        Text("Schedule")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(Color.accentColor)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 6)
+                                            .background(
+                                                Capsule()
+                                                    .fill(Color.accentColor.opacity(0.14))
+                                            )
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityLabel("Schedule \(feedProfile.profileName)")
+
+                                    Button {
+                                        profileToEdit = FeedProfileNavigationTarget(profile: feedProfile)
+                                    } label: {
+                                        Image(systemName: "pencil")
+                                            .font(.system(size: 13, weight: .semibold))
+                                            .foregroundStyle(.secondary)
+                                            .frame(width: 30, height: 30)
+                                            .background(
+                                                Circle()
+                                                    .fill(Color(UIColor.tertiarySystemFill))
+                                            )
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityLabel("Edit \(feedProfile.profileName)")
+                                }
+                            }
+                            .padding(.vertical, 2)
                         }
                     }
-                }
-                
-                // MARK: - 2. Creation
-                NavigationLink(
-                    destination: FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>(
-                        feedProfileGetData: feedProfileGetData
-                    )
-                ) {
-                    Text("Create new feed profile")
-                        .foregroundColor(.blue)
-                }
-                
-                // MARK: - 3. Scheduling
-                Section("Feed profile scheduling") {
-                    ForEach(feedProfileGetData.feedProfileData) { feedProfile in
-                        NavigationLink(
-                            destination: FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>(
-                                feedProfile: feedProfile,
-                                feedScheduleGetEntries: feedScheduleGetEntries,
-                                startDateRange: $startDateRange,
-                                selectedExecutionDate: selectedExecutionDate
-                            )
-                        ) {
-                            Text(feedProfile.profileName)
-                        }
+
+                    NavigationLink(
+                        destination: FeedProfileCreateNewView<ViewModelFeedProfileData, ViewModelServerProfileData>(
+                            feedProfileGetData: feedProfileGetData
+                        )
+                    ) {
+                        Label("Create new feed profile", systemImage: "plus.circle")
+                            .foregroundStyle(Color.accentColor)
                     }
                 }
 
-                // MARK: - 4. Scheduled Entries (Removal)
+                // MARK: - 2. Scheduled Entries (Removal)
                 Section("Feed schedule entries") {
                     if provider.feedScheduleEntries.isEmpty {
                         Text("No scheduled entries")
@@ -130,7 +170,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                     }
                 }
 
-                // MARK: - 5. History
+                // MARK: - 3. History
                 Section("Feed history") {
                     NavigationLink(
                         destination: FeedHistoryView<PagedHistoryGetData<FeedEvent>, ViewModelServerProfileData>(
@@ -154,6 +194,20 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                 }
             }
             .navigationTitle("Feed")
+            .navigationDestination(item: $profileToEdit) { target in
+                FeedProfileModificationView<ViewModelServerProfileData>(
+                    feedProfile: target.profile,
+                    feedProfileGetData: feedProfileGetData
+                )
+            }
+            .navigationDestination(item: $profileToSchedule) { target in
+                FeedScheduleCreateNewEntryView<ViewModelServerProfileData, ViewModelFeedScheduleData>(
+                    feedProfile: target.profile,
+                    feedScheduleGetEntries: feedScheduleGetEntries,
+                    startDateRange: $startDateRange,
+                    selectedExecutionDate: selectedExecutionDate
+                )
+            }
             // Load data when view appears
             .onAppear {
                 Task {

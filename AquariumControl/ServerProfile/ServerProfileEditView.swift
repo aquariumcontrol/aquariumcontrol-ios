@@ -78,13 +78,36 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
     var body: some View {
         NavigationStack {
             Form {
-                Section("Server Details") {
-                    TextField("Profile name", text: $profileName)
+                Section {
+                    HStack {
+                        TextField("Profile name", text: $profileName)
+                            .onChange(of: profileName) { oldValue, newValue in
+                                if newValue.count > ServerProfileValidation.maxProfileNameLength
+                                    && newValue.count > oldValue.count {
+                                    profileName = ServerProfileValidation.clampedProfileName(newValue)
+                                }
+                            }
+                        Text("\(profileName.count)/\(ServerProfileValidation.maxProfileNameLength)")
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(
+                                profileName.count > ServerProfileValidation.maxProfileNameLength
+                                    ? .red
+                                    : (profileName.count == ServerProfileValidation.maxProfileNameLength ? .orange : .secondary)
+                            )
+                    }
+                    .alignmentGuide(.listRowSeparatorLeading) { dimensions in
+                        dimensions[.leading]
+                    }
                     TextField("Server address", text: $serverAddress)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                     TextField("Port", text: $portString)
                         .keyboardType(.numberPad)
+                } header: {
+                    Text("Server Details")
+                } footer: {
+                    Text("Profile names are limited to \(ServerProfileValidation.maxProfileNameLength) characters.")
                 }
                 
                 Section("Credentials") {
@@ -111,7 +134,10 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
                         )
                         dismiss()
                     }
-                    .disabled(profileName.isEmpty || serverAddress.isEmpty)
+                    .disabled(
+                        !ServerProfileValidation.isValidProfileName(profileName)
+                            || serverAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    )
                     
                     Button("Delete Profile", role: .destructive) {
                         serverProfileData.deleteProfile(profile: serverProfile)
@@ -120,6 +146,11 @@ struct ServerProfileEditView<ViewModel>: View where ViewModel: ServerProfileData
                 }
             }
             .navigationTitle("Edit Profile")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
         }
     }
 }

@@ -61,13 +61,35 @@ struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDat
     var body: some View {
         NavigationStack {
             Form {
-                Section("Server Details") {
-                    TextField("Profile name", text: $profileName)
+                Section {
+                    HStack {
+                        TextField("Profile name", text: $profileName)
+                            .onChange(of: profileName) { _, newValue in
+                                if newValue.count > ServerProfileValidation.maxProfileNameLength {
+                                    profileName = ServerProfileValidation.clampedProfileName(newValue)
+                                }
+                            }
+                        Text("\(profileName.count)/\(ServerProfileValidation.maxProfileNameLength)")
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(
+                                profileName.count >= ServerProfileValidation.maxProfileNameLength
+                                    ? .orange
+                                    : .secondary
+                            )
+                    }
+                    .alignmentGuide(.listRowSeparatorLeading) { dimensions in
+                        dimensions[.leading]
+                    }
                     TextField("Server address (IP or hostname)", text: $serverAddress)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                     TextField("Port (Default 80)", text: $portString)
                         .keyboardType(.numberPad)
+                } header: {
+                    Text("Server Details")
+                } footer: {
+                    Text("Profile names are limited to \(ServerProfileValidation.maxProfileNameLength) characters.")
                 }
                 
                 Section("Credentials") {
@@ -98,7 +120,10 @@ struct ServerProfileSetupView<ViewModel>: View where ViewModel: ServerProfileDat
                         )
                         dismiss()
                     }
-                    .disabled(profileName.isEmpty || serverAddress.isEmpty)
+                    .disabled(
+                        !ServerProfileValidation.isValidProfileName(profileName)
+                            || serverAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    )
                 }
             }
         }

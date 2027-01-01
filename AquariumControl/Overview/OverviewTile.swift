@@ -263,7 +263,7 @@ struct OverviewTile_Previews: PreviewProvider {
                 .init(
                     name: "Heating - on red border",
                     state: OverviewTilePreviewState(
-                        symbolName: "flame",
+                        symbolName: "glowplug",
                         value: "ON",
                         label: "Heating",
                         borderColor: .red
@@ -272,7 +272,7 @@ struct OverviewTile_Previews: PreviewProvider {
                 .init(
                     name: "Heating - off no border",
                     state: OverviewTilePreviewState(
-                        symbolName: "flame",
+                        symbolName: "glowplug",
                         value: "OFF",
                         label: "Heating"
                     )

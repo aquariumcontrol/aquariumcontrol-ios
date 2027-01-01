@@ -133,9 +133,12 @@ class ServerProfileData: ServerProfileDataProvider {
     ///   - pass: The password for authentication.
     ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func addProfile(name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard ServerProfileValidation.isValidProfileName(trimmedName) else { return }
+
         let newProfile = SharedAquariumControl.ControllerProfile(
             id: 0,
-            name: name,
+            name: trimmedName,
             address: address,
             port: port,
             user: user,
@@ -160,7 +163,10 @@ class ServerProfileData: ServerProfileDataProvider {
     ///   - pass: The new password.
     ///   - isDefault: A Boolean value indicating if this should be the default profile.
     func updateProfile(profile: SharedAquariumControl.ControllerProfile, name: String, address: String, port: Int32, user: String, pass: String, isDefault: Bool) {
-        profile.name = name
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard ServerProfileValidation.isValidProfileName(trimmedName) else { return }
+
+        profile.name = trimmedName
         profile.address = address
         profile.port = port
         profile.user = user
@@ -203,16 +209,24 @@ class ServerProfileMockData: ServerProfileDataProvider {
 
     /// Initializes a new instance of `ServerProfileMockData` with sample data.
     init() {
-        let mock = SharedAquariumControl.ControllerProfile(
+        let primaryMock = SharedAquariumControl.ControllerProfile(
             id: 1,
-            name: "Mock Controller",
+            name: "Reef Tank",
             address: "192.168.1.100",
             port: 80,
             user: "admin",
             password: "password"
         )
-        self.allProfiles = [mock]
-        self.serverProfileSelection = mock
+        let secondaryMock = SharedAquariumControl.ControllerProfile(
+            id: 2,
+            name: "Demo Sim",
+            address: "10.0.0.42",
+            port: 8080,
+            user: "demo",
+            password: "password"
+        )
+        self.allProfiles = [primaryMock, secondaryMock]
+        self.serverProfileSelection = primaryMock
         self.defaultId = 1
     }
 

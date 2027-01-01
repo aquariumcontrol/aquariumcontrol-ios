@@ -87,7 +87,7 @@ struct OverviewView<ViewModel>: View where ViewModel: OverviewDataProvider {
                     borderColor: waterLevelBorderColor
                 )
                 OverviewTile(
-                    symbolName: "flame",
+                    symbolName: "glowplug",
                     value: overviewGetData.tableData.heatingStateString,
                     label: "Heating",
                     borderColor: heatingBorderColor

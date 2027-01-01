@@ -36,11 +36,23 @@ import PreviewSnapshots
 
 @testable import AquariumControl
 
-/// Snapshot-tests Feed SwiftUI screens (FeedView, profile creation/modification, phase subsections, feed profile chart, schedule entry creation/removal, and paged FeedHistoryView) in light and dark mode.
+/// Snapshot- and unit-tests Feed SwiftUI screens (FeedView, profile creation/modification, phase subsections, feed profile chart, schedule entry creation/removal, paged FeedHistoryView) and feed profile name validation in light and dark mode.
 // [utest->SW_REQ__ios__ui_feed_manager]
 final class FeedTests: XCTestCase {
     // Set this to true temporarily to renew references
     let recordMode = false
+
+    func testFeedProfileNameValidationLengthLimit() {
+        XCTAssertEqual(FeedProfileValidation.maxProfileNameLength, 12)
+        XCTAssertFalse(FeedProfileValidation.isValidProfileName(""))
+        XCTAssertFalse(FeedProfileValidation.isValidProfileName("Standard Feed"))
+        XCTAssertFalse(FeedProfileValidation.isValidProfileName("Feed-1"))
+        XCTAssertTrue(FeedProfileValidation.isValidProfileName("HeavyFeed"))
+        XCTAssertTrue(FeedProfileValidation.isValidProfileName("StandardFeed"))
+        XCTAssertFalse(FeedProfileValidation.isValidProfileName("StandardFeed1"))
+        XCTAssertEqual(FeedProfileValidation.clampedProfileName("HeavyFeed"), "HeavyFeed")
+        XCTAssertEqual(FeedProfileValidation.clampedProfileName("StandardFeed123"), "StandardFeed")
+    }
 
     @MainActor
     func testFeedProfileElementsPhaseSubSectionViewSnapshot() throws {

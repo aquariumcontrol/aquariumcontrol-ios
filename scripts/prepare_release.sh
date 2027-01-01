@@ -45,6 +45,7 @@ KMP_ANDROID_DIR="$(cd "$REPO_ROOT/.." && pwd)/aquariumcontrol-android"
 NEW_VERSION=""
 NEW_BUILD=""
 RELEASE_BRANCH=""
+NO_BRANCH=0
 SKIP_ARCHIVE=0
 NO_OPEN=0
 DRY_RUN=0
@@ -54,7 +55,7 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Automate iOS release preparation for AquariumControl (version bump on main,
-release branch creation, Release archive build, and opening Xcode Organizer).
+optional release branch creation, Release archive build, and opening Xcode Organizer).
 
 Options:
   -v, --version <ver>     Marketing version (MARKETING_VERSION), e.g. 2.3 or 2.3.1
@@ -62,12 +63,14 @@ Options:
   -b, --build <num>       Build number (CURRENT_PROJECT_VERSION), e.g. 1
                           Defaults to 1 when version changes, or current+1 otherwise.
   -n, --branch <name>     Release branch name (default: release/YYYYMMDD_NN)
-  --skip-archive          Only bump version on main and create/checkout release branch
+  --no-branch             Skip creating a release branch and stay on main
+  --skip-archive          Only bump version on main (and create release branch unless --no-branch)
   --no-open               Do not open Xcode Organizer after archiving
   --dry-run               Show planned steps without modifying files, git, or archiving
   -h, --help              Show this help message
 
 Examples:
+  $(basename "$0") --version 2.3 --no-branch
   $(basename "$0") --version 2.3
   $(basename "$0") --version 2.3 --build 2
   $(basename "$0") --version 2.3 --dry-run
@@ -95,6 +98,10 @@ while [[ $# -gt 0 ]]; do
             [[ $# -ge 2 ]] || die "Missing value for $1"
             RELEASE_BRANCH="$2"
             shift 2
+            ;;
+        --no-branch)
+            NO_BRANCH=1
+            shift
             ;;
         --skip-archive)
             SKIP_ARCHIVE=1
@@ -300,15 +307,21 @@ fi
 [[ "$NEW_VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || die "Invalid version '$NEW_VERSION' (expected e.g. 2.3 or 2.3.1)"
 [[ "$NEW_BUILD" =~ ^[0-9]+$ ]] || die "Invalid build number '$NEW_BUILD' (expected positive integer)"
 
-if [[ -z "$RELEASE_BRANCH" ]]; then
-    RELEASE_BRANCH="$(next_release_branch)"
+if [[ "$NO_BRANCH" -eq 1 && -n "$RELEASE_BRANCH" ]]; then
+    die "Cannot combine --no-branch and --branch."
 fi
 
-if git -C "$REPO_ROOT" show-ref --verify --quiet "refs/heads/$RELEASE_BRANCH"; then
-    die "Local branch '$RELEASE_BRANCH' already exists."
-fi
-if git -C "$REPO_ROOT" show-ref --verify --quiet "refs/remotes/origin/$RELEASE_BRANCH"; then
-    die "Remote branch 'origin/$RELEASE_BRANCH' already exists."
+if [[ "$NO_BRANCH" -eq 0 ]]; then
+    if [[ -z "$RELEASE_BRANCH" ]]; then
+        RELEASE_BRANCH="$(next_release_branch)"
+    fi
+
+    if git -C "$REPO_ROOT" show-ref --verify --quiet "refs/heads/$RELEASE_BRANCH"; then
+        die "Local branch '$RELEASE_BRANCH' already exists."
+    fi
+    if git -C "$REPO_ROOT" show-ref --verify --quiet "refs/remotes/origin/$RELEASE_BRANCH"; then
+        die "Remote branch 'origin/$RELEASE_BRANCH' already exists."
+    fi
 fi
 
 # Prepare standard Xcode Archives destination path
@@ -326,7 +339,11 @@ fi
 log "Release plan"
 info "Version:        $CURRENT_VERSION ($CURRENT_BUILD) -> $NEW_VERSION ($NEW_BUILD)"
 info "Commit on:      $MAIN_BRANCH"
-info "Release branch: $RELEASE_BRANCH"
+if [[ "$NO_BRANCH" -eq 0 ]]; then
+    info "Release branch: $RELEASE_BRANCH"
+else
+    info "Release branch: skipped (--no-branch; staying on $MAIN_BRANCH)"
+fi
 if [[ "$SKIP_ARCHIVE" -eq 0 ]]; then
     info "Scheme/Config:  $SCHEME_NAME / Release (generic/platform=iOS)"
     info "Archive path:   $ARCHIVE_PATH"
@@ -358,13 +375,21 @@ else
     info "Version was already $NEW_VERSION ($NEW_BUILD) on '$MAIN_BRANCH'; skipping version commit."
 fi
 
-# --- Step 2: Create and check out release branch ---
-log "Creating and checking out branch '$RELEASE_BRANCH'"
-git -C "$REPO_ROOT" checkout -b "$RELEASE_BRANCH"
+# --- Step 2: Optionally create and check out release branch ---
+if [[ "$NO_BRANCH" -eq 0 ]]; then
+    log "Creating and checking out branch '$RELEASE_BRANCH'"
+    git -C "$REPO_ROOT" checkout -b "$RELEASE_BRANCH"
+else
+    log "Skipping release branch creation (--no-branch; staying on '$MAIN_BRANCH')"
+fi
 
 if [[ "$SKIP_ARCHIVE" -eq 1 ]]; then
     log "Done (--skip-archive)."
-    info "Next: run xcodebuild archive or archive from Xcode, and push '$MAIN_BRANCH' & '$RELEASE_BRANCH'."
+    if [[ "$NO_BRANCH" -eq 0 ]]; then
+        info "Next: run xcodebuild archive or archive from Xcode, tag v$NEW_VERSION, and push '$MAIN_BRANCH' & '$RELEASE_BRANCH'."
+    else
+        info "Next: run xcodebuild archive or archive from Xcode, tag v$NEW_VERSION, and push '$MAIN_BRANCH'."
+    fi
     exit 0
 fi
 
@@ -432,7 +457,11 @@ cat <<EOF
 Next steps:
   1. In Xcode Organizer, select 'AquariumControl $NEW_VERSION ($NEW_BUILD)'
      and click 'Distribute App' -> 'App Store Connect' -> 'Upload'.
-  2. Push your branches when ready:
+  2. Tag the release commit and push when ready:
+       git tag -a v$NEW_VERSION -m "Release v$NEW_VERSION"
        git push origin $MAIN_BRANCH
-       git push -u origin $RELEASE_BRANCH
+       git push origin v$NEW_VERSION
 EOF
+if [[ "$NO_BRANCH" -eq 0 ]]; then
+    printf "       git push -u origin %s\n" "$RELEASE_BRANCH"
+fi

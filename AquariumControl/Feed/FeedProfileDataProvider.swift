@@ -31,6 +31,32 @@ import Foundation
 import Observation
 import SharedAquariumControl
 
+/// Validation constants and helpers for feed profile fields.
+enum FeedProfileValidation {
+    /// Maximum allowed number of characters in a feed profile name.
+    static let maxProfileNameLength = 12
+
+    /// Allowed ASCII alphanumeric characters for feed profile names.
+    private static let allowedCharacters = CharacterSet(
+        charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    )
+
+    /// Returns `true` when `name` is non-empty, ASCII alphanumeric without spaces,
+    /// and does not exceed `maxProfileNameLength` characters.
+    static func isValidProfileName(_ name: String) -> Bool {
+        guard !name.isEmpty, name.count <= maxProfileNameLength else {
+            return false
+        }
+        return name.rangeOfCharacter(from: allowedCharacters.inverted) == nil
+    }
+
+    /// Clamps a feed profile name string to `maxProfileNameLength` characters.
+    static func clampedProfileName(_ name: String) -> String {
+        guard name.count > maxProfileNameLength else { return name }
+        return String(name.prefix(maxProfileNameLength))
+    }
+}
+
 /// A protocol defining the data provider for feed profiles.
 @MainActor
 protocol FeedProfileDataProvider: AnyObject, Observable {

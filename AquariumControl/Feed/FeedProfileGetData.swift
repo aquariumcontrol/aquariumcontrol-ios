@@ -71,6 +71,15 @@ class FeedProfileGetData: FeedProfileDataProvider {
     /// Creates a new feed profile with the given name via the repository.
     /// - Parameter name: The name of the new profile.
     func createProfile(name: String) async throws {
+        guard FeedProfileValidation.isValidProfileName(name) else {
+            throw NSError(
+                domain: "FeedProfileValidation",
+                code: 1,
+                userInfo: [
+                    NSLocalizedDescriptionKey: "Feed profile name must be alphanumeric without spaces and at most \(FeedProfileValidation.maxProfileNameLength) characters."
+                ]
+            )
+        }
         try await repository.addFeedProfile(feedProfileName: name)
     }
     
@@ -120,8 +129,8 @@ class FeedProfilesMockData: FeedProfileDataProvider {
     init() {
         let phases = (1...10).map { FeedProfilePhaseContainer.mock(idx: $0) }
         self.feedProfileData = [
-            FeedProfileContainer(profileId: 1, profileName: "Standard Feed", phases: phases),
-            FeedProfileContainer(profileId: 2, profileName: "Heavy Feed", phases: phases)
+            FeedProfileContainer(profileId: 1, profileName: "StandardFeed", phases: phases),
+            FeedProfileContainer(profileId: 2, profileName: "HeavyFeed", phases: phases)
         ]
     }
     
