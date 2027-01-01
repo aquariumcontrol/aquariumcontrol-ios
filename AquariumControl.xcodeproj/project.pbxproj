@@ -1121,7 +1121,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				NEW_SETTING = "";
 				NSAllowsArbitraryLoads = YES;
 				NSAppTransportSecurity = NSAllowsArbitraryLoads;
@@ -1177,7 +1177,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				NEW_SETTING = "";
 				NSAllowsArbitraryLoads = YES;
 				NSAppTransportSecurity = "";
