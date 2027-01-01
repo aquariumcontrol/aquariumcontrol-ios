@@ -76,13 +76,13 @@ From the ``aquariumcontrol-ios`` directory, run the release preparation script
 with the target marketing version (for example, ``2.3``). Using a dedicated
 release branch is **optional**:
 
-* **Without a release branch (directly on ``main``):**
+* **Without a release branch (directly on main):**
 
   .. code-block:: bash
 
      ./scripts/prepare_release.sh --version 2.3 --no-branch
 
-* **With an optional release branch (``release/YYYYMMDD_NN``):**
+* **With an optional release branch (release/YYYYMMDD_NN):**
 
   .. code-block:: bash
 

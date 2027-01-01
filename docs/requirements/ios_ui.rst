@@ -134,10 +134,10 @@ twelve SwiftUI and KMP-bridge components under :need:`MOD__ios`.
    :version: 1
 
    ``Feed/`` shall present a single unified feed profile list with inline
-   ``Schedule`` and icon-based edit actions, enable creating feed profiles with
-   alphanumeric names of at most 12 characters and editing 10-phase feed
-   profiles with a Swift Charts preview, trigger immediate remote feed
-   execution, add and remove feed schedule entries, and browse KMP-paged
+   ``Execute``, ``Schedule``, and icon-based edit actions, enable creating feed
+   profiles with alphanumeric names of at most 12 characters and editing
+   10-phase feed profiles with a Swift Charts preview, trigger immediate remote
+   feed execution, add and remove feed schedule entries, and browse KMP-paged
    feeding history including each entry's ``aborted`` status rendered as ``no``
    (``false``) or ``yes`` (``true``).
 

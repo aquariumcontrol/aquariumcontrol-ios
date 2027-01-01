@@ -67,6 +67,22 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
     @State private var profileToEdit: FeedProfileNavigationTarget?
     /// The feed profile currently opened for scheduling.
     @State private var profileToSchedule: FeedProfileNavigationTarget?
+    /// The ID of the feed profile currently being executed, if any.
+    @State private var executingProfileId: Int?
+    /// Alert state shown after executing a feed profile.
+    @State private var executionAlert: ExecutionAlert?
+
+    private enum ExecutionAlert: Identifiable {
+        case success(String)
+        case error(String)
+
+        var id: String {
+            switch self {
+            case .success(let msg): return "success:\(msg)"
+            case .error(let msg): return "error:\(msg)"
+            }
+        }
+    }
     
     /// Initializes the feed view with necessary data providers and an initial date.
     /// - Parameters:
@@ -88,35 +104,65 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
         
         NavigationStack {
             List {
-                // MARK: - 1. Feed Profiles (Schedule & Edit)
+                // MARK: - 1. Feed Profiles (Execute, Schedule & Edit)
                 Section("Feed profiles") {
                     if feedProfileGetData.feedProfileData.isEmpty {
                         Text("No feed profiles")
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(feedProfileGetData.feedProfileData) { feedProfile in
-                            HStack(spacing: 10) {
+                            let isExecutingThis = executingProfileId == feedProfile.profileId
+
+                            HStack(spacing: 8) {
                                 Text(feedProfile.profileName)
                                     .font(.body)
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
-                                    .minimumScaleFactor(0.85)
+                                    .minimumScaleFactor(0.8)
 
-                                Spacer(minLength: 8)
+                                Spacer(minLength: 4)
 
-                                HStack(spacing: 8) {
+                                HStack(spacing: 6) {
+                                    Button {
+                                        executeFeedProfile(feedProfile)
+                                    } label: {
+                                        Group {
+                                            if isExecutingThis {
+                                                ProgressView()
+                                                    .controlSize(.mini)
+                                            } else {
+                                                Text("Execute")
+                                                    .lineLimit(1)
+                                            }
+                                        }
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(Color.green)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(
+                                            Capsule()
+                                                .fill(Color.green.opacity(0.15))
+                                        )
+                                        .fixedSize()
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .disabled(executingProfileId != nil)
+                                    .accessibilityLabel("Execute \(feedProfile.profileName)")
+
                                     Button {
                                         profileToSchedule = FeedProfileNavigationTarget(profile: feedProfile)
                                     } label: {
                                         Text("Schedule")
+                                            .lineLimit(1)
                                             .font(.caption.weight(.semibold))
                                             .foregroundStyle(Color.accentColor)
-                                            .padding(.horizontal, 12)
+                                            .padding(.horizontal, 10)
                                             .padding(.vertical, 6)
                                             .background(
                                                 Capsule()
                                                     .fill(Color.accentColor.opacity(0.14))
                                             )
+                                            .fixedSize()
                                     }
                                     .buttonStyle(.borderless)
                                     .accessibilityLabel("Schedule \(feedProfile.profileName)")
@@ -127,7 +173,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                         Image(systemName: "pencil")
                                             .font(.system(size: 13, weight: .semibold))
                                             .foregroundStyle(.secondary)
-                                            .frame(width: 30, height: 30)
+                                            .frame(width: 28, height: 28)
                                             .background(
                                                 Circle()
                                                     .fill(Color(UIColor.tertiarySystemFill))
@@ -136,6 +182,7 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
                                     .buttonStyle(.borderless)
                                     .accessibilityLabel("Edit \(feedProfile.profileName)")
                                 }
+                                .layoutPriority(1)
                             }
                             .padding(.vertical, 2)
                         }
@@ -218,11 +265,41 @@ struct FeedView<ViewModelFeedProfileData, ViewModelFeedScheduleData, ViewModelSe
             .refreshable {
                 await loadAllData()
             }
+            .alert(item: $executionAlert) { alert in
+                switch alert {
+                case .success(let message):
+                    return Alert(
+                        title: Text("Success"),
+                        message: Text(message),
+                        dismissButton: .default(Text("OK"))
+                    )
+                case .error(let message):
+                    return Alert(
+                        title: Text("Error"),
+                        message: Text(message),
+                        dismissButton: .cancel()
+                    )
+                }
+            }
         }
     }
     
     // MARK: - Helpers
     
+    /// Executes the selected feed profile immediately via the data provider.
+    private func executeFeedProfile(_ feedProfile: FeedProfileContainer) {
+        executingProfileId = feedProfile.profileId
+        Task {
+            do {
+                try await feedProfileGetData.executeProfile(profileId: feedProfile.profileId)
+                executionAlert = .success("Execution command sent for '\(feedProfile.profileName)'.")
+            } catch {
+                executionAlert = .error(error.localizedDescription)
+            }
+            executingProfileId = nil
+        }
+    }
+
     /// Loads all necessary data for the view asynchronously.
     private func loadAllData() async {
         // Run fetches in parallel for speed
