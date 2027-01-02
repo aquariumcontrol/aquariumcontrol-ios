@@ -38,16 +38,17 @@ Because `GENERATE_INFOPLIST_FILE = YES`, those keys come from `MARKETING_VERSION
 
 > **Note on `PreviewSnapshots`**: You no longer need to remove `PreviewSnapshots` from the target before archiving. All `import PreviewSnapshots` blocks in `AquariumControl` are guarded with `#if DEBUG`, and `PreviewSnapshots` has no `XCTest` dependency.
 
-## Final Manual Steps (Distribution, Tagging & Pushing)
+## Final Manual Steps (Distribution, Production Release, Tagging & Pushing)
 
 1. In **Xcode Organizer** (opened automatically by the script), select the new archive and click **Distribute App** → **App Store Connect** → **Upload** (Xcode handles App Store distribution signing automatically).
-2. Create an annotated git tag on the release commit and push `main` and the tag:
+2. **Push to Production in App Store Connect**: Uploading only transfers the build; once processing completes, open [App Store Connect](https://appstoreconnect.apple.com/), select **AquariumControl**, attach the uploaded build to the release version, add release notes, and submit/push the release to production.
+3. Create an annotated git tag on the release commit and push `main` and the tag:
    ```bash
    git tag -a v2.3 -m "Release v2.3"
    git push origin main
    git push origin v2.3
    ```
-3. If you created an optional release branch, push it as well:
+4. If you created an optional release branch, push it as well:
    ```bash
    git push -u origin release/YYYYMMDD_NN
    ```

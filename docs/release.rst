@@ -175,6 +175,19 @@ Uploaded App
 
    Uploaded App.
 
+Publish to Production in App Store Connect
+==========================================
+
+Uploading from Xcode Organizer only submits the build to App Store Connect — it
+does **not** automatically publish it to users. Once Apple finishes processing
+the uploaded build:
+
+#. Open `App Store Connect <https://appstoreconnect.apple.com/>`_ and select
+   the **AquariumControl** app.
+#. Create or open the matching iOS version (e.g. ``2.3``), attach the newly
+   uploaded build, fill in release notes ("What's New in This Version"), and
+   submit the version for App Store review / push it to production.
+
 Tag and Push the Release
 ========================
 
